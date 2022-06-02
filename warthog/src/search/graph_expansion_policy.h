@@ -188,6 +188,9 @@ class graph_expansion_policy
             g_->get_xy((uint32_t)node_id, x, y);
         }
 
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
+
         size_t
         get_node_pool_size() { return node_pool_size_; } 
 
