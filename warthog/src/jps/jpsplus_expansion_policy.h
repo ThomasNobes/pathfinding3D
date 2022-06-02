@@ -46,6 +46,9 @@ class jpsplus_expansion_policy : public expansion_policy
         virtual void
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
+        virtual void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
+
         virtual warthog::search_node* 
         generate_start_node(warthog::problem_instance* pi);
 

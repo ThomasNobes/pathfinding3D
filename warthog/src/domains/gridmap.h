@@ -29,7 +29,7 @@
 namespace warthog
 {
 
-const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
+// const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
 class gridmap
 {
 	public:

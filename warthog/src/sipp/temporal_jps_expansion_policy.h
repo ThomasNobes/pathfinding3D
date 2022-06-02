@@ -108,6 +108,9 @@ class temporal_jps_expansion_policy
             x = (int32_t)(xy_id % jpst_gm_->gm_->header_width());
         }
 
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
+
         // SIPP looks for successors among the set of safe intervals stored
         // with each xy location adjacent to that of @param current
         // Generated are all safe intervals which begin before the end (<=)

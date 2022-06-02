@@ -8,6 +8,8 @@
 //	Supported formats for read:
 //	    - GPPC 1.0 format (as at 2012 Grid-based Path Planning Competition)
 //		  (fields: bucket,map,mapwidth,mapheight,sx,sy,gx,gy,distance)
+//      - Nathan Sturtevant's MovingAI voxelmap format (https://movingai.com/benchmarks/voxels.html)
+//		  (fields: mapwidth,mapheight,mapdepth,sx,sy,sz,gx,gy,gz,distance,ratio)
 //	    - DIMACS format (as at the 9th DIMACS Implementation Challenge)
 //	      (fields: q [source-id] [target-id])
 //
@@ -22,6 +24,9 @@
 #include "gridmap.h"
 #include "gridmap_expansion_policy.h"
 #include "octile_heuristic.h"
+#include "voxelmap.h"
+#include "voxelmap_expansion_policy.h"
+#include "voxel_heuristic.h"
 
 #include <vector>
 #include <fstream>
@@ -77,6 +82,7 @@ class scenario_manager
 	private:
 		experiment* generate_single_experiment(warthog::gridmap*);
 		void load_gppc_scenario(std::ifstream& infile);
+        void load_movingai_voxel_scenario(std::ifstream& infile, std::string map);
 
 		std::vector<warthog::experiment*> experiments_;		
 		std::string sfile_;
