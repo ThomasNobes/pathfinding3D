@@ -27,8 +27,8 @@ PROGRAMS = $(WARTHOG_EXE:programs/%.cpp=bin/%)
 PROGRAMS += $(WARTHOG_TEST:.cpp=)
 
 ifeq ("$(findstring Darwin, "$(shell uname -s)")", "Darwin")
-  CC = g++
-  CFLAGS += -DOS_MAC
+  CC = clang++
+  CFLAGS += -DOS_MAC -Qunused-arguments
 else
   CC = g++
   ifeq ("$(findstring Linux, "$(shell uname -s)")", "Linux")
