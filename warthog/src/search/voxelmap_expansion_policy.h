@@ -18,7 +18,6 @@
 namespace warthog
 {
 
-class problem_instance;
 class voxelmap_expansion_policy : public expansion_policy
 {
 	public:
