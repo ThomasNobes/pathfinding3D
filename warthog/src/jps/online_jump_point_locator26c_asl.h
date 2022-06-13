@@ -711,7 +711,7 @@ class online_jump_point_locator26c_asl
         get_stop_steps(uint32_t penalty, uint32_t penalty_sum, uint32_t scan_lim)
         {
             if(scan_lim < warthog::DBL_ONE) { return 1; }
-            uint32_t steps = 31 - (penalty_sum - scan_lim) / penalty;
+            uint32_t steps = 63 - (penalty_sum - scan_lim) / penalty;
             if(steps == 0) { return 1; }
             else { return steps; }// add 1 to correct rounding
         }
