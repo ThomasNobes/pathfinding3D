@@ -714,22 +714,22 @@ main(int argc, char** argv)
 
     else if(alg == "jps26c")
     {
-        run_jps26c(scenmgr, mapname, alg);
+        run_jps26c(scenmgr, mapfile, alg);
     }
 
     else if(alg == "jps26c_asl")
     {
-        run_jps26c_asl(scenmgr, mapname, alg);
+        run_jps26c_asl(scenmgr, mapfile, alg);
     }
 
     else if(alg == "jps26c_csl")
     {
-        run_jps26c_csl(scenmgr, mapname, alg);
+        run_jps26c_csl(scenmgr, mapfile, alg);
     }
     
     else if(alg == "jps26c_cc")
     {
-        run_jps26c_cc(scenmgr, mapname, alg);
+        run_jps26c_cc(scenmgr, mapfile, alg);
     }
 
     else if(alg == "dijkstra")
@@ -747,7 +747,7 @@ main(int argc, char** argv)
     }
     else if(alg == "astar26c")
     {
-        run_astar26c(scenmgr, mapname, alg); 
+        run_astar26c(scenmgr, mapfile, alg); 
     }
 
     else if(alg == "cbs_ll")
