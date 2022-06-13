@@ -30,7 +30,7 @@ warthog::jps26c_asl_expansion_policy::expand(
 	uint32_t current_id = (uint32_t)current->get_id();
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-    uint32_t goal_id = (uint32_t)problem->target_id_;
+    uint32_t goal_id = (uint32_t)problem->target_;
 
     // define estimate of heuristic distance from n to goal with some slack (w)
     uint32_t steps_root3, steps_root2, steps_1;
@@ -59,7 +59,6 @@ warthog::jps26c_asl_expansion_policy::expand(
             uint32_t mcost = jpl_->get_mcost(d);
 			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, steps_root3, steps_root2, steps_1, 
                     dir_root3, dir_root2, dir_1, scan_lim, penalty_sum, mcost, &nodes_scanned);
-            jumptimer.stop();
             jump_time_ += jumptimer.elapsed_time_micro();
             nodes_scanned_ += nodes_scanned;
 
@@ -84,8 +83,8 @@ warthog::jps26c_asl_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
 { 
     uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
-    if((uint32_t)pi->start_id_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_id_);
+    if((uint32_t)pi->start_ >= max_id) { return 0; }
+    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
     if(map_->get_label(padded_id) == 0) { return 0; }
     return generate(padded_id);
 }
@@ -95,8 +94,8 @@ warthog::jps26c_asl_expansion_policy::generate_target_node(
         warthog::problem_instance* pi)
 {
     uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
-    if((uint32_t)pi->target_id_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_id_);
+    if((uint32_t)pi->target_ >= max_id) { return 0; }
+    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
     if(map_->get_label(padded_id) == 0) { return 0; }
     return generate(padded_id);
 }
