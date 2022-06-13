@@ -49,7 +49,7 @@ class online_jump_point_locator26c_csl
         get_stop_steps(uint32_t num_steps, uint32_t scan_lim)
         {
             if(scan_lim == 0) { return 1; }
-            return 31 - (num_steps - scan_lim) + 1;
+            return 63 - (num_steps - scan_lim) + 1;
         }
 
 	private:
