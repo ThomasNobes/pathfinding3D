@@ -530,7 +530,7 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
 	{
 		// cache 32 tiles from three adjacent rows.
 		// current tile is in the high byte of the middle row
-		mymap->get_neighbours_upper_64bit(jumpnode_id, neis); 
+		mymap->get_neighbours_64bit(jumpnode_id, neis); 
 
 		// identify forced and dead-end nodes
         uint64_t 

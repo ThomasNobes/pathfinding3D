@@ -67,6 +67,7 @@ warthog::voxelmap::init_db()
     this->dbheight_ = padded_height_; 
     // reduces the width of the array to be the number of dbwords that fit in a row
     this->dbwidth_ = padded_width_ >> warthog::LOG2_DBWORD_BITS;
+    this->dbwidth64_ = padded_width_ >> 6;
     
 	this->db_size_ = this->dbwidth_ * this->dbheight_ * this->dbdepth_;
 
