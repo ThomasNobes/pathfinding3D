@@ -308,7 +308,7 @@ warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
 		uint64_t stop_bits = (forced_bits | deadend_bits);
 		if(stop_bits)
 		{
-			uint64_t stop_pos = __builtin_ffsll(stop_bits)-1; // returns idx+1
+			uint64_t stop_pos = __builtin_ctzll(stop_bits);
 			jumpnode_id += stop_pos; 
 			deadend = deadend_bits & (1LL << stop_pos);
 			break;

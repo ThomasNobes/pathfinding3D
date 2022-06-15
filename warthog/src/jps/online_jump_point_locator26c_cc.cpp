@@ -301,11 +301,11 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 
 		// stop if we found any forced or dead-end tiles
 		uint64_t stop_bits = (forced_bits | deadend_bits);
-        uint64_t forced_pos = __builtin_ffsll(forced_bits)-1; // returns idx+1
-        uint64_t deadend_pos = __builtin_ffsll(deadend_bits)-1; // returns idx+1
+        uint64_t forced_pos = __builtin_ctzll(stop_bits);
+        uint64_t deadend_pos = __builtin_ctzll(stop_bits);
 		if(stop_bits)
 		{
-			uint64_t stop_pos = __builtin_ffsll(stop_bits)-1; // returns idx+1
+			uint64_t stop_pos = __builtin_ctzll(stop_bits);
             if(forced_pos < deadend_pos)
             {
                 stop_pos--; // corner cutting: we must stop one early
@@ -322,9 +322,9 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
                 stop_bits = (forced_bits | deadend_bits); // removes the forced index - so that the next is found
                 if(stop_bits)
                 {
-                    uint64_t stop_pos = __builtin_ffsll(stop_bits)-1; // returns idx+1
-                    uint64_t forced_pos = __builtin_ffsll(forced_bits)-1; // returns idx+1
-                    uint64_t deadend_pos = __builtin_ffsll(deadend_bits)-1; // returns idx+1
+                    uint64_t stop_pos = __builtin_ctzll(stop_bits);
+                    uint64_t forced_pos = __builtin_ctzll(stop_bits);
+                    uint64_t deadend_pos = __builtin_ctzll(stop_bits);
                     if(forced_pos < deadend_pos)
                     {
                         stop_pos--; // corner cutting: we must stop one early
