@@ -57,107 +57,107 @@ class online_jump_point_locator26c_csl
 		void
 		jump_northwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_northeast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_southwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_southeast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_north(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_south(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_east(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_west(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_down(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downnorth(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downsouth(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downeast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downnortheast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downnorthwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downsoutheast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_downsouthwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_up(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upnorth(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upsouth(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upeast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upnortheast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upnorthwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upsoutheast(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
 		void
 		jump_upsouthwest(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                uint32_t scan_lim, uint32_t* nodes_scanned);
+                uint32_t scan_lim);
                 
 		// these versions can be passed a map parameter to
 		// use when jumping. they allow switching between
@@ -165,33 +165,27 @@ class online_jump_point_locator26c_csl
 		void
 		__jump_east(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
 		void
 		__jump_west(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
 		void
 		__jump_north(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
 		void
 		__jump_south(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
         void
 		__jump_down(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
         void
 		__jump_up(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-                warthog::voxelmap* mymap, uint32_t scan_lim,
-                uint32_t* nodes_scanned);
+                warthog::voxelmap* mymap, uint32_t scan_lim);
         
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
@@ -291,6 +285,7 @@ class online_jump_point_locator26c_csl
         warthog::voxelmap* zmap_;
         warthog::voxelmap* xmap_;
 
+        uint32_t nodes_scanned_;
 };
 
 }

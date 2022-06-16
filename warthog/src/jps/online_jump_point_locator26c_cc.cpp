@@ -133,6 +133,8 @@ warthog::online_jump_point_locator26c_cc::jump(warthog::jps3D::direction d,
 	   	uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id, 
 		warthog::cost_t& jumpcost, uint32_t* nodes_scanned)
 {
+    // reset nodes scanned
+    nodes_scanned_ = 0;
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
@@ -216,6 +218,7 @@ warthog::online_jump_point_locator26c_cc::jump(warthog::jps3D::direction d,
 		default:
 			break;
 	}
+    (*nodes_scanned) = nodes_scanned_;
 }
 
 void

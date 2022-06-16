@@ -186,142 +186,146 @@ warthog::online_jump_point_locator26c_asl::jump(warthog::jps3D::direction d, uin
         uint32_t penalty_sum, uint32_t mcost, uint32_t* nodes_scanned)
 {
     warthog::jps3D::direction opt_d = get_opt_dir(d, dir_1, dir_root2, dir_root3, steps_1, steps_root2, steps_root3);
-    uint32_t penalty = calc_penalty(opt_d, d); 
+    uint32_t penalty = calc_penalty(opt_d, d);
+
+    // reset nodes scanned
+    nodes_scanned_ = 0;
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
 			jump_north(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::SOUTH:
 			jump_south(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::EAST:
 			jump_east(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::WEST:
 			jump_west(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::NORTHEAST:
 			jump_northeast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::NORTHWEST:
 			jump_northwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::SOUTHEAST:
 			jump_southeast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
 		case warthog::jps3D::SOUTHWEST:
 			jump_southwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
 			break;
         case warthog::jps3D::DOWN:
             jump_down(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNNORTH:
             jump_downnorth(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNSOUTH:
             jump_downsouth(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNEAST:
             jump_downeast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNWEST:
             jump_downwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNNORTHEAST:
             jump_downnortheast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNNORTHWEST:
             jump_downnorthwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNSOUTHEAST:
             jump_downsoutheast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::DOWNSOUTHWEST:
             jump_downsouthwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UP:
             jump_up(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPNORTH:
             jump_upnorth(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPSOUTH:
             jump_upsouth(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPEAST:
             jump_upeast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPWEST:
             jump_upwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPNORTHEAST:
             jump_upnortheast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPNORTHWEST:
             jump_upnorthwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPSOUTHEAST:
             jump_upsoutheast(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
         case warthog::jps3D::UPSOUTHWEST:
             jump_upsouthwest(node_id, goal_id, jumpnode_id, jumpcost, 
                     steps_root3, steps_root2, steps_1, dir_root3, dir_root2,
-                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d, nodes_scanned);
+                    dir_1, mcost, d, scan_lim, penalty, penalty_sum, opt_d);
             break;
 		default:
 			break;
 	}
+    (*nodes_scanned) = nodes_scanned_;
 }
 
 void
@@ -331,14 +335,14 @@ warthog::online_jump_point_locator26c_asl::jump_north(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
 	__jump_north(node_id, goal_id, jumpnode_id, jumpcost, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
@@ -350,14 +354,14 @@ warthog::online_jump_point_locator26c_asl::__jump_north(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	// jumping north in the original map is the same as jumping
 	// east when we use a version of the map rotated 90 degrees.
 	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 void
@@ -367,14 +371,14 @@ warthog::online_jump_point_locator26c_asl::jump_south(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
 	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
@@ -386,14 +390,14 @@ warthog::online_jump_point_locator26c_asl::__jump_south(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	// jumping north in the original map is the same as jumping
 	// west when we use a version of the map rotated 90 degrees.
 	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 void
@@ -403,12 +407,12 @@ warthog::online_jump_point_locator26c_asl::jump_east(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 
@@ -420,7 +424,7 @@ warthog::online_jump_point_locator26c_asl::__jump_east(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
@@ -547,7 +551,7 @@ warthog::online_jump_point_locator26c_asl::__jump_east(uint32_t node_id,
 
     // figure out how far we jumped 
 	uint32_t num_steps = jumpnode_id - node_id;
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 
     // don't jump over the target
 	uint32_t goal_dist = goal_id - node_id;
@@ -580,12 +584,12 @@ warthog::online_jump_point_locator26c_asl::jump_west(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 void
@@ -596,7 +600,7 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	bool deadend = false;
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -729,7 +733,7 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
 
     // figure out how far we jumped 
 	uint32_t num_steps = node_id - jumpnode_id;
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 
     // don't jump over the target
 	uint32_t goal_dist = node_id - goal_id;
@@ -761,7 +765,7 @@ warthog::online_jump_point_locator26c_asl::jump_down(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     // jumping down in the original map is the same as jumping
     // west when we use the rotated zmap
@@ -770,7 +774,7 @@ warthog::online_jump_point_locator26c_asl::jump_down(uint32_t node_id,
 	__jump_down(node_id, goal_id, jumpnode_id, jumpcost, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
@@ -782,14 +786,14 @@ warthog::online_jump_point_locator26c_asl::__jump_down(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	// jumping down in the original map is the same as jumping
 	// east when we use a version of the map rotated
 	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 // analogous to ::jump_down
@@ -800,7 +804,7 @@ warthog::online_jump_point_locator26c_asl::jump_up(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     // jumping down in the original map is the same as jumping
     // east when we use the rotated zmap
@@ -809,7 +813,7 @@ warthog::online_jump_point_locator26c_asl::jump_up(uint32_t node_id,
 	__jump_up(node_id, goal_id, jumpnode_id, jumpcost, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
@@ -821,14 +825,14 @@ warthog::online_jump_point_locator26c_asl::__jump_up(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, 
-        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, warthog::jps3D::direction prev_opt_d)
 {
 	// jumping up in the original map is the same as jumping
 	// west when we use a version of the map rotated
 	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, mcost, d, scan_lim, penalty, penalty_sum,
-                prev_opt_d, nodes_scanned);
+                prev_opt_d);
 }
 
 void
@@ -838,7 +842,7 @@ warthog::online_jump_point_locator26c_asl::jump_northeast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -892,13 +896,13 @@ warthog::online_jump_point_locator26c_asl::jump_northeast(uint32_t node_id,
 		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
         __jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -914,7 +918,7 @@ warthog::online_jump_point_locator26c_asl::jump_northeast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -926,7 +930,7 @@ warthog::online_jump_point_locator26c_asl::jump_northwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -978,13 +982,13 @@ warthog::online_jump_point_locator26c_asl::jump_northwest(uint32_t node_id,
         __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1001,7 +1005,7 @@ warthog::online_jump_point_locator26c_asl::jump_northwest(uint32_t node_id,
         if(penalty_sum > scan_lim) { break; }
         
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1013,7 +1017,7 @@ warthog::online_jump_point_locator26c_asl::jump_southeast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1066,13 +1070,13 @@ warthog::online_jump_point_locator26c_asl::jump_southeast(uint32_t node_id,
         __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
 		__jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1088,7 +1092,7 @@ warthog::online_jump_point_locator26c_asl::jump_southeast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1100,7 +1104,7 @@ warthog::online_jump_point_locator26c_asl::jump_southwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1152,13 +1156,13 @@ warthog::online_jump_point_locator26c_asl::jump_southwest(uint32_t node_id,
         __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1174,7 +1178,7 @@ warthog::online_jump_point_locator26c_asl::jump_southwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1186,7 +1190,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnorth(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1245,13 +1249,13 @@ warthog::online_jump_point_locator26c_asl::jump_downnorth(uint32_t node_id,
         __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
 		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1267,7 +1271,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnorth(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1279,7 +1283,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsouth(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1338,13 +1342,13 @@ warthog::online_jump_point_locator26c_asl::jump_downsouth(uint32_t node_id,
         __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
 		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1360,7 +1364,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsouth(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1372,7 +1376,7 @@ warthog::online_jump_point_locator26c_asl::jump_downeast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1427,13 +1431,13 @@ warthog::online_jump_point_locator26c_asl::jump_downeast(uint32_t node_id,
         __jump_east(next_id, goal_id, jp_id1, cost1, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::EAST, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
 		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1449,7 +1453,7 @@ warthog::online_jump_point_locator26c_asl::jump_downeast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1461,7 +1465,7 @@ warthog::online_jump_point_locator26c_asl::jump_downwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1516,13 +1520,13 @@ warthog::online_jump_point_locator26c_asl::jump_downwest(uint32_t node_id,
         __jump_west(next_id, goal_id, jp_id1, cost1, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::WEST, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
 		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1538,7 +1542,7 @@ warthog::online_jump_point_locator26c_asl::jump_downwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1550,7 +1554,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnorth(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1609,13 +1613,13 @@ warthog::online_jump_point_locator26c_asl::jump_upnorth(uint32_t node_id,
         __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::UP); }
 		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::UP, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1631,7 +1635,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnorth(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1643,7 +1647,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsouth(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
 	uint32_t num_steps = 0;
 
@@ -1702,13 +1706,13 @@ warthog::online_jump_point_locator26c_asl::jump_upsouth(uint32_t node_id,
         __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::UP); }
 		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::UP, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1724,7 +1728,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsouth(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1736,7 +1740,7 @@ warthog::online_jump_point_locator26c_asl::jump_upeast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -1791,13 +1795,13 @@ warthog::online_jump_point_locator26c_asl::jump_upeast(uint32_t node_id,
         __jump_east(next_id, goal_id, jp_id1, cost1, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::EAST, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::UP); }
 		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::UP, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1813,7 +1817,7 @@ warthog::online_jump_point_locator26c_asl::jump_upeast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1825,7 +1829,7 @@ warthog::online_jump_point_locator26c_asl::jump_upwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -1880,13 +1884,13 @@ warthog::online_jump_point_locator26c_asl::jump_upwest(uint32_t node_id,
         __jump_west(next_id, goal_id, jp_id1, cost1, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::WEST, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty1, penalty_sum, opt_d);
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::UP); }
 		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::UP, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);
+                scan_lim, new_penalty2, penalty_sum, opt_d);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
@@ -1902,7 +1906,7 @@ warthog::online_jump_point_locator26c_asl::jump_upwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
@@ -1914,7 +1918,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnortheast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -1973,37 +1977,37 @@ warthog::online_jump_point_locator26c_asl::jump_downnortheast(uint32_t node_id,
 		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
 		__jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
         __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::NORTHEAST); }
         jump_northeast(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::NORTHEAST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::DOWNNORTH); }
         jump_downnorth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::DOWNNORTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::DOWNEAST); }
         jump_downeast(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::DOWNEAST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2019,7 +2023,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnortheast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2031,7 +2035,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnorthwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2089,37 +2093,37 @@ warthog::online_jump_point_locator26c_asl::jump_downnorthwest(uint32_t node_id,
 		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
         __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::NORTHWEST); }
         jump_northwest(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::NORTHWEST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::DOWNNORTH); }
         jump_downnorth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::DOWNNORTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::DOWNWEST); }
         jump_downwest(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::DOWNWEST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2135,7 +2139,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnorthwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2147,7 +2151,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsoutheast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2205,37 +2209,37 @@ warthog::online_jump_point_locator26c_asl::jump_downsoutheast(uint32_t node_id,
 		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
 		__jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
         __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::SOUTHEAST); }
         jump_southeast(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::SOUTHEAST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::DOWNSOUTH); }
         jump_downsouth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::DOWNSOUTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::DOWNEAST); }
         jump_downeast(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::DOWNEAST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2251,7 +2255,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsoutheast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2263,7 +2267,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsouthwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2321,37 +2325,37 @@ warthog::online_jump_point_locator26c_asl::jump_downsouthwest(uint32_t node_id,
 		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::DOWN); }
         __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::DOWN, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::SOUTHWEST); }
         jump_southwest(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::SOUTHWEST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::DOWNSOUTH); }
         jump_downsouth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::DOWNSOUTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::DOWNWEST); }
         jump_downwest(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::DOWNWEST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2367,7 +2371,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsouthwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2379,7 +2383,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnortheast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2437,37 +2441,37 @@ warthog::online_jump_point_locator26c_asl::jump_upnortheast(uint32_t node_id,
 		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
 		__jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::UP); }
         __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::UP, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::NORTHEAST); }
         jump_northeast(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::NORTHEAST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::UPNORTH); }
         jump_upnorth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::UPNORTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::UPEAST); }
         jump_upeast(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::UPEAST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2483,7 +2487,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnortheast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2495,7 +2499,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnorthwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2553,37 +2557,37 @@ warthog::online_jump_point_locator26c_asl::jump_upnorthwest(uint32_t node_id,
 		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::NORTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::UP); }
         __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::UP, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::NORTHWEST); }
         jump_northwest(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::NORTHWEST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::UPNORTH); }
         jump_upnorth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::UPNORTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::UPWEST); }
         jump_upwest(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::UPWEST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2599,7 +2603,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnorthwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
 }
@@ -2611,7 +2615,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsoutheast(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2669,37 +2673,37 @@ warthog::online_jump_point_locator26c_asl::jump_upsoutheast(uint32_t node_id,
 		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::EAST); }
 		__jump_east(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::EAST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::UP); }
         __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::UP, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::SOUTHEAST); }
         jump_southeast(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::SOUTHEAST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::UPSOUTH); }
         jump_upsouth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::UPSOUTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::UPEAST); }
         jump_upeast(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::UPEAST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
         
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2715,7 +2719,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsoutheast(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                       
 }
@@ -2727,7 +2731,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsouthwest(uint32_t node_id,
         uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
         uint32_t mcost, warthog::jps3D::direction d, uint32_t scan_lim, uint32_t penalty, uint32_t penalty_sum,
-        warthog::jps3D::direction prev_opt_d, uint32_t* nodes_scanned)
+        warthog::jps3D::direction prev_opt_d)
 {
     uint32_t num_steps = 0;
 
@@ -2785,37 +2789,37 @@ warthog::online_jump_point_locator26c_asl::jump_upsouthwest(uint32_t node_id,
 		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost1, warthog::jps3D::SOUTH, 
-                scan_lim, new_penalty1, penalty_sum, opt_d, nodes_scanned);            
+                scan_lim, new_penalty1, penalty_sum, opt_d);            
 		if(jp_id1 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty2 = calc_penalty(opt_d, warthog::jps3D::WEST); }
 		__jump_west(next_id, goal_id, jp_id2, cost2, map_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost2, warthog::jps3D::WEST, 
-                scan_lim, new_penalty2, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty2, penalty_sum, opt_d);     
 		if(jp_id2 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty3 = calc_penalty(opt_d, warthog::jps3D::UP); }
         __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost3, warthog::jps3D::UP, 
-                scan_lim, new_penalty3, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty3, penalty_sum, opt_d);     
 		if(jp_id3 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty4 = calc_penalty(opt_d, warthog::jps3D::SOUTHWEST); }
         jump_southwest(next_id, goal_id, jp_id4, cost4, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost4, warthog::jps3D::SOUTHWEST, 
-                scan_lim, new_penalty4, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty4, penalty_sum, opt_d);     
 		if(jp_id4 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty5 = calc_penalty(opt_d, warthog::jps3D::UPSOUTH); }
         jump_upsouth(next_id, goal_id, jp_id5, cost5, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost5, warthog::jps3D::UPSOUTH, 
-                scan_lim, new_penalty5, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty5, penalty_sum, opt_d);     
 		if(jp_id5 != warthog::INF32) { break; }
         if(opt_d_changed) {new_penalty6 = calc_penalty(opt_d, warthog::jps3D::UPWEST); }
         jump_upwest(next_id, goal_id, jp_id6, cost6, 
                 steps_root3, steps_root2, steps_1, 
                 dir_root3, dir_root2, dir_1, new_mcost6, warthog::jps3D::UPWEST, 
-                scan_lim, new_penalty6, penalty_sum, opt_d, nodes_scanned);     
+                scan_lim, new_penalty6, penalty_sum, opt_d);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -2831,7 +2835,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsouthwest(uint32_t node_id,
         reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
 	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                       
 }

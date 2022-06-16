@@ -135,146 +135,146 @@ warthog::online_jump_point_locator26c::jump(warthog::jps3D::direction d,
         uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
         warthog::cost_t& jumpcost, uint32_t* nodes_scanned)
 {
+    // reset nodes scanned
+    nodes_scanned_ = 0;
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			jump_north(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_north(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::SOUTH:
-			jump_south(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_south(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::EAST:
-			jump_east(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_east(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::WEST:
-			jump_west(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_west(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::NORTHEAST:
-			jump_northeast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_northeast(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::NORTHWEST:
-			jump_northwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_northwest(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			jump_southeast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_southeast(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			jump_southwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+			jump_southwest(node_id, goal_id, jumpnode_id, jumpcost);
 			break;
         case warthog::jps3D::DOWN:
-            jump_down(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_down(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNNORTH:
-            jump_downnorth(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downnorth(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNSOUTH:
-            jump_downsouth(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downsouth(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNEAST:
-            jump_downeast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downeast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNWEST:
-            jump_downwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNNORTHEAST:
-            jump_downnortheast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downnortheast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNNORTHWEST:
-            jump_downnorthwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downnorthwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNSOUTHEAST:
-            jump_downsoutheast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downsoutheast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::DOWNSOUTHWEST:
-            jump_downsouthwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_downsouthwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UP:
-            jump_up(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_up(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPNORTH:
-            jump_upnorth(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upnorth(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPSOUTH:
-            jump_upsouth(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upsouth(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPEAST:
-            jump_upeast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upeast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPWEST:
-            jump_upwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPNORTHEAST:
-            jump_upnortheast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upnortheast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPNORTHWEST:
-            jump_upnorthwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upnorthwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPSOUTHEAST:
-            jump_upsoutheast(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upsoutheast(node_id, goal_id, jumpnode_id, jumpcost);
             break;
         case warthog::jps3D::UPSOUTHWEST:
-            jump_upsouthwest(node_id, goal_id, jumpnode_id, jumpcost, nodes_scanned);
+            jump_upsouthwest(node_id, goal_id, jumpnode_id, jumpcost);
             break;
 		default:
 			break;
 	}
+    (*nodes_scanned) = nodes_scanned_;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_north(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
-	__jump_north(node_id, goal_id, jumpnode_id, jumpcost, rmap_, nodes_scanned);
+	__jump_north(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c::__jump_north(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
 	// east when we use a version of the map rotated 90 degrees.
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap, nodes_scanned);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap);
 }
 
 void
 warthog::online_jump_point_locator26c::jump_south(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
-	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_, nodes_scanned);
+	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c::__jump_south(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
 	// west when we use a version of the map rotated 90 degrees.
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap, nodes_scanned);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap);
 }
 
 void
 warthog::online_jump_point_locator26c::jump_east(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, map_, nodes_scanned);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, map_);
 }
 
 
 void
 warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
@@ -392,7 +392,7 @@ warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
 
     // figure out how far we jumped 
 	uint32_t num_steps = jumpnode_id - node_id;
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 
     // don't jump over the target
 	uint32_t goal_dist = goal_id - node_id;
@@ -420,16 +420,15 @@ warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
 // analogous to ::jump_east 
 void
 warthog::online_jump_point_locator26c::jump_west(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, map_, nodes_scanned);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, map_);
 }
 
 void
 warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
     bool deadend = false;
@@ -550,7 +549,7 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
 
     // figure out how far we jumped 
 	uint32_t num_steps = node_id - jumpnode_id;
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 
     // don't jump over the target
 	uint32_t goal_dist = node_id - goal_id;
@@ -577,55 +576,52 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator26c::jump_down(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     // jumping down in the original map is the same as jumping
     // west when we use the rotated zmap
     node_id = this->map_id_to_zmap_id(node_id);
 	goal_id = this->map_id_to_zmap_id(goal_id);
-	__jump_down(node_id, goal_id, jumpnode_id, jumpcost, zmap_, nodes_scanned);
+	__jump_down(node_id, goal_id, jumpnode_id, jumpcost, zmap_);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c::__jump_down(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	// jumping down in the original map is the same as jumping
 	// east when we use a version of the map rotated
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap, nodes_scanned);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap);
 }
 
 // analogous to ::jump_down
 void
 warthog::online_jump_point_locator26c::jump_up(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     // jumping down in the original map is the same as jumping
     // east when we use the rotated zmap
 	node_id = this->map_id_to_zmap_id(node_id);
 	goal_id = this->map_id_to_zmap_id(goal_id);
-	__jump_up(node_id, goal_id, jumpnode_id, jumpcost, zmap_, nodes_scanned);
+	__jump_up(node_id, goal_id, jumpnode_id, jumpcost, zmap_);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c::__jump_up(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
-        warthog::voxelmap* mymap, uint32_t* nodes_scanned)
+        warthog::voxelmap* mymap)
 {
 	// jumping up in the original map is the same as jumping
 	// west when we use a version of the map rotated
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap, nodes_scanned);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap);
 }
 
 void
 warthog::online_jump_point_locator26c::jump_northeast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -667,24 +663,23 @@ warthog::online_jump_point_locator26c::jump_northeast(uint32_t node_id,
 		// uint32_t jp_id1, jp_id2;
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-        __jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);
+        __jump_east(next_id, goal_id, jp_id2, cost2, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_northwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -724,24 +719,23 @@ warthog::online_jump_point_locator26c::jump_northwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
         
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_southeast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -782,24 +776,23 @@ warthog::online_jump_point_locator26c::jump_southeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);
+		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
  
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_southwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -839,24 +832,23 @@ warthog::online_jump_point_locator26c::jump_southwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downnorth(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -903,24 +895,23 @@ warthog::online_jump_point_locator26c::jump_downnorth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downsouth(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -967,24 +958,23 @@ warthog::online_jump_point_locator26c::jump_downsouth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downeast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -1027,24 +1017,23 @@ warthog::online_jump_point_locator26c::jump_downeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_east(next_id, goal_id, jp_id1, cost1, map_, nodes_scanned);
+        __jump_east(next_id, goal_id, jp_id1, cost1, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -1087,24 +1076,23 @@ warthog::online_jump_point_locator26c::jump_downwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_west(next_id, goal_id, jp_id1, cost1, map_, nodes_scanned);
+        __jump_west(next_id, goal_id, jp_id1, cost1, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upnorth(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -1151,24 +1139,23 @@ warthog::online_jump_point_locator26c::jump_upnorth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upsouth(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
 	uint32_t num_steps = 0;
 
@@ -1215,24 +1202,23 @@ warthog::online_jump_point_locator26c::jump_upsouth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);
+        __jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upeast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1275,24 +1261,23 @@ warthog::online_jump_point_locator26c::jump_upeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_east(next_id, goal_id, jp_id1, cost1, map_, nodes_scanned);
+        __jump_east(next_id, goal_id, jp_id1, cost1, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1335,24 +1320,23 @@ warthog::online_jump_point_locator26c::jump_upwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        __jump_west(next_id, goal_id, jp_id1, cost1, map_, nodes_scanned);
+        __jump_west(next_id, goal_id, jp_id1, cost1, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_, nodes_scanned);
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downnortheast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1389,32 +1373,31 @@ warthog::online_jump_point_locator26c::jump_downnortheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_east(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_northeast(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_northeast(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_downnorth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_downnorth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_downeast(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_downeast(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downnorthwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1451,32 +1434,31 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_northwest(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_northwest(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_downnorth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_downnorth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_downwest(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_downwest(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downsoutheast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1513,32 +1495,31 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_east(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_southeast(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_southeast(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_downsouth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_downsouth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_downeast(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_downeast(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_downsouthwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1575,32 +1556,31 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_southwest(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_southwest(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_downsouth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_downsouth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_downwest(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_downwest(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upnortheast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1637,32 +1617,31 @@ warthog::online_jump_point_locator26c::jump_upnortheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_east(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_northeast(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_northeast(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_upnorth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_upnorth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_upeast(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_upeast(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upnorthwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1699,32 +1678,31 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_northwest(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_northwest(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_upnorth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_upnorth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_upwest(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_upwest(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-	(*nodes_scanned) += num_steps;
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                     
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upsoutheast(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1761,32 +1739,31 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_east(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_southeast(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_southeast(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_upsouth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_upsouth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_upeast(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_upeast(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
         
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                       
 }
 
 void
 warthog::online_jump_point_locator26c::jump_upsouthwest(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-        uint32_t* nodes_scanned)
+        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
     uint32_t num_steps = 0;
 
@@ -1823,24 +1800,24 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_, nodes_scanned);            
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);            
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_, nodes_scanned);     
+		__jump_west(next_id, goal_id, jp_id2, cost2, map_);     
 		if(jp_id2 != warthog::INF32) { break; }
-        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_, nodes_scanned);     
+        __jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);     
 		if(jp_id3 != warthog::INF32) { break; }
-        jump_southwest(next_id, goal_id, jp_id4, cost4, nodes_scanned);     
+        jump_southwest(next_id, goal_id, jp_id4, cost4);     
 		if(jp_id4 != warthog::INF32) { break; }
-        jump_upsouth(next_id, goal_id, jp_id5, cost5, nodes_scanned);     
+        jump_upsouth(next_id, goal_id, jp_id5, cost5);     
 		if(jp_id5 != warthog::INF32) { break; }
-        jump_upwest(next_id, goal_id, jp_id6, cost6, nodes_scanned);     
+        jump_upwest(next_id, goal_id, jp_id6, cost6);     
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 		if(!(cost1 && cost2 && cost3 && cost4 && cost5 && cost6)) { next_id = warthog::INF32; break; }
 
 	}
-    (*nodes_scanned) += num_steps;
+    nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
 	jumpcost = num_steps * warthog::DBL_ROOT_THREE;                       
 }

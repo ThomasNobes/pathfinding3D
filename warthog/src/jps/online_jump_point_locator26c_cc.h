@@ -247,6 +247,8 @@ class online_jump_point_locator26c_cc
         warthog::voxelmap* zmap_;
         warthog::voxelmap* xmap_;
 		//uint32_t jumplimit_;
+
+        uint32_t nodes_scanned_;
 };
 
 }
