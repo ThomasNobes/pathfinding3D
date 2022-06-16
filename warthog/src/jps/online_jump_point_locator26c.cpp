@@ -572,7 +572,7 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
 	}
 
     // return the number of steps to reach the jump point or deadend
-	jumpcost = num_steps ;
+	jumpcost = num_steps;
 }
 
 void

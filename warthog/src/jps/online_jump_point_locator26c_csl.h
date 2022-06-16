@@ -45,7 +45,7 @@ class online_jump_point_locator26c_csl
                 xmap_->mem();
 		}
 
-        inline uint32_t
+        inline int
         get_stop_steps(uint32_t num_steps, uint32_t scan_lim)
         {
             if(scan_lim == 0) { return 1; }
