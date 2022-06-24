@@ -156,13 +156,13 @@ class voxelmap
 			// highest bit position of tiles[1]
 			tiles[0] = (uint32_t)(*((uint64_t*)(db_+pos1)) >> (bit_offset+1));
 			tiles[1] = (uint32_t)(*((uint64_t*)(db_+pos2)) >> (bit_offset+1));
-			tiles[2] = (uint64_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset+1));
-			tiles[3] = (uint64_t)(*((uint64_t*)(db_+pos4)) >> (bit_offset+1));
-			tiles[4] = (uint64_t)(*((uint64_t*)(db_+pos5)) >> (bit_offset+1));
-			tiles[5] = (uint64_t)(*((uint64_t*)(db_+pos6)) >> (bit_offset+1));
-			tiles[6] = (uint64_t)(*((uint64_t*)(db_+pos7)) >> (bit_offset+1));
-			tiles[7] = (uint64_t)(*((uint64_t*)(db_+pos8)) >> (bit_offset+1));
-			tiles[8] = (uint64_t)(*((uint64_t*)(db_+pos9)) >> (bit_offset+1));
+			tiles[2] = (uint32_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset+1));
+			tiles[3] = (uint32_t)(*((uint64_t*)(db_+pos4)) >> (bit_offset+1));
+			tiles[4] = (uint32_t)(*((uint64_t*)(db_+pos5)) >> (bit_offset+1));
+			tiles[5] = (uint32_t)(*((uint64_t*)(db_+pos6)) >> (bit_offset+1));
+			tiles[6] = (uint32_t)(*((uint64_t*)(db_+pos7)) >> (bit_offset+1));
+			tiles[7] = (uint32_t)(*((uint64_t*)(db_+pos8)) >> (bit_offset+1));
+			tiles[8] = (uint32_t)(*((uint64_t*)(db_+pos9)) >> (bit_offset+1));
 		}
 
 		// fetches a contiguous set of tiles from three adjacent rows. 
