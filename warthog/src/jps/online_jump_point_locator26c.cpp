@@ -247,12 +247,10 @@ void
 warthog::online_jump_point_locator26c::jump_south(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
-    std::cout << "JUMPING SOUTH\n";
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
 	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
-    std::cout << "END SOUTH JUMP\n";
 }
 
 void
