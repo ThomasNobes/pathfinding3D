@@ -177,13 +177,13 @@ class voxelmap
 			// compute 64bit dbword indexes for the tiles around node_id
 			uint32_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
 			uint32_t pos2 = dbindex;                                           // horiz same row (W, C, E)
-            uint32_t pos3 = dbindex + dbwidth64_;                                // horiz row below (SW, S, SE)
-            uint32_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;       // plane below, horiz row above (DNW, DN, DNE)
-            uint32_t pos5 = dbindex - (dbwidth64_ * dbheight_);                  // plane below, horiz same row (DW, D, DE)
-            uint32_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;       // plane below, horiz row below (DSW, DS, DSE)
-            uint32_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;       // plane above, horiz row above (UNW, UN, UNE)
-            uint32_t pos8 = dbindex + (dbwidth64_ * dbheight_);                  // plane above, horiz same row (UW, U, UE)  
-            uint32_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;       // plane above, horiz row below (USW, US, USE)
+            uint32_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
+            uint32_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
+            uint32_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
+            uint32_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
+            uint32_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
+            uint32_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)  
+            uint32_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
 
             // read 64bits of tile data from each of the three rows
 			tiles[0] = *((uint64_t*)(db_)+pos1);

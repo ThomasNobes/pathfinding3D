@@ -247,10 +247,12 @@ void
 warthog::online_jump_point_locator26c::jump_south(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
+    std::cout << "JUMPING SOUTH\n";
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
 	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
+    std::cout << "END SOUTH JUMP\n";
 }
 
 void
@@ -300,6 +302,7 @@ warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
     forced_bits |= (~neis[2] << 1) & neis[2];    // row below
     forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
     forced_bits |= (~neis[7] << 1) & neis[7];    // same row, plane above
+    // diagonal obstacle checks
     forced_bits |= (~neis[3] << 1) & neis[3];    // row above, plane below
     forced_bits |= (~neis[5] << 1) & neis[5];    // row below, plane below
     forced_bits |= (~neis[6] << 1) & neis[6];    // row above, plane above
@@ -434,9 +437,6 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
     bool deadend = false;
 
     // read sets of 64 tiles from the grid: 
-    // - along the row of node_id
-    // - from the row above node_id
-    // - from the row below node_id 
     // NB: the jump direction (here, WEST) corresponds to moving from the 
     // high bit of the tileset and towards the low bit
     mymap->get_neighbours_64bit(node_id, neis);
@@ -454,6 +454,7 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
     forced_bits |= (~neis[2] >> 1) & neis[2];    // row below
     forced_bits |= (~neis[4] >> 1) & neis[4];    // same row, plane below
     forced_bits |= (~neis[7] >> 1) & neis[7];    // same row, plane above
+    // diagonal obstacle checks
     forced_bits |= (~neis[3] >> 1) & neis[3];    // row above, plane below
     forced_bits |= (~neis[5] >> 1) & neis[5];    // row below, plane below
     forced_bits |= (~neis[6] >> 1) & neis[6];    // row above, plane above
@@ -497,7 +498,7 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
         }
 
         jumpnode_id = node_id - num_steps;
-        jumpcost = num_steps ;
+        jumpcost = num_steps;
         return;
     }
 
@@ -512,12 +513,12 @@ warthog::online_jump_point_locator26c::__jump_west(uint32_t node_id,
         // low-byte of the previous set of neighbours
         uint64_t low_ra = neis[0] << 63;
         uint64_t low_rb = neis[2] << 63;
-        uint64_t low_pb = neis[4] >> 63;
-        uint64_t low_pa = neis[7] >> 63;
-        uint64_t low_pbra = neis[3] >> 63;
-        uint64_t low_pbrb = neis[5] >> 63;
-        uint64_t low_para = neis[6] >> 63;
-        uint64_t low_parb = neis[8] >> 63;
+        uint64_t low_pb = neis[4] << 63;
+        uint64_t low_pa = neis[7] << 63;
+        uint64_t low_pbra = neis[3] << 63;
+        uint64_t low_pbrb = neis[5] << 63;
+        uint64_t low_para = neis[6] << 63;
+        uint64_t low_parb = neis[8] << 63;
 
 		// read next 64 bit set of tile data
 		mymap->get_neighbours_64bit(jumpnode_id, neis);
