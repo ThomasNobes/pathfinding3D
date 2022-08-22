@@ -477,7 +477,7 @@ warthog::online_jump_point_locator26c::__jump_east(uint32_t node_id,
 	if(num_steps > goal_dist)
 	{
 		jumpnode_id = goal_id;
-		jumpcost = goal_dist ;
+		jumpcost = goal_dist;
 		return;
 	}
 
@@ -757,7 +757,7 @@ warthog::online_jump_point_locator26c::jump_northeast(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 1542) != 1542) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 1542) != 1542) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -868,7 +868,7 @@ warthog::online_jump_point_locator26c::jump_northwest(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 771) != 771) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
+	if((neis & 771) != 771) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -979,7 +979,7 @@ warthog::online_jump_point_locator26c::jump_southeast(
 	
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 394752) != 394752) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
+	if((neis & 394752) != 394752) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
     while(node_id != warthog::INF32)
 	{
@@ -1090,7 +1090,7 @@ warthog::online_jump_point_locator26c::jump_southwest(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 197376) != 197376) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
+	if((neis & 197376) != 197376) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -1203,7 +1203,7 @@ warthog::online_jump_point_locator26c::jump_downnorth(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 8623489538) != 8623489538) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 8623489538) != 8623489538) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
     while(node_id != warthog::INF32)
 	{
@@ -1321,7 +1321,7 @@ warthog::online_jump_point_locator26c::jump_downsouth(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 2207613321728) != 2207613321728) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 2207613321728) != 2207613321728) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -1438,7 +1438,7 @@ warthog::online_jump_point_locator26c::jump_downeast(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 25769805312) != 25769805312) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 25769805312) != 25769805312) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -1552,7 +1552,7 @@ warthog::online_jump_point_locator26c::jump_downwest(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 12884902656) != 12884902656) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 12884902656) != 12884902656) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -1667,7 +1667,7 @@ warthog::online_jump_point_locator26c::jump_upnorth(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 144678138029277698) != 144678138029277698) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 144678138029277698) != 144678138029277698) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -1785,9 +1785,8 @@ warthog::online_jump_point_locator26c::jump_upsouth(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & warthog::lnum_US) != warthog::lnum_US) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & warthog::lnum_US) != warthog::lnum_US) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
-    // if(node_id == 52749872) {std::cout << "Jumping US from A': (752, 296, 135)\n";}
 	while(node_id != warthog::INF32)
 	{
 		__jump_upsouth(
@@ -1796,11 +1795,8 @@ warthog::online_jump_point_locator26c::jump_upsouth(
 				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
 				jp2_id, jp2_cost, jp3_id);
 
-        // if(node_id == 53130992) {std::cout << "Have stepped once to B: (752, 297, 136)\n";}
-        // std::cout << "have stepped US\n";
         if(jp3_id != warthog::INF32)
         {
-            // if(node_id == 53130992) {std::cout << "Generating forced B: (752, 297, 136)\n";}
             jpoints.push_back(jp3_id);
             costs.push_back(cost_to_nodeid + jumpcost);
             break;
@@ -1811,13 +1807,11 @@ warthog::online_jump_point_locator26c::jump_upsouth(
 			jp1_id = node_id + (uint32_t)(jp1_cost) * mapw * maph;
 			jpoints.push_back(jp1_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp1_cost);
-            // if(jp1_id == 3511152) {std::cout << "Generating U: (752, 297, 137)\n";}
 			if(jp2_cost == 0) { break; } // no corner cutting
 		}
 
 		if(jp2_id != warthog::INF32)
 		{
-            // if(node_id == 3511152) {std::cout << "Generating S: (752, 297, 137)\n";}
             jp2_id = node_id + (uint32_t)(jp2_cost) * mapw;
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1908,7 +1902,7 @@ warthog::online_jump_point_locator26c::jump_upeast(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 432345564227569152) != 432345564227569152) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 432345564227569152) != 432345564227569152) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -2022,7 +2016,7 @@ warthog::online_jump_point_locator26c::jump_upwest(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 216172782113784576) != 216172782113784576) { jumpnode_id = warthog::INF32; jumpcost=0; blocked = false; return; }
+	if((neis & 216172782113784576) != 216172782113784576) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -2137,7 +2131,7 @@ warthog::online_jump_point_locator26c::jump_downnortheast(
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 25870468614) != 25870468614) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 25870468614) != 25870468614) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
 	while(node_id != warthog::INF32)
@@ -2194,7 +2188,7 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 12935234307) != 12935234307) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 12935234307) != 12935234307) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2251,7 +2245,7 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 6622839965184) != 6622839965184) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 6622839965184) != 6622839965184) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2308,7 +2302,7 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 3311419982592) != 3311419982592) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 3311419982592) != 3311419982592) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2365,7 +2359,7 @@ warthog::online_jump_point_locator26c::jump_upnortheast(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 434034414087833094) != 434034414087833094) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 434034414087833094) != 434034414087833094) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2422,7 +2416,7 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 217017207043916547) != 217017207043916547) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & 217017207043916547) != 217017207043916547) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2479,7 +2473,7 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & warthog::lnum_USE) != warthog::lnum_USE) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & warthog::lnum_USE) != warthog::lnum_USE) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)
@@ -2536,7 +2530,7 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(
 
     // early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis &warthog::lnum_USW) != warthog::lnum_USW) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis &warthog::lnum_USW) != warthog::lnum_USW) { jumpnode_id = warthog::INF32; jumpcost = 0; return; }
 
     uint32_t num_steps = 0;
     while(node_id != warthog::INF32)

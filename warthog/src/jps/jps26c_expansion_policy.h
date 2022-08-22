@@ -62,11 +62,15 @@ class jps26c_expansion_policy : public expansion_policy
     private:
 		warthog::voxelmap* map_;
         warthog::online_jump_point_locator26c* jpl_;
+        std::vector<uint32_t> jp_ids_;
+        std::vector<warthog::cost_t> jp_costs_;
         double jump_time_;
         uint32_t nodes_scanned_;
 
         // computes the direction of travel; from a node n1
 		// to a node n2.
+        // NB: since JPS prunes intermediate diagonals the parent
+        // directions are always cardinal.
 		inline warthog::jps3D::direction
 		compute_direction(uint32_t n1_id, uint32_t n2_id);
 };
