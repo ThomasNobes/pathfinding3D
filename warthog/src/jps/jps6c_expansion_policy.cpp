@@ -6,7 +6,7 @@ warthog::jps6c_expansion_policy::jps6c_expansion_policy(warthog::voxelmap* map)
 {
 	map_ = map;
 	jpl_ = new warthog::online_jump_point_locator6c(map);
-	reset();
+	jp_ids_.reserve(100);
 }
 
 warthog::jps6c_expansion_policy::~jps6c_expansion_policy()
@@ -19,12 +19,12 @@ warthog::jps6c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
     reset();
+    jp_ids_.clear();
+    jp_costs_.clear();
 
+    // compute the direction of travel used to reach the current node.
     uint32_t current_id = (uint32_t)current->get_id();
     uint32_t parent_id = (uint32_t)current->get_parent();
-	uint32_t goal_id = (uint32_t)problem->target_;
-
-	// compute the direction of travel used to reach the current node.
 	warthog::jps3D::direction dir_c =
 	   	this->compute_direction(parent_id, current_id);
     assert( dir_c == warthog::jps3D::NONE  ||
@@ -41,27 +41,28 @@ warthog::jps6c_expansion_policy::expand(
 	// look for jump points in the direction of each natural 
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps3D::compute_successors_6c(dir_c, c_tiles);
+    uint32_t goal_id = (uint32_t)problem->target_;
 	for(uint32_t i = 0; i < 26; i++)
 	{
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 		if(succ_dirs & d)
 		{
-			warthog::cost_t jumpcost;
-			uint32_t succ_id;
-
             warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, &nodes_scanned);
+            jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, &nodes_scanned);
             jump_time_ += jumptimer.elapsed_time_micro();
             nodes_scanned_ += nodes_scanned;
-
-			if(succ_id != warthog::INF32)
-			{
-                warthog::search_node* jp_succ = this->generate(succ_id);
-                add_neighbour(jp_succ, jumpcost);
-			}
 		}
 	}
+
+    for(uint32_t i = 0; i < jp_ids_.size(); i++)
+    {
+        uint32_t jp_id = jp_ids_.at(i);
+        warthog::cost_t jp_cost = jp_costs_.at(i);
+
+        warthog::search_node* mynode = generate(jp_id);
+        add_neighbour(mynode, jp_cost);
+    }
 }
 
 void
