@@ -175,10 +175,10 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
     uint32_t jp_s_id;
     uint32_t jp_w_id;
     uint32_t jp_e_id;
-    double jp_n_cost;
-    double jp_s_cost;
-    double jp_w_cost;
-    double jp_e_cost;
+    warthog::cost_t jp_n_cost;
+    warthog::cost_t jp_s_cost;
+    warthog::cost_t jp_w_cost;
+    warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
     while(true)
@@ -206,6 +206,7 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
     // (we return the distance to the last traversable tile)
     num_steps -= (1 * (next_id == warthog::INF32));
 }
+
 void
 warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
@@ -218,10 +219,10 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
     uint32_t jp_s_id;
     uint32_t jp_w_id;
     uint32_t jp_e_id;
-    double jp_n_cost;
-    double jp_s_cost;
-    double jp_w_cost;
-    double jp_e_cost;
+    warthog::cost_t jp_n_cost;
+    warthog::cost_t jp_s_cost;
+    warthog::cost_t jp_w_cost;
+    warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
     while(true)
@@ -259,10 +260,17 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 
     uint32_t jp_w_id;
     uint32_t jp_e_id;
-    double jp_w_cost;
-    double jp_e_cost;
+    warthog::cost_t jp_w_cost;
+    warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
+
+    // early return if the first step is invalid
+	// (validity of subsequent steps is checked by straight jump functions)
+	boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(next_id, (uint8_t*)&neis);
+	if((neis & 514) != 514) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+
     while(true)
     {
         next_id -= mapw;
@@ -272,10 +280,15 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        // std::cout << "try east\n";
+        // before searching further, we must identify if the current node 
+        // has any forced neighbours -- if so, we do not need to recurse
+        boost::multiprecision::uint128_t neis = 0;
+        map_->get_neighbours(next_id, (uint8_t*)&neis);
+        if((neis & 2207613190144) == 8589934592) {break;} // D forced
+        if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
+
         jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
 		if(jp_e_id != warthog::INF32) { break; }
-        // std::cout << "try west\n";
         jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
 		if(jp_w_id != warthog::INF32) { break; }
     }
@@ -296,10 +309,17 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 
     uint32_t jp_w_id;
     uint32_t jp_e_id;
-    double jp_w_cost;
-    double jp_e_cost;
+    warthog::cost_t jp_w_cost;
+    warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
+
+    // early return if the first step is invalid
+	// (validity of subsequent steps is checked by straight jump functions)
+	boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(next_id, (uint8_t*)&neis);
+	if((neis & 131584) != 131584) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+
     while(true)
     {
         next_id += mapw;
@@ -309,10 +329,15 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        // std::cout << "try east\n";
+        // before searching further, we must identify if the current node 
+        // has any forced neighbours -- if so, we do not need to recurse
+        boost::multiprecision::uint128_t neis = 0;
+        map_->get_neighbours(next_id, (uint8_t*)&neis);
+        if((neis & 8623489024) == 8589934592) {break;} // D forced
+        if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
+
         jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
 		if(jp_e_id != warthog::INF32) { break; }
-        // std::cout << "try west\n";
         jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
 		if(jp_w_id != warthog::INF32) { break; }
     }
