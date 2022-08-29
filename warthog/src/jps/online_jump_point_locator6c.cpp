@@ -198,7 +198,7 @@ warthog::online_jump_point_locator6c::jump_north(
     uint32_t jumpnode_id, jp1_id, jp2_id;
 	warthog::cost_t totjumpcost, jumpcost, jp1_cost, jp2_cost;
 	jumpnode_id = jp1_id = jp2_id = 0;
-	totjumpcost = jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+	totjumpcost = jumpcost = jp1_cost = jp2_cost = 0;
 
 	uint32_t goal_id = current_goal_id_;
 
@@ -222,9 +222,9 @@ warthog::online_jump_point_locator6c::jump_north(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
 		node_id = jumpnode_id;
+        cost_to_nodeid += jumpcost;
 		totjumpcost += jumpcost;
 	}
-    cost_to_nodeid += totjumpcost;
     if(totjumpcost == 0) { blocked = false; }
 }
 
@@ -272,7 +272,7 @@ warthog::online_jump_point_locator6c::jump_south(
     uint32_t jumpnode_id, jp1_id, jp2_id;
 	warthog::cost_t totjumpcost, jumpcost, jp1_cost, jp2_cost;
 	jumpnode_id = jp1_id = jp2_id = 0;
-	totjumpcost = jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+	totjumpcost = jumpcost = jp1_cost = jp2_cost = 0;
 
 	uint32_t goal_id = current_goal_id_;
 
@@ -296,9 +296,9 @@ warthog::online_jump_point_locator6c::jump_south(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
 		node_id = jumpnode_id;
+		cost_to_nodeid += jumpcost;
 		totjumpcost += jumpcost;
 	}
-    cost_to_nodeid += totjumpcost;
     if(totjumpcost == 0) { blocked = false; }
 }
 
@@ -501,10 +501,13 @@ warthog::online_jump_point_locator6c::jump_west(
 	uint32_t jumpnode_id;
 	warthog::cost_t jumpcost;
 
+    if(node_id == 58445439) { std::cout << "moving West from  node (639, 289, 150)\n"; }
     __jump_west(node_id, goal_id, jumpnode_id, jumpcost);
 
+    if(jumpnode_id == 58445429) { std::cout << "moving 10 West to (629, 289, 150)\n"; }
 	if(jumpnode_id != warthog::INF32)
 	{
+        if(jumpnode_id == 58445429) { std::cout << "generating (629, 289, 150)\n"; }
 		jpoints.push_back(jumpnode_id);
 		costs.push_back(cost_to_nodeid + jumpcost);
 	}
@@ -651,7 +654,6 @@ warthog::online_jump_point_locator6c::jump_up(
         std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-    uint32_t jumpnode_id = 0;
 	warthog::cost_t jumpcost, cost_to_nodeid;
 	jumpcost = cost_to_nodeid = 0;
     bool block1, block2, block3, block4;
@@ -692,7 +694,6 @@ warthog::online_jump_point_locator6c::jump_down(
         std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-    uint32_t jumpnode_id = 0;
 	warthog::cost_t jumpcost, cost_to_nodeid;
 	jumpcost = cost_to_nodeid = 0;
     bool block1, block2, block3, block4;

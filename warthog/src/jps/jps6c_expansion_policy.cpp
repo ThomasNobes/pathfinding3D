@@ -107,35 +107,39 @@ warthog::jps6c_expansion_policy::compute_direction(
     warthog::helpers::index_to_xyz(n2_id, map_->width(), map_->height(), x2, y2, z2);
     warthog::jps3D::direction dir = warthog::jps3D::NONE;
 
-    if(z2 == z)
+    // if dx != 0, then scan ended in the x-axis.
+    if(x2 > x)
     {
-        if(y2 == y)
+        dir = warthog::jps3D::EAST;
+    }
+    else if(x2 < x)
+    {
+        dir = warthog::jps3D::WEST;
+    }
+    else
+    {
+        // if dx != 0 & dy != 0, then scan ended in the y-axis.
+        if(y2 > y)
         {
-            if(x2 > x)
-            {
-                dir = warthog::jps3D::EAST;
-            }
-            else
-            {
-                dir = warthog::jps3D::WEST;
-            }
+            dir = warthog::jps3D::SOUTH;
         }
         else if(y2 < y)
         {
             dir = warthog::jps3D::NORTH;
         }
-        else // y2 > y 
+        else
         {
-            dir = warthog::jps3D::SOUTH;
+            // if there was only change in the z-axis, we have found the goal
+            if(z2 > z)
+            {
+                dir = warthog::jps3D::UP;
+            }
+            else if(z2 < z)
+            {
+                dir = warthog::jps3D::DOWN;
+            }
+            // else there is no change in any direction: dir = warthog::jps3D::NONE
         }
-    }
-    else if(z2 < z)
-    {
-        dir = warthog::jps3D::DOWN;
-    }
-    else // z2 > z
-    {
-        dir = warthog::jps3D::UP;
     }
     assert(dir != warthog::jps3D::NONE);
     return dir;
