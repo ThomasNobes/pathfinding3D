@@ -173,11 +173,11 @@ compute_successors_6c(warthog::jps3D::direction d, boost::multiprecision::uint12
                 warthog::jps3D::EAST | warthog::jps3D::WEST;
 
             // forced
-            if((tiles & 8589934594) == 8589934592) // Down of p is blocked
+            if((tiles & 8623489024) == 8589934592) // Down of p is blocked
             {
                 retval |= (warthog::jps3D::DOWN);
             }
-            if((tiles & 144115188075855874) == 144115188075855872) // Up of p is blocked
+            if((tiles & 144678138029277184) == 144115188075855872) // Up of p is blocked
             {
                 retval |= (warthog::jps3D::UP);
             }
