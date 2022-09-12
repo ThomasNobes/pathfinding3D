@@ -41,6 +41,9 @@
 #include "sipp_expansion_policy.h"
 #include "vl_gridmap_expansion_policy.h"
 #include "zero_heuristic.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
 
 #include "getopt.h"
 
@@ -58,6 +61,8 @@
 int checkopt = 0;
 // print debugging info during search
 int verbose = 0;
+// add solution path to output
+int sol_path = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -76,6 +81,8 @@ help()
     << "\t--map [map file] (optional; specify this to override map values in scen file) \n"
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
+	<< "\t--sol_path (optional; adds the solution path to output)\n"
+	<< "\t--jumplimit (optional; defines respective value for a constant scan bound or slack parameter t)\n"
     << "Invoking the program this way solves all instances in [scen file] with algorithm [alg]\n"
     << "Currently recognised values for [alg]:\n"
     << "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp\n"
@@ -278,7 +285,8 @@ void
 run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
     warthog::voxelmap map(mapname.c_str());
-	warthog::jps26c_expansion_policy expander(&map);
+    warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
     warthog::pqueue_min open;
 
@@ -295,17 +303,19 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 }
 
 void
-run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, uint32_t bound)
 {
-    // runs JPS-3D w/ an adaptive scanning limit
+    // runs JPS-3D w/ a constant scanning limit
     warthog::voxelmap map(mapname.c_str());
+    warthog::constant_bounding_policy jumplimit;
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+    jumplimit.set_scan_lim(bound);
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-	warthog::jps26c_asl_expansion_policy expander(&map, &heuristic);
     warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-	   	warthog::jps26c_asl_expansion_policy,
+	   	warthog::jps26c_expansion_policy,
         warthog::pqueue_min>
             astar(&heuristic, &expander, &open);
     astar.set_three_dim(true);
@@ -316,17 +326,20 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 }
 
 void
-run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, double slack)
 {
-    // runs JPS-3D w/ a constant scanning limit
+    // runs JPS-3D w/ an adaptive scanning limit
     warthog::voxelmap map(mapname.c_str());
-	warthog::jps26c_csl_expansion_policy expander(&map);
+    warthog::adaptive_bounding_policy jumplimit;
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    jumplimit.set_heuristic(&heuristic);
+    jumplimit.set_slack_param(slack);
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
     warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-	   	warthog::jps26c_csl_expansion_policy,
+	   	warthog::jps26c_expansion_policy,
         warthog::pqueue_min>
             astar(&heuristic, &expander, &open);
     astar.set_three_dim(true);
@@ -661,7 +674,9 @@ main(int argc, char** argv)
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
-		{0,  0, 0, 0}
+		{"sol_path",  no_argument, &sol_path, 1},
+		{"jumplimit",  no_argument, 0, 1},
+		{0, 0, 0, 0}
 	};
 
 	warthog::util::cfg cfg;
@@ -677,6 +692,7 @@ main(int argc, char** argv)
     std::string alg = cfg.get_param_value("alg");
     std::string gen = cfg.get_param_value("gen");
     std::string mapfile = cfg.get_param_value("map");
+    std::string jumplimit = cfg.get_param_value("jumplimit");
 
 	if(gen != "")
 	{
@@ -764,16 +780,16 @@ main(int argc, char** argv)
         run_jps26c(scenmgr, mapfile, alg);
     }
 
-    else if(alg == "jps26c_asl")
-    {
-        run_jps26c_asl(scenmgr, mapfile, alg);
-    }
-
     else if(alg == "jps26c_csl")
     {
-        run_jps26c_csl(scenmgr, mapfile, alg);
+        run_jps26c_csl(scenmgr, mapfile, alg, std::stoi(jumplimit));
     }
-    
+
+    else if(alg == "jps26c_asl")
+    {
+        run_jps26c_asl(scenmgr, mapfile, alg, std::stod(jumplimit));
+    }
+
     else if(alg == "jps26c_cc")
     {
         run_jps26c_cc(scenmgr, mapfile, alg);
