@@ -51,7 +51,7 @@ warthog::jps6c_expansion_policy::expand(
 
             warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, &nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, nodes_scanned);
             jump_time_ += jumptimer.elapsed_time_micro();
             nodes_scanned_ += nodes_scanned;
 
