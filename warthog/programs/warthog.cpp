@@ -124,19 +124,6 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
     return true;
 }
 
-std::string
-print_sol_path(warthog::solution sol)
-{
-    std::string ret_str = "[";
-    for(auto& state : sol.path_)
-    {
-        ret_str += std::to_string(state) + ",";
-    }
-    ret_str.pop_back();
-    ret_str += "]";
-    return ret_str;
-}
-
 void
 run_experiments(warthog::search* algo, std::string alg_name,
         warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
@@ -181,8 +168,8 @@ run_experiments(warthog::search* algo, std::string alg_name,
             out
                 << "\t"
                 << exp->mapwidth() << "\t"
-                << exp->mapheight() << "\t"
-                << print_sol_path(sol);
+                << exp->mapheight() << "\t";
+            sol.print_path(out);
         }
         out << std::endl;
 
