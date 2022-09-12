@@ -183,7 +183,7 @@ warthog::online_jump_point_locator26c_asl::jump(warthog::jps3D::direction d, uin
         uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t steps_root3, 
         uint32_t steps_root2, uint32_t steps_1, warthog::jps3D::direction dir_root3, 
         warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1, uint32_t scan_lim, 
-        uint32_t penalty_sum, uint32_t mcost, uint32_t* nodes_scanned)
+        uint32_t penalty_sum, uint32_t mcost, uint32_t& nodes_scanned)
 {
     warthog::jps3D::direction opt_d = get_opt_dir(d, dir_1, dir_root2, dir_root3, steps_1, steps_root2, steps_root3);
     uint32_t penalty = calc_penalty(opt_d, d);
@@ -325,7 +325,7 @@ warthog::online_jump_point_locator26c_asl::jump(warthog::jps3D::direction d, uin
 		default:
 			break;
 	}
-    (*nodes_scanned) = nodes_scanned_;
+    nodes_scanned = nodes_scanned_;
 }
 
 void
@@ -470,6 +470,7 @@ warthog::online_jump_point_locator26c_asl::__jump_east(uint32_t node_id,
         // steps from the bit offset to the stop bit
         int stop_pos = __builtin_ctzll(stop_bits); 
         uint32_t num_steps = (stop_pos - bit_offset);
+        nodes_scanned_ += num_steps;
 
         // don't jump over the target
         uint32_t goal_dist = goal_id - node_id;
@@ -646,6 +647,7 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
         // steps from the bit offset to the stop bit
         uint64_t stop_pos = __builtin_clzll(stop_bits);
         uint32_t num_steps = (stop_pos - (63 - bit_offset));
+        nodes_scanned_ += num_steps;
 
         // don't jump over the target
         uint32_t goal_dist = node_id - goal_id;

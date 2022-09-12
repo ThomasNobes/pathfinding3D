@@ -133,7 +133,7 @@ warthog::online_jump_point_locator6c::create_xmap()
 void
 warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
         uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
-        warthog::cost_t& jumpcost, uint32_t* nodes_scanned)
+        warthog::cost_t& jumpcost, uint32_t& nodes_scanned)
 {
     // reset nodes scanned
     nodes_scanned_ = 0;
@@ -160,7 +160,7 @@ warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
 		default:
 			break;
 	}
-    (*nodes_scanned) = nodes_scanned_;
+    nodes_scanned = nodes_scanned_;
 }
 
 void
@@ -201,6 +201,7 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
     }
     jumpnode_id = next_id;
     jumpcost = num_steps;
+    nodes_scanned_ += num_steps;
 
     // adjust num_steps if we stopped due to a deadend 
     // (we return the distance to the last traversable tile)
@@ -245,6 +246,7 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
     }
     jumpnode_id = next_id;
     jumpcost = num_steps;
+    nodes_scanned_ += num_steps;
 
     // adjust num_steps if we stopped due to a deadend 
     // (we return the distance to the last traversable tile)
@@ -294,6 +296,7 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
     }
     jumpnode_id = next_id;
     jumpcost = num_steps;
+    nodes_scanned_ += num_steps;
 
     // adjust num_steps if we stopped due to a deadend 
     // (we return the distance to the last traversable tile)
@@ -343,6 +346,7 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
     }
     jumpnode_id = next_id;
     jumpcost = num_steps;
+    nodes_scanned_ += num_steps;
     
     // adjust num_steps if we stopped due to a deadend 
     // (we return the distance to the last traversable tile)
