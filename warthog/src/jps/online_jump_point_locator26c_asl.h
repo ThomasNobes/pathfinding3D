@@ -43,7 +43,7 @@ class online_jump_point_locator26c_asl
                 uint32_t steps_root2, uint32_t steps_1, warthog::jps3D::direction dir_root3, 
                 warthog::jps3D::direction dir_root2, warthog::jps3D::direction dir_1,
                 uint32_t scan_lim, uint32_t penalty_sum, uint32_t opt_mcost,
-                uint32_t* nodes_scanned);
+                uint32_t& nodes_scanned);
 
 		uint32_t 
 		mem()
