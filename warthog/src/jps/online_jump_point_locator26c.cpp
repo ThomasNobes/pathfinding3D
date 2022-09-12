@@ -9,8 +9,8 @@
 #include <cmath>
 
 
-warthog::online_jump_point_locator26c::online_jump_point_locator26c(warthog::voxelmap* map)
-	: map_(map)
+warthog::online_jump_point_locator26c::online_jump_point_locator26c(warthog::voxelmap* map,
+        warthog::bounding_policy* jumplimit): map_(map), jumplimit_(jumplimit)
 {
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
@@ -135,6 +135,7 @@ warthog::online_jump_point_locator26c::jump(warthog::jps3D::direction d,
         uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
         warthog::cost_t& jumpcost, uint32_t* nodes_scanned)
 {
+    jumplimit_->update_jump(d);
     // reset nodes scanned
     nodes_scanned_ = 0;
 	switch(d)
@@ -622,12 +623,13 @@ void
 warthog::online_jump_point_locator26c::jump_northeast(uint32_t node_id,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
 {
-	uint32_t num_steps = 0;
-
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
 	uint32_t mapw = map_->width();
+    uint32_t rnext_id = map_id_to_rmap_id(next_id);
+	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
+	uint32_t rmapw = rmap_->width();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -635,16 +637,16 @@ warthog::online_jump_point_locator26c::jump_northeast(uint32_t node_id,
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
 	if((neis & 1542) != 1542) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
-	// jump a single step at a time (no corner cutting)
-	uint32_t rnext_id = map_id_to_rmap_id(next_id);
-	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapw = rmap_->width();
-
+    jumplimit_->update_jump2D();
+    uint32_t num_steps = 0;
 	while(true)
 	{
 		num_steps++;
 		next_id = next_id - mapw + 1;
 		rnext_id = rnext_id + rmapw + 1;
+
+        // update information and halt scan if the limit is exceeded
+        if(jumplimit_->verify_overscan(num_steps)) { break; }
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse

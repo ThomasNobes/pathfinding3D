@@ -1,11 +1,12 @@
 #include "jps26c_expansion_policy.h"
 #include "timer.h"
 
-warthog::jps26c_expansion_policy::jps26c_expansion_policy(warthog::voxelmap* map)
-    : expansion_policy(map->width()*map->height()*map->depth())
+warthog::jps26c_expansion_policy::jps26c_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit)
+    : expansion_policy(map->width() * map->height() * map->depth())
 {
 	map_ = map;
-	jpl_ = new warthog::online_jump_point_locator26c(map);
+	jpl_ = new warthog::online_jump_point_locator26c(map, jumplimit);
+    jumplimit_ = jumplimit;
 	reset();
 }
 
@@ -19,6 +20,8 @@ warthog::jps26c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
     reset();
+    jumplimit_->reset();
+    uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
 	warthog::jps3D::direction dir_c =
@@ -26,15 +29,16 @@ warthog::jps26c_expansion_policy::expand(
 
 	// get the tiles around the current node c
 	boost::multiprecision::uint128_t c_tiles = 0;
+    uint32_t goal_id = (uint32_t)problem->target_;
 	uint32_t current_id = (uint32_t)current->get_id();
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-    uint32_t nodes_scanned = 0;
-    
+    jumplimit_->update_expansion(current_id, goal_id);
+    jumplimit_->update_scan_lim();
+
 	// look for jump points in the direction of each natural 
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps3D::compute_successors(dir_c, c_tiles);
-    uint32_t goal_id = (uint32_t)problem->target_;
 	for(uint32_t i = 0; i < 26; i++)
 	{
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);

@@ -18,6 +18,9 @@
 #include "jps3D.h"
 #include "voxelmap.h"
 #include "voxel_heuristic.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
 #include <boost/multiprecision/cpp_int.hpp>
 #include <unordered_map>
 #include <limits>
@@ -28,7 +31,7 @@ namespace warthog
 class online_jump_point_locator26c
 {
 	public: 
-		online_jump_point_locator26c(warthog::voxelmap* map);
+		online_jump_point_locator26c(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
 		~online_jump_point_locator26c();
 
 		void
@@ -252,6 +255,8 @@ class online_jump_point_locator26c
         warthog::voxelmap* xmap_;
 
         uint32_t nodes_scanned_;
+
+        warthog::bounding_policy* jumplimit_;
 };
 
 }
