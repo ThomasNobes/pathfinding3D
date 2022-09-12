@@ -272,6 +272,7 @@ class flexible_astar: public warthog::search
 
                 // generate successors
 				expander_->expand(current, pi);
+                sol->met_.nodes_scanned_ += expander_->get_nodes_scanned();
 				warthog::search_node* n = 0;
 				warthog::cost_t cost_to_n = 0;
                 uint32_t edge_id = 0;

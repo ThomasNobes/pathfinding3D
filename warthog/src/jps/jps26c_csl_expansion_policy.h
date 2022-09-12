@@ -50,6 +50,12 @@ class jps26c_csl_expansion_policy : public expansion_policy
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
+        virtual uint32_t
+        get_nodes_scanned()
+        {
+            return nodes_scanned_;
+        }
+
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
