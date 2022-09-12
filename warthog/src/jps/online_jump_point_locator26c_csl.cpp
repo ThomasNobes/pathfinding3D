@@ -525,12 +525,12 @@ warthog::online_jump_point_locator26c_csl::__jump_west(uint32_t node_id,
         // low-byte of the previous set of neighbours
         uint64_t low_ra = neis[0] << 63;
         uint64_t low_rb = neis[2] << 63;
-        uint64_t low_pb = neis[4] >> 63;
-        uint64_t low_pa = neis[7] >> 63;
-        uint64_t low_pbra = neis[3] >> 63;
-        uint64_t low_pbrb = neis[5] >> 63;
-        uint64_t low_para = neis[6] >> 63;
-        uint64_t low_parb = neis[8] >> 63;
+        uint64_t low_pb = neis[4] << 63;
+        uint64_t low_pa = neis[7] << 63;
+        uint64_t low_pbra = neis[3] << 63;
+        uint64_t low_pbrb = neis[5] << 63;
+        uint64_t low_para = neis[6] << 63;
+        uint64_t low_parb = neis[8] << 63;
 
         // read next 64 bit set of tile data
 		mymap->get_neighbours_64bit(jumpnode_id, neis);
