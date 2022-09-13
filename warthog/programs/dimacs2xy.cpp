@@ -7,7 +7,7 @@
 #include <cmath>
 #include <numeric>
 #include <iostream>
-#include <filesystem>
+#include <experimental/filesystem>
 
 // Reorder the edges of a node to match their bearing wrt North
 //
@@ -135,8 +135,8 @@ main(int argc, char** argv)
         orient_edges(g_xy);
     }
 
-    std::filesystem::path gr_path = gr_file;
-    std::filesystem::path co_path = co_file;
+    std::experimental::filesystem::path gr_path = gr_file;
+    std::experimental::filesystem::path co_path = co_file;
     // dump
     std::cout 
         << "# ******************************************************************************\n"

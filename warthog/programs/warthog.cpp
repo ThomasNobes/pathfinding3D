@@ -46,7 +46,7 @@
 
 #include "getopt.h"
 
-#include <filesystem>
+#include <experimental/filesystem>
 #include <fstream>
 #include <functional>
 #include <iomanip>
@@ -83,7 +83,7 @@ help()
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
 	<< "\t--solpath (optional; adds solution path and map dimensions to output)\n"
-	<< "\t--solpath (optional; adds number of nodes scanned to output)\n"
+	<< "\t--scanned (optional; adds number of nodes scanned to output)\n"
     << "Invoking the program this way solves all instances in [scen file] with algorithm [alg]\n"
     << "Currently recognised values for [alg]:\n"
     << "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp\n"
@@ -773,16 +773,16 @@ main(int argc, char** argv)
     { 
         // first, try to load the map from the scenario file
         mapfile = scenmgr.get_experiment(0)->map().c_str(); 
-        if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+        if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
         {
             // else, look for the map in the current directory
-            mapfile = std::filesystem::path(mapfile).filename();
-            if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+            mapfile = std::experimental::filesystem::path(mapfile).filename();
+            if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
             {
                 // else, try to infer the map name from the scenario filename
-                std::filesystem::path p(sfile);
-                mapfile = std::filesystem::path(sfile).replace_extension("");
-                if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+                std::experimental::filesystem::path p(sfile);
+                mapfile = std::experimental::filesystem::path(sfile).replace_extension("");
+                if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
                 {
                     std::cerr << "could not locate a corresponding map file\n";
                     help();
