@@ -125,10 +125,10 @@ class voxel_heuristic
 		}
 
         inline double
-		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t* steps_root3, 
-            uint32_t* steps_root2, uint32_t* steps_1, 
-            warthog::jps3D::direction* dir_root3, warthog::jps3D::direction* dir_root2, 
-            warthog::jps3D::direction* dir_1)
+		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_root3, 
+            uint32_t& steps_root2, uint32_t& steps_1, 
+            warthog::jps3D::direction& dir_root3, warthog::jps3D::direction& dir_root2, 
+            warthog::jps3D::direction& dir_1)
 		{
 			int32_t x, x2;
 			int32_t y, y2;
@@ -189,19 +189,19 @@ class voxel_heuristic
                 }
             }
             // define number of steps in each move type
-            *steps_root3 = delta_min;
-            *steps_root2 = delta_mid - delta_min;
-            *steps_1 = delta_max;
+            steps_root3 = delta_min;
+            steps_root2 = delta_mid - delta_min;
+            steps_1 = delta_max;
             // define direction of each move type
-            *dir_root3 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
+            dir_root3 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
             reduce_sdxyz(&sdx, delta_min);
             reduce_sdxyz(&sdy, delta_min);
             reduce_sdxyz(&sdz, delta_min);
-            *dir_root2 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
+            dir_root2 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
             reduce_sdxyz(&sdx, delta_mid - delta_min);
             reduce_sdxyz(&sdy, delta_mid - delta_min);
             reduce_sdxyz(&sdz, delta_mid - delta_min);
-            *dir_1 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
+            dir_1 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
             // return total heuristic estimate of distance
             return ((warthog::DBL_ROOT_THREE - warthog::DBL_ROOT_TWO) * delta_min + 
                     (warthog::DBL_ROOT_TWO - warthog::DBL_ONE) * delta_mid + 
