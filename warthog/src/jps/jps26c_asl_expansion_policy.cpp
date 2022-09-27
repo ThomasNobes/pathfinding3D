@@ -37,8 +37,8 @@ warthog::jps26c_asl_expansion_policy::expand(
     warthog::jps3D::direction dir_root3, dir_root2, dir_1;
     double w = 1.05;
     uint32_t slack_dist = heuristic_->h_info(
-        current_id, goal_id, &steps_root3, &steps_root2, 
-        &steps_1, &dir_root3, &dir_root2, &dir_1);
+        current_id, goal_id, steps_root3, steps_root2, 
+        steps_1, dir_root3, dir_root2, dir_1);
     uint32_t scan_lim = w * slack_dist - slack_dist;
     uint32_t penalty_sum = 0;
     uint32_t nodes_scanned = 0;
