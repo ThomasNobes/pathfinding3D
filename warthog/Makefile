@@ -12,14 +12,14 @@ D_WARTHOG_INCLUDES = -I../../src/ -I../../src/domains -I../../src/util			\
 	-I../../src/mapf -I../../src/sys -I../../src/sipp -I../../src/cpd				\
 	-I../../third_party -I../../extra
 
-D_INCLUDES = $(D_WARTHOG_INCLUDES) -I/usr/include -I/usr/local/include
-D_LIBS = -L./lib -L/usr/local/lib
+D_INCLUDES = $(D_WARTHOG_INCLUDES) -I/usr/include -I/usr/local/include -I/opt/homebrew/opt/llvm/include
+D_LIBS = -L./lib -L/usr/local/lib -L/opt/homebrew/opt/llvm/lib
 
 warthog = ./lib/libwarthog.a
 extra = ./lib/libwarthog-extra.a
 
 CFLAGS = -std=c++17 -pedantic -pthread -Wall -Werror -Wno-conversion \
-	-Wno-unused-result -Wno-unused-but-set-variable -fopenmp -fconcepts
+	-Wno-unused-result -Wno-unused-but-set-variable -fopenmp
 # PROFILE_CFLAGS = $(DEV_CFLAGS) -pg -DNDEBUG
 
 FLAVOURS = fast dev debug
