@@ -427,7 +427,7 @@ class flexible_astar_lazy: public warthog::search
                 if(early_terminate) { break; }
 
                 // empty nodes from waiting into open
-                for(int i=0; i < waiting_->size(); i++)
+                for(uint i=0; i < waiting_->size(); i++)
                 {
                     open_->push(waiting_->at(i));
                 }
