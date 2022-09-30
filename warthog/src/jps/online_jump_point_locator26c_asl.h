@@ -587,7 +587,7 @@ class online_jump_point_locator26c_asl
             return opt_dir_arr_[get_dir_ind(d)][get_dir_ind(inn_d)];
         }
 
-        inline warthog::jps3D::direction
+        warthog::jps3D::direction
         get_opt_dir(warthog::jps3D::direction curr_d, 
                 warthog::jps3D::direction dir_1, 
                 warthog::jps3D::direction dir_root2, 
@@ -630,7 +630,8 @@ class online_jump_point_locator26c_asl
         inline int
         get_dir_ind(warthog::jps3D::direction d)
         {
-            return __builtin_ffs(d);
+            // substract 1 as indexing starts at 0
+            return __builtin_ffs(d) - 1;
         }
 
         void
