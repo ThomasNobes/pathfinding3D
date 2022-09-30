@@ -6,6 +6,7 @@ warthog::jps26c_asl_expansion_policy::jps26c_asl_expansion_policy(warthog::voxel
     : expansion_policy(map->width()*map->height()*map->depth())
 {
     map_ = map;
+    heuristic_ = heuristic;
     jpl_ = new warthog::online_jump_point_locator26c_asl(map, heuristic);
     reset();
 }
@@ -34,10 +35,12 @@ warthog::jps26c_asl_expansion_policy::expand(
 
     // define estimate of heuristic distance from n to goal with some slack (w)
     uint32_t steps_root3, steps_root2, steps_1;
+    steps_root3 = steps_root2 = steps_1 = warthog::INF32;
     warthog::jps3D::direction dir_root3, dir_root2, dir_1;
+    dir_root3 = dir_root2 = dir_1 = warthog::jps3D::direction::NONE;
     double w = 1.05;
     uint32_t slack_dist = heuristic_->h_info(
-        current_id, goal_id, steps_root3, steps_root2, 
+        current_id, goal_id, steps_root3, steps_root2,
         steps_1, dir_root3, dir_root2, dir_1);
     uint32_t scan_lim = w * slack_dist - slack_dist;
     uint32_t penalty_sum = 0;

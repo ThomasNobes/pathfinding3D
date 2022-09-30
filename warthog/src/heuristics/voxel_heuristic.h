@@ -124,7 +124,7 @@ class voxel_heuristic
 			return this->h(x, y, z, x2, y2, z2);
 		}
 
-        inline double
+        double
 		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_root3, 
             uint32_t& steps_root2, uint32_t& steps_1, 
             warthog::jps3D::direction& dir_root3, warthog::jps3D::direction& dir_root2, 
