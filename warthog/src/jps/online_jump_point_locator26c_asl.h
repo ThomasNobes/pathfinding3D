@@ -80,54 +80,40 @@ class online_jump_point_locator26c_asl
         }
 
         inline void
-        reduce_hsteps(uint32_t* steps_root3, uint32_t* steps_root2, uint32_t* steps_1,
+        reduce_hsteps(uint32_t& steps_root3, uint32_t& steps_root2, uint32_t& steps_1,
             warthog::jps3D::direction dir_root3, warthog::jps3D::direction dir_root2, 
             warthog::jps3D::direction dir_1, warthog::jps3D::direction opt_d)
         {
             if(opt_d == dir_root3)
             { 
-                (*steps_root3)--;
-                return;
+                steps_root3--;
             }
             else if(opt_d == dir_root2)
             { 
-                (*steps_root2)--;
-                return;
+                steps_root2--;
             }
             else if(opt_d == dir_1)
             { 
-                (*steps_1)--;
-                return;
-            }
-            else
-            {
-                return;
+                steps_1--;
             }
         }
 
         inline void
-        reduce_hsteps_n_times(uint32_t* steps_root3, uint32_t* steps_root2, uint32_t* steps_1,
+        reduce_hsteps_n_times(uint32_t& steps_root3, uint32_t& steps_root2, uint32_t& steps_1,
             warthog::jps3D::direction dir_root3, warthog::jps3D::direction dir_root2, 
             warthog::jps3D::direction dir_1, warthog::jps3D::direction opt_d, uint32_t n)
         {
             if(opt_d == dir_root3)
             { 
-                (*steps_root3)-= n;
-                return;
+                steps_root3-= n;
             }
             else if(opt_d == dir_root2)
             { 
-                (*steps_root2)-= n;
-                return;
+                steps_root2-= n;
             }
             else if(opt_d == dir_1)
             { 
-                (*steps_1)-= n;
-                return;
-            }
-            else
-            {
-                return;
+                steps_1-= n;
             }
         }
 
@@ -620,7 +606,48 @@ class online_jump_point_locator26c_asl
             int index = 3;
             int best_ord = ord_root3;
             if (ord_root2 < best_ord) { index = 2; best_ord = ord_root2; }
-            if (ord_1 < best_ord) { index = 1;}
+            if (ord_1 < best_ord) { index = 1; }
+            
+            if(index == 3) { return dir_root3;}
+            else if(index == 2) { return dir_root2;}
+            else { return dir_1;} // if index == 1
+        }
+
+        warthog::jps3D::direction
+        get_opt_dir_ind(warthog::jps3D::direction curr_d, 
+                warthog::jps3D::direction dir_1, 
+                warthog::jps3D::direction dir_root2, 
+                warthog::jps3D::direction dir_root3,
+                uint32_t steps_1,
+                uint32_t steps_root2,
+                uint32_t steps_root3,
+                uint8_t& index)
+        {        
+            // repeat for each heuristic recommended direction
+            int ord_root3 = std::numeric_limits<int>::max();
+            int ord_root2 = std::numeric_limits<int>::max();
+            int ord_1 = std::numeric_limits<int>::max();
+            if(steps_root3 > 0)
+            {
+                ord_root3 = read_order(curr_d, dir_root3);
+            }
+            if(steps_root2 > 0)
+            {
+                ord_root2 = read_order(curr_d, dir_root2);
+            }
+            if(steps_1 > 0)
+            {
+                ord_1 = read_order(curr_d, dir_1);
+            }
+            if(steps_1 == 0 && steps_root2 == 0 && steps_root3 == 0)
+            {
+                return warthog::jps3D::NONE;
+            }
+            // determine index of direction with the highest order priority
+            index = 3;
+            int best_ord = ord_root3;
+            if (ord_root2 < best_ord) { index = 2; best_ord = ord_root2; }
+            if (ord_1 < best_ord) { index = 1; }
             
             if(index == 3) { return dir_root3;}
             else if(index == 2) { return dir_root2;}
@@ -685,8 +712,8 @@ class online_jump_point_locator26c_asl
             // We calculate the penalty of moving in direction d2
             // relative to the recommended direction d1
             int x1, y1, z1, x2, y2, z2;
-            get_dir_xyz(d1, &x1, &y1, &z1);
-            get_dir_xyz(d2, &x2, &y2, &z2);
+            get_dir_xyz(d1, x1, y1, z1);
+            get_dir_xyz(d2, x2, y2, z2);
             return heuristic_->h(1, 1, 1, x2, y2, z2) 
                     + heuristic_->h(x2, y2, z2, x1, y1, z1)
                     - heuristic_->h(1, 1, 1, x1, y1, z1);
@@ -717,6 +744,25 @@ class online_jump_point_locator26c_asl
             else { return steps; }// add 1 to correct rounding
         }
 
+        inline int
+        get_stop_steps_east(uint32_t penalty, uint32_t penalty_sum, uint32_t scan_lim, uint32_t bit_offset)
+        {
+            if(scan_lim < warthog::DBL_ONE) { return 1; }
+            uint32_t steps = 64 - bit_offset - (penalty_sum - scan_lim) / penalty;
+            if(steps == 0) { return 1; }
+            else { return steps; }// add 1 to correct rounding
+        }
+
+        inline int
+        get_stop_steps_west(uint32_t penalty, uint32_t penalty_sum, uint32_t scan_lim, uint32_t bit_offset)
+        {
+            if(scan_lim < warthog::DBL_ONE) { return 1; }
+            uint32_t steps = bit_offset - (penalty_sum - scan_lim) / penalty;
+            // uint32_t steps = bit_offset + 1 - (penalty_sum - scan_lim) / penalty;
+            if(steps == 0) { return 1; }
+            else { return steps; }// add 1 to correct rounding
+        }
+
         void
         generate_penalty_array()
         {
@@ -740,91 +786,91 @@ class online_jump_point_locator26c_asl
         }
 
         void
-        get_dir_xyz(warthog::jps3D::direction d, int* x, int* y, int* z)
+        get_dir_xyz(warthog::jps3D::direction d, int& x, int& y, int& z)
         {
             switch (d) 
             {
                 case warthog::jps3D::DOWNNORTHWEST:
-                    *x = 0; *y = 0; *z = 0;
+                    x = 0; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNNORTH:
-                    *x = 1; *y = 0; *z = 0;
+                    x = 1; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNNORTHEAST:
-                    *x = 2; *y = 0; *z = 0;
+                    x = 2; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNWEST:
-                    *x = 0; *y = 1; *z = 0;
+                    x = 0; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWN:
-                    *x = 1; *y = 1; *z = 0;
+                    x = 1; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWNEAST:
-                    *x = 2; *y = 1; *z = 0;
+                    x = 2; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTHWEST:
-                    *x = 0; *y = 2; *z = 0;
+                    x = 0; y = 2; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTH:
-                    *x = 1; *y = 2; *z = 0;
+                    x = 1; y = 2; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTHEAST:
-                    *x = 2; *y = 2; *z = 0;
+                    x = 2; y = 2; z = 0;
                     break;
                 case warthog::jps3D::NORTHWEST:
-                    *x = 0; *y = 0; *z = 1;
+                    x = 0; y = 0; z = 1;
                     break;
                 case warthog::jps3D::NORTH:
-                    *x = 1; *y = 0; *z = 1;
+                    x = 1; y = 0; z = 1;
                     break;
                 case warthog::jps3D::NORTHEAST:
-                    *x = 2; *y = 0; *z = 1;
+                    x = 2; y = 0; z = 1;
                     break;
                 case warthog::jps3D::WEST:
-                    *x = 0; *y = 1; *z = 1;
+                    x = 0; y = 1; z = 1;
                     break;
                 // skip center of the 3x3x3 expansion
                 case warthog::jps3D::EAST:
-                    *x = 2; *y = 1; *z = 1;
+                    x = 2; y = 1; z = 1;
                     break;
                 case warthog::jps3D::SOUTHWEST:
-                    *x = 0; *y = 2; *z = 1;
+                    x = 0; y = 2; z = 1;
                     break;
                 case warthog::jps3D::SOUTH:
-                    *x = 1; *y = 2; *z = 1;
+                    x = 1; y = 2; z = 1;
                     break;
                 case warthog::jps3D::SOUTHEAST:
-                    *x = 2; *y = 2; *z = 1;
+                    x = 2; y = 2; z = 1;
                     break;
                 case warthog::jps3D::UPNORTHWEST:
-                    *x = 0; *y = 0; *z = 2;
+                    x = 0; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPNORTH:
-                    *x = 1; *y = 0; *z = 2;
+                    x = 1; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPNORTHEAST:
-                    *x = 2; *y = 0; *z = 2;
+                    x = 2; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPWEST:
-                    *x = 0; *y = 1; *z = 2;
+                    x = 0; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UP:
-                    *x = 1; *y = 1; *z = 2;
+                    x = 1; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UPEAST:
-                    *x = 2; *y = 1; *z = 2;
+                    x = 2; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTHWEST:
-                    *x = 0; *y = 2; *z = 2;
+                    x = 0; y = 2; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTH:
-                    *x = 1; *y = 2; *z = 2;
+                    x = 1; y = 2; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTHEAST:
-                    *x = 2; *y = 2; *z = 2;
+                    x = 2; y = 2; z = 2;
                     break;
                 default:
-                    *x = 0; *y = 0; *z = 0;
+                    x = 0; y = 0; z = 0;
                     break;
             }
         }

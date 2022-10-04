@@ -460,6 +460,8 @@ warthog::online_jump_point_locator26c_asl::__jump_east(uint32_t node_id,
     // we ignore obstacles at offsets > bit_offset
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= ~((1LL << bit_offset)-1);
+
+    nodes_scanned_ += 63 - bit_offset;
     
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -492,6 +494,18 @@ warthog::online_jump_point_locator26c_asl::__jump_east(uint32_t node_id,
 
         jumpnode_id = node_id + num_steps;
         jumpcost = num_steps;
+        return;
+    }
+
+    // stop if we scanned too far
+    // (and found no forced or deadend locations)
+    penalty_sum += (64 - bit_offset) * penalty;
+    if(penalty_sum > scan_lim) 
+    {
+        // add 1 to correct 63 vs 64 steps
+        int stop_pos = get_stop_steps_east(penalty, penalty_sum, scan_lim, bit_offset);
+        jumpnode_id = node_id + stop_pos; 
+        jumpcost = stop_pos;
         return;
     }
     
@@ -638,6 +652,8 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
 
+    nodes_scanned_ += 63 - (bit_offset+1);
+
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
     if(stop_bits)
@@ -672,6 +688,18 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
 
         jumpnode_id = node_id - num_steps;
         jumpcost = num_steps ;
+        return;
+    }
+
+    // stop if we scanned too far
+    // (and found no forced or deadend locations)
+    penalty_sum += (bit_offset+1) * penalty;
+    if(penalty_sum > scan_lim) 
+    {
+        // add 1 to correct 63 vs 64 steps
+        int stop_pos = get_stop_steps_west(penalty, penalty_sum, scan_lim, bit_offset);
+        jumpnode_id = node_id - stop_pos;
+        jumpcost = stop_pos;
         return;
     }
 	
@@ -917,7 +945,7 @@ warthog::online_jump_point_locator26c_asl::jump_northeast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
     nodes_scanned_ += num_steps;
@@ -1003,7 +1031,7 @@ warthog::online_jump_point_locator26c_asl::jump_northwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
         
 	}
@@ -1091,7 +1119,7 @@ warthog::online_jump_point_locator26c_asl::jump_southeast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1177,7 +1205,7 @@ warthog::online_jump_point_locator26c_asl::jump_southwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1270,7 +1298,7 @@ warthog::online_jump_point_locator26c_asl::jump_downnorth(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1363,7 +1391,7 @@ warthog::online_jump_point_locator26c_asl::jump_downsouth(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1452,7 +1480,7 @@ warthog::online_jump_point_locator26c_asl::jump_downeast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1541,7 +1569,7 @@ warthog::online_jump_point_locator26c_asl::jump_downwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1634,7 +1662,7 @@ warthog::online_jump_point_locator26c_asl::jump_upnorth(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1727,7 +1755,7 @@ warthog::online_jump_point_locator26c_asl::jump_upsouth(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1816,7 +1844,7 @@ warthog::online_jump_point_locator26c_asl::jump_upeast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -1905,7 +1933,7 @@ warthog::online_jump_point_locator26c_asl::jump_upwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
@@ -2022,12 +2050,12 @@ warthog::online_jump_point_locator26c_asl::jump_downnortheast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2138,12 +2166,12 @@ warthog::online_jump_point_locator26c_asl::jump_downnorthwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2254,12 +2282,12 @@ warthog::online_jump_point_locator26c_asl::jump_downsoutheast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2370,12 +2398,12 @@ warthog::online_jump_point_locator26c_asl::jump_downsouthwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2486,12 +2514,12 @@ warthog::online_jump_point_locator26c_asl::jump_upnortheast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2602,12 +2630,12 @@ warthog::online_jump_point_locator26c_asl::jump_upnorthwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
 	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                     
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;
 }
 
 void
@@ -2718,12 +2746,12 @@ warthog::online_jump_point_locator26c_asl::jump_upsoutheast(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
     nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                       
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;  
 }
 
 void
@@ -2834,10 +2862,10 @@ warthog::online_jump_point_locator26c_asl::jump_upsouthwest(uint32_t node_id,
         }
         penalty_sum += penalty;
         // stop scanning and return current node at the defined limit
-        reduce_hsteps(&steps_root3, &steps_root2, &steps_1, dir_root3, dir_root2, dir_1, opt_d);
+        reduce_hsteps(steps_root3, steps_root2, steps_1, dir_root3, dir_root2, dir_1, opt_d);
         if(penalty_sum > scan_lim) { break; }
 	}
     nodes_scanned_ += num_steps;
 	jumpnode_id = next_id; 
-	jumpcost = num_steps*warthog::DBL_ROOT_THREE;                       
+	jumpcost = num_steps*warthog::DBL_ROOT_THREE;  
 }
