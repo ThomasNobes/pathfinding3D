@@ -67,6 +67,8 @@ int solpath = 0;
 int scanned = 0;
 // display program help on startup
 int print_help = 0;
+// slack parameter for adaptive scanning limit
+double slack_param = 0;
 
 void
 help()
@@ -380,12 +382,12 @@ run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::s
 }
 
 void
-run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, double slack_param)
 {
     // runs JPS-3D w/ an adaptive scanning limit
     warthog::voxelmap map(mapname.c_str());
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-	warthog::jps26c_asl_expansion_policy expander(&map, &heuristic);
+	warthog::jps26c_asl_expansion_policy expander(&map, &heuristic, slack_param);
     warthog::pqueue_min open;
 
 	warthog::flexible_astar<
@@ -743,6 +745,7 @@ main(int argc, char** argv)
 		{"scen",  required_argument, 0, 0},
 		{"map",  required_argument, 0, 1},
 		{"gen", required_argument, 0, 3},
+		{"slack_param", required_argument, 0, 2},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -764,6 +767,7 @@ main(int argc, char** argv)
     std::string alg = cfg.get_param_value("alg");
     std::string gen = cfg.get_param_value("gen");
     std::string mapfile = cfg.get_param_value("map");
+    std::string s_slack_param = cfg.get_param_value("slack_param");
 
 	if(gen != "")
 	{
@@ -780,6 +784,11 @@ main(int argc, char** argv)
         help();
 		exit(0);
 	}
+
+    if(s_slack_param != "")
+    {
+        slack_param = std::stod(s_slack_param);
+    }
 
     // load up the instances
 	warthog::scenario_manager scenmgr;
@@ -864,7 +873,7 @@ main(int argc, char** argv)
     }
     else if(alg == "jps26c_asl")
     {
-        run_jps26c_asl(scenmgr, mapfile, alg);
+        run_jps26c_asl(scenmgr, mapfile, alg, slack_param);
     }
     else if(alg == "jps26c_csl")
     {
