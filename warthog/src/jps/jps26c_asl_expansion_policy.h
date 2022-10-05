@@ -38,7 +38,7 @@ namespace warthog
 class jps26c_asl_expansion_policy : public expansion_policy
 {
 	public:
-		jps26c_asl_expansion_policy(warthog::voxelmap* map, warthog::voxel_heuristic* heuristic);
+		jps26c_asl_expansion_policy(warthog::voxelmap* map, warthog::voxel_heuristic* heuristic, double slack_param);
 		virtual ~jps26c_asl_expansion_policy();
 
         virtual void
@@ -91,6 +91,7 @@ class jps26c_asl_expansion_policy : public expansion_policy
 		warthog::voxelmap* map_;
         warthog::online_jump_point_locator26c_asl* jpl_;
         warthog::voxel_heuristic* heuristic_;
+        double slack_param_;
         double jump_time_;
         uint32_t nodes_scanned_;
 
