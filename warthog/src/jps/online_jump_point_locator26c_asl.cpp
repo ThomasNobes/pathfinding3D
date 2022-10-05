@@ -652,7 +652,7 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
 
-    nodes_scanned_ += 63 - (bit_offset+1);
+    nodes_scanned_ += bit_offset + 1;
 
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -783,7 +783,6 @@ warthog::online_jump_point_locator26c_asl::__jump_west(uint32_t node_id,
 		num_steps -= (1 && num_steps);
 		jumpnode_id = warthog::INF32;
 	}
-
     // return the number of steps to reach the jump point or deadend
 	jumpcost = num_steps;
 }
