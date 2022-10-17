@@ -892,6 +892,10 @@ main(int argc, char** argv)
     {
         run_jps(scenmgr, mapfile, alg);
     }
+    else if(alg == "jps26c_hotq")
+    {
+        run_jps26c_hotq(scenmgr, mapfile, alg, hotq_weight);
+    }
 
     else if(alg == "jps4c")
     {
@@ -910,10 +914,6 @@ main(int argc, char** argv)
     else if(alg == "jps26c")
     {
         run_jps26c(scenmgr, mapfile, alg);
-    }
-    else if(alg == "jps26c_hotq")
-    {
-        run_jps26c_hotq(scenmgr, mapfile, alg, hotq_weight);
     }
     else if(alg == "jps26c_iprun")
     {
