@@ -373,31 +373,6 @@ run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::st
 }
 
 void
-run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, double hotq_weight)
-{
-    if(hotq_weight < 1)
-    {
-        std::cerr << "must specify --hotq_weight >= 1" << std::endl;
-        exit(0);
-    }
-    warthog::voxelmap map(mapname.c_str());
-	warthog::jps26c_expansion_policy expander(&map);
-    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-    warthog::hotqueue_min open(hotq_weight);
-
-	warthog::flexible_astar<
-		warthog::voxel_heuristic,
-	   	warthog::jps26c_expansion_policy,
-        warthog::hotqueue_min>
-            astar(&heuristic, &expander, &open);
-    astar.set_three_dim(true);
-
-    run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, heapmaint, std::cout);
-    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
-}
-
-void
 run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
     warthog::voxelmap map(mapname.c_str());
@@ -892,10 +867,6 @@ main(int argc, char** argv)
     {
         run_jps(scenmgr, mapfile, alg);
     }
-    else if(alg == "jps26c_hotq")
-    {
-        run_jps26c_hotq(scenmgr, mapfile, alg, hotq_weight);
-    }
 
     else if(alg == "jps4c")
     {
@@ -914,6 +885,10 @@ main(int argc, char** argv)
     else if(alg == "jps26c")
     {
         run_jps26c(scenmgr, mapfile, alg);
+    }
+    else if(alg == "jps26c_hotq")
+    {
+        run_jps26c_hotq(scenmgr, mapfile, alg, hotq_weight);
     }
     else if(alg == "jps26c_iprun")
     {
