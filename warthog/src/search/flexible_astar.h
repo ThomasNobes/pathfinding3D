@@ -19,6 +19,7 @@
 #include "cpool.h"
 #include "search/dummy_listener.h"
 #include "pqueue.h"
+#include "hotqueue.h"
 #include "problem_instance.h"
 #include "search.h"
 #include "search_node.h"
@@ -290,7 +291,6 @@ class flexible_astar: public warthog::search
                         n->init(current->get_search_number(), current->get_id(),
                             gval,
                             gval + heuristic_->h(n->get_id(),pi->target_));
-
                         open_->push(n);
 
                         #ifndef NDEBUG
@@ -395,11 +395,13 @@ class flexible_astar: public warthog::search
                         #endif
 					}
 				}
+                open_->maintain_heap();
 			}
 
 			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
             sol->met_.nodes_surplus_ = open_->size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
+            sol->met_.heap_maint_ = open_->get_heap_maint();
 
             #ifndef NDEBUG
             if(pi->verbose_)
