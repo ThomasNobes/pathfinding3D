@@ -14,7 +14,6 @@
 #include "constants.h"
 #include "depth_first_search.h"
 #include "flexible_astar.h"
-#include "flexible_astar_lazy.h"
 #include "four_connected_jps_locator.h"
 #include "greedy_depth_first_search.h"
 #include "gridmap.h"
@@ -366,27 +365,6 @@ run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::st
 	   	warthog::jps26c_expansion_policy,
         warthog::hotqueue_min>
             astar(&heuristic, &expander, &open);
-    astar.set_three_dim(true);
-
-    run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, heapmaint, std::cout);
-    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
-}
-
-void
-run_jps26c_lazy(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
-{
-    warthog::voxelmap map(mapname.c_str());
-	warthog::jps26c_expansion_policy expander(&map);
-    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-    warthog::pqueue_min open;
-    std::vector<warthog::search_node*> waiting;
-
-	warthog::flexible_astar_lazy<
-		warthog::voxel_heuristic,
-	   	warthog::jps26c_expansion_policy,
-        warthog::pqueue_min>
-            astar(&heuristic, &expander, &open, &waiting);
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
