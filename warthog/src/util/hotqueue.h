@@ -486,6 +486,10 @@ class hotqueue
 		is_minqueue()
 		{ return top_->is_minqueue(); }
 
+        void
+        set_w(double val)
+        { w_ = val; }
+
         void 
         print(std::ostream& out)
         {

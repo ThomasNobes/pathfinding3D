@@ -150,7 +150,10 @@ class pqueue
 
 		inline bool
 		is_minqueue() 
-		{ return minqueue_; } 
+		{ return minqueue_; }
+
+        void
+        set_w(double val) {}
 		
         void 
         print(std::ostream& out)

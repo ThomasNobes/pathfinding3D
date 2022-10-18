@@ -67,6 +67,9 @@ class anytime_astar : public warthog::search
 		virtual ~anytime_astar() { }
 
         virtual void
+        set_w(double val) {}
+        
+        virtual void
 		get_pathcost(
                 warthog::problem_instance& instance, warthog::solution& sol)
         {

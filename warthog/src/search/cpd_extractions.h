@@ -33,6 +33,9 @@ class cpd_extractions_base : public warthog::search
         virtual ~cpd_extractions_base() { }
 
         virtual void
+        set_w(double val) {}
+        
+        virtual void
         get_path(warthog::problem_instance& pi, warthog::solution& sol)
         {
             // NOTE We do not "hold" a pi_ in this class, is that a problem?

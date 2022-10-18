@@ -34,6 +34,9 @@ class search
 
         virtual size_t
         mem() = 0;
+
+        virtual void
+        set_w(double val) = 0;
 };
 
 }

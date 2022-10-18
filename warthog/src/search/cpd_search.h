@@ -59,6 +59,9 @@ class cpd_search : public warthog::search
     virtual ~cpd_search() { }
 
     virtual void
+        set_w(double val) {}
+        
+        virtual void
     get_pathcost(
         warthog::problem_instance& pi, warthog::solution& sol)
     {
