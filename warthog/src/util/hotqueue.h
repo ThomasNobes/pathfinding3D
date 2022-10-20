@@ -491,13 +491,8 @@ class hotqueue
 		{ return totsize_; }
 
         inline uint32_t
-<<<<<<< HEAD
 		bucket_size()
 		{ return totsize_ - top_->size(); }
-=======
-        bucket_size()
-        { return totsize_ - top_->size(); }
->>>>>>> 3ff38b3 (adding heap surplus nodes (i.e.,number of nodes in the bucket) to search output. Need to use the heap maintenance flag heap_maint)
 
         inline bool
 		is_minqueue()
