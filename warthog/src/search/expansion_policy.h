@@ -149,6 +149,16 @@ class expansion_policy
         get_nodes_scanned()
         { return 0; }
 
+        // override in Jump Point Search
+        virtual double
+        get_jump_time()
+        { return 0; }
+
+        // override in Jump Point Search
+        virtual void
+        reset_jump_time()
+        { }
+
         // check if a given search node @param n corresponds to the
         // target. we do this here to decouple the internal 
         // representation of states from the search algorithm which

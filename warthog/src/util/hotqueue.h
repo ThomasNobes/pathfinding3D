@@ -23,6 +23,9 @@ namespace warthog
 struct twolevel
 { static const uint32_t k_ = 2; };
 
+struct tenlevel
+{ static const uint32_t k_ = 10; };
+
 
 class bucket
 {
@@ -483,8 +486,8 @@ class hotqueue
 		{ return totsize_; }
 
         inline uint32_t
-        bucket_size()
-        { return totsize_ - top_->size(); }
+		bucket_size()
+		{ return totsize_ - top_->size(); }
 
         inline bool
 		is_minqueue()
@@ -521,6 +524,8 @@ class hotqueue
 
 typedef hotqueue<warthog::cmp_less_search_node, warthog::min_q, warthog::twolevel> hotqueue_min;
 typedef hotqueue<warthog::cmp_greater_search_node, warthog::max_q, warthog::twolevel> hotqueue_max;
+typedef hotqueue<warthog::cmp_less_search_node, warthog::min_q, warthog::tenlevel> ten_hotqueue_min;
+typedef hotqueue<warthog::cmp_greater_search_node, warthog::max_q, warthog::tenlevel> ten_hotqueue_max;
 
 }
 

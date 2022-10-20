@@ -158,6 +158,12 @@ class bidirectional_expander //: public  expansion_policy
         uint32_t
         get_nodes_scanned() { return 0; }
 
+        double
+        get_jump_time() { return 0; }
+
+        void
+        reset_jump_time() { }
+
         inline size_t
         get_num_nodes() 
         { return g_->get_num_nodes(); }
