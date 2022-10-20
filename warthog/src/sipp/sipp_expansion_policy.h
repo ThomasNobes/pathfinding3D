@@ -139,6 +139,12 @@ class sipp_expansion_policy
         uint32_t
         get_nodes_scanned() { return 0; }
 
+        double
+        get_jump_time() { return 0; }
+
+        void
+        reset_jump_time() { }
+
         // SIPP looks for successors among the set of safe intervals stored
         // with each xy location adjacent to that of @param current
         // Generated are all safe intervals which begin before the end (<=)
