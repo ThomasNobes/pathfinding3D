@@ -46,12 +46,6 @@ class jps26c_cc_expansion_policy : public expansion_policy
         virtual void
         get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
-        virtual uint32_t
-        get_nodes_scanned()
-        {
-            return nodes_scanned_;
-        }
-
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
@@ -65,17 +59,22 @@ class jps26c_cc_expansion_policy : public expansion_policy
                 sizeof(*this) + map_->mem() + jpl_->mem();
 		}
 
-        double
+        virtual uint32_t
+        get_nodes_scanned()
+        { return nodes_scanned_; }
+
+        inline double
         get_jump_time()
         {
-            return jump_time_;
+            // reset jump time ahead of further searches
+            double jump_time = jump_time_;
+            jump_time_ = 0;
+            return jump_time;
         }
 
         inline void
         reset_jump_time()
-        {
-            jump_time_ = 0;
-        }
+        { jump_time_ = 0; }
 
     private:
 		warthog::voxelmap* map_;

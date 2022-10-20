@@ -69,17 +69,18 @@ class jps26c_asl_expansion_policy : public expansion_policy
                 sizeof(*this) + map_->mem() + jpl_->mem();
 		}
 
-        double
+        inline double
         get_jump_time()
         {
-            return jump_time_;
+            // reset jump time ahead of further searches
+            double jump_time = jump_time_;
+            jump_time_ = 0;
+            return jump_time;
         }
 
         inline void
         reset_jump_time()
-        {
-            jump_time_ = 0;
-        }
+        { jump_time_ = 0; }
 
         inline warthog::voxel_heuristic*
         get_heuristic()

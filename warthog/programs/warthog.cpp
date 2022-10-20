@@ -64,6 +64,8 @@ int verbose = 0;
 int solpath = 0;
 // add number of nodes scanned to output
 int scanned = 0;
+// add time spent jumping (scanning) to output
+int jump_time = 0;
 // display program help on startup
 int print_help = 0;
 // slack parameter for adaptive scanning limit
@@ -171,6 +173,10 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.sum_of_edge_costs_ << "\t"
             << (sol.path_.size()-1) << "\t"
             << scenmgr.last_file_loaded();
+        if(jump_time)
+        {
+            out << "\t" << sol.met_.jump_time_nano_;
+        }
         if(heapmaint)
         {
             out << "\t" << sol.met_.heap_maint_;
@@ -450,6 +456,36 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
     run_experiments(&astar, alg_name, scenmgr, 
             verbose, checkopt, solpath, scanned,
             heapmaint, hotq_opt, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, double hotq_weight, double slcak_param)
+{
+    if(hotq_weight < 1)
+    {
+        std::cerr << "must specify --hotq_weight >= 1" << std::endl;
+        exit(0);
+    }
+    if(slack_param < 1)
+    {
+        std::cerr << "Error: must specify --hotq_weight >= 1" << std::endl;
+        exit(0);
+    }
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::jps26c_asl_expansion_policy expander(&map, &heuristic, slack_param);
+    warthog::hotqueue_min open(hotq_weight);
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_asl_expansion_policy,
+        warthog::hotqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, solpath, scanned, heapmaint, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -818,6 +854,7 @@ main(int argc, char** argv)
 		{"verbose",  no_argument, &verbose, 1},
 		{"solpath",  no_argument, &solpath, 1},
 		{"scanned",  no_argument, &scanned, 1},
+		{"jump_time",  no_argument, &jump_time, 1},
 		{0, 0, 0, 0}
 	};
 
@@ -952,6 +989,10 @@ main(int argc, char** argv)
     else if(alg == "jps26c_asl")
     {
         run_jps26c_asl(scenmgr, mapfile, alg, slack_param);
+    }
+    else if(alg == "jps26c_asl_hotq")
+    {
+        run_jps26c_asl_hotq(scenmgr, mapfile, alg, hotq_weight, slack_param);
     }
     else if(alg == "jps26c_csl")
     {

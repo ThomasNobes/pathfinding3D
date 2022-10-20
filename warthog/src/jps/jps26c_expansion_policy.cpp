@@ -6,6 +6,7 @@ warthog::jps26c_expansion_policy::jps26c_expansion_policy(warthog::voxelmap* map
 {
 	map_ = map;
 	jpl_ = new warthog::online_jump_point_locator26c(map);
+    this->reset_jump_time();
 	reset();
 }
 

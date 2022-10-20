@@ -83,6 +83,12 @@ class cbs_ll_expansion_policy
         uint32_t
         get_nodes_scanned() { return 0; }
 
+        double
+        get_jump_time() { return 0; }
+
+        void
+        reset_jump_time() { }
+
         warthog::search_node* 
         generate_start_node(warthog::problem_instance* pi);
 
