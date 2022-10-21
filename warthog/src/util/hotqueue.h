@@ -482,6 +482,10 @@ class hotqueue
 		size()
 		{ return totsize_; }
 
+        inline uint32_t
+        bucket_size()
+        { return totsize_ - top_->size(); }
+
         inline bool
 		is_minqueue()
 		{ return top_->is_minqueue(); }
