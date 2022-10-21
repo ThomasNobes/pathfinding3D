@@ -400,6 +400,7 @@ class flexible_astar: public warthog::search
 
 			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
             sol->met_.nodes_surplus_ = open_->size();
+            sol->met_.heap_surplus_ = open_->bucket_size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
             sol->met_.heap_maint_ = open_->get_heap_maint();
 
