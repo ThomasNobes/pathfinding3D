@@ -491,36 +491,6 @@ run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std
 }
 
 void
-run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, double hotq_weight, double slcak_param)
-{
-    if(hotq_weight < 1)
-    {
-        std::cerr << "must specify --hotq_weight >= 1" << std::endl;
-        exit(0);
-    }
-    if(slack_param < 1)
-    {
-        std::cerr << "Error: must specify --hotq_weight >= 1" << std::endl;
-        exit(0);
-    }
-    warthog::voxelmap map(mapname.c_str());
-    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-	warthog::jps26c_asl_expansion_policy expander(&map, &heuristic, slack_param);
-    warthog::hotqueue_min open(hotq_weight);
-
-	warthog::flexible_astar<
-		warthog::voxel_heuristic,
-	   	warthog::jps26c_asl_expansion_policy,
-        warthog::hotqueue_min>
-            astar(&heuristic, &expander, &open);
-    astar.set_three_dim(true);
-
-    run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, heapmaint, std::cout);
-    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
-}
-
-void
 run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
     // runs JPS-3D w/ a constant scanning limit
