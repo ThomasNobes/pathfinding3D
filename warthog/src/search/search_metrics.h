@@ -59,14 +59,12 @@ struct search_metrics
     
     double time_elapsed_nano_;
     double jump_time_nano_;
-    double jump_time_nano_;
     uint32_t nodes_expanded_;
     uint32_t nodes_generated_;
     uint32_t nodes_surplus_;
     uint32_t nodes_reopen_;
     uint32_t heap_ops_;
     uint32_t heap_maint_;
-    uint32_t heap_surplus_;
     uint32_t heap_surplus_;
 
     // bounds established during the search
