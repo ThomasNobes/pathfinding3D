@@ -148,9 +148,15 @@ class pqueue
 		size()
 		{ return queuesize_; }
 
+<<<<<<< HEAD
         inline uint32_t
 		bucket_size()
 		{ return 0; }
+=======
+        uint32_t
+        bucket_size()
+        { return 0; }
+>>>>>>> 3ff38b3 (adding heap surplus nodes (i.e.,number of nodes in the bucket) to search output. Need to use the heap maintenance flag heap_maint)
 
 		inline bool
 		is_minqueue() 

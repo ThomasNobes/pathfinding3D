@@ -143,7 +143,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	std::cout 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
         << "\tnanos\tpcost\tplen\tmap";
-    if(heapmaint){ std::cout << "\theapmaint"; }
+    if(heapmaint){ std::cout << "\theapmaint\theap_surplus"; }
     if(scanned){ std::cout << "\tscanned"; }
     if(solpath){ std::cout << "\twidth\theight\tspath"; }
     std::cout << "\n";
@@ -180,6 +180,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
         if(heapmaint)
         {
             out << "\t" << sol.met_.heap_maint_;
+            out << "\t" << sol.met_.heap_surplus_;
         }
         if(scanned)
         {

@@ -48,7 +48,6 @@ struct search_metrics
         nodes_reopen_ = 0;
         heap_ops_ = 0;
         heap_maint_ = 0;
-        heap_maint_ = 0;
         heap_surplus_ = 0;
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
