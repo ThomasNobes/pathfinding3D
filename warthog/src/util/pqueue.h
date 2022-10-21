@@ -157,7 +157,7 @@ class pqueue
 		{ return minqueue_; }
 
         void
-        set_w(double val) {}
+        set_f_opt(double val) {}
 		
         void 
         print(std::ostream& out)

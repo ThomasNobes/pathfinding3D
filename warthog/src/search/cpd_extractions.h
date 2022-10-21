@@ -33,7 +33,7 @@ class cpd_extractions_base : public warthog::search
         virtual ~cpd_extractions_base() { }
 
         virtual void
-        set_w(double val) {}
+        set_f_opt(double val) {}
         
         virtual void
         get_path(warthog::problem_instance& pi, warthog::solution& sol)

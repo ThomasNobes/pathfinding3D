@@ -310,7 +310,7 @@ class hotqueue
 
         hotqueue(double w=1, unsigned int size=1024)
             : k_(KLevelType().k_), w_(w), maxsize_(size), minqueue_(QType().is_min_),
-            heap_ops_(0), totsize_(0), times_maintained_heap_(0), top_fmax_(0)
+            heap_ops_(0), totsize_(0), times_maintained_heap_(0), top_fmax_(0), f_opt_(0)
         {
             top_ = new warthog::pqueue<Comparator, QType>;
             populate_buckets(k_);
@@ -338,6 +338,11 @@ class hotqueue
             totsize_ = 0;
             times_maintained_heap_ = 0;
             top_fmax_ = 0;
+            if(f_opt_ != 0)
+            {
+                top_fmax_ = f_opt_;
+                buckets_.set_f_ranges(w_, f_opt_);
+            }
         }
 
         // insert a new element into the hotqueueu
@@ -494,8 +499,8 @@ class hotqueue
 		{ return top_->is_minqueue(); }
 
         void
-        set_w(double val)
-        { w_ = val; }
+        set_f_opt(double val)
+        { f_opt_ = val; }
 
         void 
         print(std::ostream& out)
@@ -524,6 +529,7 @@ class hotqueue
         Comparator* cmp_;
         uint32_t times_maintained_heap_;
         double top_fmax_;
+        double f_opt_;
 };
 
 typedef hotqueue<warthog::cmp_less_search_node, warthog::min_q, warthog::twolevel> hotqueue_min;

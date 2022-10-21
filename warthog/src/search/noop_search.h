@@ -17,7 +17,7 @@ class noop_search : public search
         virtual ~noop_search() { }
 
         virtual void
-        set_w(double val) {}
+        set_f_opt(double val) {}
         
         virtual void
         get_path(warthog::problem_instance& pi, warthog::solution& sol)

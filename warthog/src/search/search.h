@@ -36,7 +36,7 @@ class search
         mem() = 0;
 
         virtual void
-        set_w(double val) = 0;
+        set_f_opt(double val) = 0;
 };
 
 }

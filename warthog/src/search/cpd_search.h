@@ -59,7 +59,7 @@ class cpd_search : public warthog::search
     virtual ~cpd_search() { }
 
     virtual void
-        set_w(double val) {}
+        set_f_opt(double val) {}
         
         virtual void
     get_pathcost(

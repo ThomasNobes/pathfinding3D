@@ -54,8 +54,8 @@ class flexible_astar: public warthog::search
 		virtual ~flexible_astar() { }
 
         virtual void
-        set_w(double val)
-        { open_->set_w(val); }
+        set_f_opt(double val)
+        { open_->set_f_opt(val); }
         
         virtual void
 		get_pathcost(

@@ -158,7 +158,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
         warthog::problem_instance pi(startid, goalid, verbose);
         warthog::solution sol;
 
-        if(hotq_opt) {algo->set_w(exp->distance()); }
+        if(hotq_opt) {algo->set_f_opt(exp->distance()); }
         algo->get_path(pi, sol);
 
 		out
@@ -437,7 +437,7 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 {
     if(slack_param < 1)
     {
-        std::cerr << "Error: must specify --hotq_weight >= 1" << std::endl;
+        std::cerr << "Error: must specify --slack_param >= 1" << std::endl;
         exit(0);
     }
     // runs JPS-3D w/ an adaptive scanning limit
@@ -485,7 +485,7 @@ run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, heapmaint, std::cout);
+            verbose, checkopt, solpath, scanned, heapmaint, hotq_opt, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 

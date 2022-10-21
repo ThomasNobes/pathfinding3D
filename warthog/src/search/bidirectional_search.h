@@ -57,7 +57,7 @@ class bidirectional_search  : public warthog::search
         }
 
         virtual void
-        set_w(double val) {}
+        set_f_opt(double val) {}
         
         virtual void
         get_path(warthog::problem_instance& pi, warthog::solution& sol)

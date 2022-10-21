@@ -60,7 +60,7 @@ class depth_first_search : public warthog::search
 		virtual ~depth_first_search() { }
 
         virtual void
-        set_w(double val) {}
+        set_f_opt(double val) {}
         
         virtual void
 		get_pathcost(
