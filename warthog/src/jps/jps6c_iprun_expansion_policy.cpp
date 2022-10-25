@@ -50,7 +50,7 @@ warthog::jps6c_iprun_expansion_policy::expand(
             warthog::timer jumptimer;
 			jumptimer.start();
             jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, &nodes_scanned);
-            jump_time_ += jumptimer.elapsed_time_micro();
+            jump_time_ += jumptimer.elapsed_time_nano();
             nodes_scanned_ += nodes_scanned;
 		}
 	}
