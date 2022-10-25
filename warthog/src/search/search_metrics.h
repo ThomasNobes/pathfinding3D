@@ -64,7 +64,6 @@ struct search_metrics
     uint32_t heap_ops_;
     uint32_t heap_maint_;
     uint32_t heap_surplus_;
-    uint32_t heap_surplus_;
 
     // bounds established during the search
     warthog::cost_t lb_;
