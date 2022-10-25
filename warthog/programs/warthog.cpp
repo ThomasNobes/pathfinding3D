@@ -60,6 +60,8 @@
 int checkopt = 0;
 // print debugging info during search
 int verbose = 0;
+// add many additional statistics to output
+int verbose_output = 0;
 // add solution path and map dims to output
 int solpath = 0;
 // add number of nodes scanned to output
@@ -72,7 +74,7 @@ int print_help = 0;
 double slack_param = 0;
 // weight parameter w for fcutoff = f*w with hot queue
 double hotq_weight = 0;
-bool heapmaint = false;
+int heapmaint = 0;
 
 void
 help()
@@ -803,6 +805,7 @@ main(int argc, char** argv)
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
+		{"verbose_output",  no_argument, &verbose_output, 1},
 		{"solpath",  no_argument, &solpath, 1},
 		{"scanned",  no_argument, &scanned, 1},
 		{"jump_time",  no_argument, &jump_time, 1},
@@ -841,6 +844,14 @@ main(int argc, char** argv)
 		exit(0);
 	}
 
+    if(verbose_output)
+    {
+        solpath = 1;
+        scanned = 1;
+        jump_time = 1;
+        heapmaint = 1;
+    }
+
     if(s_slack_param != "")
     {
         slack_param = std::stod(s_slack_param);
@@ -848,7 +859,7 @@ main(int argc, char** argv)
     if(s_hotq_weight != "")
     {
         hotq_weight = std::stod(s_hotq_weight);
-        heapmaint = true;
+        heapmaint = 1;
     }
 
     // load up the instances
