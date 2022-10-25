@@ -63,7 +63,7 @@ warthog::jps26c_asl_expansion_policy::expand(
             uint32_t mcost = jpl_->get_mcost(d);
 			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, steps_root3, steps_root2, steps_1, 
                     dir_root3, dir_root2, dir_1, scan_lim, penalty_sum, mcost, nodes_scanned);
-            jump_time_ += jumptimer.elapsed_time_micro();
+            jump_time_ += jumptimer.elapsed_time_nano();
             nodes_scanned_ += nodes_scanned;
 
 			if(succ_id != warthog::INF32)
