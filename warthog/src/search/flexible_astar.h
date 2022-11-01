@@ -404,6 +404,7 @@ class flexible_astar: public warthog::search
             sol->met_.heap_surplus_ = open_->bucket_size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
             sol->met_.heap_maint_ = open_->get_heap_maint();
+            sol->met_.mem_ = open_->mem();
             expander_->reset_jump_time();
 
 

@@ -75,6 +75,8 @@ double slack_param = 0;
 // weight parameter w for fcutoff = f*w with hot queue
 double hotq_weight = 0;
 int heapmaint = 0;
+// add search memory usage to output
+int mem = 0;
 
 void
 help()
@@ -146,6 +148,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
     if(jump_time) { std::cout << "\tjumpnanos"; }
     if(heapmaint){ std::cout << "\theapmaint\theap_surplus"; }
     if(scanned){ std::cout << "\tscanned"; }
+    if(mem){ std::cout << "\tmem"; }
     if(solpath){ std::cout << "\twidth\theight\tspath"; }
     std::cout << "\n";
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
@@ -185,6 +188,10 @@ run_experiments(warthog::search* algo, std::string alg_name,
         if(scanned)
         {
             out << "\t" << sol.met_.nodes_scanned_;
+        }
+        if(mem)
+        {
+            out << "\t" << sol.mem_;
         }
         if(solpath)
         {
@@ -851,6 +858,7 @@ main(int argc, char** argv)
         scanned = 1;
         jump_time = 1;
         heapmaint = 1;
+        mem = 1;
     }
 
     if(s_slack_param != "")

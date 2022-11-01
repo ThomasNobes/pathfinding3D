@@ -35,6 +35,7 @@ struct search_metrics
         lb_ = other.lb_;
         ub_ = other.ub_;
         nodes_scanned_ = other.nodes_scanned_;
+        mem_ = other.mem_;
         return *this;
     }
 
@@ -53,6 +54,7 @@ struct search_metrics
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
         nodes_scanned_ = 0;
+        mem_ = 0;
     }
     
     double time_elapsed_nano_;
@@ -64,6 +66,7 @@ struct search_metrics
     uint32_t heap_ops_;
     uint32_t heap_maint_;
     uint32_t heap_surplus_;
+    uint32_t mem_;
 
     // bounds established during the search
     warthog::cost_t lb_;
