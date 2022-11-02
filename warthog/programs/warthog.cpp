@@ -191,7 +191,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
         }
         if(mem)
         {
-            out << "\t" << sol.mem_;
+            out << "\t" << sol.met_.mem_;
         }
         if(solpath)
         {
