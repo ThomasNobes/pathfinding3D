@@ -223,6 +223,8 @@ class flexible_astar: public warthog::search
 			if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}
 			#endif
 
+            std::cout << "nodeid\tgval\tfval\n";
+
             // begin expanding
 			while(open_->size())
 			{
@@ -235,6 +237,8 @@ class flexible_astar: public warthog::search
 				current->set_expanded(true); // NB: set before generating
 				assert(current->get_expanded());
 				sol->met_.nodes_expanded_++;
+
+                std::cout << current->get_id() << "\t" << current->get_g() << "\t" << current->get_f() << "\n";
 
                 listener_->expand_node(current);
 
