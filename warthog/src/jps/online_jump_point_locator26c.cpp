@@ -1256,7 +1256,7 @@ warthog::online_jump_point_locator26c::jump_upsouth(warthog::jps3D::direction d,
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
-	if((neis & warthog::lnum_US) != warthog::lnum_US) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
 	// jump a single step at a time (no corner cutting)
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
@@ -1872,7 +1872,7 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
-	if((neis & warthog::lnum_USE) != warthog::lnum_USE) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis & warthog::lnum_USE_wc) != warthog::lnum_USE_wc) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
@@ -1942,7 +1942,7 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
-	if((neis &warthog::lnum_USW) != warthog::lnum_USW) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+	if((neis &warthog::lnum_USW_wc) != warthog::lnum_USW_wc) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
