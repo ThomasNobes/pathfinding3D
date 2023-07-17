@@ -83,6 +83,7 @@ class scenario_manager
 		experiment* generate_single_experiment(warthog::gridmap*);
 		void load_gppc_scenario(std::ifstream& infile);
         void load_movingai_voxel_scenario(std::ifstream& infile, std::string map);
+        void load_spl_voxel_scenario(std::ifstream& infile, std::string map);
 
 		std::vector<warthog::experiment*> experiments_;		
 		std::string sfile_;
