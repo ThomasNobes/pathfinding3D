@@ -135,7 +135,7 @@ class temporal_jps_expansion_policy
             else
             {
                 lastmove = 
-                    warthog::jps::compute_direction_4c(c_xy_id_, 
+                    warthog::jps::from_direction_4c(c_xy_id_, 
                                p_xy_id, map_width_);
             }
             succ_dirs = compute_successor_directions(lastmove);

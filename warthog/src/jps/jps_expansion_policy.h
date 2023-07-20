@@ -59,11 +59,6 @@ class jps_expansion_policy : public expansion_policy
 	private:
 		warthog::gridmap* map_;
 		warthog::online_jump_point_locator* jpl_;
-
-		// computes the direction of travel; from a node n1
-		// to a node n2.
-		inline warthog::jps::direction
-		compute_direction(uint32_t n1_id, uint32_t n2_id);
 };
 
 }

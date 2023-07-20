@@ -17,6 +17,7 @@
 
 #include "forward.h"
 #include "helpers.h"
+#include "gridmap.h"
 
 #include <stdint.h>
 #include <unordered_map>
@@ -45,36 +46,87 @@ typedef enum
 // use the upper byte to store something else (e.g. the parent direction)
 const uint32_t JPS_ID_MASK = (1 << 24)-1;
 
-// compute the diagonal-first direction of travel, 
-// from (px, py) to (x, y)
-//warthog::jps::direction
-//compute_direction(uint32_t px, uint32_t py, uint32_t x, uint32_t y);
-
-// compute the 4-connected canonical direction of travel, 
-// from (px, py) to (x, y)
-inline warthog::jps::direction
-compute_direction_4c(int32_t px, int32_t py, int32_t x, int32_t y)
+// compute the direction of the last move on the canonical
+// path from node @param n1_id to node @param n2_id.
+//
+// @return one of warthog::jps::direction::{N, S, E, W}
+warthog::jps::direction
+inline from_direction(
+        uint32_t n1_id_p, uint32_t n2_id_p, uint32_t map_width_p)
 {
-    int32_t delta_x  = (px - x);
-    int32_t delta_y  = (py - y);
+    if(n1_id_p == warthog::GRID_ID_MAX) { return warthog::jps::NONE; }
 
-    warthog::jps::direction d;
-    d = (delta_y < 0) ? warthog::jps::NORTH : warthog::jps::SOUTH;
+    int32_t x, y, x2, y2;
+    warthog::helpers::index_to_xy(n1_id_p, map_width_p, x, y);
+    warthog::helpers::index_to_xy(n2_id_p, map_width_p, x2, y2);
+    int32_t dx = abs(x2 - x);
+    int32_t dy = abs(y2 - y);
 
-    if(delta_x)
+    // NB: this check could be skipped if we apply intermediate 
+    // diagonal pruning during search
+    if(dx == dy)
     {
-        d = (delta_x < 0) ? warthog::jps::WEST : warthog::jps::EAST;
+        if(x2 < x)
+        {
+            if(y2 < y)
+            { return warthog::jps::NORTHWEST; }
+            return warthog::jps::SOUTHWEST;
+        }
+        if(y2 < y)
+        { return warthog::jps::NORTHEAST; }
+        return warthog::jps::SOUTHEAST;
     }
-    return d; 
+
+    if(dx > dy)
+    {
+        if(x2 > x)
+        { return warthog::jps::EAST; }
+        return warthog::jps::WEST;
+    }
+
+    if(y2 > y) 
+    { return warthog::jps::SOUTH; }
+    return warthog::jps::NORTH;
 }
 
+// compute the 4-connected canonical last move on the 
+// path from (px, py) to (x, y)
+//inline warthog::jps::direction
+//from_direction_4c(int32_t px, int32_t py, int32_t x, int32_t y)
+//{
+//    int32_t delta_x  = (px - x);
+//    int32_t delta_y  = (py - y);
+//
+//    warthog::jps::direction d;
+//    d = (delta_y < 0) ? warthog::jps::NORTH : warthog::jps::SOUTH;
+//
+//    if(delta_x)
+//    {
+//        d = (delta_x < 0) ? warthog::jps::WEST : warthog::jps::EAST;
+//    }
+//    return d; 
+//}
+
 inline warthog::jps::direction
-compute_direction_4c(uint32_t n1_xy_id, uint32_t n2_xy_id, uint32_t mapwidth)
+from_direction_4c(uint32_t n1_xy_id, uint32_t n2_xy_id, uint32_t mapwidth)
 {
+    if(n1_xy_id == warthog::GRID_ID_MAX) { return warthog::jps::NONE; }
+
     int32_t x1, y1, x2, y2;
     warthog::helpers::index_to_xy(n1_xy_id, mapwidth, x1, y1);
     warthog::helpers::index_to_xy(n2_xy_id, mapwidth, x2, y2);
-    return warthog::jps::compute_direction_4c(x1, y1, x2, y2);
+//    return warthog::jps::from_direction_4c(x1, y1, x2, y2);
+    int32_t delta_x  = (x1 - x2);
+    int32_t delta_y  = (y1 - y2);
+
+    warthog::jps::direction d;
+    d = (delta_y < 0) ? warthog::jps::SOUTH : warthog::jps::NORTH;
+
+    if(delta_x)
+    {
+        d = (delta_x < 0) ? warthog::jps::EAST : warthog::jps::WEST;
+    }
+    return d; 
 }
 
 // Computes the set of "forced" directions in which to search for jump points

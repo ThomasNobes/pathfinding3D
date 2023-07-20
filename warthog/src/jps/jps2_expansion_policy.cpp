@@ -27,8 +27,7 @@ warthog::jps2_expansion_policy::expand(
     uint32_t p_id = current->get_parent();
     uint32_t c_id = current->get_id();
 	warthog::jps::direction dir_c =
-	   	//this->compute_direction((uint32_t)current->get_parent(), (uint32_t)current->get_id());
-	   	this->compute_direction(p_id, c_id);
+	   	warthog::jps::from_direction(p_id, c_id, map_->width());
 
 	// get the tiles around the current node c
 	uint32_t c_tiles;
@@ -102,30 +101,4 @@ warthog::jps2_expansion_policy::generate_target_node(
     uint32_t padded_id = map_->to_padded_id(target);
     if(map_->get_label(padded_id) == 0) { return 0; }
     return generate(padded_id);
-}
-
-warthog::jps::direction
-warthog::jps2_expansion_policy::compute_direction(
-        uint32_t n1_id, uint32_t n2_id)
-{
-    if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps::NONE; }
-
-    int32_t x, y, x2, y2;
-    warthog::helpers::index_to_xy(n1_id, map_->width(), x, y);
-    warthog::helpers::index_to_xy(n2_id, map_->width(), x2, y2);
-    int32_t dx = abs(x2 - x);
-    int32_t dy = abs(y2 - y);
-
-    if(dx > dy)
-    {
-        if(x2 > x)
-        { return warthog::jps::EAST; }
-
-        return warthog::jps::WEST;
-    }
-
-    if(y2 > y) 
-    { return warthog::jps::SOUTH; }
-
-    return warthog::jps::NORTH;
 }
