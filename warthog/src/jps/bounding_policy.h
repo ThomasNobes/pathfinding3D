@@ -53,9 +53,81 @@ class bounding_policy
         virtual void
         update_jump(warthog::jps3D::direction d) {}
 
+        // updates the current 2D direction and specifies straights 1 & 2 (sets 3 to NONE).
         virtual void
-        update_jump2D(warthog::jps3D::direction d1,
-                warthog::jps3D::direction d2) {}
+        update_jump2D(warthog::jps3D::direction d)
+        {
+            this->set_diag2(d);
+            this->set_straight3(warthog::jps3D::NONE);
+            switch(d)
+            {
+                case warthog::jps3D::NORTHEAST:
+                    this->set_straight1(warthog::jps3D::NORTH);
+                    this->set_straight2(warthog::jps3D::EAST);
+                    break;
+
+                case warthog::jps3D::NORTHWEST:
+                    this->set_straight1(warthog::jps3D::NORTH);
+                    this->set_straight2(warthog::jps3D::WEST);
+                    break;
+
+                case warthog::jps3D::SOUTHEAST:
+                    this->set_straight1(warthog::jps3D::SOUTH);
+                    this->set_straight2(warthog::jps3D::EAST);
+                    break;
+
+                case warthog::jps3D::SOUTHWEST:
+                    this->set_straight1(warthog::jps3D::SOUTH);
+                    this->set_straight2(warthog::jps3D::WEST);
+                    break;
+
+                case warthog::jps3D::UPNORTH:
+                    this->set_straight1(warthog::jps3D::UP);
+                    this->set_straight2(warthog::jps3D::NORTH);
+                    break;
+
+                case warthog::jps3D::UPSOUTH:
+                    this->set_straight1(warthog::jps3D::UP);
+                    this->set_straight2(warthog::jps3D::SOUTH);
+                    break;
+
+                case warthog::jps3D::UPEAST:
+                    this->set_straight1(warthog::jps3D::UP);
+                    this->set_straight2(warthog::jps3D::EAST);
+                    break;
+
+                case warthog::jps3D::UPWEST:
+                    this->set_straight1(warthog::jps3D::UP);
+                    this->set_straight2(warthog::jps3D::WEST);
+                    break;
+
+                case warthog::jps3D::DOWNNORTH:
+                    this->set_straight1(warthog::jps3D::DOWN);
+                    this->set_straight2(warthog::jps3D::NORTH);
+                    break;
+
+                case warthog::jps3D::DOWNSOUTH:
+                    this->set_straight1(warthog::jps3D::DOWN);
+                    this->set_straight2(warthog::jps3D::SOUTH);
+                    break;
+
+                case warthog::jps3D::DOWNEAST:
+                    this->set_straight1(warthog::jps3D::DOWN);
+                    this->set_straight2(warthog::jps3D::EAST);
+                    break;
+
+                case warthog::jps3D::DOWNWEST:
+                    this->set_straight1(warthog::jps3D::DOWN);
+                    this->set_straight2(warthog::jps3D::WEST);
+                    break;
+
+                default:
+                    this->set_straight1(warthog::jps3D::NONE);
+                    this->set_straight2(warthog::jps3D::NONE);
+                    this->set_straight3(warthog::jps3D::NONE);
+                    break;
+            }
+        }
 
         virtual bool
         update_opt_dir() { return false; }
@@ -67,7 +139,27 @@ class bounding_policy
         virtual bool
         update_rec_directions() { return false; }
 
+        inline void
+        set_straight1(warthog::jps3D::direction d) { s1_ = d; }
+
+        inline void
+        set_straight2(warthog::jps3D::direction d) { s2_ = d; }
+
+        inline void
+        set_straight3(warthog::jps3D::direction d) { s3_ = d; }
+
+        inline void
+        set_diag2(warthog::jps3D::direction d) { diag2_ = d; }
+
+        inline void
+        set_diag3(warthog::jps3D::direction d) { diag3_ = d; }
+
     private:
+        warthog::jps3D::direction s1_;
+        warthog::jps3D::direction s2_;
+        warthog::jps3D::direction s3_;
+        warthog::jps3D::direction diag2_;
+        warthog::jps3D::direction diag3_;
 
 };
 

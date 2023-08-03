@@ -191,7 +191,7 @@ class voxel_heuristic
             // define number of steps in each move type
             *steps_root3 = delta_min;
             *steps_root2 = delta_mid - delta_min;
-            *steps_1 = delta_max;
+            *steps_1 = delta_max - delta_mid;
             // define direction of each move type
             *dir_root3 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
             reduce_sdxyz(&sdx, delta_min);

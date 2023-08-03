@@ -63,7 +63,7 @@ class adaptive_bounding_policy : public bounding_policy
         void
         reset()
         {
-            scan_limit_ = curr_id_ = goal_id_ = warthog::INF32;
+            jump_limit_ = curr_id_ = goal_id_ = warthog::INF32;
             rec_dir1_ = rec_dir2_ = rec_dir3_ = warthog::jps3D::NONE;
             prev_opt_d_ = opt_d_ = warthog::jps3D::NONE;
             penalty_sum_ = rem_steps1_ = rem_steps2_ = rem_steps3_ = 0;
@@ -82,7 +82,7 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
         virtual bool
-        verify_overscan(uint32_t num_steps)
+        check_overscan(uint32_t num_steps)
         {
             // 1. add to penalty_sum
             // 2. check if we overscanned
@@ -90,8 +90,8 @@ class adaptive_bounding_policy : public bounding_policy
             // 3. reduce remaining steps
             // 4. update penalties as needed
             // 5.
-            uint32_t penalty_sum = add_penalty();
-            if(penalty_sum >= scan_limit_)
+            uint32_t penalty_sum = add_penalty(num_steps);
+            if(penalty_sum >= jump_limit_)
             {
                 return true;
             }
@@ -104,7 +104,7 @@ class adaptive_bounding_policy : public bounding_policy
 
         // adds penalty to relevant penalty sum
         uint32_t
-        add_penalty()
+        add_penalty(uint32_t num_steps)
         {
             // we are in a Straight jump
             if(flagS_)
@@ -155,17 +155,18 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
         virtual void
-        update_scan_lim()
+        update_jump_limit()
         {
             uint32_t h_n = heuristic_->h_info(
                     curr_id_, goal_id_, &rem_steps3_, &rem_steps2_, 
                     &rem_steps1_, &rec_dir3_, &rec_dir2_, &rec_dir1_);
-            uint32_t scan_limit_ = h_n * (slack_ - 1);
+            uint32_t jump_limit_ = h_n * (slack_ - 1);
         }
 
         virtual inline void
         update_expansion(uint32_t curr_id, uint32_t goal_id)
         {
+            reset();
             curr_id_ = curr_id;
             goal_id_ = goal_id;
         }
@@ -185,6 +186,126 @@ class adaptive_bounding_policy : public bounding_policy
             curr_d_ = d;
             clear();
             update_penalty();
+        }
+
+        virtual void
+        get_allowed_steps_S() { return get_allowed_steps_S_; }
+
+        virtual void
+        get_allowed_steps_2D() { return get_allowed_steps_2D_; }
+
+        virtual void
+        get_allowed_steps_3D() { return get_allowed_steps_3D_; }
+
+        // calculates the number of steps allowed before the jump limit is exceeded
+        virtual void
+        update_allowed_steps(warthog::jps3D::direction d, uint32_t& allowed_steps)
+        {
+            // determine the order of each recommended direction's penalty
+            uint32_t pen_min, pen_mid, pen_max, num_steps_min, num_steps_mid, num_steps_max;
+            if(penalty1_ < penalty2_)
+            {
+                if(penalty1_ < penalty3_)
+                {
+                    if(penalty2_ < penalty3_)
+                    {
+                        pen_min = penalty1_; rem_min = rem_steps1_; 
+                        pen_mid = penalty2_; rem_mid = rem_steps2_;
+                        pen_max = penalty3_; rem_max = rem_steps3_;
+                    }
+                    else
+                    {
+                        pen_min = penalty1_; rem_min = rem_steps1_;
+                        pen_mid = penalty3_; rem_mid = rem_steps3_;
+                        pen_max = penalty2_; rem_max = rem_steps2_;
+                    }
+                }
+                else
+                {
+                    pen_min = penalty3_; rem_min = rem_steps3_;
+                    pen_mid = penalty1_; rem_mid = rem_steps1_;
+                    pen_max = penalty2_; rem_max = rem_steps2_;
+                }
+            }
+            else if(penalty2_ < penalty3_)
+            {
+                if(penalty1_ < penalty3_)
+                {
+                    pen_min = penalty2_; rem_min = rem_steps2_;
+                    pen_mid = penalty1_; rem_mid = rem_steps1_;
+                    pen_max = penalty3_; rem_max = rem_steps3_;
+                }
+                else
+                {
+                    pen_min = penalty2_; rem_min = rem_steps2_;
+                    pen_mid = penalty3_; rem_mid = rem_steps3_;
+                    pen_max = penalty1_; rem_max = rem_steps1_;
+                }
+            }
+            else
+            {
+                pen_min = penalty3_; rem_min = rem_steps3_;
+                pen_mid = penalty2_; rem_mid = rem_steps2_;
+                pen_max = penalty1_; rem_max = rem_steps1_;
+            }
+
+            // calculate the maximum number of steps allowed for each penalty
+            num_steps_min = jump_limit_ / pen_min;
+            if(num_steps_min > rem_steps_min)
+            {
+                // bound by the remaining steps in the direction
+                num_steps_min = rem_steps_min;
+            }
+            else
+            {
+                // otherwise we have enough steps to reach the jump limit
+                allowed_steps = num_steps_min;
+                break;
+            }
+            // subtract the steps taken in the previous direction and continue
+            num_steps_mid = (jump_limit_ - num_steps_min * pen_min) / pen_mid;
+            if(num_steps_mid > rem_steps_mid)
+            {
+                num_steps_mid = rem_steps_mid;
+            }
+            else
+            {
+                allowed_steps = num_steps_mid + num_steps_min;
+                break;
+            }
+            num_steps_max = (jump_limit_ - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
+            if(num_steps_mid > rem_steps_mid)
+            {
+                num_steps_mid = rem_steps_mid;
+            }
+            // allowed steps is capped at the number of steps in recommended directions
+            allowed_steps = num_steps_max + num_steps_mid + num_steps_min;
+        }
+
+        // return True for jump termination if current steps exceed the jump limit,
+        virtual bool
+        check_overscan_S(uint32_t num_steps)
+        {
+            return num_steps >= allowed_steps_S_;          
+        }
+
+        virtual bool
+        check_overscan_2D(uint32_t num_steps)
+        {
+            return num_steps >= allowed_steps_2D_;          
+        }
+
+        virtual bool
+        check_overscan_3D(uint32_t num_steps)
+        {
+            return num_steps >= allowed_steps_3D_;          
+        }
+
+        // update recommended and optimal directions after a 2D step
+        virtual void
+        update_step_2D()
+        {
+            reduce_hsteps();
         }
 
         virtual void
@@ -505,7 +626,10 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
     private:
-        uint32_t scan_limit_;
+        uint32_t jump_limit_;
+        uint32_t allowed_steps_S_;
+        uint32_t allowed_steps_2D_;
+        uint32_t allowed_steps_3D_;
     
         // below variables relevant to an adaptive scan limit
         // from the JPS-3D SoCS paper.
