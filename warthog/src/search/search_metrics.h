@@ -30,6 +30,7 @@ struct search_metrics
         heap_ops_ = other.heap_ops_;
         lb_ = other.lb_;
         ub_ = other.ub_;
+        nodes_scanned_ = other.nodes_scanned_;
         return *this;
     }
 
@@ -44,6 +45,7 @@ struct search_metrics
         heap_ops_ = 0;
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
+        nodes_scanned_ = 0;
     }
     
     double time_elapsed_nano_;
@@ -56,6 +58,9 @@ struct search_metrics
     // bounds established during the search
     warthog::cost_t lb_;
     warthog::cost_t ub_;
+
+    // metrics related to Jump Point Search
+    uint32_t nodes_scanned_;
 
     //friend std::ostream& operator<<(std::ostream& str, warthog::search_metrics& met);
 };

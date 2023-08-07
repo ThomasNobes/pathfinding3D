@@ -50,6 +50,12 @@ class jps26c_asl_expansion_policy : public expansion_policy
         virtual void
         get_xyz(warthog::sn_id_t nid, int32_t& x, int32_t& y, int32_t& z);
 
+        virtual uint32_t
+        get_nodes_scanned()
+        {
+            return nodes_scanned_;
+        }
+
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
@@ -79,24 +85,6 @@ class jps26c_asl_expansion_policy : public expansion_policy
         get_heuristic()
         {
             return heuristic_;
-        }
-
-        inline void
-        update_nodes_scanned(uint32_t nodes_scanned)
-        {
-            nodes_scanned_ += nodes_scanned;
-        }
-
-        inline uint32_t
-        get_nodes_scanned()
-        {
-            return nodes_scanned_;
-        }
-
-        inline void
-        reset_nodes_scanned()
-        {
-            nodes_scanned_ = 0;
         }
 
     private:

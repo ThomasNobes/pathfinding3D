@@ -84,6 +84,9 @@ class ll_expansion_policy
         void
         get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
 
+        uint32_t
+        get_nodes_scanned() { return 0; }
+
         warthog::search_node* 
         generate_start_node(warthog::problem_instance* pi);
 
