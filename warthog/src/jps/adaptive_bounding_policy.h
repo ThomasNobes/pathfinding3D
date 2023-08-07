@@ -30,8 +30,10 @@ namespace warthog
 class adaptive_bounding_policy : public bounding_policy
 {
     public:
-        adaptive_bounding_policy()
+        adaptive_bounding_policy(warthog::voxel_heuristic* heuristic)
         {
+            heuristic_ = heuristic;
+
             mcost_arr_[0] = warthog::INF32;
             for(int i = 1; i < 7; i++)
             {

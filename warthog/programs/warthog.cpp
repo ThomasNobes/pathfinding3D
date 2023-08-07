@@ -357,9 +357,8 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 {
     // runs JPS-3D w/ an adaptive scanning limit
     warthog::voxelmap map(mapname.c_str());
-    warthog::adaptive_bounding_policy jumplimit;
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
-    jumplimit.set_heuristic(&heuristic);
+    warthog::adaptive_bounding_policy jumplimit(&heuristic);
     jumplimit.set_slack_param(slack);
 	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
     warthog::pqueue_min open;
