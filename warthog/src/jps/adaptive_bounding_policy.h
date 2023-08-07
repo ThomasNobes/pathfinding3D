@@ -263,7 +263,7 @@ class adaptive_bounding_policy : public bounding_policy
         inline int
         get_dir_ind(warthog::jps3D::direction d)
         {
-            return __builtin_ffs(d);
+            return __builtin_ffs(d) - 1;
         }
 
         inline uint32_t
