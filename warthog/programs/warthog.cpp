@@ -135,7 +135,10 @@ run_experiments(warthog::search* algo, std::string alg_name,
 {
 	std::cout 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-        << "\tnanos\tpcost\tplen\tmap\n";
+        << "\tnanos\tpcost\tplen\tmap";
+    if(scanned){ std::cout << "\tscanned"; }
+    if(solpath){ std::cout << "\twidth\theight\tspath"; }
+    std::cout << "\n";
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
 	{
 		warthog::experiment* exp = scenmgr.get_experiment(i);
