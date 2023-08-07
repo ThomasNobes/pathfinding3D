@@ -45,12 +45,6 @@ class constant_bounding_policy : public bounding_policy
         }
 
         virtual inline bool
-        check_overscan(uint32_t num_steps)
-        {
-            return num_steps >= jump_limit_;
-        }
-
-        virtual inline bool
         check_overscan_S(uint32_t distance)
         { 
             return distance >= allowed_steps_S_;

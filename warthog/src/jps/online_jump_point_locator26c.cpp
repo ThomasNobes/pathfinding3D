@@ -366,7 +366,8 @@ warthog::online_jump_point_locator26c::__jump_east(warthog::jps3D::direction d, 
     // keep jumping. the procedure below is implemented
     // similarly to the above. but now the stride is a 
     // fixed 64bit and the jumps are word-aligned.
-	while(true)
+    // halt scan if we exceed the jumplimit
+	while(jumplimit_->check_overscan_S(jumpnode_id - node_id))
 	{
 		// forced neighbours might occur across 
         // 64bit boundaries. to check for these we keep the
@@ -406,12 +407,6 @@ warthog::online_jump_point_locator26c::__jump_east(warthog::jps3D::direction d, 
 			break;
 		}
 		jumpnode_id += 64;
-
-        // also stop if we have exceeded the jumplimit
-        if(jumplimit_->check_overscan_S(jumpnode_id - node_id))
-        {
-            break;
-        }
     }
 
     // figure out how far we jumped 
@@ -538,7 +533,8 @@ warthog::online_jump_point_locator26c::__jump_west(warthog::jps3D::direction d, 
 	// keep jumping. the procedure below is implemented
     // similarly to the above. but now the stride is a 
     // fixed 64bit and the jumps are word-aligned.
-	while(true)
+    // halt scan if we exceed the jumplimit
+	while(jumplimit_->check_overscan_S(node_id - jumpnode_id))
 	{
         // forced neighbours might occur across 
         // 64bit boundaries. To check for these we keep the
@@ -578,12 +574,6 @@ warthog::online_jump_point_locator26c::__jump_west(warthog::jps3D::direction d, 
 			break;
 		}
 		jumpnode_id -= 64;
-
-        // also stop if we have exceeded the jumplimit
-        if(jumplimit_->check_overscan_S(node_id - jumpnode_id))
-        {
-            break;
-        }
 	}
 
     // figure out how far we jumped 

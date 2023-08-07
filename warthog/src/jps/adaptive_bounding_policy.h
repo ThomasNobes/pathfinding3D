@@ -81,79 +81,6 @@ class adaptive_bounding_policy : public bounding_policy
             slack_ = slack;
         }
 
-        virtual bool
-        check_overscan(uint32_t num_steps)
-        {
-            // 1. add to penalty_sum
-            // 2. check if we overscanned
-            //      -> if so, halt search
-            // 3. reduce remaining steps
-            // 4. update penalties as needed
-            // 5.
-            uint32_t penalty_sum = add_penalty(num_steps);
-            if(penalty_sum >= jump_limit_)
-            {
-                return true;
-            }
-            else
-            {
-                update_opt_dir();
-                return false;
-            }            
-        }
-
-        // adds penalty to relevant penalty sum
-        uint32_t
-        add_penalty(uint32_t num_steps)
-        {
-            // we are in a Straight jump
-            if(flagS_)
-            {
-                switch(ordS_)
-                {
-                    case 1:
-                        penalty_sumS_ += penalty1_;
-                        break;
-                    case 2:
-                        penalty_sumS_ += penalty2_;
-                        break;
-                    case 3:
-                        penalty_sumS_ += penalty3_;
-                        break;
-                    default:
-                        assert(false);
-                        break;
-                }
-                return penalty_sumS_;
-            }
-            // we are in a 2D jump
-            else if(flag2D_)
-            {
-                switch(ord2D_)
-                {
-                    case 1:
-                        penalty_sum2D_ += penalty4_;
-                        break;
-                    case 2:
-                        penalty_sum2D_ += penalty5_;
-                        break;
-                    case 3:
-                        penalty_sum2D_ += penalty6_;
-                        break;
-                    default:
-                        assert(false);
-                        break;
-                }
-                return penalty_sum2D_;
-            }
-            // we are in a 3D jump
-            else // (flag3D_)
-            {
-                penalty_sum3D_ += penalty7_;
-                return penalty_sum3D_;
-            }
-        }
-
         virtual void
         update_jump_limit()
         {
@@ -169,23 +96,6 @@ class adaptive_bounding_policy : public bounding_policy
             reset();
             curr_id_ = curr_id;
             goal_id_ = goal_id;
-        }
-
-        void
-        clear()
-        {
-            flag3D_ = flag2D_ = flagS_ = false;
-            ordS_ = ord2D_ = 0;
-            penalty1_ = penalty2_ = penalty3_ = 0;
-            penalty4_ = penalty5_ = penalty6_ = penalty7_ = 0;
-        }
-
-        virtual void
-        update_jump(warthog::jps3D::direction d)
-        {
-            curr_d_ = d;
-            clear();
-            update_penalty();
         }
 
         virtual void
@@ -307,25 +217,6 @@ class adaptive_bounding_policy : public bounding_policy
             return num_steps >= allowed_steps_3D_;          
         }
 
-        // update recommended and optimal directions after a 2D step
-        void
-        update_step_2D()
-        {
-            reduce_hsteps();
-        }
-
-       void
-        update_jump2D()
-        {
-            flag2D_ = true;
-        }
-
-        void
-        update_jump3D()
-        {
-            flag3D_ = true;
-        }
-
         inline bool
         check_dir_change(warthog::jps3D::direction d1,
                 warthog::jps3D::direction d2)
@@ -415,174 +306,6 @@ class adaptive_bounding_policy : public bounding_policy
             if(index == 3) { return rec_dir3_;}
             else if(index == 2) { return rec_dir2_;}
             else { return rec_dir1_;} // if index == 1
-        }
-
-        void
-        update_penalty()
-        // remove this comment: need to make sure that if 
-        // opt_dir changed, that we redefine penalty1/2
-        // also need to recalculate the penalty if it has changed.
-        // along the way, this needs to keep a sum of the penalty.
-        {
-            // calculate the optimal direction realtive to current dir
-            opt_d_ = get_opt_dir();
-            // we assume the following penalty associations:
-            // X = 1, Y = 2, Z = 3, XY = 4, XZ = 5, YZ = 6, XYZ = 7
-            switch(curr_d_)
-            {
-                case warthog::jps3D::EAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    break;
-                case warthog::jps3D::WEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    break;
-                case warthog::jps3D::NORTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    break;
-                case warthog::jps3D::SOUTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    break;
-                case warthog::jps3D::DOWN:
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    break;
-                case warthog::jps3D::UP:
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    break;
-                case warthog::jps3D::NORTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHEAST);
-                    break;
-                case warthog::jps3D::NORTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHWEST);
-                    break;
-                case warthog::jps3D::SOUTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHEAST);
-                    break;
-                case warthog::jps3D::SOUTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHWEST);
-                    break;
-                case warthog::jps3D::DOWNNORTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNNORTH);
-                    break;
-                case warthog::jps3D::DOWNSOUTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNSOUTH);
-                    break;
-                case warthog::jps3D::DOWNEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNEAST);
-                    break;
-                case warthog::jps3D::DOWNWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNWEST);
-                    break;
-                case warthog::jps3D::UPNORTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPNORTH);
-                    break;
-                case warthog::jps3D::UPSOUTH:
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPSOUTH);
-                    break;
-                case warthog::jps3D::UPEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPEAST);
-                    break;
-                case warthog::jps3D::UPWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPWEST);
-                    break;
-                case warthog::jps3D::DOWNNORTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHEAST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNEAST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNNORTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::DOWNNORTHEAST);
-                    break;
-                case warthog::jps3D::DOWNNORTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHWEST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNWEST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNNORTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::DOWNNORTHWEST);
-                    break;
-                case warthog::jps3D::DOWNSOUTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHEAST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNEAST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNSOUTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::DOWNSOUTHEAST);
-                    break;
-                case warthog::jps3D::DOWNSOUTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::DOWN);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHWEST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::DOWNWEST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::DOWNSOUTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::DOWNSOUTHWEST);
-                    break;
-                case warthog::jps3D::UPNORTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHEAST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPEAST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPNORTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::UPNORTHEAST);
-                    break;
-                case warthog::jps3D::UPNORTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::NORTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::NORTHWEST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPWEST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPNORTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::UPNORTHWEST);
-                    break;
-                case warthog::jps3D::UPSOUTHEAST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::EAST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHEAST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPEAST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPSOUTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::UPSOUTHEAST);
-                    break;
-                case warthog::jps3D::UPSOUTHWEST:
-                    penalty1_ = calc_penalty(opt_d_, warthog::jps3D::WEST);
-                    penalty2_ = calc_penalty(opt_d_, warthog::jps3D::SOUTH);
-                    penalty3_ = calc_penalty(opt_d_, warthog::jps3D::UP);
-                    penalty4_ = calc_penalty(opt_d_, warthog::jps3D::SOUTHWEST);
-                    penalty5_ = calc_penalty(opt_d_, warthog::jps3D::UPWEST);
-                    penalty6_ = calc_penalty(opt_d_, warthog::jps3D::UPSOUTH);
-                    penalty7_ = calc_penalty(opt_d_, warthog::jps3D::UPSOUTHWEST);
-                    break;
-                default:
-                    break;
-            }  
         }
 
         void
@@ -1133,9 +856,6 @@ class adaptive_bounding_policy : public bounding_policy
         // from the JPS-3D SoCS paper.
         warthog::voxel_heuristic* heuristic_;
         uint32_t penalty_sum_;
-        uint32_t penalty_sum3D_;
-        uint32_t penalty_sum2D_;
-        uint32_t penalty_sumS_;
         uint32_t slack_;
 
         uint32_t curr_id_;
@@ -1158,25 +878,9 @@ class adaptive_bounding_policy : public bounding_policy
         warthog::jps3D::direction prev_opt_d_;
         warthog::jps3D::direction opt_d_;
 
-        // uint32_t curr_penalty_;
-        // uint32_t mcost1_;
-        // uint32_t mcost2_;
-        // uint32_t mcost3_;
-        // uint32_t mcost4_;
-        // uint32_t mcost5_;
-        // uint32_t mcost6_;
         uint32_t penalty1_;
         uint32_t penalty2_;
         uint32_t penalty3_;
-        uint32_t penalty4_;
-        uint32_t penalty5_;
-        uint32_t penalty6_;
-        uint32_t penalty7_;
-        bool flag3D_;
-        bool flag2D_;
-        bool flagS_;
-        uint8_t ordS_;
-        uint8_t ord2D_;
 
         uint32_t mcost_arr_[27];
         std::vector<uint8_t> dirmap_east_;

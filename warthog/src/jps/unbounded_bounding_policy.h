@@ -34,9 +34,6 @@ class unbounded_bounding_policy : public bounding_policy
         init_jumplimit(uint32_t& jumplimit) { }
 
         virtual inline bool
-        check_overscan(uint32_t num_steps) { return false; }
-
-        virtual inline bool
         check_overscan_S(uint32_t distance) { return false; }
 
         virtual inline bool
