@@ -85,8 +85,8 @@ class adaptive_bounding_policy : public bounding_policy
         update_jump_limit()
         {
             uint32_t h_n = heuristic_->h_info(
-                    curr_id_, goal_id_, &rem_steps3_, &rem_steps2_, 
-                    &rem_steps1_, &rec_dir3_, &rec_dir2_, &rec_dir1_);
+                    curr_id_, goal_id_, rem_steps3_, rem_steps2_, 
+                    rem_steps1_, rec_dir3_, rec_dir2_, rec_dir1_);
             jump_limit_ = h_n * (slack_ - 1);
         }
 
@@ -247,8 +247,8 @@ class adaptive_bounding_policy : public bounding_policy
             // We calculate the penalty of moving in direction d2
             // relative to the recommended direction d1
             int x1, y1, z1, x2, y2, z2;
-            get_dir_xyz(d1, &x1, &y1, &z1);
-            get_dir_xyz(d2, &x2, &y2, &z2);
+            get_dir_xyz(d1, x1, y1, z1);
+            get_dir_xyz(d2, x2, y2, z2);
             return heuristic_->h(1, 1, 1, x2, y2, z2) 
                     + heuristic_->h(x2, y2, z2, x1, y1, z1)
                     - heuristic_->h(1, 1, 1, x1, y1, z1);
@@ -309,91 +309,91 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
         void
-        get_dir_xyz(warthog::jps3D::direction d, int* x, int* y, int* z)
+        get_dir_xyz(warthog::jps3D::direction d, int& x, int& y, int& z)
         {
             switch (d) 
             {
                 case warthog::jps3D::DOWNNORTHWEST:
-                    *x = 0; *y = 0; *z = 0;
+                    x = 0; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNNORTH:
-                    *x = 1; *y = 0; *z = 0;
+                    x = 1; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNNORTHEAST:
-                    *x = 2; *y = 0; *z = 0;
+                    x = 2; y = 0; z = 0;
                     break;
                 case warthog::jps3D::DOWNWEST:
-                    *x = 0; *y = 1; *z = 0;
+                    x = 0; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWN:
-                    *x = 1; *y = 1; *z = 0;
+                    x = 1; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWNEAST:
-                    *x = 2; *y = 1; *z = 0;
+                    x = 2; y = 1; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTHWEST:
-                    *x = 0; *y = 2; *z = 0;
+                    x = 0; y = 2; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTH:
-                    *x = 1; *y = 2; *z = 0;
+                    x = 1; y = 2; z = 0;
                     break;
                 case warthog::jps3D::DOWNSOUTHEAST:
-                    *x = 2; *y = 2; *z = 0;
+                    x = 2; y = 2; z = 0;
                     break;
                 case warthog::jps3D::NORTHWEST:
-                    *x = 0; *y = 0; *z = 1;
+                    x = 0; y = 0; z = 1;
                     break;
                 case warthog::jps3D::NORTH:
-                    *x = 1; *y = 0; *z = 1;
+                    x = 1; y = 0; z = 1;
                     break;
                 case warthog::jps3D::NORTHEAST:
-                    *x = 2; *y = 0; *z = 1;
+                    x = 2; y = 0; z = 1;
                     break;
                 case warthog::jps3D::WEST:
-                    *x = 0; *y = 1; *z = 1;
+                    x = 0; y = 1; z = 1;
                     break;
                 // skip center of the 3x3x3 expansion
                 case warthog::jps3D::EAST:
-                    *x = 2; *y = 1; *z = 1;
+                    x = 2; y = 1; z = 1;
                     break;
                 case warthog::jps3D::SOUTHWEST:
-                    *x = 0; *y = 2; *z = 1;
+                    x = 0; y = 2; z = 1;
                     break;
                 case warthog::jps3D::SOUTH:
-                    *x = 1; *y = 2; *z = 1;
+                    x = 1; y = 2; z = 1;
                     break;
                 case warthog::jps3D::SOUTHEAST:
-                    *x = 2; *y = 2; *z = 1;
+                    x = 2; y = 2; z = 1;
                     break;
                 case warthog::jps3D::UPNORTHWEST:
-                    *x = 0; *y = 0; *z = 2;
+                    x = 0; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPNORTH:
-                    *x = 1; *y = 0; *z = 2;
+                    x = 1; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPNORTHEAST:
-                    *x = 2; *y = 0; *z = 2;
+                    x = 2; y = 0; z = 2;
                     break;
                 case warthog::jps3D::UPWEST:
-                    *x = 0; *y = 1; *z = 2;
+                    x = 0; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UP:
-                    *x = 1; *y = 1; *z = 2;
+                    x = 1; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UPEAST:
-                    *x = 2; *y = 1; *z = 2;
+                    x = 2; y = 1; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTHWEST:
-                    *x = 0; *y = 2; *z = 2;
+                    x = 0; y = 2; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTH:
-                    *x = 1; *y = 2; *z = 2;
+                    x = 1; y = 2; z = 2;
                     break;
                 case warthog::jps3D::UPSOUTHEAST:
-                    *x = 2; *y = 2; *z = 2;
+                    x = 2; y = 2; z = 2;
                     break;
                 default:
-                    *x = 0; *y = 0; *z = 0;
+                    x = 0; y = 0; z = 0;
                     break;
             }
         }
