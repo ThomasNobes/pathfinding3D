@@ -133,7 +133,7 @@ warthog::online_jump_point_locator6c::create_xmap()
 void
 warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
         uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
-        warthog::cost_t& jumpcost, uint32_t* nodes_scanned)
+        warthog::cost_t& jumpcost, uint32_t& nodes_scanned)
 {
     // reset nodes scanned
     nodes_scanned_ = 0;
@@ -160,7 +160,7 @@ warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
 		default:
 			break;
 	}
-    (*nodes_scanned) = nodes_scanned_;
+    nodes_scanned = nodes_scanned_;
 }
 
 void

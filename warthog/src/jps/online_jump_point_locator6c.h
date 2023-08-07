@@ -33,7 +33,7 @@ class online_jump_point_locator6c
 
 		void
 		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goalid,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t* nodes_scanned);
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t& nodes_scanned);
 
 		uint32_t 
 		mem()
