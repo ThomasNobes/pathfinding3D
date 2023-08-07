@@ -321,6 +321,8 @@ warthog::online_jump_point_locator26c::__jump_east(warthog::jps3D::direction d, 
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= ~((1LL << bit_offset)-1);
 
+    nodes_scanned_ += 63 - bit_offset;
+
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
     if(stop_bits)
@@ -484,6 +486,8 @@ warthog::online_jump_point_locator26c::__jump_west(warthog::jps3D::direction d, 
     // NB: we ignore obstacles at offsets < bit_offset
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
+
+    nodes_scanned_ += 63 - (bit_offset+1);
 
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
