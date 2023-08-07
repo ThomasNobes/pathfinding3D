@@ -53,9 +53,20 @@ class jps26c_expansion_policy : public expansion_policy
 
         virtual uint32_t
         get_nodes_scanned()
+        { return nodes_scanned_; }
+
+        inline double
+        get_jump_time()
         {
-            return nodes_scanned_;
+            // reset jump time ahead of further searches
+            double jump_time = jump_time_;
+            jump_time_ = 0;
+            return jump_time;
         }
+
+        inline void
+        reset_jump_time()
+        { jump_time_ = 0; }
 
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);

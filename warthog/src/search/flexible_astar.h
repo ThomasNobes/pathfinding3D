@@ -398,8 +398,10 @@ class flexible_astar: public warthog::search
 			}
 
 			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
+			sol->met_.jump_time_nano_ = expander_->get_jump_time();
             sol->met_.nodes_surplus_ = open_->size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
+            expander_->reset_jump_time();
 
             #ifndef NDEBUG
             if(pi->verbose_)

@@ -63,6 +63,8 @@ int checkopt = 0;
 int verbose = 0;
 // add number of nodes scanned to output
 int scanned = 0;
+// add time spent jumping (scanning) to output
+int jump_time = 0;
 // add solution path and map dims to output
 int solpath = 0;
 // display program help on startup
@@ -164,6 +166,10 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.sum_of_edge_costs_ << "\t"
             << (sol.path_.size()-1) << "\t"
             << scenmgr.last_file_loaded();
+        if(jump_time)
+        {
+            out << "\t" << sol.met_.jump_time_nano_;
+        }
         if(scanned)
         {
             out << "\t" << sol.met_.nodes_scanned_;
@@ -694,6 +700,7 @@ main(int argc, char** argv)
 		{"verbose",  no_argument, &verbose, 1},
 		{"jumplimit",  no_argument, 0, 1},
 		{"scanned",  no_argument, &scanned, 1},
+		{"jump_time",  no_argument, &jump_time, 1},
 		{"solpath",  no_argument, &solpath, 1},
 		{0, 0, 0, 0}
 	};

@@ -144,6 +144,10 @@ class pqueue
 		size()
 		{ return queuesize_; }
 
+        inline uint32_t
+		bucket_size()
+		{ return 0; }
+
 		inline bool
 		is_minqueue() 
 		{ return minqueue_; } 
