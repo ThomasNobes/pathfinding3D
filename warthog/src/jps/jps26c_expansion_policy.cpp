@@ -20,7 +20,6 @@ warthog::jps26c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
     reset();
-    jumplimit_->reset();
     uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.

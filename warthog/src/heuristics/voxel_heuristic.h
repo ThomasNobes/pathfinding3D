@@ -235,6 +235,12 @@ class voxel_heuristic
             return mapheight_;
         }
 
+        inline void
+        set_hscale(double hscale) { hscale_ = hscale; }
+
+        inline double
+        get_hscale() { return hscale_; }
+
         size_t
         mem() { return sizeof(this); }
 
