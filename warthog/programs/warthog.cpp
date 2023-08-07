@@ -309,7 +309,7 @@ run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
     warthog::voxelmap map(mapname.c_str());
     warthog::constant_bounding_policy jumplimit;
 	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
-    jumplimit.set_scan_lim(bound);
+    jumplimit.set_jump_limit(bound);
     warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
     warthog::pqueue_min open;
 

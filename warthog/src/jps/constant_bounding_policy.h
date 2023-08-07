@@ -27,24 +27,68 @@ class constant_bounding_policy : public bounding_policy
     public:
         constant_bounding_policy()
         {
-            scan_limit_ = warthog::INF32;
+            jump_limit_ = warthog::INF32;
         }
         virtual ~constant_bounding_policy() {}
 
-        void
-        set_scan_lim(uint32_t scan_limit)
+
+        virtual void
+        init_jumplimit(uint32_t& jumplimit)
         {
-            scan_limit_ = scan_limit;
+            jumplimit = jump_limit_;
+        }
+
+        void
+        set_jump_limit(uint32_t jump_limit)
+        {
+            jump_limit_ = jump_limit;
         }
 
         virtual inline bool
-        verify_overscan(uint32_t num_steps)
+        check_overscan(uint32_t num_steps)
         {
-            return num_steps >= scan_limit_;
+            return num_steps >= jump_limit_;
+        }
+
+        virtual inline bool
+        check_overscan_S(uint32_t distance)
+        { 
+            return distance >= allowed_steps_S_;
+        }
+
+        virtual inline bool
+        check_overscan_2D(uint32_t distance)
+        { 
+            return distance >= allowed_steps_2D_;
+        }
+
+        virtual inline bool
+        check_overscan_3D(uint32_t distance)
+        { 
+            return distance >= allowed_steps_3D_;
+        }
+
+        virtual uint32_t&
+        get_allowed_steps_S() { return allowed_steps_S_; }
+
+        virtual uint32_t&
+        get_allowed_steps_2D() { return allowed_steps_2D_; }
+
+        virtual uint32_t&
+        get_allowed_steps_3D() { return allowed_steps_3D_; }
+
+        virtual void
+        update_allowed_steps(warthog::jps3D::direction d, uint32_t num_steps, uint32_t* allowed_steps)
+        {
+            *allowed_steps = jump_limit_ - num_steps;
         }
 
     private:
-        uint32_t scan_limit_;
+        uint32_t jump_limit_;
+
+        uint32_t allowed_steps_S_;
+        uint32_t allowed_steps_2D_;
+        uint32_t allowed_steps_3D_;
 
 };
 

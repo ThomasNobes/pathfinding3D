@@ -36,7 +36,7 @@ class online_jump_point_locator26c
 
 		void
 		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goalid,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t* nodes_scanned);
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, uint32_t* nodes_scanned);
 
 		uint32_t 
 		mem()
@@ -50,110 +50,110 @@ class online_jump_point_locator26c
 	private:
 
 		void
-		jump_northwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_northwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_northeast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_northeast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_southwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_southwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_southeast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_southeast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_north(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_north(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_south(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_south(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_east(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_east(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_west(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_west(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_down(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_down(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downnorth(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downnorth(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downsouth(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downsouth(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downeast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downeast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downnortheast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downnortheast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downnorthwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downnorthwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downsoutheast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downsoutheast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_downsouthwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_downsouthwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_up(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_up(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upnorth(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upnorth(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upsouth(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upsouth(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upeast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upeast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upnortheast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upnortheast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upnorthwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upnorthwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upsoutheast(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upsoutheast(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
 		void
-		jump_upsouthwest(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+		jump_upsouthwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit);
                 
 		// these versions can be passed a map parameter to
 		// use when jumping. they allow switching between
 		// map_ and rmap_ (a rotated counterpart).
 		void
-		__jump_east(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_east(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
 		void
-		__jump_west(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_west(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
 		void
-		__jump_north(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_north(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
 		void
-		__jump_south(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_south(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
         void
-		__jump_down(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_down(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
         void
-		__jump_up(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_up(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t jumplimit, 
                 warthog::voxelmap* mymap);
         
 		inline uint32_t
