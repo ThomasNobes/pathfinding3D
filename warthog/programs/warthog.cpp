@@ -140,6 +140,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	std::cout 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
         << "\tnanos\tpcost\tplen\tmap";
+    if(jump_time) { std::cout << "\tjumpnanos"; }
     if(scanned){ std::cout << "\tscanned"; }
     if(solpath){ std::cout << "\twidth\theight\tspath"; }
     std::cout << "\n";
