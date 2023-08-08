@@ -40,18 +40,18 @@ class bounding_policy
 
         // initialise the jumplimit
         virtual void
-        init_jumplimit(uint32_t& jumplimit) = 0;
+        init_jumplimit(double& jumplimit) = 0;
 
         // checks whether we have exceeded the scan limit.
         // returns true if we should stop scan.
         virtual inline bool
-        check_overscan_S(uint32_t distance) = 0;
+        check_overscan_S(uint32_t steps) = 0;
 
         virtual inline bool
-        check_overscan_2D(uint32_t distance) = 0;
+        check_overscan_2D(uint32_t steps) = 0;
 
         virtual inline bool
-        check_overscan_3D(uint32_t distance) = 0;
+        check_overscan_3D(uint32_t steps) = 0;
         
         // updates the value of the scan limit
         virtual void

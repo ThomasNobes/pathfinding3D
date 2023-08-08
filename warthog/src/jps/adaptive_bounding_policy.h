@@ -86,7 +86,7 @@ class adaptive_bounding_policy : public bounding_policy
         virtual void
         update_jump_limit()
         {
-            uint32_t h_n = heuristic_->h_info(
+            double h_n = heuristic_->h_info(
                     curr_id_, goal_id_, rem_steps3_, rem_steps2_, 
                     rem_steps1_, rec_dir3_, rec_dir2_, rec_dir1_);
             jump_limit_ = h_n * (slack_ - 1);
@@ -101,7 +101,7 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
         virtual void
-        init_jumplimit(uint32_t& jumplimit)
+        init_jumplimit(double& jumplimit)
         {
             jumplimit = jump_limit_;
         }
@@ -120,7 +120,8 @@ class adaptive_bounding_policy : public bounding_policy
         update_allowed_steps(warthog::jps3D::direction d, uint32_t num_steps, uint32_t* allowed_steps)
         {
             // determine the order of each recommended direction's penalty
-            uint32_t pen_min, pen_mid, pen_max, num_steps_min, num_steps_mid, num_steps_max, rem_min, rem_mid, rem_max;
+            double pen_min, pen_mid, pen_max;
+            uint32_t num_steps_min, num_steps_mid, num_steps_max, rem_min, rem_mid, rem_max;
             if(penalty1_ < penalty2_)
             {
                 if(penalty1_ < penalty3_)
@@ -202,21 +203,21 @@ class adaptive_bounding_policy : public bounding_policy
 
         // return True for jump termination if current steps exceed the jump limit,
         virtual bool
-        check_overscan_S(uint32_t num_steps)
+        check_overscan_S(uint32_t steps)
         {
-            return num_steps >= allowed_steps_S_;          
+            return steps > allowed_steps_S_;          
         }
 
         virtual bool
-        check_overscan_2D(uint32_t num_steps)
+        check_overscan_2D(uint32_t steps)
         {
-            return num_steps >= allowed_steps_2D_;          
+            return steps > allowed_steps_2D_;          
         }
 
         virtual bool
-        check_overscan_3D(uint32_t num_steps)
+        check_overscan_3D(uint32_t steps)
         {
-            return num_steps >= allowed_steps_3D_;          
+            return steps > allowed_steps_3D_;          
         }
 
         inline bool
@@ -234,7 +235,7 @@ class adaptive_bounding_policy : public bounding_policy
             else if(opt_d_ == rec_dir1_) { rem_steps1_--; }
         }
 
-        inline uint32_t
+        inline double
         calc_penalty(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
         {
             // penalty arr indexed first by recommended direction (i.e., dir.
@@ -243,7 +244,7 @@ class adaptive_bounding_policy : public bounding_policy
             return penalty_arr_[get_dir_ind(d1)][get_dir_ind(d2)];
         }
 
-        uint32_t
+        double
         calc_penalty_aux(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
         {
             // We calculate the penalty of moving in direction d2
@@ -268,7 +269,7 @@ class adaptive_bounding_policy : public bounding_policy
             return __builtin_ffs(d) - 1;
         }
 
-        inline uint32_t
+        inline double
         get_mcost(warthog::jps3D::direction dir)
         {
             return (uint32_t)mcost_arr_[get_dir_ind(dir)];
@@ -462,7 +463,7 @@ class adaptive_bounding_policy : public bounding_policy
                     warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 
                     // find its relative penalty 
-                    uint32_t pen = calc_penalty_aux(d, inn_d);
+                    double pen = calc_penalty_aux(d, inn_d);
 
                     // add each direction and relative penalty to inner dictionary
                     penalty_arr_[i][j] = pen;
@@ -849,7 +850,7 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
     private:
-        uint32_t jump_limit_;
+        double jump_limit_;
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
         uint32_t allowed_steps_3D_;
@@ -857,8 +858,8 @@ class adaptive_bounding_policy : public bounding_policy
         // below variables relevant to an adaptive scan limit
         // from the JPS-3D SoCS paper.
         warthog::voxel_heuristic* heuristic_;
-        uint32_t penalty_sum_;
-        uint32_t slack_;
+        double penalty_sum_;
+        double slack_;
 
         uint32_t curr_id_;
         uint32_t goal_id_;
@@ -880,16 +881,16 @@ class adaptive_bounding_policy : public bounding_policy
         warthog::jps3D::direction prev_opt_d_;
         warthog::jps3D::direction opt_d_;
 
-        uint32_t penalty1_;
-        uint32_t penalty2_;
-        uint32_t penalty3_;
+        double penalty1_;
+        double penalty2_;
+        double penalty3_;
 
-        uint32_t mcost_arr_[27];
+        double mcost_arr_[27];
         std::vector<uint8_t> dirmap_east_;
         std::vector<uint8_t> dirmap_northeast_;
         std::vector<uint8_t> dirmap_upnortheast_;
         int opt_dir_arr_[26][26];
-        uint32_t penalty_arr_[26][26];
+        double penalty_arr_[26][26];
 
 };
 

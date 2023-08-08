@@ -45,7 +45,8 @@ warthog::jps26c_expansion_policy::expand(
 		if(succ_dirs & d)
 		{
 			warthog::cost_t jumpcost;
-			uint32_t succ_id, jumplimit;
+			uint32_t succ_id;
+            double jumplimit;
             jumplimit_->init_jumplimit(jumplimit);
 
             warthog::timer jumptimer;

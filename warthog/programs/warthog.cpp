@@ -27,8 +27,6 @@
 #include "jpsplus_expansion_policy.h"
 #include "jps6c_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
-#include "jps26c_asl_expansion_policy.h"
-#include "jps26c_csl_expansion_policy.h"
 #include "jps26c_cc_expansion_policy.h"
 #include "ll_expansion_policy.h"
 #include "manhattan_heuristic.h"
@@ -63,6 +61,8 @@ int checkopt = 0;
 int verbose = 0;
 // add many additional statistics to output
 int verbose_output = 0;
+// add a bound for scanning
+double jumplimit = 1; 
 // add number of nodes scanned to output
 int scanned = 0;
 // add time spent jumping (scanning) to output
@@ -697,10 +697,10 @@ main(int argc, char** argv)
 		{"scen",  required_argument, 0, 0},
 		{"map",  required_argument, 0, 1},
 		{"gen", required_argument, 0, 3},
+        {"jumplimit", required_argument, 0, 2},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
-		{"jumplimit",  no_argument, 0, 1},
 		{"verbose_output",  no_argument, &verbose_output, 1},
 		{"scanned",  no_argument, &scanned, 1},
 		{"jump_time",  no_argument, &jump_time, 1},
@@ -721,7 +721,7 @@ main(int argc, char** argv)
     std::string alg = cfg.get_param_value("alg");
     std::string gen = cfg.get_param_value("gen");
     std::string mapfile = cfg.get_param_value("map");
-    std::string jumplimit = cfg.get_param_value("jumplimit");
+    std::string s_jumplimit = cfg.get_param_value("jumplimit");
 
 	if(gen != "")
 	{
@@ -744,6 +744,11 @@ main(int argc, char** argv)
         solpath = 1;
         scanned = 1;
         jump_time = 1;
+    }
+
+    if(s_jumplimit != "")
+    {
+        jumplimit = std::stod(s_jumplimit);
     }
 
     // load up the instances
@@ -818,12 +823,12 @@ main(int argc, char** argv)
 
     else if(alg == "jps26c_csl")
     {
-        run_jps26c_csl(scenmgr, mapfile, alg, std::stoi(jumplimit));
+        run_jps26c_csl(scenmgr, mapfile, alg, jumplimit);
     }
 
     else if(alg == "jps26c_asl")
     {
-        run_jps26c_asl(scenmgr, mapfile, alg, std::stod(jumplimit));
+        run_jps26c_asl(scenmgr, mapfile, alg, jumplimit);
     }
 
     else if(alg == "jps26c_cc")

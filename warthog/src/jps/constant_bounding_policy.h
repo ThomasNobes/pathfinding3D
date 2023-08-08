@@ -33,7 +33,7 @@ class constant_bounding_policy : public bounding_policy
 
 
         virtual void
-        init_jumplimit(uint32_t& jumplimit)
+        init_jumplimit(double& jumplimit)
         {
             jumplimit = jump_limit_;
         }
@@ -45,21 +45,21 @@ class constant_bounding_policy : public bounding_policy
         }
 
         virtual inline bool
-        check_overscan_S(uint32_t distance)
+        check_overscan_S(uint32_t steps)
         { 
-            return distance >= allowed_steps_S_;
+            return steps > allowed_steps_S_;
         }
 
         virtual inline bool
-        check_overscan_2D(uint32_t distance)
+        check_overscan_2D(uint32_t steps)
         { 
-            return distance >= allowed_steps_2D_;
+            return steps > allowed_steps_2D_;
         }
 
         virtual inline bool
-        check_overscan_3D(uint32_t distance)
+        check_overscan_3D(uint32_t steps)
         { 
-            return distance >= allowed_steps_3D_;
+            return steps > allowed_steps_3D_;
         }
 
         virtual uint32_t&
@@ -78,7 +78,7 @@ class constant_bounding_policy : public bounding_policy
         }
 
     private:
-        uint32_t jump_limit_;
+        double jump_limit_;
 
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;

@@ -31,16 +31,16 @@ class unbounded_bounding_policy : public bounding_policy
         virtual ~unbounded_bounding_policy() {}
 
         virtual void
-        init_jumplimit(uint32_t& jumplimit) { }
+        init_jumplimit(double& jumplimit) { }
 
         virtual inline bool
-        check_overscan_S(uint32_t distance) { return false; }
+        check_overscan_S(uint32_t steps) { return false; }
 
         virtual inline bool
-        check_overscan_2D(uint32_t distance) { return false; }
+        check_overscan_2D(uint32_t steps) { return false; }
 
         virtual inline bool
-        check_overscan_3D(uint32_t distance) { return false; }
+        check_overscan_3D(uint32_t steps) { return false; }
 
         virtual uint32_t&
         get_allowed_steps_S() { return allowed_steps_S_; }
@@ -56,7 +56,7 @@ class unbounded_bounding_policy : public bounding_policy
 
 
     private:
-        uint32_t jump_limit_;
+        double jump_limit_;
 
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
