@@ -44,13 +44,13 @@ class bounding_policy
 
         // checks whether we have exceeded the scan limit.
         // returns true if we should stop scan.
-        virtual inline bool
+        virtual bool
         check_overscan_S(uint32_t steps) = 0;
 
-        virtual inline bool
+        virtual bool
         check_overscan_2D(uint32_t steps) = 0;
 
-        virtual inline bool
+        virtual bool
         check_overscan_3D(uint32_t steps) = 0;
         
         // updates the value of the scan limit
