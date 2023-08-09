@@ -23,13 +23,14 @@ warthog::jps26c_expansion_policy::expand(
     uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
+    uint32_t goal_id = (uint32_t)problem->target_;
+    uint32_t parent_id = (uint32_t)current->get_parent();
+	uint32_t current_id = (uint32_t)current->get_id();
 	warthog::jps3D::direction dir_c =
-	   	this->compute_direction((uint32_t)current->get_parent(), (uint32_t)current->get_id());
+	   	this->compute_direction(parent_id, current_id);
 
 	// get the tiles around the current node c
 	boost::multiprecision::uint128_t c_tiles = 0;
-    uint32_t goal_id = (uint32_t)problem->target_;
-	uint32_t current_id = (uint32_t)current->get_id();
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
     // updates jumplimit for current expansion
