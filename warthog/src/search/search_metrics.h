@@ -29,6 +29,7 @@ struct search_metrics
         nodes_surplus_ = other.nodes_surplus_;
         nodes_reopen_ = other.nodes_reopen_;
         heap_ops_ = other.heap_ops_;
+        heap_maint_ = other.heap_maint_;
         lb_ = other.lb_;
         ub_ = other.ub_;
         nodes_scanned_ = other.nodes_scanned_;
@@ -45,6 +46,7 @@ struct search_metrics
         nodes_surplus_ = 0;
         nodes_reopen_ = 0;
         heap_ops_ = 0;
+        heap_maint_ = 0;
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
         nodes_scanned_ = 0;
@@ -57,6 +59,7 @@ struct search_metrics
     uint32_t nodes_surplus_;
     uint32_t nodes_reopen_;
     uint32_t heap_ops_;
+    uint32_t heap_maint_;
 
     // bounds established during the search
     warthog::cost_t lb_;

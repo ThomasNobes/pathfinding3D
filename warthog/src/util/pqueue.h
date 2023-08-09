@@ -140,6 +140,10 @@ class pqueue
         get_heap_ops()
         { return heap_ops_; }
 
+        uint32_t
+        get_heap_maint()
+        { return 0; }
+
 		inline uint32_t
 		size()
 		{ return queuesize_; }
@@ -168,6 +172,9 @@ class pqueue
 			return maxsize_*sizeof(warthog::search_node*)
 				+ sizeof(*this);
 		}
+
+        void
+        maintain_heap() {}
 
 	private:
 		unsigned int maxsize_;
