@@ -683,7 +683,6 @@ warthog::online_jump_point_locator26c::jump_northeast(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -744,7 +743,6 @@ warthog::online_jump_point_locator26c::jump_northwest(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D()); // TODO: its the bloody 2D case no? this happens twic eand overwrites the other one.
 
@@ -806,7 +804,6 @@ warthog::online_jump_point_locator26c::jump_southeast(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -869,7 +866,6 @@ warthog::online_jump_point_locator26c::jump_southwest(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -930,7 +926,6 @@ warthog::online_jump_point_locator26c::jump_downnorth(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -998,7 +993,6 @@ warthog::online_jump_point_locator26c::jump_downsouth(warthog::jps3D::direction 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1066,7 +1060,6 @@ warthog::online_jump_point_locator26c::jump_downeast(warthog::jps3D::direction d
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1130,7 +1123,6 @@ warthog::online_jump_point_locator26c::jump_downwest(warthog::jps3D::direction d
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1194,7 +1186,6 @@ warthog::online_jump_point_locator26c::jump_upnorth(warthog::jps3D::direction d,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1262,7 +1253,6 @@ warthog::online_jump_point_locator26c::jump_upsouth(warthog::jps3D::direction d,
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
 	uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1330,7 +1320,6 @@ warthog::online_jump_point_locator26c::jump_upeast(warthog::jps3D::direction d, 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1394,7 +1383,6 @@ warthog::online_jump_point_locator26c::jump_upwest(warthog::jps3D::direction d, 
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_2D());
 
@@ -1458,7 +1446,6 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1528,7 +1515,6 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1598,7 +1584,6 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1668,7 +1653,6 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1738,7 +1722,6 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1808,7 +1791,6 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1878,7 +1860,6 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
@@ -1948,7 +1929,6 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
         uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, double jumplimit)
 {
     uint32_t num_steps = 0;
-
     // calculate the jump limit based on jump direction
     jumplimit_->update_allowed_steps(d, num_steps, &jumplimit_->get_allowed_steps_3D());
 
