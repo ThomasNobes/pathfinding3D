@@ -915,9 +915,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_northeast(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_north(d, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
+		__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_east(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+        __jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1042,9 +1042,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_northwest(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_north(d, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
+        __jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_west(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1169,9 +1169,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_southeast(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_south(d, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
+		__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_east(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1296,9 +1296,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_southwest(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_south(d, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
+		__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id1, cost1, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_west(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1431,9 +1431,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_downnorth(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_north(d, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
+		__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_down(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1566,9 +1566,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_downsouth(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_south(d, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
+		__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_down(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1697,9 +1697,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_downeast(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_east(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_down(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1828,9 +1828,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_downwest(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_west(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_down(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -1963,9 +1963,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_upnorth(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_north(d, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
+		__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_up(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -2098,9 +2098,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_upsouth(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_south(d, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
+		__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id2, cost2, jumplimit, rmap_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_up(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -2229,9 +2229,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_upeast(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_east(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_up(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -2360,9 +2360,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_upwest(
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-		__jump_west(d, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
+		__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jumplimit, map_);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        __jump_up(d, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
+        __jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jumplimit, zmap_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
@@ -2431,17 +2431,17 @@ warthog::online_jump_point_locator26c_iprun::jump_downnortheast(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_north(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_east(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_east(warthog::jps3D::direction::EAST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_down(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_down(warthog::jps3D::direction::DOWN, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_northeast(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_northeast(warthog::jps3D::direction::NORTHEAST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNNORTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downnorth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_downnorth(warthog::jps3D::direction::DOWNNORTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downeast(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2499,17 +2499,17 @@ warthog::online_jump_point_locator26c_iprun::jump_downnorthwest(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_north(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_west(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_west(warthog::jps3D::direction::WEST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_down(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_down(warthog::jps3D::direction::DOWN, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_northwest(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_northwest(warthog::jps3D::direction::NORTHWEST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNNORTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downnorth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_downnorth(warthog::jps3D::direction::DOWNNORTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downwest(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2567,17 +2567,17 @@ warthog::online_jump_point_locator26c_iprun::jump_downsoutheast(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_south(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_east(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_east(warthog::jps3D::direction::EAST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_down(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_down(warthog::jps3D::direction::DOWN, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_southeast(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_southeast(warthog::jps3D::direction::SOUTHEAST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNSOUTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downsouth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_downsouth(warthog::jps3D::direction::DOWNSOUTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downeast(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2635,17 +2635,17 @@ warthog::online_jump_point_locator26c_iprun::jump_downsouthwest(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_south(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_west(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_west(warthog::jps3D::direction::WEST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_down(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_down(warthog::jps3D::direction::DOWN, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_southwest(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_southwest(warthog::jps3D::direction::SOUTHWEST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNSOUTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downsouth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_downsouth(warthog::jps3D::direction::DOWNSOUTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_downwest(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_downwest(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2703,17 +2703,17 @@ warthog::online_jump_point_locator26c_iprun::jump_upnortheast(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_north(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_east(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_east(warthog::jps3D::direction::EAST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_up(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_up(warthog::jps3D::direction::UP, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_northeast(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_northeast(warthog::jps3D::direction::NORTHEAST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPNORTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upnorth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_upnorth(warthog::jps3D::direction::UPNORTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upeast(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2771,17 +2771,17 @@ warthog::online_jump_point_locator26c_iprun::jump_upnorthwest(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_north(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_west(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_west(warthog::jps3D::direction::WEST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_up(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_up(warthog::jps3D::direction::UP, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_northwest(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_northwest(warthog::jps3D::direction::NORTHWEST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPNORTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upnorth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_upnorth(warthog::jps3D::direction::UPNORTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upwest(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2839,17 +2839,17 @@ warthog::online_jump_point_locator26c_iprun::jump_upsoutheast(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_south(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_east(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_east(warthog::jps3D::direction::EAST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_up(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_up(warthog::jps3D::direction::UP, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_southeast(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_southeast(warthog::jps3D::direction::SOUTHEAST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPSOUTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upsouth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_upsouth(warthog::jps3D::direction::UPSOUTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upeast(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
@@ -2907,17 +2907,17 @@ warthog::online_jump_point_locator26c_iprun::jump_upsouthwest(
         // (ensures we do not miss any optimal turning points)
         block1 = block2 = block3 = block4 = block5 = block6 = true;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_south(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
+        jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block1);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_west(d, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
+        jump_west(warthog::jps3D::direction::WEST, node_id, cost_to_nodeid, jpoints, costs, jumplimit, block2);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP, num_steps, &jumplimit_->get_allowed_steps_S());
-        jump_up(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
+        jump_up(warthog::jps3D::direction::UP, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block3);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_southwest(d, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
+        jump_southwest(warthog::jps3D::direction::SOUTHWEST, node_id, rnode_id, cost_to_nodeid, jpoints, costs, jumplimit, block4);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPSOUTH, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upsouth(d, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
+        jump_upsouth(warthog::jps3D::direction::UPSOUTH, node_id, rnode_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block5);
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST, num_steps, &jumplimit_->get_allowed_steps_2D());
-        jump_upwest(d, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
+        jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, cost_to_nodeid, jpoints, costs, jumplimit, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
