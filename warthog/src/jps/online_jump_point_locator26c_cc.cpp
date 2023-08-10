@@ -27,22 +27,22 @@ warthog::online_jump_point_locator26c_cc::~online_jump_point_locator26c_cc()
 warthog::voxelmap*
 warthog::online_jump_point_locator26c_cc::create_rmap()
 {
-	uint32_t maph = map_->header_depth();
-	uint32_t mapwx = map_->header_width();
-	uint32_t mapwy = map_->header_height();
-	uint32_t rmapwy = mapwx;
-	uint32_t rmapwx = mapwy;
-    uint32_t rmaph = maph;
-	warthog::voxelmap* rmap = new warthog::voxelmap(rmapwx, rmapwy, rmaph);
+	uint32_t mapd = map_->header_depth();
+	uint32_t mapw = map_->header_width();
+	uint32_t maph = map_->header_height();
+	uint32_t rmaph = mapw;
+	uint32_t rmapw = maph;
+    uint32_t rmapd = mapd;
+	warthog::voxelmap* rmap = new warthog::voxelmap(rmapw, rmaph, rmapd);
 
-    for (uint32_t z = 0; z < maph; z++)
+    for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapwx; x++) 
+        for(uint32_t x = 0; x < mapw; x++) 
         {
-            for(uint32_t y = 0; y < mapwy; y++)
+            for(uint32_t y = 0; y < maph; y++)
             {
                 uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-                uint32_t rx = ((rmapwx-1) - y);
+                uint32_t rx = ((rmapw-1) - y);
                 uint32_t ry = x;
                 uint32_t rz = z;
                 uint32_t rid = rmap->to_padded_id(rx, ry, rz);
@@ -60,20 +60,20 @@ warthog::online_jump_point_locator26c_cc::create_rmap()
 warthog::voxelmap*
 warthog::online_jump_point_locator26c_cc::create_zmap()
 {
-	uint32_t maph = map_->header_depth();
-	uint32_t mapwx = map_->header_width();
-	uint32_t mapwy = map_->header_height();
+	uint32_t mapd = map_->header_depth();
+	uint32_t mapw = map_->header_width();
+	uint32_t maph = map_->header_height();
     // we swap the map depth and width
-	uint32_t zmapwy = mapwy;
-	uint32_t zmapwx = maph;
-    uint32_t zmaph = mapwx; 
-	warthog::voxelmap* zmap = new warthog::voxelmap(zmapwx, zmapwy, zmaph);
+	uint32_t zmaph = maph;
+	uint32_t zmapw = mapd;
+    uint32_t zmapd = mapw; 
+	warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
 
-    for (uint32_t z = 0; z < maph; z++)
+    for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapwx; x++) 
+        for(uint32_t x = 0; x < mapw; x++) 
         {
-            for(uint32_t y = 0; y < mapwy; y++)
+            for(uint32_t y = 0; y < maph; y++)
             {
                 uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
                 uint32_t rx = z;
@@ -94,20 +94,20 @@ warthog::online_jump_point_locator26c_cc::create_zmap()
 warthog::voxelmap*
 warthog::online_jump_point_locator26c_cc::create_xmap()
 {
-	uint32_t maph = map_->header_depth();
-	uint32_t mapwx = map_->header_width();
-	uint32_t mapwy = map_->header_height();
+	uint32_t mapd = map_->header_depth();
+	uint32_t mapw = map_->header_width();
+	uint32_t maph = map_->header_height();
     // we swap the map depth and width
-	uint32_t xmapwy = mapwy;
-	uint32_t xmapwx = maph;
-    uint32_t xmaph = mapwx; 
-	warthog::voxelmap* xmap = new warthog::voxelmap(xmapwx, xmapwy, xmaph);
+	uint32_t xmaph = maph;
+	uint32_t xmapw = mapd;
+    uint32_t xmapd = mapw; 
+	warthog::voxelmap* xmap = new warthog::voxelmap(xmapw, xmaph, xmapd);
 
-    for (uint32_t z = 0; z < maph; z++)
+    for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapwx; x++) 
+        for(uint32_t x = 0; x < mapw; x++) 
         {
-            for(uint32_t y = 0; y < mapwy; y++)
+            for(uint32_t y = 0; y < maph; y++)
             {
                 uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
                 uint32_t rx = x;
@@ -918,8 +918,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnorth(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -930,16 +930,16 @@ warthog::online_jump_point_locator26c_cc::jump_downnorth(uint32_t node_id,
     // jump a single step at a time (no corner cutting)
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy - mapwx;
-		rnext_id = rnext_id - rmapwx*rmapwy + 1;
+		next_id = next_id - mapw*maph - mapw;
+		rnext_id = rnext_id - rmapw*rmaph + 1;
         znext_id = znext_id - zmapw - 1;
 
         // before searching further, we must identify if the current node 
@@ -984,8 +984,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsouth(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -996,16 +996,16 @@ warthog::online_jump_point_locator26c_cc::jump_downsouth(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	while(true)
 	{
 		num_steps++;
-        next_id = next_id - mapwx*mapwy + mapwx;
-		rnext_id = rnext_id - rmapwx*rmapwy - 1;
+        next_id = next_id - mapw*maph + mapw;
+		rnext_id = rnext_id - rmapw*rmaph - 1;
         znext_id = znext_id + zmapw - 1;
 
         // before searching further, we must identify if the current node 
@@ -1050,8 +1050,8 @@ warthog::online_jump_point_locator26c_cc::jump_downeast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1062,13 +1062,13 @@ warthog::online_jump_point_locator26c_cc::jump_downeast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy + 1;
-        znext_id = znext_id + zmapwx*zmapwy - 1;
+		next_id = next_id - mapw*maph + 1;
+        znext_id = znext_id + zmapw*zmaph - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1112,8 +1112,8 @@ warthog::online_jump_point_locator26c_cc::jump_downwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1124,13 +1124,13 @@ warthog::online_jump_point_locator26c_cc::jump_downwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-        next_id = next_id - mapwx*mapwy - 1;
-        znext_id = znext_id - zmapwx*zmapwy - 1;
+        next_id = next_id - mapw*maph - 1;
+        znext_id = znext_id - zmapw*zmaph - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1174,8 +1174,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnorth(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1186,16 +1186,16 @@ warthog::online_jump_point_locator26c_cc::jump_upnorth(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy - mapwx;
-		rnext_id = rnext_id + rmapwx*rmapwy + 1;
+		next_id = next_id + mapw*maph - mapw;
+		rnext_id = rnext_id + rmapw*rmaph + 1;
         znext_id = znext_id - zmapw + 1;
 
         // before searching further, we must identify if the current node 
@@ -1240,8 +1240,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsouth(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1252,16 +1252,16 @@ warthog::online_jump_point_locator26c_cc::jump_upsouth(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy + mapwx;
-		rnext_id = rnext_id + rmapwx*rmapwy - 1;
+		next_id = next_id + mapw*maph + mapw;
+		rnext_id = rnext_id + rmapw*rmaph - 1;
         znext_id = znext_id + zmapw + 1;
 
         // before searching further, we must identify if the current node 
@@ -1306,8 +1306,8 @@ warthog::online_jump_point_locator26c_cc::jump_upeast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1318,13 +1318,13 @@ warthog::online_jump_point_locator26c_cc::jump_upeast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy + 1;
-        znext_id = znext_id + zmapwx*zmapwy + 1;
+		next_id = next_id + mapw*maph + 1;
+        znext_id = znext_id + zmapw*zmaph + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1368,8 +1368,8 @@ warthog::online_jump_point_locator26c_cc::jump_upwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1380,13 +1380,13 @@ warthog::online_jump_point_locator26c_cc::jump_upwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy - 1;
-        znext_id = znext_id - zmapwx*zmapwy + 1;
+		next_id = next_id + mapw*maph - 1;
+        znext_id = znext_id - zmapw*zmaph + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1430,8 +1430,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1442,18 +1442,18 @@ warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy - mapwx + 1;
-        rnext_id = rnext_id - rmapwx*rmapwy + rmapwx + 1;
-        znext_id = znext_id + zmapwx*zmapwy - zmapwx - 1;
+		next_id = next_id - mapw*maph - mapw + 1;
+        rnext_id = rnext_id - rmapw*rmaph + rmapw + 1;
+        znext_id = znext_id + zmapw*zmaph - zmapw - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1498,8 +1498,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1510,18 +1510,18 @@ warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx = zmap_->width();
-	uint32_t zmapwy = zmap_->height();
+	uint32_t zmapw = zmap_->width();
+	uint32_t zmaph = zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy - mapwx - 1;
-        rnext_id = rnext_id - rmapwx*rmapwy - rmapwx + 1;
-        znext_id = znext_id - zmapwx*zmapwy - zmapwx - 1;
+		next_id = next_id - mapw*maph - mapw - 1;
+        rnext_id = rnext_id - rmapw*rmaph - rmapw + 1;
+        znext_id = znext_id - zmapw*zmaph - zmapw - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1566,8 +1566,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1578,18 +1578,18 @@ warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy + mapwx + 1;
-        rnext_id = rnext_id - rmapwx*rmapwy + rmapwx - 1;
-        znext_id = znext_id + zmapwx*zmapwy + zmapwx - 1;
+		next_id = next_id - mapw*maph + mapw + 1;
+        rnext_id = rnext_id - rmapw*rmaph + rmapw - 1;
+        znext_id = znext_id + zmapw*zmaph + zmapw - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1634,8 +1634,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1646,18 +1646,18 @@ warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id - mapwx*mapwy + mapwx - 1;
-        rnext_id = rnext_id - rmapwx*rmapwy - rmapwx - 1;
-        znext_id = znext_id - zmapwx*zmapwy + zmapwx - 1;
+		next_id = next_id - mapw*maph + mapw - 1;
+        rnext_id = rnext_id - rmapw*rmaph - rmapw - 1;
+        znext_id = znext_id - zmapw*zmaph + zmapw - 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1702,8 +1702,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1714,18 +1714,18 @@ warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy - mapwx + 1;
-        rnext_id = rnext_id + rmapwx*rmapwy + rmapwx + 1;
-        znext_id = znext_id + zmapwx*zmapwy - zmapwx + 1;
+		next_id = next_id + mapw*maph - mapw + 1;
+        rnext_id = rnext_id + rmapw*rmaph + rmapw + 1;
+        znext_id = znext_id + zmapw*zmaph - zmapw + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1770,8 +1770,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1782,18 +1782,18 @@ warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy - mapwx - 1;
-        rnext_id = rnext_id + rmapwx*rmapwy - rmapwx + 1;
-        znext_id = znext_id - zmapwx*zmapwy - zmapwx + 1;
+		next_id = next_id + mapw*maph - mapw - 1;
+        rnext_id = rnext_id + rmapw*rmaph - rmapw + 1;
+        znext_id = znext_id - zmapw*zmaph - zmapw + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1838,8 +1838,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1850,18 +1850,18 @@ warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy + mapwx + 1;
-        rnext_id = rnext_id + rmapwx*rmapwy + rmapwx - 1;
-        znext_id = znext_id + zmapwx*zmapwy + zmapwx + 1;
+		next_id = next_id + mapw*maph + mapw + 1;
+        rnext_id = rnext_id + rmapw*rmaph + rmapw - 1;
+        znext_id = znext_id + zmapw*zmaph + zmapw + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
@@ -1906,8 +1906,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsouthwest(uint32_t node_id,
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t next_id = node_id;
-	uint32_t mapwx = map_->width();
-	uint32_t mapwy = map_->height();
+	uint32_t mapw = map_->width();
+	uint32_t maph = map_->height();
 
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
@@ -1918,18 +1918,18 @@ warthog::online_jump_point_locator26c_cc::jump_upsouthwest(uint32_t node_id,
 	// jump a single step at a time (no corner cutting)
     uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
-	uint32_t rmapwx = rmap_->width();
-	uint32_t rmapwy = rmap_->height();
+	uint32_t rmapw = rmap_->width();
+	uint32_t rmaph = rmap_->height();
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
-	uint32_t zmapwx= zmap_->width();
-	uint32_t zmapwy= zmap_->height();
+	uint32_t zmapw= zmap_->width();
+	uint32_t zmaph= zmap_->height();
 	while(true)
 	{
 		num_steps++;
-		next_id = next_id + mapwx*mapwy + mapwx - 1;
-        rnext_id = rnext_id + rmapwx*rmapwy - rmapwx - 1;
-        znext_id = znext_id - zmapwx*zmapwy + zmapwx + 1;
+		next_id = next_id + mapw*maph + mapw - 1;
+        rnext_id = rnext_id + rmapw*rmaph - rmapw - 1;
+        znext_id = znext_id - zmapw*zmaph + zmapw + 1;
 
         // before searching further, we must identify if the current node 
         // has any forced neighbours -- if so, we do not need to recurse
