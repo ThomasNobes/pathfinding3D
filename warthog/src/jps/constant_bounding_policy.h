@@ -27,7 +27,7 @@ class constant_bounding_policy : public bounding_policy
     public:
         constant_bounding_policy()
         {
-            jump_limit_ = warthog::INF32;
+            init_jump_limit_ = warthog::INF32;
         }
         virtual ~constant_bounding_policy() {}
 
@@ -35,13 +35,13 @@ class constant_bounding_policy : public bounding_policy
         virtual void
         init_jumplimit(double& jumplimit)
         {
-            jumplimit = jump_limit_;
+            jumplimit = init_jump_limit_;
         }
 
         void
         set_jump_limit(uint32_t jump_limit)
         {
-            jump_limit_ = jump_limit;
+            init_jump_limit_ = jump_limit;
         }
 
         virtual inline bool
@@ -78,7 +78,7 @@ class constant_bounding_policy : public bounding_policy
         }
 
     private:
-        double jump_limit_;
+        uint32_t init_jump_limit_;
 
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;

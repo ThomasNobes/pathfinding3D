@@ -65,7 +65,7 @@ class adaptive_bounding_policy : public bounding_policy
         void
         reset()
         {
-            jump_limit_ = curr_id_ = goal_id_ = warthog::INF32;
+            init_jump_limit_ = curr_id_ = goal_id_ = warthog::INF32;
             rec_dir1_ = rec_dir2_ = rec_dir3_ = warthog::jps3D::NONE;
             prev_opt_d_ = opt_d_ = warthog::jps3D::NONE;
             penalty_sum_ = rem_steps1_ = rem_steps2_ = rem_steps3_ = 0;
@@ -89,7 +89,7 @@ class adaptive_bounding_policy : public bounding_policy
             double h_n = heuristic_->h_info(
                     curr_id_, goal_id_, rem_steps3_, rem_steps2_, 
                     rem_steps1_, rec_dir3_, rec_dir2_, rec_dir1_);
-            jump_limit_ = h_n * (slack_ - 1);
+            init_jump_limit_ = h_n * (slack_ - 1);
         }
 
         virtual inline void
@@ -103,7 +103,7 @@ class adaptive_bounding_policy : public bounding_policy
         virtual void
         init_jumplimit(double& jumplimit)
         {
-            jumplimit = jump_limit_;
+            jumplimit = init_jump_limit_;
         }
 
         virtual uint32_t&
@@ -169,7 +169,7 @@ class adaptive_bounding_policy : public bounding_policy
             }
 
             // calculate the maximum number of steps allowed for each penalty
-            num_steps_min = jump_limit_ / pen_min;
+            num_steps_min = init_jump_limit_ / pen_min;
             if(num_steps_min > rem_min)
             {
                 // bound by the remaining steps in the direction
@@ -182,7 +182,7 @@ class adaptive_bounding_policy : public bounding_policy
                 return;
             }
             // subtract the steps taken in the previous direction and continue
-            num_steps_mid = (jump_limit_ - num_steps_min * pen_min) / pen_mid;
+            num_steps_mid = (init_jump_limit_ - num_steps_min * pen_min) / pen_mid;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -192,7 +192,7 @@ class adaptive_bounding_policy : public bounding_policy
                 *allowed_steps = num_steps_mid + num_steps_min;
                 return;
             }
-            num_steps_max = (jump_limit_ - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
+            num_steps_max = (init_jump_limit_ - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -850,7 +850,7 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
     private:
-        double jump_limit_;
+        double init_jump_limit_;
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
         uint32_t allowed_steps_3D_;
