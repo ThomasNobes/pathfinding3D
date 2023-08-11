@@ -36,8 +36,7 @@ warthog::jps26c_iprun_expansion_policy::expand(
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
     // updates jumplimit for current expansion
-    jumplimit_->update_expansion(current_id, goal_id);
-    jumplimit_->update_jump_limit();
+    jumplimit_->expansion_update(current_id, goal_id);
     
 	// look for jump points in the direction of each natural 
 	// and forced neighbour

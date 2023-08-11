@@ -34,20 +34,6 @@ class adaptive_bounding_policy : public bounding_policy
         {
             heuristic_ = heuristic;
 
-            mcost_arr_[0] = warthog::INF32;
-            for(int i = 1; i < 7; i++)
-            {
-                mcost_arr_[i] = 1;
-            }
-            for(int i = 7; i < 19; i++)
-            {
-                mcost_arr_[i] = warthog::DBL_ROOT_TWO;
-            }
-            for(int i = 19; i < 27; i++)
-            {
-                mcost_arr_[i] = warthog::DBL_ROOT_THREE;
-            }
-        
             dirmap_east_ = {5, 3, 3, 4, 2, 2, 5, 3, 3, 
                             4, 2, 2, 4, 0, 1, 4, 2, 2,
                             5, 3, 3, 4, 2, 2, 2, 5, 3, 3};
@@ -60,15 +46,14 @@ class adaptive_bounding_policy : public bounding_policy
             generate_opt_dir_lookup_array();
             generate_penalty_array();
         }
-        virtual ~adaptive_bounding_policy() {}
+        ~adaptive_bounding_policy() {}
 
         void
         reset()
         {
-            init_jump_limit_ = curr_id_ = goal_id_ = warthog::INF32;
+            init_jump_limit_ = warthog::INF32;
             rec_dir1_ = rec_dir2_ = rec_dir3_ = warthog::jps3D::NONE;
-            prev_opt_d_ = opt_d_ = warthog::jps3D::NONE;
-            penalty_sum_ = rem_steps1_ = rem_steps2_ = rem_steps3_ = 0;
+            rem_steps1_ = rem_steps2_ = rem_steps3_ = 0;
         }
 
         void
@@ -83,41 +68,61 @@ class adaptive_bounding_policy : public bounding_policy
             slack_ = slack;
         }
 
-        virtual void
-        update_jump_limit()
+        void
+        init_jumplimit(double& jumplimit) {}
+
+        void
+        set_jumplimit(double jumplimit) {}
+
+        void
+        expansion_update(uint32_t current_id, uint32_t goal_id)
         {
+            reset();
+            current_id_ = current_id;
+            goal_id_ = goal_id;
             double h_n = heuristic_->h_info(
-                    curr_id_, goal_id_, rem_steps3_, rem_steps2_, 
+                    current_id_, goal_id_, rem_steps3_, rem_steps2_, 
                     rem_steps1_, rec_dir3_, rec_dir2_, rec_dir1_);
             init_jump_limit_ = h_n * (slack_ - 1);
         }
 
-        virtual inline void
-        update_expansion(uint32_t curr_id, uint32_t goal_id)
+        // updates the jumplimit for an inner jump recursion.
+        // for adaptive bounding, we subtract the current penalty
+        // with nonzero remaining moves in the respective direction.
+        // NB: we assume that scan halts before jumplimit reaches 0.
+        void
+        update_jumplimit(warthog::jps3D::direction d,
+                double& jumplimit, uint32_t* allowed_steps)
         {
-            reset();
-            curr_id_ = curr_id;
-            goal_id_ = goal_id;
+            jumplimit -= penalty3_;
         }
 
-        virtual void
-        init_jumplimit(double& jumplimit)
+        // return True for jump termination if current steps exceed the jump limit,
+        bool
+        check_overscan_S(uint32_t steps)
         {
-            jumplimit = init_jump_limit_;
+            return steps > allowed_steps_S_;
         }
 
-        virtual uint32_t&
-        get_allowed_steps_S() { return allowed_steps_S_; }
+        bool
+        check_overscan_2D(uint32_t steps)
+        {
+            return steps > allowed_steps_2D_;      
+        }
 
-        virtual uint32_t&
-        get_allowed_steps_2D() { return allowed_steps_2D_; }
+        bool
+        check_overscan_3D(uint32_t steps)
+        {
+            return steps > allowed_steps_3D_;
+        }
 
-        virtual uint32_t&
-        get_allowed_steps_3D() { return allowed_steps_3D_; }
-
-        // calculates the number of steps allowed before the jump limit is exceeded
-        virtual void
-        update_allowed_steps(warthog::jps3D::direction d, uint32_t num_steps, uint32_t* allowed_steps)
+        // updates the number of allowed steps in the current
+        // direction before we reach the jumplimit.
+        // for adaptive bounding, we calculate cumulative penalties
+        // as we move in heuristic-recommended directions while
+        // there remain steps to be taken in that direction.
+        void
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit, uint32_t* allowed_steps)
         {
             // determine the order of each recommended direction's penalty
             double pen_min, pen_mid, pen_max;
@@ -201,51 +206,17 @@ class adaptive_bounding_policy : public bounding_policy
             *allowed_steps = num_steps_max + num_steps_mid + num_steps_min;
         }
 
-        // return True for jump termination if current steps exceed the jump limit,
-        virtual bool
-        check_overscan_S(uint32_t steps)
-        {
-            return steps > allowed_steps_S_;          
-        }
+        uint32_t&
+        get_allowed_steps_S() { return allowed_steps_S_; }
 
-        virtual bool
-        check_overscan_2D(uint32_t steps)
-        {
-            return steps > allowed_steps_2D_;          
-        }
+        uint32_t&
+        get_allowed_steps_2D() { return allowed_steps_2D_; }
 
-        virtual bool
-        check_overscan_3D(uint32_t steps)
-        {
-            return steps > allowed_steps_3D_;          
-        }
-
-        inline bool
-        check_dir_change(warthog::jps3D::direction d1,
-                warthog::jps3D::direction d2)
-        {
-            return d1 == d2;
-        }
-
-        void
-        reduce_hsteps()
-        {
-            if(opt_d_ == rec_dir3_) { rem_steps3_--; }
-            else if(opt_d_ == rec_dir2_) { rem_steps2_--; }
-            else if(opt_d_ == rec_dir1_) { rem_steps1_--; }
-        }
-
-        inline double
-        calc_penalty(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
-        {
-            // penalty arr indexed first by recommended direction (i.e., dir.
-            // the penalty is relative to), then by direction of travel.
-            if(d1 == warthog::jps3D::NONE) { return warthog::INF32; }
-            return penalty_arr_[get_dir_ind(d1)][get_dir_ind(d2)];
-        }
+        uint32_t&
+        get_allowed_steps_3D() { return allowed_steps_3D_; }
 
         double
-        calc_penalty_aux(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
+        calc_penalty(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
         {
             // We calculate the penalty of moving in direction d2
             // relative to the recommended direction d1
@@ -255,60 +226,6 @@ class adaptive_bounding_policy : public bounding_policy
             return heuristic_->h(1, 1, 1, x2, y2, z2) 
                     + heuristic_->h(x2, y2, z2, x1, y1, z1)
                     - heuristic_->h(1, 1, 1, x1, y1, z1);
-        }
-
-        inline int
-        read_order(warthog::jps3D::direction d, warthog::jps3D::direction inn_d)
-        {
-            return opt_dir_arr_[get_dir_ind(d)][get_dir_ind(inn_d)];
-        }
-
-        inline int
-        get_dir_ind(warthog::jps3D::direction d)
-        {
-            return __builtin_ffs(d) - 1;
-        }
-
-        inline double
-        get_mcost(warthog::jps3D::direction dir)
-        {
-            return (uint32_t)mcost_arr_[get_dir_ind(dir)];
-        }
-            
-        warthog::jps3D::direction
-        get_opt_dir()
-        {
-            assert(rec_dir1_ & rec_dir2_ & rec_dir2_ != warthog::jps3D::NONE);
-
-            // repeat for each heuristic recommended direction
-            int ord3 = std::numeric_limits<int>::max();
-            int ord2 = std::numeric_limits<int>::max();
-            int ord1 = std::numeric_limits<int>::max();
-            if(rem_steps3_ > 0)
-            {
-                ord3 = read_order(curr_d_, rec_dir3_);
-            }
-            if(rem_steps2_ > 0)
-            {
-                ord2 = read_order(curr_d_, rec_dir2_);
-            }
-            if(rem_steps1_ > 0)
-            {
-                ord1 = read_order(curr_d_, rec_dir1_);
-            }
-            if(rem_steps3_ == 0 && rem_steps2_ == 0 && rem_steps1_ == 0)
-            {
-                return warthog::jps3D::NONE;
-            }
-            // determine index of direction with the highest order priority
-            int index = 3;
-            int best_ord = ord3;
-            if (ord2 < best_ord) { index = 2; best_ord = ord2; }
-            if (ord1 < best_ord) { index = 1; best_ord = ord1; }
-            
-            if(index == 3) { return rec_dir3_;}
-            else if(index == 2) { return rec_dir2_;}
-            else { return rec_dir1_;} // if index == 1
         }
 
         void
@@ -401,7 +318,6 @@ class adaptive_bounding_policy : public bounding_policy
             }
         }
 
-
         void
         generate_opt_dir_lookup_array()
         {
@@ -439,13 +355,12 @@ class adaptive_bounding_policy : public bounding_policy
             }
         }
 
-        inline int
+        int
         get_rotated_penalty(warthog::jps3D::direction curr_d, warthog::jps3D::direction opt_d, std::vector<uint8_t> map)
         {
             std::vector<int> coords = dir_to_coords(opt_d); // convert direction to coordinate transform
             std::vector<int> rotated_coords = rotate_coords(coords, curr_d); // apply rotation to the coordinate transform to match correct orientation
             int order = coords_to_label(coords, map); // track the priority order defined by the new location
-            // warthog::jps3D::direction d = coords_to_dir(coords); // convert new coordinate transform into correct direction
             return order;
         }
 
@@ -463,7 +378,7 @@ class adaptive_bounding_policy : public bounding_policy
                     warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 
                     // find its relative penalty 
-                    double pen = calc_penalty_aux(d, inn_d);
+                    double pen = calc_penalty(d, inn_d);
 
                     // add each direction and relative penalty to inner dictionary
                     penalty_arr_[i][j] = pen;
@@ -587,116 +502,6 @@ class adaptive_bounding_policy : public bounding_policy
                     break;
             }
             return coords;
-        }
-
-        warthog::jps3D::direction
-        coords_to_dir(std::vector<int> coords)
-        {
-            switch(coords[2])
-            {
-                case 1: // Up
-                    switch(coords[1])
-                    {
-                        case 1: // South
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::UPSOUTHEAST;
-                                case 2: // West
-                                    return warthog::jps3D::UPSOUTHWEST;
-                                default:
-                                    return warthog::jps3D::UPSOUTH;
-                            }
-                        case -1: // North
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::UPNORTHEAST;
-                                case 2: // West
-                                    return warthog::jps3D::UPNORTHWEST;
-                                default:
-                                    return warthog::jps3D::UPNORTH;
-                            }
-                        default:
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::UPEAST;
-                                case 2: // West
-                                    return warthog::jps3D::UPWEST;
-                                default:
-                                    return warthog::jps3D::UP;
-                            }
-                    }
-                case -1: // Down
-                    switch(coords[1])
-                    {
-                        case 1: // South
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::DOWNSOUTHEAST;
-                                case 2: // West
-                                    return warthog::jps3D::DOWNSOUTHWEST;
-                                default:
-                                    return warthog::jps3D::DOWNSOUTH;
-                            }
-                        case -1: // North
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::DOWNNORTHEAST;
-                                case 2: // West
-                                    return warthog::jps3D::DOWNNORTHWEST;
-                                default:
-                                    return warthog::jps3D::DOWNNORTH;
-                            }
-                        default:
-                            switch(coords[0])
-                            {
-                                case 1: // East
-                                    return warthog::jps3D::DOWNEAST;
-                                case 2: // West
-                                    return warthog::jps3D::DOWNWEST;
-                                default:
-                                    return warthog::jps3D::DOWN;
-                            }
-                    }
-                default:
-                    switch(coords[1])
-                        {
-                            case 1: // South
-                                switch(coords[0])
-                                {
-                                    case 1: // East
-                                        return warthog::jps3D::SOUTHEAST;
-                                    case 2: // West
-                                        return warthog::jps3D::SOUTHWEST;
-                                    default:
-                                        return warthog::jps3D::SOUTH;
-                                }
-                            case -1: // North
-                                switch(coords[0])
-                                {
-                                    case 1: // East
-                                        return warthog::jps3D::NORTHEAST;
-                                    case 2: // West
-                                        return warthog::jps3D::NORTHWEST;
-                                    default:
-                                        return warthog::jps3D::NORTH;
-                                }
-                            default:
-                                switch(coords[0])
-                                {
-                                    case 1: // East
-                                        return warthog::jps3D::EAST;
-                                    case 2: // West
-                                        return warthog::jps3D::WEST;
-                                    default:
-                                        return warthog::jps3D::NONE;
-                                }
-                        }
-                }
         }
 
         inline void
@@ -858,11 +663,7 @@ class adaptive_bounding_policy : public bounding_policy
         // below variables relevant to an adaptive scan limit
         // from the JPS-3D SoCS paper.
         warthog::voxel_heuristic* heuristic_;
-        double penalty_sum_;
         double slack_;
-
-        uint32_t curr_id_;
-        uint32_t goal_id_;
 
         // define up to three recommended directions 
         // from node n to the goal as determined from
@@ -877,15 +678,13 @@ class adaptive_bounding_policy : public bounding_policy
         uint32_t rem_steps2_;
         uint32_t rem_steps3_;
 
-        warthog::jps3D::direction curr_d_;
-        warthog::jps3D::direction prev_opt_d_;
-        warthog::jps3D::direction opt_d_;
-
         double penalty1_;
         double penalty2_;
         double penalty3_;
 
-        double mcost_arr_[27];
+        uint32_t current_id_;
+        uint32_t goal_id_;
+
         std::vector<uint8_t> dirmap_east_;
         std::vector<uint8_t> dirmap_northeast_;
         std::vector<uint8_t> dirmap_upnortheast_;
