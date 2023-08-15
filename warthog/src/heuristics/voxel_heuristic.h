@@ -125,10 +125,10 @@ class voxel_heuristic
 		}
 
         double
-		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_root3, 
-            uint32_t& steps_root2, uint32_t& steps_1, 
-            warthog::jps3D::direction& dir_root3, warthog::jps3D::direction& dir_root2, 
-            warthog::jps3D::direction& dir_1)
+		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_1, 
+            uint32_t& steps_root2, uint32_t& steps_root3, 
+            warthog::jps3D::direction& dir_1, warthog::jps3D::direction& dir_root2, 
+            warthog::jps3D::direction& dir_root3)
 		{
 			int32_t x, x2;
 			int32_t y, y2;

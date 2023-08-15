@@ -29,6 +29,19 @@
 namespace warthog
 {
 
+struct jl_tracker
+{
+    // used for adaptive bounding:
+    // define up to three recommended directions 
+    // from node n to the goal as determined from
+    // the heuristic. These correspond to 
+    // straight, 2D and 3D directions respectively.
+    // We also track the remaining number of steps 
+    // to be taken in each direction.
+    warthog::jps3D::direction rec_dirs[3];
+    uint32_t rem_steps[3];
+};
+
 class bounding_policy
 {
     public:
@@ -45,11 +58,11 @@ class bounding_policy
         set_jumplimit(double jumplimit) = 0;
 
         virtual void
-        expansion_update(uint32_t current_id, uint32_t goal_id) = 0;
+        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) = 0;
         
         virtual void
-        update_jumplimit(warthog::jps3D::direction d,
-                double& jumplimit, uint32_t* allowed_steps) = 0;
+        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+                warthog::jl_tracker jlt, uint32_t* allowed_steps) = 0;
 
         virtual bool
         check_overscan_S(uint32_t steps) = 0;
@@ -61,8 +74,8 @@ class bounding_policy
         check_overscan_3D(uint32_t steps) = 0;
 
         virtual void
-        update_allowed_steps(warthog::jps3D::direction d,
-                double jumplimit, uint32_t* allowed_steps) = 0;
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+                warthog::jl_tracker jlt, uint32_t* allowed_steps) = 0;
 
         virtual uint32_t&
         get_allowed_steps_S() = 0;

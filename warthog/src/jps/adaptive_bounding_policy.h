@@ -49,14 +49,6 @@ class adaptive_bounding_policy : public bounding_policy
         ~adaptive_bounding_policy() {}
 
         void
-        reset()
-        {
-            init_jump_limit_ = warthog::INF32;
-            rec_dir1_ = rec_dir2_ = rec_dir3_ = warthog::jps3D::NONE;
-            rem_steps1_ = rem_steps2_ = rem_steps3_ = 0;
-        }
-
-        void
         set_heuristic(warthog::voxel_heuristic* heuristic)
         {
             heuristic_ = heuristic;
@@ -75,14 +67,13 @@ class adaptive_bounding_policy : public bounding_policy
         set_jumplimit(double jumplimit) {}
 
         void
-        expansion_update(uint32_t current_id, uint32_t goal_id)
+        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt)
         {
-            reset();
             current_id_ = current_id;
             goal_id_ = goal_id;
             double h_n = heuristic_->h_info(
-                    current_id_, goal_id_, rem_steps3_, rem_steps2_, 
-                    rem_steps1_, rec_dir3_, rec_dir2_, rec_dir1_);
+                    current_id_, goal_id_, jlt.rem_steps[0], jlt.rem_steps[1], 
+                    jlt.rem_steps[2], jlt.rec_dirs[0], jlt.rec_dirs[1], jlt.rec_dirs[2]);
             init_jump_limit_ = h_n * (slack_ - 1);
         }
 
@@ -91,8 +82,8 @@ class adaptive_bounding_policy : public bounding_policy
         // with nonzero remaining moves in the respective direction.
         // NB: we assume that scan halts before jumplimit reaches 0.
         void
-        update_jumplimit(warthog::jps3D::direction d,
-                double& jumplimit, uint32_t* allowed_steps)
+        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+               warthog::jl_tracker jlt, uint32_t* allowed_steps)
         {
             jumplimit -= penalty3_;
         }
@@ -122,59 +113,62 @@ class adaptive_bounding_policy : public bounding_policy
         // as we move in heuristic-recommended directions while
         // there remain steps to be taken in that direction.
         void
-        update_allowed_steps(warthog::jps3D::direction d, double jumplimit, uint32_t* allowed_steps)
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit, warthog::jl_tracker jlt, uint32_t* allowed_steps)
         {
+            // updates penalties for current direction
+            update_penalties(d, jlt);
             // determine the order of each recommended direction's penalty
             double pen_min, pen_mid, pen_max;
             uint32_t num_steps_min, num_steps_mid, num_steps_max, rem_min, rem_mid, rem_max;
+            uint32_t rem_steps1 = jlt.rem_steps[0], rem_steps2 = jlt.rem_steps[1], rem_steps3 = jlt.rem_steps[2];
             if(penalty1_ < penalty2_)
             {
                 if(penalty1_ < penalty3_)
                 {
                     if(penalty2_ < penalty3_)
                     {
-                        pen_min = penalty1_; rem_min = rem_steps1_; 
-                        pen_mid = penalty2_; rem_mid = rem_steps2_;
-                        pen_max = penalty3_; rem_max = rem_steps3_;
+                        pen_min = penalty1_; rem_min = rem_steps1; 
+                        pen_mid = penalty2_; rem_mid = rem_steps2;
+                        pen_max = penalty3_; rem_max = rem_steps3;
                     }
                     else
                     {
-                        pen_min = penalty1_; rem_min = rem_steps1_;
-                        pen_mid = penalty3_; rem_mid = rem_steps3_;
-                        pen_max = penalty2_; rem_max = rem_steps2_;
+                        pen_min = penalty1_; rem_min = rem_steps1;
+                        pen_mid = penalty3_; rem_mid = rem_steps3;
+                        pen_max = penalty2_; rem_max = rem_steps2;
                     }
                 }
                 else
                 {
-                    pen_min = penalty3_; rem_min = rem_steps3_;
-                    pen_mid = penalty1_; rem_mid = rem_steps1_;
-                    pen_max = penalty2_; rem_max = rem_steps2_;
+                    pen_min = penalty3_; rem_min = rem_steps3;
+                    pen_mid = penalty1_; rem_mid = rem_steps1;
+                    pen_max = penalty2_; rem_max = rem_steps2;
                 }
             }
             else if(penalty2_ < penalty3_)
             {
                 if(penalty1_ < penalty3_)
                 {
-                    pen_min = penalty2_; rem_min = rem_steps2_;
-                    pen_mid = penalty1_; rem_mid = rem_steps1_;
-                    pen_max = penalty3_; rem_max = rem_steps3_;
+                    pen_min = penalty2_; rem_min = rem_steps2;
+                    pen_mid = penalty1_; rem_mid = rem_steps1;
+                    pen_max = penalty3_; rem_max = rem_steps3;
                 }
                 else
                 {
-                    pen_min = penalty2_; rem_min = rem_steps2_;
-                    pen_mid = penalty3_; rem_mid = rem_steps3_;
-                    pen_max = penalty1_; rem_max = rem_steps1_;
+                    pen_min = penalty2_; rem_min = rem_steps2;
+                    pen_mid = penalty3_; rem_mid = rem_steps3;
+                    pen_max = penalty1_; rem_max = rem_steps1;
                 }
             }
             else
             {
-                pen_min = penalty3_; rem_min = rem_steps3_;
-                pen_mid = penalty2_; rem_mid = rem_steps2_;
-                pen_max = penalty1_; rem_max = rem_steps1_;
+                pen_min = penalty3_; rem_min = rem_steps3;
+                pen_mid = penalty2_; rem_mid = rem_steps2;
+                pen_max = penalty1_; rem_max = rem_steps1;
             }
 
             // calculate the maximum number of steps allowed for each penalty
-            num_steps_min = init_jump_limit_ / pen_min;
+            num_steps_min = jumplimit / pen_min;
             if(num_steps_min > rem_min)
             {
                 // bound by the remaining steps in the direction
@@ -187,7 +181,7 @@ class adaptive_bounding_policy : public bounding_policy
                 return;
             }
             // subtract the steps taken in the previous direction and continue
-            num_steps_mid = (init_jump_limit_ - num_steps_min * pen_min) / pen_mid;
+            num_steps_mid = (jumplimit - num_steps_min * pen_min) / pen_mid;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -197,7 +191,7 @@ class adaptive_bounding_policy : public bounding_policy
                 *allowed_steps = num_steps_mid + num_steps_min;
                 return;
             }
-            num_steps_max = (init_jump_limit_ - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
+            num_steps_max = (jumplimit - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -215,8 +209,27 @@ class adaptive_bounding_policy : public bounding_policy
         uint32_t&
         get_allowed_steps_3D() { return allowed_steps_3D_; }
 
+        void
+        update_penalties(warthog::jps3D::direction curr_d, warthog::jl_tracker jlt)
+        {
+            warthog::jps3D::direction rec_dir1 = jlt.rec_dirs[0], 
+                rec_dir2 = jlt.rec_dirs[1], rec_dir3 = jlt.rec_dirs[2];
+            penalty1_ = calc_penalty(curr_d, rec_dir1);
+            penalty2_ = calc_penalty(curr_d, rec_dir2);
+            penalty3_ = calc_penalty(curr_d, rec_dir3);
+        }
+
         double
-        calc_penalty(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
+        calc_penalty(warthog::jps3D::direction rec_d, warthog::jps3D::direction curr_d)
+        {
+            // penalty arr is indexed first by recommended direction,
+            // then second by current direction of travel
+            if(rec_d == warthog::jps3D::NONE) { return warthog::INF32; }
+            else { return penalty_arr_[get_dir_ind(rec_d)][get_dir_ind(curr_d)]; }
+        }
+
+        double
+        calc_penalty_aux(warthog::jps3D::direction d1, warthog::jps3D::direction d2)
         {
             // We calculate the penalty of moving in direction d2
             // relative to the recommended direction d1
@@ -226,6 +239,12 @@ class adaptive_bounding_policy : public bounding_policy
             return heuristic_->h(1, 1, 1, x2, y2, z2) 
                     + heuristic_->h(x2, y2, z2, x1, y1, z1)
                     - heuristic_->h(1, 1, 1, x1, y1, z1);
+        }
+
+        inline int
+        get_dir_ind(warthog::jps3D::direction d)
+        {
+            return __builtin_ffs(d) - 1;
         }
 
         void
@@ -378,7 +397,7 @@ class adaptive_bounding_policy : public bounding_policy
                     warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 
                     // find its relative penalty 
-                    double pen = calc_penalty(d, inn_d);
+                    double pen = calc_penalty_aux(d, inn_d);
 
                     // add each direction and relative penalty to inner dictionary
                     penalty_arr_[i][j] = pen;
@@ -664,19 +683,6 @@ class adaptive_bounding_policy : public bounding_policy
         // from the JPS-3D SoCS paper.
         warthog::voxel_heuristic* heuristic_;
         double slack_;
-
-        // define up to three recommended directions 
-        // from node n to the goal as determined from
-        // the heuristic. These correspond to 
-        // straight, 2D and 3D directions respectively.
-        // We also track the remaining number of steps 
-        // to be taken in each direction.
-        warthog::jps3D::direction rec_dir1_;
-        warthog::jps3D::direction rec_dir2_;
-        warthog::jps3D::direction rec_dir3_;
-        uint32_t rem_steps1_;
-        uint32_t rem_steps2_;
-        uint32_t rem_steps3_;
 
         double penalty1_;
         double penalty2_;

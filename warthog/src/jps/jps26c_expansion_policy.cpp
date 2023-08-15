@@ -34,7 +34,8 @@ warthog::jps26c_expansion_policy::expand(
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
     // updates jumplimit for current expansion
-    jumplimit_->expansion_update(current_id, goal_id);
+    warthog::jl_tracker jlt;
+    jumplimit_->expansion_update(current_id, goal_id, jlt);
 
 	// look for jump points in the direction of each natural 
 	// and forced neighbour
@@ -51,7 +52,7 @@ warthog::jps26c_expansion_policy::expand(
 
             warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jumplimit, nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jumplimit, jlt, nodes_scanned);
             jump_time_ += jumptimer.elapsed_time_nano();
             nodes_scanned_ += nodes_scanned;
 

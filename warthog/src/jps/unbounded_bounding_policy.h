@@ -37,11 +37,11 @@ class unbounded_bounding_policy : public bounding_policy
         set_jumplimit(double jumplimit) {}
 
         void
-        expansion_update(uint32_t current_id, uint32_t goal_id) {}
+        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) {}
 
         void
-        update_jumplimit(warthog::jps3D::direction d,
-                double& jumplimit, uint32_t* allowed_steps) {}
+        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+                warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
 
         bool
         check_overscan_S(uint32_t steps) { return false; }
@@ -53,7 +53,8 @@ class unbounded_bounding_policy : public bounding_policy
         check_overscan_3D(uint32_t steps) { return false; }
 
         void
-        update_allowed_steps(warthog::jps3D::direction d, double jumplimit, uint32_t* allowed_steps) {}
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+             warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
 
         uint32_t&
         get_allowed_steps_S() { return allowed_steps_S_; }
