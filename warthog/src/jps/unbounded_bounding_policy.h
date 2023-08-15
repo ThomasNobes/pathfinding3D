@@ -41,7 +41,7 @@ class unbounded_bounding_policy : public bounding_policy
 
         void
         update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
-                warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
+                warthog::jl_tracker& jlt, uint32_t* allowed_steps) {}
 
         bool
         check_overscan_S(uint32_t steps) { return false; }

@@ -83,9 +83,27 @@ class adaptive_bounding_policy : public bounding_policy
         // NB: we assume that scan halts before jumplimit reaches 0.
         void
         update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
-               warthog::jl_tracker jlt, uint32_t* allowed_steps)
+               warthog::jl_tracker& jlt, uint32_t* allowed_steps)
         {
-            jumplimit -= penalty3_;
+            if(jlt.rem_steps[0] > 0)
+            {
+                jlt.rem_steps[0]--;
+                jumplimit -= penalty1_;
+            }
+            else if(jlt.rem_steps[1])
+            {
+                jlt.rem_steps[1]--;
+                jumplimit -= penalty2_;
+            }
+            else if(jlt.rem_steps[2])
+            {
+                jlt.rem_steps[2]--;
+                jumplimit -= penalty3_;
+            }
+            else
+            {
+                jumplimit = 0;
+            }
         }
 
         // return True for jump termination if current steps exceed the jump limit,

@@ -62,7 +62,7 @@ class bounding_policy
         
         virtual void
         update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
-                warthog::jl_tracker jlt, uint32_t* allowed_steps) = 0;
+                warthog::jl_tracker& jlt, uint32_t* allowed_steps) = 0;
 
         virtual bool
         check_overscan_S(uint32_t steps) = 0;

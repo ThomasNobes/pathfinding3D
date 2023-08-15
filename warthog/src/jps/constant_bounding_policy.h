@@ -51,7 +51,7 @@ class constant_bounding_policy : public bounding_policy
         // NB: we assume that scan halts before jumplimit reaches 0.
         void
         update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
-                warthog::jl_tracker jlt, uint32_t* allowed_steps)
+                warthog::jl_tracker& jlt, uint32_t* allowed_steps)
         {
             jumplimit--;
         }
