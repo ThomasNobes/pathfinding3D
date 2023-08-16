@@ -278,7 +278,7 @@ warthog::online_jump_point_locator26c_iprun::jump_north(
         bool& blocked)
 {
     // calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t jumpnode_id;
@@ -317,7 +317,7 @@ warthog::online_jump_point_locator26c_iprun::jump_south(
         bool& blocked)
 {
     // calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t jumpnode_id;
@@ -356,7 +356,7 @@ warthog::online_jump_point_locator26c_iprun::jump_east(
         bool& blocked)
 {
 	// calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t goal_id = current_goal_id_;
 	uint32_t jumpnode_id;
@@ -554,7 +554,7 @@ warthog::online_jump_point_locator26c_iprun::jump_west(
         bool& blocked)
 {
 	// calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t goal_id = current_goal_id_;
 	uint32_t jumpnode_id;
@@ -750,7 +750,7 @@ warthog::online_jump_point_locator26c_iprun::jump_down(
         bool& blocked)
 {
 	// calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t jumpnode_id;
@@ -790,7 +790,7 @@ warthog::online_jump_point_locator26c_iprun::jump_up(
         bool& blocked)
 {
 	// calculate the jump limit based on jump direction
-    jumplimit_->update_allowed_steps(d, 0, jlt, &jumplimit_->get_allowed_steps_S());
+    jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t jumpnode_id;
