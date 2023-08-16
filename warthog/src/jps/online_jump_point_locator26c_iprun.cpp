@@ -166,22 +166,28 @@ warthog::online_jump_point_locator26c_iprun::jump(
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			jump_north(d, current_node_id_, current_rnode_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+			jump_north(d, current_node_id_, current_rnode_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
 			break;
 		case warthog::jps3D::SOUTH:
-			jump_south(d, current_node_id_, current_rnode_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+			jump_south(d, current_node_id_, current_rnode_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
 			break;
 		case warthog::jps3D::EAST:
-			jump_east(d, current_node_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+			jump_east(d, current_node_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
 			break;
 		case warthog::jps3D::WEST:
-			jump_west(d, current_node_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+			jump_west(d, current_node_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
 			break;
         case warthog::jps3D::DOWN:
-            jump_down(d, current_node_id_, current_znode_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+            jump_down(d, current_node_id_, current_znode_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
             break;
         case warthog::jps3D::UP:
-            jump_up(d, current_node_id_, current_znode_id_, cost_to_nodeid, jpoints, costs, jumplimit, jlt, blocked);
+            jump_up(d, current_node_id_, current_znode_id_, cost_to_nodeid,
+                    jpoints, costs, jumplimit, jlt, blocked);
             break;
 		case warthog::jps3D::NORTHEAST:
 			jump_northeast(d, current_node_id_, current_rnode_id_, cost_to_nodeid,
