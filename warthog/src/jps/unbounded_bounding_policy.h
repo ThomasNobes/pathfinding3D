@@ -28,31 +28,42 @@ class unbounded_bounding_policy : public bounding_policy
         {
             jump_limit_ = warthog::INF32;
         }
-        virtual ~unbounded_bounding_policy() {}
+        ~unbounded_bounding_policy() {}
 
-        virtual void
-        init_jumplimit(double& jumplimit) { }
+        void
+        init_jumplimit(double& jumplimit) {}
 
-        virtual inline bool
+        void
+        set_jumplimit(double jumplimit) {}
+
+        void
+        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) {}
+
+        void
+        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+                warthog::jl_tracker& jlt, uint32_t* allowed_steps) {}
+
+        bool
         check_overscan_S(uint32_t steps) { return false; }
 
-        virtual inline bool
+        bool
         check_overscan_2D(uint32_t steps) { return false; }
 
-        virtual inline bool
+        bool
         check_overscan_3D(uint32_t steps) { return false; }
 
-        virtual uint32_t&
+        void
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+             warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
+
+        uint32_t&
         get_allowed_steps_S() { return allowed_steps_S_; }
 
-        virtual uint32_t&
+        uint32_t&
         get_allowed_steps_2D() { return allowed_steps_2D_; }
 
-        virtual uint32_t&
+        uint32_t&
         get_allowed_steps_3D() { return allowed_steps_3D_; }
-
-        virtual void
-        update_allowed_steps(warthog::jps3D::direction d, uint32_t num_steps, uint32_t* allowed_steps) { ; }
 
 
     private:

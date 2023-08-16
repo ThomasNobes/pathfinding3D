@@ -27,58 +27,74 @@ class constant_bounding_policy : public bounding_policy
     public:
         constant_bounding_policy()
         {
-            jump_limit_ = warthog::INF32;
+            init_jump_limit_ = warthog::INF32;
         }
-        virtual ~constant_bounding_policy() {}
+        ~constant_bounding_policy() {}
 
-
-        virtual void
+        void
         init_jumplimit(double& jumplimit)
         {
-            jumplimit = jump_limit_;
+            jumplimit = init_jump_limit_;
         }
 
         void
-        set_jump_limit(uint32_t jump_limit)
+        set_jumplimit(double jump_limit)
         {
-            jump_limit_ = jump_limit;
+            init_jump_limit_ = jump_limit;
         }
 
-        virtual inline bool
+        void
+        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) {}
+
+        // updates the jumplimit for an inner jump recursion.
+        // for constant bounding, we simply decrement the jumplimit.
+        // NB: we assume that scan halts before jumplimit reaches 0.
+        void
+        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+                warthog::jl_tracker& jlt, uint32_t* allowed_steps)
+        {
+            jumplimit--;
+        }
+
+        bool
         check_overscan_S(uint32_t steps)
         { 
             return steps > allowed_steps_S_;
         }
 
-        virtual inline bool
+        bool
         check_overscan_2D(uint32_t steps)
         { 
             return steps > allowed_steps_2D_;
         }
 
-        virtual inline bool
+        bool
         check_overscan_3D(uint32_t steps)
         { 
             return steps > allowed_steps_3D_;
         }
 
-        virtual uint32_t&
-        get_allowed_steps_S() { return allowed_steps_S_; }
-
-        virtual uint32_t&
-        get_allowed_steps_2D() { return allowed_steps_2D_; }
-
-        virtual uint32_t&
-        get_allowed_steps_3D() { return allowed_steps_3D_; }
-
-        virtual void
-        update_allowed_steps(warthog::jps3D::direction d, uint32_t num_steps, uint32_t* allowed_steps)
+        // updates the number of allowed steps in the current
+        // direction before we reach the jumplimit.
+        // for constant bounding, this equals the jumplimit.
+        void
+        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+                warthog::jl_tracker jlt, uint32_t* allowed_steps)
         {
-            *allowed_steps = jump_limit_ - num_steps;
+            *allowed_steps = jumplimit;
         }
 
+        uint32_t&
+        get_allowed_steps_S() { return allowed_steps_S_; }
+
+        uint32_t&
+        get_allowed_steps_2D() { return allowed_steps_2D_; }
+
+        uint32_t&
+        get_allowed_steps_3D() { return allowed_steps_3D_; }
+
     private:
-        double jump_limit_;
+        uint32_t init_jump_limit_;
 
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
