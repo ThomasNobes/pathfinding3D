@@ -7,7 +7,7 @@ warthog::jps26c_expansion_policy::jps26c_expansion_policy(warthog::voxelmap* map
 	map_ = map;
 	jpl_ = new warthog::online_jump_point_locator26c(map, jumplimit);
     jumplimit_ = jumplimit;
-	reset();
+    jp_ids_.reserve(100);
 }
 
 warthog::jps26c_expansion_policy::~jps26c_expansion_policy()
@@ -20,6 +20,8 @@ warthog::jps26c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
     reset();
+    jp_ids_.clear();
+    jp_costs_.clear();
     uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
@@ -28,7 +30,7 @@ warthog::jps26c_expansion_policy::expand(
 	uint32_t current_id = (uint32_t)current->get_id();
 	warthog::jps3D::direction dir_c =
 	   	this->compute_direction(parent_id, current_id);
-
+    
 	// get the tiles around the current node c
 	boost::multiprecision::uint128_t c_tiles = 0;
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
@@ -45,24 +47,25 @@ warthog::jps26c_expansion_policy::expand(
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 		if(succ_dirs & d)
 		{
-			warthog::cost_t jumpcost;
-			uint32_t succ_id;
             double jumplimit;
             jumplimit_->init_jumplimit(jumplimit);
 
             warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jumplimit, jlt, nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jumplimit, jlt, nodes_scanned);
             jump_time_ += jumptimer.elapsed_time_nano();
             nodes_scanned_ += nodes_scanned;
-
-			if(succ_id != warthog::INF32)
-			{
-                warthog::search_node* jp_succ = this->generate(succ_id);
-                add_neighbour(jp_succ, jumpcost);
-			}
 		}
 	}
+
+    for(uint32_t i = 0; i < jp_ids_.size(); i++)
+    {
+        uint32_t jp_id = jp_ids_.at(i);
+        warthog::cost_t jp_cost = jp_costs_.at(i);
+
+        warthog::search_node* mynode = generate(jp_id);
+        add_neighbour(mynode, jp_cost);
+    }
 }
 
 void
@@ -107,6 +110,10 @@ warthog::jps26c_expansion_policy::compute_direction(
     warthog::helpers::index_to_xyz(n2_id, map_->width(), map_->height(), x2, y2, z2);
     warthog::jps3D::direction dir = warthog::jps3D::NONE;
 
+    int32_t diffx = std::abs(x2 - x);
+    int32_t diffy = std::abs(y2 - y);
+    int32_t diffz = std::abs(z2 - z);
+
     if(z2 == z)
     {
         if(y2 == y)
@@ -128,11 +135,35 @@ warthog::jps26c_expansion_policy::compute_direction(
             }
             else if(x2 > x)
             {
-                dir = warthog::jps3D::NORTHEAST;
+                // additional checks for intermediate jumpnode pruning
+                if(diffy > diffx)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffy < diffx)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else // diffx == diffy
+                {
+                    dir = warthog::jps3D::NORTHEAST;
+                }
             }
             else // x2 < x
             {
-                dir = warthog::jps3D::NORTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffy > diffx)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffy < diffx)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else // diffx == diffy
+                {
+                    dir = warthog::jps3D::NORTHWEST;
+                }
             }
         }
         else // y2 > y 
@@ -143,11 +174,35 @@ warthog::jps26c_expansion_policy::compute_direction(
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::SOUTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffy > diffx)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffy < diffx)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else // diffx == diffy
+                {
+                    dir = warthog::jps3D::SOUTHWEST;
+                }
             }
             else // x2 > x
             {
-                dir = warthog::jps3D::SOUTHEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffy > diffx)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffy < diffx)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else // diffx == diffy
+                {
+                    dir = warthog::jps3D::SOUTHEAST;
+                }
             }
         }
     }
@@ -157,11 +212,35 @@ warthog::jps26c_expansion_policy::compute_direction(
         {
             if(x2 > x)
             {
-                dir = warthog::jps3D::DOWNEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffz < diffx)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else // diffz == diffx
+                {
+                    dir = warthog::jps3D::DOWNEAST;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::DOWNWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffz < diffx)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else // diffz == diffx
+                {
+                    dir = warthog::jps3D::DOWNWEST;
+                }
             }
             else
             {
@@ -172,30 +251,166 @@ warthog::jps26c_expansion_policy::compute_direction(
         {
             if(x2 == x)
             {
-                dir = warthog::jps3D::DOWNNORTH;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffz < diffy)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else // diffz == diffy
+                {
+                    dir = warthog::jps3D::DOWNNORTH;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::DOWNNORTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::DOWNWEST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::DOWNNORTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::NORTHWEST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::DOWNNORTHWEST;
+                }
             }
             else // x2 > x
             {
-                dir = warthog::jps3D::DOWNNORTHEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::DOWNEAST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::DOWNNORTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::NORTHEAST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::DOWNNORTHEAST;
+                }
             }
         }
         else // y2 > y 
         {
             if(x2 == x)
             {
-                dir = warthog::jps3D::DOWNSOUTH;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffz < diffy)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else // diffz == diffy
+                {
+                    dir = warthog::jps3D::DOWNSOUTH;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::DOWNSOUTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::DOWNWEST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::DOWNSOUTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::SOUTHWEST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::DOWNSOUTHWEST;
+                }
             }
             else // x2 > x
             {
-                dir = warthog::jps3D::DOWNSOUTHEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::DOWN;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::DOWNEAST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::DOWNSOUTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::SOUTHEAST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::DOWNSOUTHEAST;
+                }
             }
         }
     }
@@ -205,11 +420,35 @@ warthog::jps26c_expansion_policy::compute_direction(
         {
             if(x2 > x)
             {
-                dir = warthog::jps3D::UPEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffz < diffx)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else // diffz == diffx
+                {
+                    dir = warthog::jps3D::UPEAST;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::UPWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffz < diffx)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else // diffz == diffx
+                {
+                    dir = warthog::jps3D::UPWEST;
+                }
             }
             else
             {
@@ -220,30 +459,166 @@ warthog::jps26c_expansion_policy::compute_direction(
         {
             if(x2 == x)
             {
-                dir = warthog::jps3D::UPNORTH;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffz < diffy)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else // diffz == diffy
+                {
+                    dir = warthog::jps3D::UPNORTH;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::UPNORTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::UPWEST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::UPNORTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::NORTHWEST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::UPNORTHWEST;
+                }
             }
             else // x2 > x
             {
-                dir = warthog::jps3D::UPNORTHEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::NORTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::UPEAST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::UPNORTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::NORTHEAST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::UPNORTHEAST;
+                }
             }
         }
         else // y2 > y 
         {
             if(x2 == x)
             {
-                dir = warthog::jps3D::UPSOUTH;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffz < diffy)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else // diffz == diffy
+                {
+                    dir = warthog::jps3D::UPSOUTH;
+                }
             }
             else if(x2 < x)
             {
-                dir = warthog::jps3D::UPSOUTHWEST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::WEST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::UPWEST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::UPSOUTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::SOUTHWEST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::UPSOUTHWEST;
+                }
             }
             else // x2 > x
             {
-                dir = warthog::jps3D::UPSOUTHEAST;
+                // additional check for intermediate jumpnode pruning
+                if(diffz > diffy && diffz > diffx)
+                {
+                    dir = warthog::jps3D::UP;
+                }
+                else if(diffy > diffx && diffy > diffz)
+                {
+                    dir = warthog::jps3D::SOUTH;
+                }
+                else if(diffx > diffy && diffx > diffz)
+                {
+                    dir = warthog::jps3D::EAST;
+                }
+                else if(diffz > diffy && diffz == diffx)
+                {
+                    dir = warthog::jps3D::UPEAST;
+                }
+                else if(diffz > diffx && diffz == diffy)
+                {
+                    dir = warthog::jps3D::UPSOUTH;
+                }
+                else if(diffy > diffz && diffy == diffx)
+                {
+                    dir = warthog::jps3D::SOUTHEAST;
+                }
+                else // difx = diffy = diffz
+                {
+                    dir = warthog::jps3D::UPSOUTHEAST;
+                }
             }
         }
     }
