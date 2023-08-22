@@ -15,6 +15,8 @@ warthog::online_jump_point_locator26c_iprun::online_jump_point_locator26c_iprun(
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
 	xmap_ = create_xmap();
+    current_node_id_ = current_rnode_id_ = current_znode_id_ = warthog::INF32;
+	current_goal_id_ = current_rgoal_id_ = current_zgoal_id_ = warthog::INF32;
 }
 
 warthog::online_jump_point_locator26c_iprun::~online_jump_point_locator26c_iprun()
