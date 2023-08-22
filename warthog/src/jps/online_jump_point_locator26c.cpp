@@ -142,7 +142,7 @@ warthog::online_jump_point_locator26c::jump(warthog::jps3D::direction d,
     // reset nodes scanned
     nodes_scanned_ = 0;
     // used only inside 3D jumps
-    bool blocked = true;
+    bool blocked = false;
     bool found_jp = false;
     // used only inside 3d jumps - set to 0 otherwise
     warthog::cost_t cost_to_nodeid = 0;
@@ -270,7 +270,7 @@ warthog::online_jump_point_locator26c::jump_north(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 void
@@ -305,7 +305,7 @@ warthog::online_jump_point_locator26c::jump_south(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 void
@@ -339,7 +339,7 @@ warthog::online_jump_point_locator26c::jump_east(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 
@@ -533,7 +533,7 @@ warthog::online_jump_point_locator26c::jump_west(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 void
@@ -728,7 +728,7 @@ warthog::online_jump_point_locator26c::jump_down(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 void
@@ -766,7 +766,7 @@ warthog::online_jump_point_locator26c::jump_up(warthog::jps3D::direction d,
 		costs.push_back(cost_to_nodeid + jumpcost);
         found_jp = true;
 	}
-    if(jumpcost == 0) { blocked = false; }
+    if(jumpcost == 0) { blocked = true; }
 }
 
 void
@@ -802,7 +802,7 @@ warthog::online_jump_point_locator26c::jump_northeast(warthog::jps3D::direction 
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 1542) != 1542) { blocked = false; return; }
+	if((neis & 1542) != 1542) { blocked = true; return; }
 
     // halt scan if we exceed the jumplimit
 	while(!jumplimit_->check_overscan_2D(num_steps))
@@ -883,7 +883,7 @@ warthog::online_jump_point_locator26c::jump_northwest(warthog::jps3D::direction 
 	// early termination (invalid first step)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 771) != 771) { blocked = false; return; }
+	if((neis & 771) != 771) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -965,7 +965,7 @@ warthog::online_jump_point_locator26c::jump_southeast(warthog::jps3D::direction 
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 394752) != 394752) { blocked = false; return; }
+	if((neis & 394752) != 394752) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1046,7 +1046,7 @@ warthog::online_jump_point_locator26c::jump_southwest(warthog::jps3D::direction 
 
 	// early termination (first step is invalid)
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 197376) != 197376) { blocked = false; return; }
+	if((neis & 197376) != 197376) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1130,7 +1130,7 @@ warthog::online_jump_point_locator26c::jump_downnorth(warthog::jps3D::direction 
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 8623489538) != 8623489538) { blocked = false; return; }
+	if((neis & 8623489538) != 8623489538) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1216,7 +1216,7 @@ warthog::online_jump_point_locator26c::jump_downsouth(warthog::jps3D::direction 
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 2207613321728) != 2207613321728) { blocked = false; return; }
+	if((neis & 2207613321728) != 2207613321728) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1301,7 +1301,7 @@ warthog::online_jump_point_locator26c::jump_downeast(warthog::jps3D::direction d
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 25769805312) != 25769805312) { blocked = false; return; }
+	if((neis & 25769805312) != 25769805312) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1384,7 +1384,7 @@ warthog::online_jump_point_locator26c::jump_downwest(warthog::jps3D::direction d
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 12884902656) != 12884902656) { blocked = false; return; }
+	if((neis & 12884902656) != 12884902656) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1468,7 +1468,7 @@ warthog::online_jump_point_locator26c::jump_upnorth(warthog::jps3D::direction d,
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 144678138029277698) != 144678138029277698) { blocked = false; return; }
+	if((neis & 144678138029277698) != 144678138029277698) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1554,7 +1554,7 @@ warthog::online_jump_point_locator26c::jump_upsouth(warthog::jps3D::direction d,
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { blocked = false; return; }
+	if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1639,7 +1639,7 @@ warthog::online_jump_point_locator26c::jump_upeast(warthog::jps3D::direction d,
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 432345564227569152) != 432345564227569152) { blocked = false; return; }
+	if((neis & 432345564227569152) != 432345564227569152) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1722,7 +1722,7 @@ warthog::online_jump_point_locator26c::jump_upwest(warthog::jps3D::direction d,
 	// (validity of subsequent steps is checked by straight jump functions)
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	if((neis & 216172782113784576) != 216172782113784576) { blocked = false; return; }
+	if((neis & 216172782113784576) != 216172782113784576) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
     while(!jumplimit_->check_overscan_2D(num_steps))
@@ -1823,7 +1823,7 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -1839,7 +1839,7 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
         jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -1902,7 +1902,7 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -1918,7 +1918,7 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
         jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -1981,7 +1981,7 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -1997,7 +1997,7 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
         jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2060,7 +2060,7 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -2076,7 +2076,7 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
         jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2139,7 +2139,7 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -2155,7 +2155,7 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2218,7 +2218,7 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_north(warthog::jps3D::direction::NORTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -2234,7 +2234,7 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2297,7 +2297,7 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -2313,7 +2313,7 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2376,7 +2376,7 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
-		block1 = block2 = block3 = block4 = block5 = block6 = true;
+		block1 = block2 = block3 = block4 = block5 = block6 = false;
         found_jp1 = found_jp2 = found_jp3 = found_jp4 = found_jp5 = found_jp6 = false;
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		jump_south(warthog::jps3D::direction::SOUTH, node_id, rnode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block1, found_jp1);
@@ -2392,7 +2392,7 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(!(block1 && block2 && block3 && block4 && block5 && block6))
+        if(block1 && block2 && block3 && block4 && block5 && block6)
         {
             node_id = warthog::INF32;
             break;
