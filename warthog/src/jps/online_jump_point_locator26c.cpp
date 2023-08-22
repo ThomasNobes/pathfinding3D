@@ -791,17 +791,18 @@ warthog::online_jump_point_locator26c::jump_northeast(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
     uint32_t goal_id = current_goal_id_;
 	uint32_t mapw = map_->width();
 	uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t rmapw = rmap_->width();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 1542) != 1542) { blocked = true; return; }
 
     // halt scan if we exceed the jumplimit
@@ -872,17 +873,18 @@ warthog::online_jump_point_locator26c::jump_northwest(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D()); // TODO: its the bloody 2D case no? this happens twic eand overwrites the other one.
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t rmapw = rmap_->width();
 
-	// early termination (invalid first step)
-	boost::multiprecision::uint128_t neis = 0;
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format
+    boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
+	// early return if the first diagonal step is invalid
+	// (validity of subsequent steps is checked by straight jump functions)
 	if((neis & 771) != 771) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
@@ -953,18 +955,18 @@ warthog::online_jump_point_locator26c::jump_southeast(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t rmapw = rmap_->width();
+
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 394752) != 394752) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
@@ -1035,17 +1037,18 @@ warthog::online_jump_point_locator26c::jump_southwest(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-	boost::multiprecision::uint128_t neis = 0;
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
 	uint32_t rgoal_id = current_rgoal_id_;
 	uint32_t rmapw = rmap_->width();
 
-	// early termination (first step is invalid)
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+	boost::multiprecision::uint128_t neis = 0;
+    map_->get_neighbours(node_id, (uint8_t*)&neis);
+
+	// early return if the first diagonal step is invalid
+	// (validity of subsequent steps is checked by straight jump functions)
 	if((neis & 197376) != 197376) { blocked = true; return; }
 
     // halt if we exceed the jumplimit
@@ -1115,9 +1118,6 @@ warthog::online_jump_point_locator26c::jump_downnorth(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t mapw = map_->width();
 	uint32_t maph = map_->height();
     uint32_t rgoal_id = current_rgoal_id_;
@@ -1126,10 +1126,13 @@ warthog::online_jump_point_locator26c::jump_downnorth(warthog::jps3D::direction 
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t zmapw = zmap_->width();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 8623489538) != 8623489538) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1201,9 +1204,6 @@ warthog::online_jump_point_locator26c::jump_downsouth(warthog::jps3D::direction 
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t mapw = map_->width();
 	uint32_t maph = map_->height();
     uint32_t rgoal_id = current_rgoal_id_;
@@ -1212,10 +1212,13 @@ warthog::online_jump_point_locator26c::jump_downsouth(warthog::jps3D::direction 
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t zmapw = zmap_->width();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 2207613321728) != 2207613321728) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1287,9 +1290,6 @@ warthog::online_jump_point_locator26c::jump_downeast(warthog::jps3D::direction d
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1297,10 +1297,13 @@ warthog::online_jump_point_locator26c::jump_downeast(warthog::jps3D::direction d
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 25769805312) != 25769805312) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1370,9 +1373,6 @@ warthog::online_jump_point_locator26c::jump_downwest(warthog::jps3D::direction d
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1380,10 +1380,13 @@ warthog::online_jump_point_locator26c::jump_downwest(warthog::jps3D::direction d
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 12884902656) != 12884902656) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1453,9 +1456,6 @@ warthog::online_jump_point_locator26c::jump_upnorth(warthog::jps3D::direction d,
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t mapw = map_->width();
 	uint32_t maph = map_->height();
     uint32_t rgoal_id = current_rgoal_id_;
@@ -1464,10 +1464,13 @@ warthog::online_jump_point_locator26c::jump_upnorth(warthog::jps3D::direction d,
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t zmapw = zmap_->width();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 144678138029277698) != 144678138029277698) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1539,9 +1542,6 @@ warthog::online_jump_point_locator26c::jump_upsouth(warthog::jps3D::direction d,
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t mapw = map_->width();
 	uint32_t maph = map_->height();
     uint32_t rgoal_id = current_rgoal_id_;
@@ -1550,10 +1550,13 @@ warthog::online_jump_point_locator26c::jump_upsouth(warthog::jps3D::direction d,
 	uint32_t zgoal_id = current_zgoal_id_;
 	uint32_t zmapw = zmap_->width();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1625,9 +1628,6 @@ warthog::online_jump_point_locator26c::jump_upeast(warthog::jps3D::direction d,
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1635,10 +1635,13 @@ warthog::online_jump_point_locator26c::jump_upeast(warthog::jps3D::direction d,
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 432345564227569152) != 432345564227569152) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1708,9 +1711,6 @@ warthog::online_jump_point_locator26c::jump_upwest(warthog::jps3D::direction d,
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t goal_id = current_goal_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1718,10 +1718,13 @@ warthog::online_jump_point_locator26c::jump_upwest(warthog::jps3D::direction d,
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 216172782113784576) != 216172782113784576) { blocked = true; return; }
 
 	// halt if we exceed the jumplimit
@@ -1789,9 +1792,6 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1802,10 +1802,13 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 25870468614) != 25870468614) { return; }
 
     warthog::cost_t jumpcost = 0;
@@ -1868,9 +1871,6 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1881,10 +1881,13 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 12935234307) != 12935234307) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -1947,9 +1950,6 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -1960,10 +1960,13 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 6622839965184) != 6622839965184) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -2026,9 +2029,6 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -2039,10 +2039,13 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 3311419982592) != 3311419982592) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -2105,9 +2108,6 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -2118,10 +2118,13 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 434034414087833094) != 434034414087833094) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -2184,9 +2187,6 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -2197,10 +2197,13 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & 217017207043916547) != 217017207043916547) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -2263,9 +2266,6 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -2276,10 +2276,13 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis & warthog::lnum_USE_wc) != warthog::lnum_USE_wc) { return; }
 
 	warthog::cost_t jumpcost = 0;
@@ -2342,9 +2345,6 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
     // calculate a step bound according to jumplimit policy
     jumplimit_->update_allowed_steps(d, jumplimit, jlt, &jumplimit_->get_allowed_steps_3D());
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-
     uint32_t node_id = current_node_id_;
     uint32_t mapw = map_->width();
     uint32_t maph = map_->height();
@@ -2355,10 +2355,13 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
     uint32_t zmapw = zmap_->width();
     uint32_t zmaph = zmap_->height();
 
+    // first 3 bits of first 3 bytes represent a 3x3 cell of tiles
+	// from the grid. node_id at centre. Assume little endian format.
+    boost::multiprecision::uint128_t neis = 0;
+	map_->get_neighbours(node_id, (uint8_t*)&neis);
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
-	boost::multiprecision::uint128_t neis = 0;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
 	if((neis &warthog::lnum_USW_wc) != warthog::lnum_USW_wc) { return; }
 
 	warthog::cost_t jumpcost = 0;
