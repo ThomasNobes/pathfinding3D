@@ -628,11 +628,9 @@ class online_jump_point_locator26c_iprun
         uint32_t current_goal_id_;
 		uint32_t current_rgoal_id_;
 		uint32_t current_zgoal_id_;
-		uint32_t current_xgoal_id_;
 		uint32_t current_node_id_;
 		uint32_t current_rnode_id_;
 		uint32_t current_znode_id_;
-		uint32_t current_xnode_id_;
 
         uint32_t nodes_scanned_;
 

@@ -152,7 +152,6 @@ warthog::online_jump_point_locator26c_iprun::jump(
 		current_goal_id_ = goal_id;
 		current_rgoal_id_ = map_id_to_rmap_id(goal_id);
 		current_zgoal_id_ = map_id_to_zmap_id(goal_id);
-		current_xgoal_id_ = map_id_to_xmap_id(goal_id);
 	}
 
 	if(node_id != current_node_id_)
@@ -160,7 +159,6 @@ warthog::online_jump_point_locator26c_iprun::jump(
 		current_node_id_ = node_id;
 		current_rnode_id_ = map_id_to_rmap_id(node_id);
 		current_znode_id_ = map_id_to_zmap_id(node_id);
-		current_xnode_id_ = map_id_to_xmap_id(node_id);
 	}
 
 	switch(d)
