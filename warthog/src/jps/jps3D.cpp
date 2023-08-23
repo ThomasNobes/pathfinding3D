@@ -1760,7 +1760,6 @@ warthog::jps3D::compute_forced_cc(warthog::jps3D::direction d, boost::multipreci
 		default:
 			break;
 	}
-    // std::cout << "FORCED:    " << std::bitset<32>(ret) << "\n"; 
 	return ret;
 }
 
@@ -1952,6 +1951,5 @@ warthog::jps3D::compute_natural_cc(warthog::jps3D::direction d, boost::multiprec
             ret |= ((tiles & warthog::lnum_onlyUSE) == warthog::lnum_onlyUSE) << 24; // USE -- 73786976294838206464 
 			break;
 	}
-    // std::cout << "NATURAL:   " << std::bitset<32>(ret) << "\n";
 	return ret;
 }
