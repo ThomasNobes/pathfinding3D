@@ -33,7 +33,7 @@ for ((x=1;x<=$runs;x++)) ; do
 	do
 			sfile=$i
 			echo $sfile
-			./bin/warthog --scen $sfile $2 
+			./build/fast/bin/warthog --scen $sfile $2 
 
 			if [ "$?" -ne "0" ]
 			then
