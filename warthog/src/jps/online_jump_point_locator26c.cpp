@@ -724,10 +724,10 @@ warthog::online_jump_point_locator26c::jump_northeast(warthog::jps3D::direction 
 		// uint32_t jp_id1, jp_id2;
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-        jumplimit_->update_jumplimit(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
+        jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
 		__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, inner_jumplimit, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-        jumplimit_->update_jumplimit(warthog::jps3D::direction::EAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
+        jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_S());
         __jump_east(warthog::jps3D::direction::EAST, next_id, goal_id, jp_id2, cost2, inner_jumplimit, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
