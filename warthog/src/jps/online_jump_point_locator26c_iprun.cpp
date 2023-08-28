@@ -2535,7 +2535,6 @@ warthog::online_jump_point_locator26c_iprun::jump_downnorthwest(
         jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
             node_id = warthog::INF32;
@@ -2609,7 +2608,6 @@ warthog::online_jump_point_locator26c_iprun::jump_downsoutheast(
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
@@ -2685,7 +2683,6 @@ warthog::online_jump_point_locator26c_iprun::jump_downsouthwest(
         jump_downwest(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
             node_id = warthog::INF32;
@@ -2759,7 +2756,6 @@ warthog::online_jump_point_locator26c_iprun::jump_upnortheast(
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
@@ -2835,7 +2831,6 @@ warthog::online_jump_point_locator26c_iprun::jump_upnorthwest(
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
             node_id = warthog::INF32;
@@ -2910,7 +2905,6 @@ warthog::online_jump_point_locator26c_iprun::jump_upsoutheast(
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
             node_id = warthog::INF32;
@@ -2984,7 +2978,6 @@ warthog::online_jump_point_locator26c_iprun::jump_upsouthwest(
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         // couldn't move in any lessor straight or diagonal; node_id is an obstacle
         if(!(block1 && block2 && block3 && block4 && block5 && block6))
         {
