@@ -47,12 +47,10 @@ warthog::jps26c_expansion_policy::expand(
 		{
 			warthog::cost_t jumpcost;
 			uint32_t succ_id;
-            double jumplimit;
-            jumplimit_->init_jumplimit(jumplimit);
 
             warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jumplimit, jlt, nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
             jump_time_ += jumptimer.elapsed_time_nano();
             nodes_scanned_ += nodes_scanned;
 

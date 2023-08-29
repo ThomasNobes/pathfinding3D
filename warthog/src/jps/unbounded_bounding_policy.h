@@ -24,23 +24,15 @@ namespace warthog
 class unbounded_bounding_policy : public bounding_policy
 {
     public:
-        unbounded_bounding_policy()
-        {
-            jump_limit_ = warthog::INF32;
-        }
+        unbounded_bounding_policy() {}
         ~unbounded_bounding_policy() {}
 
         void
-        init_jumplimit(double& jumplimit) {}
+        expansion_update(uint32_t current_id, uint32_t goal_id,
+                warthog::jl_tracker& jlt) {}
 
         void
-        set_jumplimit(double jumplimit) {}
-
-        void
-        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) {}
-
-        void
-        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+        update_jumplimit(warthog::jps3D::direction d,
                 warthog::jl_tracker& jlt, uint32_t* allowed_steps) {}
 
         bool
@@ -53,7 +45,7 @@ class unbounded_bounding_policy : public bounding_policy
         check_overscan_3D(uint32_t steps) { return false; }
 
         void
-        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+        update_allowed_steps(warthog::jps3D::direction d,
              warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
 
         uint32_t&
@@ -67,8 +59,6 @@ class unbounded_bounding_policy : public bounding_policy
 
 
     private:
-        double jump_limit_;
-
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
         uint32_t allowed_steps_3D_;

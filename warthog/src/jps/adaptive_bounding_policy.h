@@ -61,12 +61,6 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
         void
-        init_jumplimit(double& jumplimit) {}
-
-        void
-        set_jumplimit(double jumplimit) {}
-
-        void
         expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt)
         {
             current_id_ = current_id;
@@ -74,7 +68,7 @@ class adaptive_bounding_policy : public bounding_policy
             double h_n = heuristic_->h_info(
                     current_id_, goal_id_, jlt.rem_steps[0], jlt.rem_steps[1], 
                     jlt.rem_steps[2], jlt.rec_dirs[0], jlt.rec_dirs[1], jlt.rec_dirs[2]);
-            init_jump_limit_ = h_n * (slack_ - 1);
+            jlt.jumplimit = h_n * (slack_ - 1);
         }
 
         // updates the jumplimit for an inner jump recursion.
@@ -82,27 +76,27 @@ class adaptive_bounding_policy : public bounding_policy
         // with nonzero remaining moves in the respective direction.
         // NB: we assume that scan halts before jumplimit reaches 0.
         void
-        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+        update_jumplimit(warthog::jps3D::direction d,
                warthog::jl_tracker& jlt, uint32_t* allowed_steps)
         {
             if(jlt.rem_steps[0] > 0)
             {
                 jlt.rem_steps[0]--;
-                jumplimit -= penalty1_;
+                jlt.jumplimit -= penalty1_;
             }
             else if(jlt.rem_steps[1])
             {
                 jlt.rem_steps[1]--;
-                jumplimit -= penalty2_;
+                jlt.jumplimit -= penalty2_;
             }
             else if(jlt.rem_steps[2])
             {
                 jlt.rem_steps[2]--;
-                jumplimit -= penalty3_;
+                jlt.jumplimit -= penalty3_;
             }
             else
             {
-                jumplimit = 0;
+                jlt.jumplimit = 0;
             }
         }
 
@@ -131,7 +125,8 @@ class adaptive_bounding_policy : public bounding_policy
         // as we move in heuristic-recommended directions while
         // there remain steps to be taken in that direction.
         void
-        update_allowed_steps(warthog::jps3D::direction d, double jumplimit, warthog::jl_tracker jlt, uint32_t* allowed_steps)
+        update_allowed_steps(warthog::jps3D::direction d,
+                warthog::jl_tracker jlt, uint32_t* allowed_steps)
         {
             // updates penalties for current direction
             update_penalties(d, jlt);
@@ -186,7 +181,7 @@ class adaptive_bounding_policy : public bounding_policy
             }
 
             // calculate the maximum number of steps allowed for each penalty
-            num_steps_min = jumplimit / pen_min;
+            num_steps_min = jlt.jumplimit / pen_min;
             if(num_steps_min > rem_min)
             {
                 // bound by the remaining steps in the direction
@@ -199,7 +194,7 @@ class adaptive_bounding_policy : public bounding_policy
                 return;
             }
             // subtract the steps taken in the previous direction and continue
-            num_steps_mid = (jumplimit - num_steps_min * pen_min) / pen_mid;
+            num_steps_mid = (jlt.jumplimit - num_steps_min * pen_min) / pen_mid;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -209,7 +204,7 @@ class adaptive_bounding_policy : public bounding_policy
                 *allowed_steps = num_steps_mid + num_steps_min;
                 return;
             }
-            num_steps_max = (jumplimit - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
+            num_steps_max = (jlt.jumplimit - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
             if(num_steps_mid > rem_mid)
             {
                 num_steps_mid = rem_mid;
@@ -692,7 +687,6 @@ class adaptive_bounding_policy : public bounding_policy
         }
 
     private:
-        double init_jump_limit_;
         uint32_t allowed_steps_S_;
         uint32_t allowed_steps_2D_;
         uint32_t allowed_steps_3D_;
