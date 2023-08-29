@@ -25,35 +25,27 @@ namespace warthog
 class constant_bounding_policy : public bounding_policy
 {
     public:
-        constant_bounding_policy()
+        constant_bounding_policy(double jumplimit)
         {
-            init_jump_limit_ = warthog::INF32;
+            init_jump_limit_ = jumplimit;
         }
         ~constant_bounding_policy() {}
 
         void
-        init_jumplimit(double& jumplimit)
+        expansion_update(uint32_t current_id, uint32_t goal_id,
+                warthog::jl_tracker& jlt)
         {
-            jumplimit = init_jump_limit_;
+            jlt.jumplimit = init_jump_limit_;
         }
-
-        void
-        set_jumplimit(double jump_limit)
-        {
-            init_jump_limit_ = jump_limit;
-        }
-
-        void
-        expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt) {}
 
         // updates the jumplimit for an inner jump recursion.
         // for constant bounding, we simply decrement the jumplimit.
         // NB: we assume that scan halts before jumplimit reaches 0.
         void
-        update_jumplimit(warthog::jps3D::direction d, double& jumplimit,
+        update_jumplimit(warthog::jps3D::direction d,
                 warthog::jl_tracker& jlt, uint32_t* allowed_steps)
         {
-            jumplimit--;
+            jlt.jumplimit--;
         }
 
         bool
@@ -78,10 +70,10 @@ class constant_bounding_policy : public bounding_policy
         // direction before we reach the jumplimit.
         // for constant bounding, this equals the jumplimit.
         void
-        update_allowed_steps(warthog::jps3D::direction d, double jumplimit,
+        update_allowed_steps(warthog::jps3D::direction d,
                 warthog::jl_tracker jlt, uint32_t* allowed_steps)
         {
-            *allowed_steps = jumplimit;
+            *allowed_steps = jlt.jumplimit;
         }
 
         uint32_t&
