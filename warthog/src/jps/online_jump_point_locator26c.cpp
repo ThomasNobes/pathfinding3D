@@ -1841,8 +1841,8 @@ warthog::online_jump_point_locator26c::jump_downnortheast(warthog::jps3D::direct
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -1920,8 +1920,8 @@ warthog::online_jump_point_locator26c::jump_downnorthwest(warthog::jps3D::direct
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -1999,8 +1999,8 @@ warthog::online_jump_point_locator26c::jump_downsoutheast(warthog::jps3D::direct
         jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_downeast(warthog::jps3D::direction::DOWNEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2078,8 +2078,8 @@ warthog::online_jump_point_locator26c::jump_downsouthwest(warthog::jps3D::direct
 		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_downwest(warthog::jps3D::direction::DOWNWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2157,8 +2157,8 @@ warthog::online_jump_point_locator26c::jump_upnortheast(warthog::jps3D::directio
 		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2236,8 +2236,8 @@ warthog::online_jump_point_locator26c::jump_upnorthwest(warthog::jps3D::directio
 		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2315,8 +2315,8 @@ warthog::online_jump_point_locator26c::jump_upsoutheast(warthog::jps3D::directio
 		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upeast(warthog::jps3D::direction::UPEAST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
@@ -2394,8 +2394,8 @@ warthog::online_jump_point_locator26c::jump_upsouthwest(warthog::jps3D::directio
 		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST, inner_jumplimit, jlt, &jumplimit_->get_allowed_steps_2D());
         jump_upwest(warthog::jps3D::direction::UPWEST, node_id, znode_id, jumpcost, jpoints, costs, inner_jumplimit, jlt, block6, found_jp6);
 
-        // couldn't move in any lessor straight or diagonal; node_id is an obstacle
-        if(block1 && block2 && block3 && block4 && block5 && block6)
+        // if any jump failed, we cannot take another 3D step (no corner-cutting)
+        if(block1 || block2 || block3 || block4 || block5 || block6)
         {
             node_id = warthog::INF32;
             break;
