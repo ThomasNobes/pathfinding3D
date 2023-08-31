@@ -48,7 +48,7 @@
 #include "getopt.h"
 #include "time_constraints.h"
 
-#include <filesystem>
+#include <experimental/filesystem>
 #include <cmath>
 #include <fstream>
 #include <functional>
@@ -1203,30 +1203,30 @@ main(int argc, char** argv)
 		exit(0);
 	}
 
-	// the map filename can be given or (default) taken from the scenario file
-	if(mapfile == "")
-	{
-		// first, try to load the map from the scenario file
-		mapfile = scenmgr.get_experiment(0)->map().c_str();
-		if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-		{
-			// else, look for the map in the current directory
-			mapfile = std::filesystem::path(mapfile).filename();
-			if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-			{
-				// else, try to infer the map name from the scenario filename
-				std::filesystem::path p(sfile);
-				mapfile = std::filesystem::path(sfile).replace_extension("");
-				if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-				{
-					std::cerr << "could not locate a corresponding map file\n";
-					help();
-					exit(0);
-				}
-			}
-		}
-	}
-	std::cerr << "mapfile=" << mapfile <<std::endl;
+    // the map filename can be given or (default) taken from the scenario file
+    if(mapfile == "")
+    { 
+        // first, try to load the map from the scenario file
+        mapfile = scenmgr.get_experiment(0)->map().c_str(); 
+        if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
+        {
+            // else, look for the map in the current directory
+            mapfile = std::experimental::filesystem::path(mapfile).filename();
+            if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
+            {
+                // else, try to infer the map name from the scenario filename
+                std::experimental::filesystem::path p(sfile);
+                mapfile = std::experimental::filesystem::path(sfile).replace_extension("");
+                if(!std::experimental::filesystem::exists(std::experimental::filesystem::path(mapfile)))
+                {
+                    std::cerr << "could not locate a corresponding map file\n";
+                    help();
+                    exit(0);
+                }
+            }
+        }
+    }
+    std::cerr << "mapfile=" << mapfile <<std::endl;
 
 	if(alg == "jps+")
 	{
