@@ -247,70 +247,7 @@ compute_successors_6c(warthog::jps3D::direction d, boost::multiprecision::uint12
 }
 
 std::string
-dir_to_string(warthog::jps3D::direction d)
-{
-    // returns the corresponding string
-    // representation of a direction d
-    switch(d)
-    {
-        case warthog::jps3D::NORTH:
-            return "NORTH";
-        case warthog::jps3D::SOUTH:
-            return "SOUTH";
-        case warthog::jps3D::EAST:
-            return "EAST";
-        case warthog::jps3D::WEST:
-            return "WEST";
-        case warthog::jps3D::DOWN:
-            return "DOWN";
-        case warthog::jps3D::UP:
-            return "UP";
-        case warthog::jps3D::NORTHEAST:
-            return "NORTHEAST";
-        case warthog::jps3D::NORTHWEST:
-            return "NORTHWEST";
-        case warthog::jps3D::SOUTHEAST:
-            return "SOUTHEAST";
-        case warthog::jps3D::SOUTHWEST:
-            return "SOUTHWEST";
-        case warthog::jps3D::DOWNNORTH:
-            return "DOWNNORTH";
-        case warthog::jps3D::DOWNSOUTH:
-            return "DOWNSOUTH";
-        case warthog::jps3D::DOWNEAST:
-            return "DOWNEAST";
-        case warthog::jps3D::DOWNWEST:
-            return "DOWNWEST";
-        case warthog::jps3D::UPNORTH:
-            return "UPNORTH";
-        case warthog::jps3D::UPSOUTH:
-            return "UPSOUTH";
-        case warthog::jps3D::UPEAST:
-            return "UPEAST";
-        case warthog::jps3D::UPWEST:
-            return "UPWEST";
-        case warthog::jps3D::DOWNNORTHEAST:
-            return "DOWNNORTHEAST";
-        case warthog::jps3D::DOWNNORTHWEST:
-            return "DOWNNORTHWEST";
-        case warthog::jps3D::DOWNSOUTHEAST:
-            return "DOWNSOUTHEAST";
-        case warthog::jps3D::DOWNSOUTHWEST:
-            return "DOWNSOUTHWEST";
-        case warthog::jps3D::UPNORTHEAST:
-            return "UPNORTHEAST";
-        case warthog::jps3D::UPNORTHWEST:
-            return "UPNORTHWEST";
-        case warthog::jps3D::UPSOUTHEAST:
-            return "UPSOUTHEAST";
-        case warthog::jps3D::UPSOUTHWEST:
-            return "UPSOUTHWEST";
-        case warthog::jps3D::NONE:
-            return "NONE";
-        default:
-            return "ERROR";
-    }
-}    
+dir_to_string(warthog::jps3D::direction d);  
 
 }
 }
