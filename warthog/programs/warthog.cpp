@@ -60,6 +60,8 @@
 int checkopt = 0;
 // print debugging info during search
 int verbose = 0;
+// add additional output metrics for jps
+int verbose_output = 0;
 // add solution path and map dims to output
 int solpath = 0;
 // add map dimensions to output
@@ -804,6 +806,7 @@ main(int argc, char** argv)
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
+        {"verbose_output",  no_argument, &verbose_output, 1},
         {"mapdims",  no_argument, &mapdims, 1},
 		{"scanned",  no_argument, &scanned, 1},
 		{"jumptime",  no_argument, &jumptime, 1},
@@ -853,6 +856,13 @@ main(int argc, char** argv)
         help();
 		exit(0);
 	}
+
+    if(verbose_output)
+    {
+        solpath = 1;
+        scanned = 1;
+        jump_time = 1;
+    }
 
     // load up the instances
 	warthog::scenario_manager scenmgr;
