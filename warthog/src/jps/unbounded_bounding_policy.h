@@ -21,7 +21,7 @@ namespace warthog
 {
 
 // adaptive scan limit from the JPS-3D SoCS paper
-class unbounded_bounding_policy : public bounding_policy
+class unbounded_bounding_policy
 {
     public:
         unbounded_bounding_policy() {}

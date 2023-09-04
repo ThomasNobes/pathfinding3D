@@ -22,7 +22,7 @@
 namespace warthog
 {
 
-class constant_bounding_policy : public bounding_policy
+class constant_bounding_policy
 {
     public:
         constant_bounding_policy(double jumplimit)

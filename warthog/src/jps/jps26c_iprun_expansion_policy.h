@@ -35,11 +35,11 @@
 namespace warthog
 {
 
+template< class B >
 class jps26c_iprun_expansion_policy : public expansion_policy
 {
 	public:
-		jps26c_iprun_expansion_policy(warthog::voxelmap* map,
-                warthog::bounding_policy* jumplimit);
+		jps26c_iprun_expansion_policy(warthog::voxelmap* map, B* bounding_policy);
 		virtual ~jps26c_iprun_expansion_policy();
 
         virtual void
@@ -83,12 +83,12 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 
     private:
 		warthog::voxelmap* map_;
-        warthog::online_jump_point_locator26c_iprun* jpl_;
+        warthog::online_jump_point_locator26c_iprun<B>* jpl_;
         std::vector<uint32_t> jp_ids_;
         std::vector<warthog::cost_t> jp_costs_;
         double jump_time_;
         uint32_t nodes_scanned_;
-        warthog::bounding_policy* jumplimit_;
+        B* bounding_policy_;
 
         // computes the direction of travel; from a node n1
 		// to a node n2.

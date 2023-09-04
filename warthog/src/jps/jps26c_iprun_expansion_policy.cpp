@@ -1,22 +1,25 @@
 #include "jps26c_iprun_expansion_policy.h"
 #include "timer.h"
 
-warthog::jps26c_iprun_expansion_policy::jps26c_iprun_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit)
+template< class B >
+warthog::jps26c_iprun_expansion_policy<B>::jps26c_iprun_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
     : expansion_policy(map->width()*map->height()*map->depth())
 {
 	map_ = map;
-	jpl_ = new warthog::online_jump_point_locator26c_iprun(map, jumplimit);
-    jumplimit_ = jumplimit;
+	jpl_ = new warthog::online_jump_point_locator26c_iprun<B>(map, bounding_policy);
+    bounding_policy_ = bounding_policy;
     jp_ids_.reserve(100);
 }
 
-warthog::jps26c_iprun_expansion_policy::~jps26c_iprun_expansion_policy()
+template< class B >
+warthog::jps26c_iprun_expansion_policy<B>::~jps26c_iprun_expansion_policy<B>()
 {
 	delete jpl_;
 }
 
+template< class B >
 void 
-warthog::jps26c_iprun_expansion_policy::expand(
+warthog::jps26c_iprun_expansion_policy<B>::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
     reset();
@@ -37,7 +40,7 @@ warthog::jps26c_iprun_expansion_policy::expand(
 
     // updates jumplimit for current expansion
     warthog::jl_tracker jlt;
-    jumplimit_->expansion_update(current_id, goal_id, jlt);
+    bounding_policy_->expansion_update(current_id, goal_id, jlt);
     
 	// look for jump points in the direction of each natural 
 	// and forced neighbour
@@ -65,15 +68,17 @@ warthog::jps26c_iprun_expansion_policy::expand(
     }
 }
 
+template< class B >
 void
-warthog::jps26c_iprun_expansion_policy::get_xyz(
+warthog::jps26c_iprun_expansion_policy<B>::get_xyz(
         warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
 {
     map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 }
 
+template< class B >
 warthog::search_node* 
-warthog::jps26c_iprun_expansion_policy::generate_start_node(
+warthog::jps26c_iprun_expansion_policy<B>::generate_start_node(
         warthog::problem_instance* pi)
 { 
     uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
@@ -83,8 +88,9 @@ warthog::jps26c_iprun_expansion_policy::generate_start_node(
     return generate(padded_id);
 }
 
+template< class B >
 warthog::search_node*
-warthog::jps26c_iprun_expansion_policy::generate_target_node(
+warthog::jps26c_iprun_expansion_policy<B>::generate_target_node(
         warthog::problem_instance* pi)
 {
     uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
@@ -96,8 +102,9 @@ warthog::jps26c_iprun_expansion_policy::generate_target_node(
 
 // computes the direction of travel; from a node n1
 // to a node n2.
+template< class B >
 inline warthog::jps3D::direction
-warthog::jps26c_iprun_expansion_policy::compute_direction(
+warthog::jps26c_iprun_expansion_policy<B>::compute_direction(
         uint32_t n1_id, uint32_t n2_id)
 {
     if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
