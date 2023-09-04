@@ -11,6 +11,7 @@
 
 #include "constants.h"
 #include <iostream>
+#include <unordered_map>
 
 namespace warthog
 {
@@ -32,6 +33,7 @@ struct search_metrics
         lb_ = other.lb_;
         ub_ = other.ub_;
         nodes_scanned_ = other.nodes_scanned_;
+        add_metrics_ = other.add_metrics_;
         return *this;
     }
 
@@ -48,8 +50,9 @@ struct search_metrics
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
         nodes_scanned_ = 0;
+        add_metrics_.clear();
     }
-    
+
     double time_elapsed_nano_;
     double jump_time_nano_;
     uint32_t nodes_expanded_;
@@ -64,6 +67,9 @@ struct search_metrics
 
     // metrics related to Jump Point Search
     uint32_t nodes_scanned_;
+
+    // collects additional algorith-dependant metrics
+    std::unordered_map<std::string, double> add_metrics_;
 
     //friend std::ostream& operator<<(std::ostream& str, warthog::search_metrics& met);
 };
