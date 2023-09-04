@@ -60,8 +60,6 @@
 int checkopt = 0;
 // print debugging info during search
 int verbose = 0;
-// add many additional statistics to output
-int verbose_output = 0;
 // add number of nodes scanned to output
 int scanned = 0;
 // add time spent jumping (scanning) to output
@@ -810,7 +808,6 @@ main(int argc, char** argv)
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
-		{"verbose_output",  no_argument, &verbose_output, 1},
 		{"scanned",  no_argument, &scanned, 1},
 		{"jump_time",  no_argument, &jump_time, 1},
 		{"solpath",  no_argument, &solpath, 1},
@@ -853,13 +850,6 @@ main(int argc, char** argv)
         help();
 		exit(0);
 	}
-
-    if(verbose_output)
-    {
-        solpath = 1;
-        scanned = 1;
-        jump_time = 1;
-    }
 
     // load up the instances
 	warthog::scenario_manager scenmgr;
