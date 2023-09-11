@@ -46,6 +46,12 @@ class jps6c_expansion_policy : public expansion_policy
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
+        virtual warthog::search_node*
+        generate_start_node(warthog::problem_instance* pi);
+
+        virtual warthog::search_node*
+        generate_target_node(warthog::problem_instance* pi);
+
         void
         get_search_metrics(std::unordered_map<std::string, double>& metrics)
         {
@@ -53,11 +59,12 @@ class jps6c_expansion_policy : public expansion_policy
             metrics["jumptime"] = jumptime_;
         }
 
-        virtual warthog::search_node*
-        generate_start_node(warthog::problem_instance* pi);
-
-        virtual warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
+        void
+        reset_search_metrics()
+        {
+            nodes_scanned_ = 0;
+            jumptime_ = 0;
+        }
 
         virtual inline size_t
 		mem()

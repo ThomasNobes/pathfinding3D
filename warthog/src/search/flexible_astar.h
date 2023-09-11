@@ -70,6 +70,7 @@ class flexible_astar: public warthog::search
 		get_path(warthog::problem_instance& pi, warthog::solution& sol)
 		{
             sol.reset();
+            expander_->reset_search_metrics();
 
 			warthog::search_node* target = search(&pi, &sol);
 			if(target)

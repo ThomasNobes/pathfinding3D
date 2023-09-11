@@ -20,6 +20,8 @@
 #include "sipp/jpst_gridmap.h"
 #include "util/arraylist.h"
 
+#include <unordered_map>
+
 namespace warthog
 {
 
@@ -211,6 +213,12 @@ class temporal_jps_expansion_policy
             current_++;
             n(ret, cost);
 		}
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
 
         size_t
         mem()

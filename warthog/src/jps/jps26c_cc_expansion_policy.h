@@ -66,6 +66,13 @@ class jps26c_cc_expansion_policy : public expansion_policy
             metrics["jumptime"] = jumptime_;
         }
 
+        void
+        reset_search_metrics()
+        {
+            nodes_scanned_ = 0;
+            jumptime_ = 0;
+        }
+
         inline void
         reset_jumptime()
         { jumptime_ = 0; }

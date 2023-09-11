@@ -58,6 +58,13 @@ class jps26c_expansion_policy : public expansion_policy
             metrics["jumptime"] = jumptime_;
         }
 
+        void
+        reset_search_metrics()
+        {
+            nodes_scanned_ = 0;
+            jumptime_ = 0;
+        }
+
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 

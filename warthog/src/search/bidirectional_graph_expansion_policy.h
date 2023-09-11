@@ -159,6 +159,12 @@ class bidirectional_expander //: public  expansion_policy
         get_num_nodes() 
         { return g_->get_num_nodes(); }
 
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
+
         inline size_t
         mem()
         {

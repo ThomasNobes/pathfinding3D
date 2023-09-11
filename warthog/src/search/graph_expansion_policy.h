@@ -194,6 +194,12 @@ class graph_expansion_policy
         size_t
         get_node_pool_size() { return node_pool_size_; }
 
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
+
         size_t
 		mem() 
         {
