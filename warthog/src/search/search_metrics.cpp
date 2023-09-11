@@ -10,7 +10,7 @@ std::ostream& operator<<(std::ostream& str, warthog::search_metrics& met)
         << " surplus=" << met.nodes_surplus_
         << " heap-ops=" << met.heap_ops_
         << " lb=" << met.lb_
-        << " ub=" << met.ub_
-        << " scanned=" << met.nodes_scanned_;
+        << " ub=" << met.ub_;
+
     return str;
 }

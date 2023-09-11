@@ -78,12 +78,13 @@ warthog::util::cfg::print(std::ostream& out)
 	for(std::map<std::string, std::vector<std::string>>::iterator it = params_.begin();
 			it != params_.end(); it++)
 	{
-		out << (*it).first <<"=";
+        out << (*it).first <<"=";
         for(uint32_t i = 0; i < (*it).second.size(); i++)
         {
-             out << (*it).second.at(i);
-        }
+             out << (*it).second.at(i) << ", " ;
+        } 
 	}
+    out << "\n";
 }
 
 void

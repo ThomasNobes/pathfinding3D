@@ -43,7 +43,7 @@ class cpd_graph_expansion_policy  : public expansion_policy
         get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
 
         virtual void
-        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
     private:
         warthog::cpd::graph_oracle* oracle_;

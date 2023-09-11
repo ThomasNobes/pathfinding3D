@@ -86,6 +86,7 @@ class anytime_astar : public warthog::search
 		get_path(warthog::problem_instance& instance, warthog::solution& sol)
 		{
             sol.reset();
+            expander_->reset_search_metrics();
             pi_ = instance;
 
 			warthog::search_node* incumbent = search(sol);

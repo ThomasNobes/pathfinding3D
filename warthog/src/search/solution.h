@@ -42,8 +42,8 @@ class solution
         inline void
         print_path(std::ostream& out)
         {
-            out << "path=";
-           for(auto &state : path_) { out << state << " "; }
+            out << "\tpath=";
+            for(auto &state : path_) { out << state << " "; }
         }
 
         void
