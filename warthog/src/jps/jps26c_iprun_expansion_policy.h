@@ -51,22 +51,16 @@ class jps26c_iprun_expansion_policy : public expansion_policy
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
-        virtual uint32_t
-        get_nodes_scanned()
-        { return nodes_scanned_; }
-
-        inline double
-        get_jump_time()
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics)
         {
-            // reset jump time ahead of further searches
-            double jump_time = jump_time_;
-            jump_time_ = 0;
-            return jump_time;
+            metrics["nodes_scanned"] = nodes_scanned_;
+            metrics["jumptime"] = jumptime_;
         }
 
         inline void
-        reset_jump_time()
-        { jump_time_ = 0; }
+        reset_jumptime()
+        { jumptime_ = 0; }
 
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
@@ -86,7 +80,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
         warthog::online_jump_point_locator26c_iprun* jpl_;
         std::vector<uint32_t> jp_ids_;
         std::vector<warthog::cost_t> jp_costs_;
-        double jump_time_;
+        double jumptime_;
         uint32_t nodes_scanned_;
         warthog::bounding_policy* jumplimit_;
 

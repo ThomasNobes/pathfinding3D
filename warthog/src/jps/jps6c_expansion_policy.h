@@ -46,10 +46,11 @@ class jps6c_expansion_policy : public expansion_policy
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
-        virtual uint32_t
-        get_nodes_scanned()
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics)
         {
-            return nodes_scanned_;
+            metrics["nodes_scanned"] = nodes_scanned_;
+            metrics["jumptime"] = jumptime_;
         }
 
         virtual warthog::search_node*
@@ -68,7 +69,7 @@ class jps6c_expansion_policy : public expansion_policy
     private:
 		warthog::voxelmap* map_;
         warthog::online_jump_point_locator6c* jpl_;
-        double jump_time_;
+        double jumptime_;
         uint32_t nodes_scanned_;
 
         // computes the direction of travel; from a node n1
