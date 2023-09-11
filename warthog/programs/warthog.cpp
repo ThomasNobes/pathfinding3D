@@ -133,18 +133,19 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
     return true;
 }
 
+template< class E>
 void
 run_experiments(warthog::search* algo, std::string alg_name,
         warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
-        bool solpath, bool scanned, std::vector<std::string> add_out, std::ostream& out)
+        bool solpath, E* expander, std::ostream& out)
 {
+    std::unordered_map<std::string, double> add_metrics;
+    expander->get_search_metrics(add_metrics);
+
 	out 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
         << "\tnanos\tpcost\tplen\tmap";
-    for(auto& arg_name : add_out)
-    {
-        out << "\t" << arg_name;
-    }
+    for(auto p : add_metrics) { out << "\t" << p.first; }
     if(solpath) { out << "\tsolpath"; }
     out << "\n";
 
@@ -160,6 +161,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
         warthog::solution sol;
 
         algo->get_path(pi, sol);
+        expander->get_search_metrics(add_metrics);
 
 		out
             << i<<"\t" 
@@ -173,9 +175,9 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.sum_of_edge_costs_ << "\t"
             << (sol.path_.size()-1) << "\t"
             << scenmgr.last_file_loaded();
-        for (auto& [key, value]: sol.met_.add_metrics_)
+        for (auto p : add_metrics)
         {
-            out << "\t" << value;
+            out << "\t" << p.second;
         }
         if(solpath) { sol.print_path(out); }
         out << std::endl;
@@ -200,7 +202,7 @@ run_jpsplus(warthog::scenario_manager& scenmgr, std::string mapname, std::string
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
@@ -219,7 +221,7 @@ run_jps2plus(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
         warthog::pqueue_min> astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
@@ -239,7 +241,7 @@ run_jps2(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -258,7 +260,7 @@ run_jps(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -277,7 +279,7 @@ run_jps4c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -297,7 +299,7 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -318,7 +320,7 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -339,7 +341,7 @@ run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::s
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -370,7 +372,7 @@ run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -401,7 +403,7 @@ run_jps26c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, st
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -433,7 +435,7 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -465,7 +467,7 @@ run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, st
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -486,7 +488,7 @@ run_jps26c_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -505,7 +507,7 @@ run_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -524,7 +526,7 @@ run_astar4c(warthog::scenario_manager& scenmgr, std::string mapname, std::string
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -544,7 +546,7 @@ run_astar6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -564,7 +566,7 @@ run_astar26c(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
     astar.set_three_dim(true);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
     std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -583,7 +585,7 @@ run_sipp(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
         warthog::pqueue_min> astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -657,7 +659,7 @@ run_cbs_ll_w(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 
 }
@@ -677,7 +679,7 @@ run_dijkstra(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -701,7 +703,7 @@ run_wgm_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -720,7 +722,7 @@ run_wgm_sssp(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -739,7 +741,7 @@ run_sssp(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -758,7 +760,7 @@ run_dfs(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg
             alg(&heuristic, &expander, &open);
 
     run_experiments(&alg, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< alg.mem() + scenmgr.mem() << "\n";
 }
 
@@ -777,7 +779,7 @@ run_gdfs(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             alg(&heuristic, &expander, &open);
 
     run_experiments(&alg, alg_name, scenmgr, 
-            verbose, checkopt, solpath, scanned, add_out, std::cout);
+            verbose, checkopt, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< alg.mem() + scenmgr.mem() << "\n";
 }
 

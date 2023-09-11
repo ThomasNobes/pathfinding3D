@@ -25,6 +25,7 @@
 #include "search/search_node.h"
 
 #include <vector>
+#include <unordered_map>
 
 namespace warthog
 {
@@ -134,16 +135,7 @@ class sipp_expansion_policy
         }
 
         void
-        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { };
-
-        uint32_t
-        get_nodes_scanned() { return 0; }
-
-        double
-        get_jump_time() { return 0; }
-
-        void
-        reset_jump_time() { }
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
         // SIPP looks for successors among the set of safe intervals stored
         // with each xy location adjacent to that of @param current
@@ -222,6 +214,9 @@ class sipp_expansion_policy
             current_++;
             n(ret, cost);
 		}
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) { }
 
         size_t
         mem()
