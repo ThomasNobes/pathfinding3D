@@ -24,7 +24,6 @@ struct search_metrics
     operator=(const warthog::search_metrics& other)
     {
         time_elapsed_nano_ = other.time_elapsed_nano_;
-        jumptime_nano_ = other.jumptime_nano_;
         nodes_expanded_ = other.nodes_expanded_;
         nodes_generated_ = other.nodes_generated_;
         nodes_surplus_ = other.nodes_surplus_;
@@ -32,7 +31,6 @@ struct search_metrics
         heap_ops_ = other.heap_ops_;
         lb_ = other.lb_;
         ub_ = other.ub_;
-        nodes_scanned_ = other.nodes_scanned_;
         add_metrics_ = other.add_metrics_;
         return *this;
     }
@@ -41,7 +39,6 @@ struct search_metrics
     reset()
     {
         time_elapsed_nano_ = 0;
-        jumptime_nano_ = 0;
         nodes_expanded_ = 0; 
         nodes_generated_= 0;
         nodes_surplus_ = 0;
@@ -49,12 +46,10 @@ struct search_metrics
         heap_ops_ = 0;
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
-        nodes_scanned_ = 0;
-        add_metrics_.clear();
+        for(auto& elem : add_metrics_) { elem.second = 0; }
     }
 
     double time_elapsed_nano_;
-    double jumptime_nano_;
     uint32_t nodes_expanded_;
     uint32_t nodes_generated_;
     uint32_t nodes_surplus_;
@@ -64,9 +59,6 @@ struct search_metrics
     // bounds established during the search
     warthog::cost_t lb_;
     warthog::cost_t ub_;
-
-    // metrics related to Jump Point Search
-    uint32_t nodes_scanned_;
 
     // collects additional algorith-dependant metrics
     std::unordered_map<std::string, double> add_metrics_;

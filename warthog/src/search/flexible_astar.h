@@ -272,7 +272,7 @@ class flexible_astar: public warthog::search
 
                 // generate successors
 				expander_->expand(current, pi);
-                sol->met_.nodes_scanned_ += expander_->get_nodes_scanned();
+                sol->met_.add_metrics_["scanned"] += expander_->get_nodes_scanned();
 				warthog::search_node* n = 0;
 				warthog::cost_t cost_to_n = 0;
                 uint32_t edge_id = 0;
@@ -398,7 +398,7 @@ class flexible_astar: public warthog::search
 			}
 
 			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
-			sol->met_.jump_time_nano_ = expander_->get_jump_time();
+			sol->met_.add_metrics_["jumptime"] += expander_->get_jump_time();
             sol->met_.nodes_surplus_ = open_->size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
             expander_->reset_jump_time();

@@ -141,14 +141,13 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	out 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
         << "\tnanos\tpcost\tplen\tmap";
-    if(jumptime) { out << "\tjumpnanos"; }
-    if(scanned){ out << "\tscanned"; }
-    if(solpath){ out << "\twidth\theight\tspath"; }
     for(auto& arg_name : add_out)
     {
         out << "\t" << arg_name;
     }
+    if(solpath) { out << "\tsolpath"; }
     out << "\n";
+
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
 	{
 		warthog::experiment* exp = scenmgr.get_experiment(i);
@@ -174,26 +173,11 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.sum_of_edge_costs_ << "\t"
             << (sol.path_.size()-1) << "\t"
             << scenmgr.last_file_loaded();
-        if(jumptime)
-        {
-            out << "\t" << sol.met_.jumptime_nano_;
-        }
-        if(scanned)
-        {
-            out << "\t" << sol.met_.nodes_scanned_;
-        }
-        if(solpath)
-        {
-            out
-                << "\t"
-                << exp->mapwidth() << "\t"
-                << exp->mapheight() << "\t";
-            sol.print_path(out);
-        }
         for (auto& [key, value]: sol.met_.add_metrics_)
         {
             out << "\t" << value;
         }
+        if(solpath) { sol.print_path(out); }
         out << std::endl;
 
         if(checkopt) { check_optimality(sol, exp); }
@@ -848,12 +832,12 @@ main(int argc, char** argv)
 	}
 
     // adding additional search metrics to ouput
-    if(scanned) { add_out.push_back("scanned"); }
-    if(jumptime) { add_out.push_back("jumptime"); }
-    if(mapdims || solpath) { add_out.push_back("mapwidth"); add_out.push_back("mapheight"); add_out.push_back("mapdepth"); }
-    if(solpath) { add_out.push_back("solpath"); } // requires mapdims to aid conversion of nodeids to coords
     if(alg == "jps26c_csl" || alg == "jps26c_iprun_csl") { add_out.push_back("bound"); }
     if(alg == "jps26c_asl" || alg == "jps26c_iprun_asl") { add_out.push_back("slack"); }
+    if(scanned) { add_out.push_back("scanned"); }
+    if(jumptime) { add_out.push_back("jumptime"); }
+    // solpath also adds mapdims to aid conversion of solution nodeids to coords
+    if(mapdims || solpath) { add_out.push_back("mapwidth"); add_out.push_back("mapheight"); add_out.push_back("mapdepth"); }
 
     // running experiments
 	if(alg == "" || sfile == "")
