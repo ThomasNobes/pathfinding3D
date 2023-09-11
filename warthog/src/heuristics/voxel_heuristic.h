@@ -3,7 +3,7 @@
 
 // voxel_heuristic3D.h
 //
-// Analogue of Manhattan Heuristic but for 26C grids.
+// Analogue of the Octile Distance heuristic but for 26C grids.
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022

@@ -4,7 +4,7 @@
 // online_jump_point_locator26c_iprun.h
 //
 // A class wrapper around some code that finds, online, jump point
-// successors of an arbitrary nodes in a uniform-cost grid map.
+// successors of an arbitrary node in a uniform-cost voxel map.
 //
 // For theoretical details see:
 // [Harabor D. and Grastien A, 2011,

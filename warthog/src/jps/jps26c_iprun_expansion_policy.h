@@ -11,9 +11,9 @@
 // An extension of this idea is to generate jump nodes located in the
 // same direction as the remaining neighbours.
 //
-// This version employs intermediate jump node pruning,
-// ignoring intermediate nodes along a path connecting
-// two jump points are never expanded.
+// This version works with a modified version of online JPS
+// which skips intermediate jump points (i.e. those jps
+// that do not have any forced neighbours)
 //
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding

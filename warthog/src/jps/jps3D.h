@@ -4,9 +4,9 @@
 // jps3D.h
 //
 // This file contains the namespace for common definitions
-// required by the various classes that use Jump Points.
-// Note that the operations defined here assume corner
-// cutting is not allowed.
+// required by the various classes that use Jump Points in 3D.
+// Note that by default, corner-cutting is disallowed.
+//
 // For details see:
 // [D Harabor and A Grastien, The JPS+ Pathfinding System, SoCS, 2012]
 // [Nobes T. et. al., 2022, JPS in 3D, SoCS]
@@ -69,8 +69,7 @@ typedef enum
 uint32_t
 compute_forced(warthog::jps3D::direction d, boost::multiprecision::uint128_t tiles);
 
-// Computes the set of "natural" neighbours for a given location
-// (x, y, z).
+// Computes the set of "natural" neighbours for a given location (x, y, z).
 uint32_t
 compute_natural(warthog::jps3D::direction d, boost::multiprecision::uint128_t tiles);
 

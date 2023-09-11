@@ -11,6 +11,10 @@
 // An extension of this idea is to generate jump nodes located in the
 // same direction as the remaining neighbours.
 //
+// This version allows corner-cutting (i.e.,
+// diagonal movesa are allowed to interact with
+// the edges or corners of obstacles)
+//
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding
 // On Grid Maps, AAAI]
@@ -22,7 +26,7 @@
 #include "expansion_policy.h"
 #include "voxelmap.h"
 #include "jps3D.h"
-#include "online_jump_point_locator26c_cc.h" // (CC): allow corner cutting
+#include "online_jump_point_locator26c_cc.h"
 #include "problem_instance.h"
 #include "search_node.h"
 

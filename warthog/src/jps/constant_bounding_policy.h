@@ -4,11 +4,9 @@
 // constant_bounding_policy.h
 //
 // Overscanning can be detrimental to search.
-// A constant bound can be applied to limit scan
-// at the point that the number of steps scanned
-// exceeds a set bound. I.e., we ensure that
-// scan depth < bound. This algorithm is called
-// Bounded JPS (BJPS).
+// A constant bound can be applied to limit scan, such as in BJPS
+// [Rabin, S., & Sturtevant, N. (2016). Combining Bounding
+// Boxes and JPS to Prune Grid Pathfinding.]
 //
 // Theoretical details:
 // [Rabin, S., & Sturtevant, N. (2016). Combining Bounding

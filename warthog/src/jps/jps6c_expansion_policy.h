@@ -11,6 +11,8 @@
 // An extension of this idea is to generate jump nodes located in the
 // same direction as the remaining neighbours.
 //
+// This version operates on 6-connected voxelmaps.
+//
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding
 // On Grid Maps, AAAI]
