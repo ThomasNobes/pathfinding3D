@@ -12,10 +12,5 @@ std::ostream& operator<<(std::ostream& str, warthog::search_metrics& met)
         << " lb=" << met.lb_
         << " ub=" << met.ub_;
 
-    for (auto& [key, value]: met.add_metrics_)
-    {
-        str << key << " " << value;
-    }
-
     return str;
 }
