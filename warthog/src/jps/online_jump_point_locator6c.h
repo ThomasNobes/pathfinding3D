@@ -7,9 +7,9 @@
 // successors of an arbitrary nodes in a uniform-cost grid map.
 //
 // For theoretical details see:
-// [Harabor D. and Grastien A, 2011, 
+// [Harabor D. and Grastien A, 2011,
 // Online Graph Pruning Pathfinding on Grid Maps, AAAI]
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022
@@ -27,7 +27,7 @@ namespace warthog
 
 class online_jump_point_locator6c
 {
-	public: 
+	public:
 		online_jump_point_locator6c(warthog::voxelmap* map);
 		~online_jump_point_locator6c();
 
@@ -35,10 +35,10 @@ class online_jump_point_locator6c
 		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goalid,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t& nodes_scanned);
 
-		uint32_t 
+		uint32_t
 		mem()
 		{
-			return sizeof(this) + 
+			return sizeof(this) +
                 rmap_->mem() +
                 zmap_->mem() +
                 xmap_->mem();
@@ -64,7 +64,7 @@ class online_jump_point_locator6c
 		void
 		jump_up(uint32_t node_id, uint32_t goal_id,
                 uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
-        
+
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
@@ -152,7 +152,7 @@ class online_jump_point_locator6c
 			x = rx;
 			y = rz;
             z = ry;
-			return map_->to_padded_id(x, y, z);	
+			return map_->to_padded_id(x, y, z);
 		}
 
         warthog::voxelmap*

@@ -3,7 +3,7 @@
 #include <unordered_map>
 #include "vm_parser.h"
 
-warthog::vm_parser::vm_parser(const char* filename) 
+warthog::vm_parser::vm_parser(const char* filename)
 {
 	std::fstream mapfs(filename, std::fstream::in);
 	if(!mapfs.is_open())
@@ -31,7 +31,7 @@ warthog::vm_parser::parse_header(std::fstream& mapfs)
 	mapfs >> hwidth;
 	mapfs >> hheight;
 	mapfs >> hdepth;
-	
+
 	this->header_.type_ = htype;
 	if (this->header_.type_.compare("voxel") != 0 && this->header_.type_.compare("rev_voxel") != 0)
 	{
@@ -80,7 +80,7 @@ warthog::vm_parser::parse_map(std::fstream& mapfs, bool rev)
 			this->map_.push_back('.');
 		}
 	}
-	
+
 	// read map data
 	int index = 0;
 	while (true)
@@ -98,7 +98,7 @@ warthog::vm_parser::parse_map(std::fstream& mapfs, bool rev)
 		else { this->map_[obs_index] = 'O'; }
 		index++;
 	}
-	// std::cerr << "map dimensions = (" 
+	// std::cerr << "map dimensions = ("
 	//     << this->header_.width_ << ", "
 	//     << this->header_.height_ << ", "
 	//     << this->header_.depth_ << ")";
@@ -106,8 +106,8 @@ warthog::vm_parser::parse_map(std::fstream& mapfs, bool rev)
 }
 
 
-std::vector<int> 
-warthog::vm_parser::cvt_id_to_xyz(int id) 
+std::vector<int>
+warthog::vm_parser::cvt_id_to_xyz(int id)
 {
 	int z = id / (this->header_.width_ * this->header_.height_);
 	int a = id - (this->header_.width_ * this->header_.height_ * z);
@@ -116,10 +116,10 @@ warthog::vm_parser::cvt_id_to_xyz(int id)
 	std::vector<int> res;
 	res.insert(res.end(),{x, y, z});
 	return res;
-}  
+}
 
 int
-warthog::vm_parser::cvt_xyz_to_id(int x, int y, int z) 
+warthog::vm_parser::cvt_xyz_to_id(int x, int y, int z)
 {
 	return y * this->header_.width_ + x + z * this->header_.width_ * this->header_.height_;
-}  
+}

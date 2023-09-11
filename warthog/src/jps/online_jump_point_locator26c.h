@@ -7,9 +7,9 @@
 // successors of an arbitrary nodes in a uniform-cost grid map.
 //
 // For theoretical details see:
-// [Harabor D. and Grastien A, 2011, 
+// [Harabor D. and Grastien A, 2011,
 // Online Graph Pruning Pathfinding on Grid Maps, AAAI]
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022
@@ -30,7 +30,7 @@ namespace warthog
 
 class online_jump_point_locator26c
 {
-	public: 
+	public:
 		online_jump_point_locator26c(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
 		~online_jump_point_locator26c();
 
@@ -39,10 +39,10 @@ class online_jump_point_locator26c
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, uint32_t& nodes_scanned);
 
-		uint32_t 
+		uint32_t
 		mem()
 		{
-			return sizeof(this) + 
+			return sizeof(this) +
 				rmap_->mem() +
 				zmap_->mem() +
 				xmap_->mem();
@@ -128,35 +128,35 @@ class online_jump_point_locator26c
 		void
 		jump_upsouthwest(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt);
-				
+
 		// these versions can be passed a map parameter to
 		// use when jumping. they allow switching between
 		// map_ and rmap_ (a rotated counterpart).
 		void
-		__jump_east(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_east(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
 		void
-		__jump_west(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_west(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
 		void
-		__jump_north(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_north(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
 		void
-		__jump_south(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_south(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
 		void
-		__jump_down(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_down(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
 		void
-		__jump_up(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id, 
+		__jump_up(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap);
-		
+
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
@@ -244,7 +244,7 @@ class online_jump_point_locator26c
 			x = rx;
 			y = rz;
 			z = ry;
-			return map_->to_padded_id(x, y, z);	
+			return map_->to_padded_id(x, y, z);
 		}
 
 		warthog::voxelmap*

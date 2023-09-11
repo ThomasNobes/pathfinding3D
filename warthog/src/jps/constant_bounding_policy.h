@@ -3,15 +3,15 @@
 
 // constant_bounding_policy.h
 //
-// Overscanning can be detrimental to search. 
+// Overscanning can be detrimental to search.
 // A constant bound can be applied to limit scan
 // at the point that the number of steps scanned
-// exceeds a set bound. I.e., we ensure that 
+// exceeds a set bound. I.e., we ensure that
 // scan depth < bound. This algorithm is called
 // Bounded JPS (BJPS).
 //
 // Theoretical details:
-// [Rabin, S., & Sturtevant, N. (2016). Combining Bounding 
+// [Rabin, S., & Sturtevant, N. (2016). Combining Bounding
 // Boxes and JPS to Prune Grid Pathfinding.]
 //
 // @author: dharabor, tnobes
@@ -50,19 +50,19 @@ class constant_bounding_policy : public bounding_policy
 
 		bool
 		check_overscan_S(uint32_t steps)
-		{ 
+		{
 			return steps > allowed_steps_S_;
 		}
 
 		bool
 		check_overscan_2D(uint32_t steps)
-		{ 
+		{
 			return steps > allowed_steps_2D_;
 		}
 
 		bool
 		check_overscan_3D(uint32_t steps)
-		{ 
+		{
 			return steps > allowed_steps_3D_;
 		}
 

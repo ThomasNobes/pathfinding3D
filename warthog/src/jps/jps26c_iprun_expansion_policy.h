@@ -12,13 +12,13 @@
 // same direction as the remaining neighbours.
 //
 // This version employs intermediate jump node pruning,
-// ignoring intermediate nodes along a path connecting 
+// ignoring intermediate nodes along a path connecting
 // two jump points are never expanded.
 //
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding
-// On Grid Maps, AAAI] 
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// On Grid Maps, AAAI]
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022

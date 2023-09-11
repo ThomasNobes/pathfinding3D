@@ -3,20 +3,20 @@
 
 // bounding_policy.h
 //
-// Overscanning can be detrimental to search. 
+// Overscanning can be detrimental to search.
 // As such, we can balance performance by bounding scan.
-// This can be done as a constand bound limit, such as in BJPS 
-// [Rabin, S., & Sturtevant, N. (2016). Combining Bounding 
+// This can be done as a constand bound limit, such as in BJPS
+// [Rabin, S., & Sturtevant, N. (2016). Combining Bounding
 // Boxes and JPS to Prune Grid Pathfinding.]
 // We can also employ goal-specific reasoning to bound scan
 // adaptively based on deviation from the heuristic-recommended
-// path, with a bound calculated as a ratio of the estimated 
+// path, with a bound calculated as a ratio of the estimated
 // distance-to-go.
 //
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for
-// Pathfinding On Grid Maps, AAAI] 
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// Pathfinding On Grid Maps, AAAI]
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022
@@ -36,7 +36,7 @@ struct jl_tracker
 	// define up to three heuristic-recommended
 	// directions from node n to the goal
 	warthog::jps3D::direction rec_dirs[3];
-	// we also track the remaining number of steps 
+	// we also track the remaining number of steps
 	// to be taken in each respective direction
 	uint32_t rem_steps[3];
 };

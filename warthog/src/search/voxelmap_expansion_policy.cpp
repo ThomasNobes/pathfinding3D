@@ -10,7 +10,7 @@ warthog::voxelmap_expansion_policy::voxelmap_expansion_policy(
 {
 }
 
-void 
+void
 warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 		warthog::problem_instance* problem)
 {
@@ -25,7 +25,7 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 	uint32_t nid_m_w = nodeid - map_->width();                                         // north
 	uint32_t nid_p_w = nodeid + map_->width();                                         // south
 	uint32_t nid_up_m_w = nodeid + map_->width() * map_->height() - map_->width();    // up north
-	uint32_t nid_up = nodeid + map_->width() * map_->height();                         // up 
+	uint32_t nid_up = nodeid + map_->width() * map_->height();                         // up
 	uint32_t nid_up_p_w = nodeid + map_->width() * map_->height() + map_->width();    // up south
 	uint32_t nid_down_m_w = nodeid - map_->width() * map_->height() - map_->width();  // down north
 	uint32_t nid_down = nodeid - map_->width() * map_->height();                       // down
@@ -33,15 +33,15 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 
 	// generate cardinal moves
 	if((tiles & 514) == 514) // N
-	{  
+	{
 		add_neighbour(this->generate(nid_m_w), 1);
-	} 
+	}
 	if((tiles & 1536) == 1536) // E
 	{
 		add_neighbour(this->generate(nodeid + 1), 1);
 	}
 	if((tiles & 131584) == 131584) // S
-	{		
+	{
 		add_neighbour(this->generate(nid_p_w), 1);
 	}
 	if((tiles & 768) == 768) // W
@@ -72,7 +72,7 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 		add_neighbour(this->generate(nid_p_w - 1), warthog::DBL_ROOT_TWO);
 	}
 	if((tiles & 771) == 771) // NW
-	{		
+	{
 		add_neighbour(this->generate(nid_m_w - 1), warthog::DBL_ROOT_TWO);
 	}
 	if((tiles & 8623489538) == 8623489538) // DN
@@ -108,7 +108,7 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 	{
 		add_neighbour(this->generate(nid_up - 1), warthog::DBL_ROOT_TWO);
 	}
-	
+
 	// generate 3D diagonal moves
 	if((tiles & 25870468614) == 25870468614) // DNE
 	{
@@ -135,7 +135,7 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 	{
 		add_neighbour(this->generate(nid_up_p_w + 1), warthog::DBL_ROOT_THREE);
 	}
-	// note that 55556405003242636032 is 66 bit and thus cannot be stored 
+	// note that 55556405003242636032 is 66 bit and thus cannot be stored
 	if((tiles & warthog::lnum_USW_wc) == warthog::lnum_USW_wc) // USW
 	{
 		add_neighbour(this->generate(nid_up_p_w - 1), warthog::DBL_ROOT_THREE);
@@ -159,10 +159,10 @@ warthog::voxelmap_expansion_policy::get_xyz(warthog::sn_id_t nid, int32_t& x, in
 	map_->to_unpadded_xyz((uint32_t)nid, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::voxelmap_expansion_policy::generate_start_node(
 		warthog::problem_instance* pi)
-{ 
+{
 	uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
 	if((uint32_t)pi->start_ >= max_id) { return 0; }
 	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
@@ -184,8 +184,8 @@ warthog::voxelmap_expansion_policy::generate_target_node(
 size_t
 warthog::voxelmap_expansion_policy::mem()
 {
-	return 
-		expansion_policy::mem() + 
-		sizeof(*this) + 
+	return
+		expansion_policy::mem() +
+		sizeof(*this) +
 		map_->mem();
 }

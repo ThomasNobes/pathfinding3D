@@ -25,7 +25,7 @@ warthog::online_jump_point_locator6c::~online_jump_point_locator6c()
 }
 
 // create a copy of the grid map which is rotated by 90 degrees clockwise.
-// this version will be used when jumping North or South. 
+// this version will be used when jumping North or South.
 warthog::voxelmap*
 warthog::online_jump_point_locator6c::create_rmap()
 {
@@ -39,7 +39,7 @@ warthog::online_jump_point_locator6c::create_rmap()
 
     for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapw; x++) 
+        for(uint32_t x = 0; x < mapw; x++)
         {
             for(uint32_t y = 0; y < maph; y++)
             {
@@ -52,7 +52,7 @@ warthog::online_jump_point_locator6c::create_rmap()
             }
         }
     }
-	
+
 	return rmap;
 }
 
@@ -68,12 +68,12 @@ warthog::online_jump_point_locator6c::create_zmap()
     // we swap the map depth and width
 	uint32_t zmaph = maph;
 	uint32_t zmapw = mapd;
-    uint32_t zmapd = mapw; 
+    uint32_t zmapd = mapw;
 	warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
 
     for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapw; x++) 
+        for(uint32_t x = 0; x < mapw; x++)
         {
             for(uint32_t y = 0; y < maph; y++)
             {
@@ -86,7 +86,7 @@ warthog::online_jump_point_locator6c::create_zmap()
             }
         }
     }
-	
+
 	return zmap;
 }
 
@@ -102,12 +102,12 @@ warthog::online_jump_point_locator6c::create_xmap()
     // we swap the map depth and width
 	uint32_t xmaph = maph;
 	uint32_t xmapw = mapd;
-    uint32_t xmapd = mapw; 
+    uint32_t xmapd = mapw;
 	warthog::voxelmap* xmap = new warthog::voxelmap(xmapw, xmaph, xmapd);
 
     for (uint32_t z = 0; z < mapd; z++)
     {
-        for(uint32_t x = 0; x < mapw; x++) 
+        for(uint32_t x = 0; x < mapw; x++)
         {
             for(uint32_t y = 0; y < maph; y++)
             {
@@ -120,13 +120,13 @@ warthog::online_jump_point_locator6c::create_xmap()
             }
         }
     }
-	
+
 	return xmap;
 }
 
 // Finds a jump point successor of node (x, y, z) in Direction d.
 // Also given is the location of the goal node (goalx, goaly, goalz) for a particular
-// search instance. If encountered, the goal node is always returned as a 
+// search instance. If encountered, the goal node is always returned as a
 // jump point successor.
 //
 // @return: the id of a jump point successor or warthog::INF32 if no jp exists.
@@ -202,7 +202,7 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
-    // adjust num_steps if we stopped due to a deadend 
+    // adjust num_steps if we stopped due to a deadend
     // (we return the distance to the last traversable tile)
     num_steps -= (1 * (next_id == warthog::INF32));
 }
@@ -246,7 +246,7 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
-    // adjust num_steps if we stopped due to a deadend 
+    // adjust num_steps if we stopped due to a deadend
     // (we return the distance to the last traversable tile)
     num_steps -= (1 * (next_id == warthog::INF32));
 }
@@ -280,7 +280,7 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        // before searching further, we must identify if the current node 
+        // before searching further, we must identify if the current node
         // has any forced neighbours -- if so, we do not need to recurse
         boost::multiprecision::uint128_t neis = 0;
         map_->get_neighbours(next_id, (uint8_t*)&neis);
@@ -295,7 +295,7 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
-    // adjust num_steps if we stopped due to a deadend 
+    // adjust num_steps if we stopped due to a deadend
     // (we return the distance to the last traversable tile)
     num_steps -= (1 * (next_id == warthog::INF32));
 }
@@ -329,7 +329,7 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        // before searching further, we must identify if the current node 
+        // before searching further, we must identify if the current node
         // has any forced neighbours -- if so, we do not need to recurse
         boost::multiprecision::uint128_t neis = 0;
         map_->get_neighbours(next_id, (uint8_t*)&neis);
@@ -343,8 +343,8 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
     }
     jumpnode_id = next_id;
     jumpcost = num_steps;
-    
-    // adjust num_steps if we stopped due to a deadend 
+
+    // adjust num_steps if we stopped due to a deadend
     // (we return the distance to the last traversable tile)
     num_steps -= (1 * (next_id == warthog::INF32));
 }
@@ -356,11 +356,11 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
 
-    // read tiles from the grid: 
+    // read tiles from the grid:
     // - along the row of node_id
     // - from the row above node_id
-    // - from the row below node_id 
-    // NB: the jump direction (here, EAST) corresponds to moving from the 
+    // - from the row below node_id
+    // NB: the jump direction (here, EAST) corresponds to moving from the
     // low bit of the tileset and towards the high bit
     map_->get_neighbours_64bit(node_id, neis);
 
@@ -368,11 +368,11 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     uint32_t bit_offset = node_id & 63;
 
     // look for tiles with forced neighbours in the rows above and below
-    // A forced neighbour can be identified as a non-obstacle tile that 
-    // follows immediately  after an obstacle tile. 
+    // A forced neighbour can be identified as a non-obstacle tile that
+    // follows immediately  after an obstacle tile.
     // we ignore forced tiles which are at offsets >= bit_offset
     // (i.e., all tiles in {WEST of, above, below} the current location)
-    uint64_t 
+    uint64_t
     forced_bits =  (~neis[0] << 1) & neis[0];    // row above
     forced_bits |= (~neis[2] << 1) & neis[2];    // row below
     forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
@@ -389,9 +389,9 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     if(stop_bits)
     {
         // figure out how far we jumped (we count trailing zeroes)
-        // we then subtract -1 because we want to know how many 
+        // we then subtract -1 because we want to know how many
         // steps from the bit offset to the stop bit
-        int stop_pos = __builtin_ctzll(stop_bits); 
+        int stop_pos = __builtin_ctzll(stop_bits);
         uint32_t num_steps = (stop_pos - bit_offset);
 
         // don't jump over the target
@@ -418,12 +418,12 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     }
 
     // keep jumping. the procedure below is implemented
-    // similarly to the above. but now the stride is a 
+    // similarly to the above. but now the stride is a
     // fixed 64bit and the jumps are word-aligned.
     jumpnode_id = node_id + 64 - bit_offset;
 	while(true)
 	{
-		// forced neighbours might occur across 
+		// forced neighbours might occur across
         // 64bit boundaries. to check for these we keep the
         // high-byte of the previous set of neighbours
         uint64_t high_ra = neis[0] >> 63;
@@ -434,8 +434,8 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
         // read next 64bit set of tile data
 		map_->get_neighbours_64bit(jumpnode_id, neis);
 
-        // identity forced neighbours and deadend tiles. 
-		uint64_t 
+        // identity forced neighbours and deadend tiles.
+		uint64_t
 		forced_bits =  ~((neis[0] << 1) | high_ra) & neis[0];    // row above
 		forced_bits |= ~((neis[2] << 1) | high_rb) & neis[2];    // row below
 		forced_bits |= ~((neis[4] << 1) | high_pb) & neis[4];    // same row, plane below
@@ -446,15 +446,15 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
 		uint64_t stop_bits = (forced_bits | deadend_bits);
 		if(stop_bits)
 		{
-			int stop_pos = __builtin_ctzll(stop_bits); 
-			jumpnode_id += stop_pos; 
+			int stop_pos = __builtin_ctzll(stop_bits);
+			jumpnode_id += stop_pos;
 			deadend = deadend_bits & (1LL << stop_pos);
 			break;
 		}
 		jumpnode_id += 64;
     }
 
-    // figure out how far we jumped 
+    // figure out how far we jumped
 	uint32_t num_steps = jumpnode_id - node_id;
     nodes_scanned_ += num_steps;
 
@@ -470,8 +470,8 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     // did we hit a dead-end?
 	if(deadend)
 	{
-		// in this case we want to return the number of steps to 
-        // the last traversable tile (not to the obstacle) 
+		// in this case we want to return the number of steps to
+        // the last traversable tile (not to the obstacle)
 		// need -1 to fix it.
 		num_steps -= (1 && num_steps);
 		jumpnode_id = warthog::INF32;
@@ -488,11 +488,11 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
     bool deadend = false;
 
-    // read sets of 64 tiles from the grid: 
+    // read sets of 64 tiles from the grid:
     // - along the row of node_id
     // - from the row above node_id
-    // - from the row below node_id 
-    // NB: the jump direction (here, WEST) corresponds to moving from the 
+    // - from the row below node_id
+    // NB: the jump direction (here, WEST) corresponds to moving from the
     // high bit of the tileset and towards the low bit
     map_->get_neighbours_64bit(node_id, neis);
 
@@ -500,8 +500,8 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
     uint32_t bit_offset = node_id & 63;
 
     // look for tiles with forced neighbours in the rows above and below
-    // A forced neighbour can be identified as a non-obstacle tile that 
-    // follows immediately  after an obstacle tile. 
+    // A forced neighbour can be identified as a non-obstacle tile that
+    // follows immediately  after an obstacle tile.
     // NB: we ignore forced tiles which are at offsets <= bit_offset
     // (i.e., all tiles in {EAST of, above, below} the current location)
     uint64_t
@@ -521,7 +521,7 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
     if(stop_bits)
     {
         // figure out how far we jumped (we count leading zeroes)
-        // we then subtract -1 because we want to know how many 
+        // we then subtract -1 because we want to know how many
         // steps from the bit offset to the stop bit
         uint64_t stop_pos = __builtin_clzll(stop_bits);
         uint32_t num_steps = (stop_pos - (63 - bit_offset));
@@ -553,12 +553,12 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
     }
 
 	// keep jumping. the procedure below is implemented
-    // similarly to the above. but now the stride is a 
+    // similarly to the above. but now the stride is a
     // fixed 64bit and the jumps are word-aligned.
     jumpnode_id = node_id - (bit_offset+1);
 	while(true)
 	{
-        // forced neighbours might occur across 
+        // forced neighbours might occur across
         // 64bit boundaries. To check for these we keep the
         // low-byte of the previous set of neighbours
         uint64_t low_ra = neis[0] << 63;
@@ -570,7 +570,7 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 		map_->get_neighbours_64bit(jumpnode_id, neis);
 
 		// identify forced and dead-end nodes
-        uint64_t 
+        uint64_t
 		forced_bits =  ~((neis[0] >> 1) | low_ra) & neis[0];   // row above
 		forced_bits |= ~((neis[2] >> 1) | low_rb) & neis[2];   // row below
 		forced_bits |= ~((neis[4] >> 1) | low_pb) & neis[4];   // same row, plane below
@@ -589,7 +589,7 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 		jumpnode_id -= 64;
 	}
 
-    // figure out how far we jumped 
+    // figure out how far we jumped
 	uint32_t num_steps = node_id - jumpnode_id;
     nodes_scanned_ += num_steps;
 
@@ -605,8 +605,8 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 	// did we hit a dead-end?
 	if(deadend)
 	{
-		// in this case we want to return the number of steps to 
-        // the last traversable tile (not to the obstacle) 
+		// in this case we want to return the number of steps to
+        // the last traversable tile (not to the obstacle)
 		// need -1 to fix it.
 		num_steps -= (1 && num_steps);
 		jumpnode_id = warthog::INF32;

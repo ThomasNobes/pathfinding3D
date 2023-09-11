@@ -25,7 +25,7 @@ warthog::online_jump_point_locator26c_iprun::~online_jump_point_locator26c_iprun
 }
 
 // create a copy of the grid map which is rotated by 90 degrees clockwise.
-// this version will be used when jumping North or South. 
+// this version will be used when jumping North or South.
 warthog::voxelmap*
 warthog::online_jump_point_locator26c_iprun::create_rmap()
 {
@@ -39,7 +39,7 @@ warthog::online_jump_point_locator26c_iprun::create_rmap()
 
 	for (uint32_t z = 0; z < mapd; z++)
 	{
-		for(uint32_t x = 0; x < mapw; x++) 
+		for(uint32_t x = 0; x < mapw; x++)
 		{
 			for(uint32_t y = 0; y < maph; y++)
 			{
@@ -52,7 +52,7 @@ warthog::online_jump_point_locator26c_iprun::create_rmap()
 			}
 		}
 	}
-	
+
 	return rmap;
 }
 
@@ -68,12 +68,12 @@ warthog::online_jump_point_locator26c_iprun::create_zmap()
 	// we swap the map depth and width
 	uint32_t zmaph = maph;
 	uint32_t zmapw = mapd;
-	uint32_t zmapd = mapw; 
+	uint32_t zmapd = mapw;
 	warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
 
 	for (uint32_t z = 0; z < mapd; z++)
 	{
-		for(uint32_t x = 0; x < mapw; x++) 
+		for(uint32_t x = 0; x < mapw; x++)
 		{
 			for(uint32_t y = 0; y < maph; y++)
 			{
@@ -86,7 +86,7 @@ warthog::online_jump_point_locator26c_iprun::create_zmap()
 			}
 		}
 	}
-	
+
 	return zmap;
 }
 
@@ -102,12 +102,12 @@ warthog::online_jump_point_locator26c_iprun::create_xmap()
 	// we swap the map depth and width
 	uint32_t xmaph = maph;
 	uint32_t xmapw = mapd;
-	uint32_t xmapd = mapw; 
+	uint32_t xmapd = mapw;
 	warthog::voxelmap* xmap = new warthog::voxelmap(xmapw, xmaph, xmapd);
 
 	for (uint32_t z = 0; z < mapd; z++)
 	{
-		for(uint32_t x = 0; x < mapw; x++) 
+		for(uint32_t x = 0; x < mapw; x++)
 		{
 			for(uint32_t y = 0; y < maph; y++)
 			{
@@ -120,13 +120,13 @@ warthog::online_jump_point_locator26c_iprun::create_xmap()
 			}
 		}
 	}
-	
+
 	return xmap;
 }
 
 // Finds a jump point successor of node (x, y, z) in Direction d.
 // Also given is the location of the goal node (goalx, goaly, goalz) for a particular
-// search instance. If encountered, the goal node is always returned as a 
+// search instance. If encountered, the goal node is always returned as a
 // jump point successor.
 //
 // @return: the id of a jump point successor or warthog::INF32 if no jp exists.
@@ -298,7 +298,7 @@ warthog::online_jump_point_locator26c_iprun::jump_north(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_north(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
@@ -337,7 +337,7 @@ warthog::online_jump_point_locator26c_iprun::jump_south(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_south(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
@@ -376,17 +376,17 @@ warthog::online_jump_point_locator26c_iprun::jump_east(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_east(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
 
-	// read tiles from the grid: 
+	// read tiles from the grid:
 	// - along the row of node_id
 	// - from the row above node_id
-	// - from the row below node_id 
-	// NB: the jump direction (here, EAST) corresponds to moving from the 
+	// - from the row below node_id
+	// NB: the jump direction (here, EAST) corresponds to moving from the
 	// low bit of the tileset and towards the high bit
 	mymap->get_neighbours_64bit(node_id, neis);
 
@@ -394,11 +394,11 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 	uint32_t bit_offset = node_id & 63;
 
 	// look for tiles with forced neighbours in the rows above and below
-	// A forced neighbour can be identified as a non-obstacle tile that 
-	// follows immediately  after an obstacle tile. 
+	// A forced neighbour can be identified as a non-obstacle tile that
+	// follows immediately  after an obstacle tile.
 	// we ignore forced tiles which are at offsets >= bit_offset
 	// (i.e., all tiles in {WEST of, above, below} the current location)
-	uint64_t 
+	uint64_t
 	forced_bits =  (~neis[0] << 1) & neis[0];    // row above
 	forced_bits |= (~neis[2] << 1) & neis[2];    // row below
 	forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
@@ -422,9 +422,9 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 	if(stop_bits)
 	{
 		// figure out how far we jumped (we count trailing zeroes)
-		// we then subtract -1 because we want to know how many 
+		// we then subtract -1 because we want to know how many
 		// steps from the bit offset to the stop bit
-		int stop_pos = __builtin_ctzll(stop_bits); 
+		int stop_pos = __builtin_ctzll(stop_bits);
 		uint32_t num_steps = (stop_pos - bit_offset);
 
 		// don't jump over the target
@@ -470,12 +470,12 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 	}
 
 	// keep jumping. the procedure below is implemented
-	// similarly to the above. but now the stride is a 
+	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
 	// halt scan if we exceed the jumplimit
 	while(!jumplimit_->check_overscan_S(jumpnode_id - node_id))
 	{
-		// forced neighbours might occur across 
+		// forced neighbours might occur across
 		// 64bit boundaries. to check for these we keep the
 		// high-byte of the previous set of neighbours
 		uint64_t high_ra = neis[0] >> 63;
@@ -490,8 +490,8 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 		// read next 64bit set of tile data
 		mymap->get_neighbours_64bit(jumpnode_id, neis);
 
-		// identity forced neighbours and deadend tiles. 
-		uint64_t 
+		// identity forced neighbours and deadend tiles.
+		uint64_t
 		forced_bits =  ~((neis[0] << 1) | high_ra) & neis[0];    // row above
 		forced_bits |= ~((neis[2] << 1) | high_rb) & neis[2];    // row below
 		forced_bits |= ~((neis[4] << 1) | high_pb) & neis[4];    // same row, plane below
@@ -507,15 +507,15 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 		uint64_t stop_bits = (forced_bits | deadend_bits);
 		if(stop_bits)
 		{
-			int stop_pos = __builtin_ctzll(stop_bits); 
-			jumpnode_id += stop_pos; 
+			int stop_pos = __builtin_ctzll(stop_bits);
+			jumpnode_id += stop_pos;
 			deadend = deadend_bits & (1LL << stop_pos);
 			break;
 		}
 		jumpnode_id += 64;
 	}
 
-	// figure out how far we jumped 
+	// figure out how far we jumped
 	num_steps = jumpnode_id - node_id;
 	nodes_scanned_ += num_steps;
 
@@ -531,8 +531,8 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 	// did we hit a dead-end?
 	if(deadend)
 	{
-		// in this case we want to return the number of steps to 
-		// the last traversable tile (not to the obstacle) 
+		// in this case we want to return the number of steps to
+		// the last traversable tile (not to the obstacle)
 		// need -1 to fix it.
 		num_steps -= (1 && num_steps);
 		jumpnode_id = warthog::INF32;
@@ -542,7 +542,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_east(
 	jumpcost = num_steps;
 }
 
-// analogous to ::jump_east 
+// analogous to ::jump_east
 void
 warthog::online_jump_point_locator26c_iprun::jump_west(
 		warthog::jps3D::direction d,
@@ -573,14 +573,14 @@ warthog::online_jump_point_locator26c_iprun::jump_west(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_west(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
 
-	// read sets of 64 tiles from the grid: 
-	// NB: the jump direction (here, WEST) corresponds to moving from the 
+	// read sets of 64 tiles from the grid:
+	// NB: the jump direction (here, WEST) corresponds to moving from the
 	// high bit of the tileset and towards the low bit
 	mymap->get_neighbours_64bit(node_id, neis);
 
@@ -588,8 +588,8 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 	uint32_t bit_offset = node_id & 63;
 
 	// look for tiles with forced neighbours in the rows above and below
-	// A forced neighbour can be identified as a non-obstacle tile that 
-	// follows immediately  after an obstacle tile. 
+	// A forced neighbour can be identified as a non-obstacle tile that
+	// follows immediately  after an obstacle tile.
 	// NB: we ignore forced tiles which are at offsets <= bit_offset
 	// (i.e., all tiles in {EAST of, above, below} the current location)
 	uint64_t
@@ -616,7 +616,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 	if(stop_bits)
 	{
 		// figure out how far we jumped (we count leading zeroes)
-		// we then subtract -1 because we want to know how many 
+		// we then subtract -1 because we want to know how many
 		// steps from the bit offset to the stop bit
 		uint64_t stop_pos = __builtin_clzll(stop_bits);
 		uint32_t num_steps = (stop_pos - (63 - bit_offset));
@@ -667,12 +667,12 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 	}
 
 	// keep jumping. the procedure below is implemented
-	// similarly to the above. but now the stride is a 
+	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
 	// halt scan if we exceed the jumplimit
 	while(!jumplimit_->check_overscan_S(node_id - jumpnode_id))
 	{
-		// forced neighbours might occur across 
+		// forced neighbours might occur across
 		// 64bit boundaries. To check for these we keep the
 		// low-byte of the previous set of neighbours
 		uint64_t low_ra = neis[0] << 63;
@@ -688,7 +688,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 		mymap->get_neighbours_64bit(jumpnode_id, neis);
 
 		// identify forced and dead-end nodes
-		uint64_t 
+		uint64_t
 		forced_bits =  ~((neis[0] >> 1) | low_ra) & neis[0];   // row above
 		forced_bits |= ~((neis[2] >> 1) | low_rb) & neis[2];   // row below
 		forced_bits |= ~((neis[4] >> 1) | low_pb) & neis[4];   // same row, plane below
@@ -712,7 +712,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 		jumpnode_id -= 64;
 	}
 
-	// figure out how far we jumped 
+	// figure out how far we jumped
 	num_steps = node_id - jumpnode_id;
 	nodes_scanned_ += num_steps;
 
@@ -728,8 +728,8 @@ warthog::online_jump_point_locator26c_iprun::__jump_west(
 	// did we hit a dead-end?
 	if(deadend)
 	{
-		// in this case we want to return the number of steps to 
-		// the last traversable tile (not to the obstacle) 
+		// in this case we want to return the number of steps to
+		// the last traversable tile (not to the obstacle)
 		// need -1 to fix it.
 		num_steps -= (1 && num_steps);
 		jumpnode_id = warthog::INF32;
@@ -770,7 +770,7 @@ warthog::online_jump_point_locator26c_iprun::jump_down(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_down(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping down in the original map is the same as jumping
@@ -810,7 +810,7 @@ warthog::online_jump_point_locator26c_iprun::jump_up(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_up(
 		warthog::jps3D::direction d, uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping up in the original map is the same as jumping
@@ -847,7 +847,7 @@ warthog::online_jump_point_locator26c_iprun::jump_northeast(
 	// (validity of subsequent steps is checked by straight jump functions)
 	if((neis & 1542) != 1542) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
 
-	
+
 	// halt scan if we exceed the jumplimit
 	bool jl_flag = true;
 	while(node_id != warthog::INF32 && jl_flag)
@@ -887,9 +887,9 @@ warthog::online_jump_point_locator26c_iprun::jump_northeast(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_northeast(
 		warthog::jps3D::direction d,
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -908,7 +908,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_northeast(
 		node_id = node_id - mapw + 1;
 		rnode_id = rnode_id + rmapw + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -928,10 +928,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_northeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1014,9 +1014,9 @@ warthog::online_jump_point_locator26c_iprun::jump_northwest(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_northwest(
 		warthog::jps3D::direction d,
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1035,7 +1035,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_northwest(
 		node_id = node_id - mapw - 1;
 		rnode_id = rnode_id - rmapw + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1055,10 +1055,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_northwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1097,7 +1097,7 @@ warthog::online_jump_point_locator26c_iprun::jump_southeast(
 	// from the grid. node_id at centre. Assume little endian format.
 	boost::multiprecision::uint128_t neis = 0;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
 	if((neis & 394752) != 394752) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
@@ -1141,9 +1141,9 @@ warthog::online_jump_point_locator26c_iprun::jump_southeast(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_southeast(
 		warthog::jps3D::direction d,
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1162,7 +1162,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_southeast(
 		node_id = node_id + mapw + 1;
 		rnode_id = rnode_id + rmapw - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1182,10 +1182,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_southeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1268,9 +1268,9 @@ warthog::online_jump_point_locator26c_iprun::jump_southwest(
 void
 warthog::online_jump_point_locator26c_iprun::__jump_southwest(
 		warthog::jps3D::direction d,
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1289,7 +1289,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_southwest(
 		node_id = node_id + mapw - 1;
 		rnode_id = rnode_id - rmapw - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1309,10 +1309,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_southwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1401,7 +1401,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downnorth(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& rnode_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t rgoal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1424,7 +1424,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downnorth(
 		rnode_id = rnode_id - rmapw * rmaph + 1;
 		znode_id = znode_id - zmapw - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1444,10 +1444,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_downnorth(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1536,7 +1536,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downsouth(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& rnode_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t rgoal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1559,7 +1559,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downsouth(
 		rnode_id = rnode_id - rmapw * rmaph - 1;
 		znode_id = znode_id + zmapw - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1579,10 +1579,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_downsouth(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1669,7 +1669,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downeast(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1690,7 +1690,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downeast(
 		node_id = node_id - mapw * maph + 1;
 		znode_id = znode_id + zmapw * zmaph - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1710,10 +1710,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_downeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1800,7 +1800,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downwest(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1821,7 +1821,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_downwest(
 		node_id = node_id - mapw * maph - 1;
 		znode_id = znode_id - zmapw * zmaph - 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1841,10 +1841,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_downwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -1933,7 +1933,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upnorth(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& rnode_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t rgoal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -1956,7 +1956,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upnorth(
 		rnode_id = rnode_id + rmapw * rmaph + 1;
 		znode_id = znode_id - zmapw + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -1976,10 +1976,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_upnorth(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -2068,7 +2068,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upsouth(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& rnode_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t rgoal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -2091,7 +2091,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upsouth(
 		rnode_id = rnode_id + rmapw * rmaph - 1;
 		znode_id = znode_id + zmapw + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -2111,10 +2111,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_upsouth(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -2201,7 +2201,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upeast(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -2222,7 +2222,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upeast(
 		node_id = node_id + mapw * maph + 1;
 		znode_id = znode_id + zmapw * zmaph + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -2242,10 +2242,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_upeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -2332,7 +2332,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upwest(
 		warthog::jps3D::direction d,
 		uint32_t& node_id, uint32_t& znode_id,
 		uint32_t goal_id, uint32_t zgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::jl_tracker jlt, bool jl_flag,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2,
@@ -2353,7 +2353,7 @@ warthog::online_jump_point_locator26c_iprun::__jump_upwest(
 		node_id = node_id + mapw * maph - 1;
 		znode_id = znode_id - zmapw * zmaph + 1;
 
-		// before searching further, we must identify if the current node 
+		// before searching further, we must identify if the current node
 		// has any forced neighbours -- if so, we do not need to recurse
 		boost::multiprecision::uint128_t neis = 0;
 		map_->get_neighbours(node_id, (uint8_t*)&neis);
@@ -2373,10 +2373,10 @@ warthog::online_jump_point_locator26c_iprun::__jump_upwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 		// halt scan if we exceed the jumplimit
@@ -2604,7 +2604,7 @@ warthog::online_jump_point_locator26c_iprun::jump_downsoutheast(
 			break;
 		}
 	}
-	nodes_scanned_ += num_steps;         
+	nodes_scanned_ += num_steps;
 }
 
 void
@@ -2748,7 +2748,7 @@ warthog::online_jump_point_locator26c_iprun::jump_upnortheast(
 			break;
 		}
 	}
-	nodes_scanned_ += num_steps;      
+	nodes_scanned_ += num_steps;
 }
 
 void
@@ -2820,7 +2820,7 @@ warthog::online_jump_point_locator26c_iprun::jump_upnorthwest(
 			break;
 		}
 	}
-	nodes_scanned_ += num_steps;                   
+	nodes_scanned_ += num_steps;
 }
 
 void
@@ -2892,7 +2892,7 @@ warthog::online_jump_point_locator26c_iprun::jump_upsoutheast(
 			break;
 		}
 	}
-	nodes_scanned_ += num_steps;                    
+	nodes_scanned_ += num_steps;
 }
 
 void
@@ -2964,5 +2964,5 @@ warthog::online_jump_point_locator26c_iprun::jump_upsouthwest(
 			break;
 		}
 	}
-	nodes_scanned_ += num_steps;                     
+	nodes_scanned_ += num_steps;
 }

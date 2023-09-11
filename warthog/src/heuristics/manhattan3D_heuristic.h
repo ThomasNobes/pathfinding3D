@@ -21,7 +21,7 @@ namespace warthog
 class manhattan3D_heuristic
 {
 	public:
-		manhattan3D_heuristic(uint32_t mapwidth, uint32_t mapheight, uint32_t mapdepth) 
+		manhattan3D_heuristic(uint32_t mapwidth, uint32_t mapheight, uint32_t mapdepth)
 			: mapwidth_(mapwidth), mapheight_(mapheight), hscale_(1.0) { }
 		~manhattan3D_heuristic() { }
 

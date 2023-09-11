@@ -3,14 +3,14 @@
 
 // adaptive_bounding_policy.h
 //
-// Overscanning can be detrimental to search. 
+// Overscanning can be detrimental to search.
 // We employ goal-specific reasoning to bound scan
 // adaptively based on deviation from the heuristic-recommended
-// path, with a bound calculated as a ratio of the estimated 
+// path, with a bound calculated as a ratio of the estimated
 // distance-to-go.
 //
 // Theoretical details:
-// [Nobes T. et. al., 2022, The JPS Pathfinding System in 3D, SoCS] 
+// [Nobes T. et. al., 2022, The JPS Pathfinding System in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022

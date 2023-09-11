@@ -5,30 +5,30 @@
 
 warthog::voxelmap::voxelmap(uint32_t w, uint32_t h, uint32_t d)
 	: header_(w, h, d, "voxel")
-{	
+{
 	this->init_db();
 }
 
 warthog::voxelmap::voxelmap(const char* filename)
 {
 	strcpy(filename_, filename);
-	warthog::vm_parser parser(filename); 
+	warthog::vm_parser parser(filename);
 	this->header_ = parser.get_header();
 
 	init_db();
 	// populate matrix
 	for(unsigned int i = 0; i < parser.get_num_tiles(); i++)
-	{ 
+	{
 		char c = parser.get_tile_at(i);
 		switch(c)
 		{
 			case 'O': // these terrain types are obstacles
-				this->set_label(to_padded_id(i), 0); 
+				this->set_label(to_padded_id(i), 0);
 				assert(this->get_label(to_padded_id(i)) == 0);
 				this->increment_obstacles();
 				break;
 			default: // everything else is traversable
-				this->set_label(to_padded_id(i), 1); 
+				this->set_label(to_padded_id(i), 1);
 				assert(this->get_label(to_padded_id(i)) == 1);
 				break;
 		}
@@ -40,13 +40,13 @@ warthog::voxelmap::init_db()
 {
 	// when storing the grid we pad the edges of the map with
 	// zeroes. this eliminates the need for bounds checking when
-	// fetching the neighbours of a node. 
+	// fetching the neighbours of a node.
 	this->padded_rows_before_first_row_ = 3;
 	this->padded_rows_after_last_row_ = 3;
 	this->padded_planes_before_first_plane_ = 3;
 	this->padded_planes_after_last_plane_ = 3;
 
-	this->padded_height_ = this->header_.height_ + 
+	this->padded_height_ = this->header_.height_ +
 		this->padded_rows_after_last_row_ +
 		this->padded_rows_before_first_row_;
 
@@ -57,18 +57,18 @@ warthog::voxelmap::init_db()
 	// calculate # of extra/redundant padding bits required,
 	// per row, to align map width with dbword size
 	this->padded_width_  = this->header_.width_ + 1;
-	if((padded_width_ % 64) != 0) 
+	if((padded_width_ % 64) != 0)
 	{
 		padded_width_ = (this->header_.width_ / 64 + 1) * 64;
 	}
 	this->padding_per_row_ = this->padded_width_ - this->header_.width_;
-	
+
 	this->dbdepth_ = padded_depth_;
-	this->dbheight_ = padded_height_; 
+	this->dbheight_ = padded_height_;
 	// reduces the width of the array to be the number of dbwords that fit in a row
 	this->dbwidth_ = padded_width_ >> warthog::LOG2_DBWORD_BITS;
 	this->dbwidth64_ = padded_width_ >> 6;
-	
+
 	this->db_size_ = this->dbwidth_ * this->dbheight_ * this->dbdepth_;
 
 	// create a one dimensional dbword array to store the grid
@@ -86,7 +86,7 @@ warthog::voxelmap::~voxelmap()
 	delete [] db_;
 }
 
-void 
+void
 warthog::voxelmap::print(std::ostream& out)
 {
 	out << "printing padded map" << std::endl;
@@ -107,5 +107,5 @@ warthog::voxelmap::print(std::ostream& out)
 			}
 		}
 		out << std::endl;
-	}	
+	}
 }

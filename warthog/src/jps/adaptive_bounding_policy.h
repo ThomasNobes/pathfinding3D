@@ -3,14 +3,14 @@
 
 // adaptive_bounding_policy.h
 //
-// Overscanning can be detrimental to search. 
+// Overscanning can be detrimental to search.
 // We employ goal-specific reasoning to bound scan
 // adaptively based on deviation from the heuristic-recommended
-// path, with a bound calculated as a ratio of the estimated 
+// path, with a bound calculated as a ratio of the estimated
 // distance-to-go.
 //
 // Theoretical details:
-// [Nobes T. et. al., 2022, The JPS Pathfinding System in 3D, SoCS] 
+// [Nobes T. et. al., 2022, The JPS Pathfinding System in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022
@@ -34,7 +34,7 @@ class adaptive_bounding_policy : public bounding_policy
 		{
 			heuristic_ = heuristic;
 
-			dirmap_east_ = {5, 3, 3, 4, 2, 2, 5, 3, 3, 
+			dirmap_east_ = {5, 3, 3, 4, 2, 2, 5, 3, 3,
 							4, 2, 2, 4, 0, 1, 4, 2, 2,
 							5, 3, 3, 4, 2, 2, 2, 5, 3, 3};
 			dirmap_northeast_ = {6, 4, 3, 7, 3, 4, 9, 7, 6,
@@ -66,7 +66,7 @@ class adaptive_bounding_policy : public bounding_policy
 			current_id_ = current_id;
 			goal_id_ = goal_id;
 			double h_n = heuristic_->h_info(
-					current_id_, goal_id_, jlt.rem_steps[0], jlt.rem_steps[1], 
+					current_id_, goal_id_, jlt.rem_steps[0], jlt.rem_steps[1],
 					jlt.rem_steps[2], jlt.rec_dirs[0], jlt.rec_dirs[1], jlt.rec_dirs[2]);
 			jlt.jumplimit = h_n * (slack_ - 1);
 		}
@@ -110,7 +110,7 @@ class adaptive_bounding_policy : public bounding_policy
 		bool
 		check_overscan_2D(uint32_t steps)
 		{
-			return steps > allowed_steps_2D_;      
+			return steps > allowed_steps_2D_;
 		}
 
 		bool
@@ -140,7 +140,7 @@ class adaptive_bounding_policy : public bounding_policy
 				{
 					if(penalty2_ < penalty3_)
 					{
-						pen_min = penalty1_; rem_min = rem_steps1; 
+						pen_min = penalty1_; rem_min = rem_steps1;
 						pen_mid = penalty2_; rem_mid = rem_steps2;
 						pen_max = penalty3_; rem_max = rem_steps3;
 					}
@@ -225,7 +225,7 @@ class adaptive_bounding_policy : public bounding_policy
 		void
 		update_penalties(warthog::jps3D::direction curr_d, warthog::jl_tracker jlt)
 		{
-			warthog::jps3D::direction rec_dir1 = jlt.rec_dirs[0], 
+			warthog::jps3D::direction rec_dir1 = jlt.rec_dirs[0],
 				rec_dir2 = jlt.rec_dirs[1], rec_dir3 = jlt.rec_dirs[2];
 			penalty1_ = calc_penalty(curr_d, rec_dir1);
 			penalty2_ = calc_penalty(curr_d, rec_dir2);
@@ -249,7 +249,7 @@ class adaptive_bounding_policy : public bounding_policy
 			int x1, y1, z1, x2, y2, z2;
 			get_dir_xyz(d1, x1, y1, z1);
 			get_dir_xyz(d2, x2, y2, z2);
-			return heuristic_->h(1, 1, 1, x2, y2, z2) 
+			return heuristic_->h(1, 1, 1, x2, y2, z2)
 					+ heuristic_->h(x2, y2, z2, x1, y1, z1)
 					- heuristic_->h(1, 1, 1, x1, y1, z1);
 		}
@@ -263,7 +263,7 @@ class adaptive_bounding_policy : public bounding_policy
 		void
 		get_dir_xyz(warthog::jps3D::direction d, int& x, int& y, int& z)
 		{
-			switch (d) 
+			switch (d)
 			{
 				case warthog::jps3D::DOWNNORTHWEST:
 					x = 0; y = 0; z = 0;
@@ -357,8 +357,8 @@ class adaptive_bounding_policy : public bounding_policy
 			for(uint32_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
-				
-				// loop through each inner direction 
+
+				// loop through each inner direction
 				for(uint32_t j = 0; j < 26; j++)
 				{
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
@@ -367,17 +367,17 @@ class adaptive_bounding_policy : public bounding_policy
 					// determine if the direction is straight, 2D or 3D diagonal
 					if(j < 6)
 					{
-						// find its relative penalty 
+						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_east_);
 					}
 					else if(j < 18)
 					{
-						// find its relative penalty 
+						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_northeast_);
 					}
 					else
 					{
-						// find its relative penalty 
+						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_upnortheast_);
 					}
 
@@ -404,12 +404,12 @@ class adaptive_bounding_policy : public bounding_policy
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 
-				// loop through each inner direction 
+				// loop through each inner direction
 				for(uint32_t j = 0; j < 26; j++)
 				{
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 
-					// find its relative penalty 
+					// find its relative penalty
 					double pen = calc_penalty_aux(d, inn_d);
 
 					// add each direction and relative penalty to inner dictionary
@@ -690,7 +690,7 @@ class adaptive_bounding_policy : public bounding_policy
 		uint32_t allowed_steps_S_;
 		uint32_t allowed_steps_2D_;
 		uint32_t allowed_steps_3D_;
-	
+
 		// below variables relevant to an adaptive scan limit
 		// from the JPS-3D SoCS paper.
 		warthog::voxel_heuristic* heuristic_;

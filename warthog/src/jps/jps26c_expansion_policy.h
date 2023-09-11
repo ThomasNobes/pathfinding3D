@@ -9,12 +9,12 @@
 // the parent of n but not n itself.
 //
 // An extension of this idea is to generate jump nodes located in the
-// same direction as the remaining neighbours. 
+// same direction as the remaining neighbours.
 //
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding
-// On Grid Maps, AAAI] 
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// On Grid Maps, AAAI]
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022

@@ -14,7 +14,7 @@ warthog::jps6c_expansion_policy::~jps6c_expansion_policy()
 	delete jpl_;
 }
 
-void 
+void
 warthog::jps6c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
@@ -26,7 +26,7 @@ warthog::jps6c_expansion_policy::expand(
 
 	// compute the direction of travel used to reach the current node.
 	warthog::jps3D::direction dir_c =
-	   	this->compute_direction(parent_id, current_id);
+		this->compute_direction(parent_id, current_id);
 	assert( dir_c == warthog::jps3D::NONE  ||
 			dir_c == warthog::jps3D::NORTH || dir_c == warthog::jps3D::SOUTH ||
 			dir_c == warthog::jps3D::EAST  || dir_c == warthog::jps3D::WEST ||
@@ -37,8 +37,8 @@ warthog::jps6c_expansion_policy::expand(
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
 	uint32_t nodes_scanned = 0;
-	
-	// look for jump points in the direction of each natural 
+
+	// look for jump points in the direction of each natural
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps3D::compute_successors_6c(dir_c, c_tiles);
 	for(uint32_t i = 0; i < 26; i++)
@@ -71,10 +71,10 @@ warthog::jps6c_expansion_policy::get_xyz(
 	map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::jps6c_expansion_policy::generate_start_node(
 		warthog::problem_instance* pi)
-{ 
+{
 	uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
 	if((uint32_t)pi->start_ >= max_id) { return 0; }
 	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
@@ -123,7 +123,7 @@ warthog::jps6c_expansion_policy::compute_direction(
 		{
 			dir = warthog::jps3D::NORTH;
 		}
-		else // y2 > y 
+		else // y2 > y
 		{
 			dir = warthog::jps3D::SOUTH;
 		}

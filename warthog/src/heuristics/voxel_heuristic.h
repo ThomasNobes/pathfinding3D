@@ -21,9 +21,9 @@ namespace warthog
 class voxel_heuristic
 {
 	public:
-		voxel_heuristic(uint32_t mapwidth, uint32_t mapheight, uint32_t mapdepth) 
+		voxel_heuristic(uint32_t mapwidth, uint32_t mapheight, uint32_t mapdepth)
 			: mapwidth_(mapwidth), mapheight_(mapheight), hscale_(1.0)
-			{ 
+			{
 				dxyz_to_dir_[0][0][0] = warthog::jps3D::DOWNNORTHWEST;
 				dxyz_to_dir_[1][0][0] = warthog::jps3D::DOWNNORTH;
 				dxyz_to_dir_[2][0][0] = warthog::jps3D::DOWNNORTHEAST;
@@ -108,8 +108,8 @@ class voxel_heuristic
 					delta_max = dx;
 				}
 			}
-			return ((warthog::DBL_ROOT_THREE - warthog::DBL_ROOT_TWO) * delta_min + 
-					(warthog::DBL_ROOT_TWO - warthog::DBL_ONE) * delta_mid + 
+			return ((warthog::DBL_ROOT_THREE - warthog::DBL_ROOT_TWO) * delta_min +
+					(warthog::DBL_ROOT_TWO - warthog::DBL_ONE) * delta_mid +
 					delta_max) * hscale_;
 		}
 
@@ -125,9 +125,9 @@ class voxel_heuristic
 		}
 
 		double
-		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_1, 
-			uint32_t& steps_root2, uint32_t& steps_root3, 
-			warthog::jps3D::direction& dir_1, warthog::jps3D::direction& dir_root2, 
+		h_info(warthog::sn_id_t id, warthog::sn_id_t id2, uint32_t& steps_1,
+			uint32_t& steps_root2, uint32_t& steps_root3,
+			warthog::jps3D::direction& dir_1, warthog::jps3D::direction& dir_root2,
 			warthog::jps3D::direction& dir_root3)
 		{
 			int32_t x, x2;
@@ -203,8 +203,8 @@ class voxel_heuristic
 			reduce_sdxyz(&sdz, delta_mid - delta_min);
 			dir_1 = dxyz_to_dir_[pos_neg_flatten(sdx)][pos_neg_flatten(sdy)][pos_neg_flatten(sdz)];
 			// return total heuristic estimate of distance
-			return ((warthog::DBL_ROOT_THREE - warthog::DBL_ROOT_TWO) * delta_min + 
-					(warthog::DBL_ROOT_TWO - warthog::DBL_ONE) * delta_mid + 
+			return ((warthog::DBL_ROOT_THREE - warthog::DBL_ROOT_TWO) * delta_min +
+					(warthog::DBL_ROOT_TWO - warthog::DBL_ONE) * delta_mid +
 					delta_max) * hscale_;
 		}
 

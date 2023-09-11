@@ -29,7 +29,7 @@ class voxelmap_expansion_policy : public expansion_policy
 
 		virtual void
 		get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
-		
+
 		virtual void
 		get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
@@ -45,7 +45,7 @@ class voxelmap_expansion_policy : public expansion_policy
 	private:
 		warthog::voxelmap* map_;
 		bool rectilinear_;
-	
+
 };
 
 }

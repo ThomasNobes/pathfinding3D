@@ -15,7 +15,7 @@ warthog::jps26c_iprun_expansion_policy::~jps26c_iprun_expansion_policy()
 	delete jpl_;
 }
 
-void 
+void
 warthog::jps26c_iprun_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
@@ -29,7 +29,7 @@ warthog::jps26c_iprun_expansion_policy::expand(
 	uint32_t parent_id = (uint32_t)current->get_parent();
 	uint32_t current_id = (uint32_t)current->get_id();
 	warthog::jps3D::direction dir_c =
-	   	this->compute_direction(parent_id, current_id);
+		this->compute_direction(parent_id, current_id);
 
 	// get the tiles around the current node c
 	boost::multiprecision::uint128_t c_tiles = 0;
@@ -38,8 +38,8 @@ warthog::jps26c_iprun_expansion_policy::expand(
 	// updates jumplimit for current expansion
 	warthog::jl_tracker jlt;
 	jumplimit_->expansion_update(current_id, goal_id, jlt);
-	
-	// look for jump points in the direction of each natural 
+
+	// look for jump points in the direction of each natural
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps3D::compute_successors(dir_c, c_tiles);
 	for(uint32_t i = 0; i < 26; i++)
@@ -72,10 +72,10 @@ warthog::jps26c_iprun_expansion_policy::get_xyz(
 	map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::jps26c_iprun_expansion_policy::generate_start_node(
 		warthog::problem_instance* pi)
-{ 
+{
 	uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
 	if((uint32_t)pi->start_ >= max_id) { return 0; }
 	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
@@ -163,7 +163,7 @@ warthog::jps26c_iprun_expansion_policy::compute_direction(
 				}
 			}
 		}
-		else // y2 > y 
+		else // y2 > y
 		{
 			if(x2 == x)
 			{
@@ -327,7 +327,7 @@ warthog::jps26c_iprun_expansion_policy::compute_direction(
 				}
 			}
 		}
-		else // y2 > y 
+		else // y2 > y
 		{
 			if(x2 == x)
 			{
@@ -535,7 +535,7 @@ warthog::jps26c_iprun_expansion_policy::compute_direction(
 				}
 			}
 		}
-		else // y2 > y 
+		else // y2 > y
 		{
 			if(x2 == x)
 			{
