@@ -24,7 +24,8 @@
 #include "jps3D.h"
 #include "voxel_heuristic.h"
 
-#include<stdint.h>
+#include <stdint.h>
+#include <unordered_map>
 
 namespace warthog
 {
@@ -79,6 +80,9 @@ class bounding_policy
 
 		virtual uint32_t&
 		get_allowed_steps_3D() = 0;
+
+		virtual void
+		get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
 
 };
 

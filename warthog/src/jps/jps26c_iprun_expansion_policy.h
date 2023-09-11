@@ -56,6 +56,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		{
 			metrics["nodes_scanned"] = nodes_scanned_;
 			metrics["jumptime"] = jumptime_;
+			jumplimit_->get_search_metrics(metrics);
 		}
 
 		void

@@ -70,8 +70,6 @@ int scanned = 0;
 int jumptime = 0;
 // display program help on startup
 int print_help = 0;
-// captures additional outputs
-std::vector<std::string> add_out;
 
 void
 help()
@@ -845,12 +843,6 @@ main(int argc, char** argv)
 		sm.write_scenario(std::cout);
 		exit(0);
 	}
-
-	// adding additional search metrics to ouput
-	if(alg == "jps26c_csl" || alg == "jps26c_iprun_csl") { add_out.push_back("bound"); }
-	if(alg == "jps26c_asl" || alg == "jps26c_iprun_asl") { add_out.push_back("slack"); }
-	if(scanned) { add_out.push_back("scanned"); }
-	if(jumptime) { add_out.push_back("jumptime"); }
 
 	// running experiments
 	if(alg == "" || sfile == "")

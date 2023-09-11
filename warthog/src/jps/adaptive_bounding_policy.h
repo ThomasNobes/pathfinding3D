@@ -223,6 +223,12 @@ class adaptive_bounding_policy : public bounding_policy
 		get_allowed_steps_3D() { return allowed_steps_3D_; }
 
 		void
+		get_search_metrics(std::unordered_map<std::string, double>& metrics)
+		{
+			metrics["slack"] = slack_;
+		}
+
+		void
 		update_penalties(warthog::jps3D::direction curr_d, warthog::jl_tracker jlt)
 		{
 			warthog::jps3D::direction rec_dir1 = jlt.rec_dirs[0],
