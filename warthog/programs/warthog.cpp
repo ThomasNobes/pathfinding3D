@@ -799,7 +799,7 @@ main(int argc, char** argv)
         {"mapdims",  no_argument, &mapdims, 1},
 		{"scanned",  no_argument, &scanned, 1},
 		{"jumptime",  no_argument, &jumptime, 1},
-        {"solpath",  no_argument, &solpath, 1},
+        {"sol",  no_argument, &solpath, 1},
 		{0, 0, 0, 0}
 	};
 
