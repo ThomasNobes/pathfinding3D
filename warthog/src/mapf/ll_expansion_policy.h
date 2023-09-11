@@ -26,6 +26,7 @@
 #include "time_constraints.h"
 
 #include <memory>
+#include <unordered_map>
 
 namespace warthog
 {
@@ -81,6 +82,9 @@ class ll_expansion_policy
         void
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+
         warthog::search_node* 
         generate_start_node(warthog::problem_instance* pi);
 
@@ -116,6 +120,12 @@ class ll_expansion_policy
 
         warthog::mapf::time_constraints<warthog::mapf::cell_constraint>*
         get_time_constraints() { return cons_; }
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) { }
+
+        void
+        reset_search_metrics() {}
 
 		size_t 
         mem();

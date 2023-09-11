@@ -152,9 +152,18 @@ class bidirectional_expander //: public  expansion_policy
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y)
         { g_->get_xy((uint32_t)node_id, x, y); }
 
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+
         inline size_t
         get_num_nodes() 
         { return g_->get_num_nodes(); }
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
 
         inline size_t
         mem()

@@ -45,7 +45,7 @@ struct search_metrics
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
     }
-    
+
     double time_elapsed_nano_;
     uint32_t nodes_expanded_;
     uint32_t nodes_generated_;

@@ -28,6 +28,16 @@ index_to_xy(uint32_t grid_id, uint32_t mapwidth, int32_t& x, int32_t& y)
 	x = (int32_t)(grid_id  % mapwidth);
 }
 
+// convert a one-dimensional grid index into x/y/z coordinates 
+inline void
+index_to_xyz(uint32_t grid_id, uint32_t mapwidth, uint32_t mapheight, int32_t& x, int32_t& y, int32_t& z)
+{	
+    z = (int32_t)(grid_id / (mapwidth * mapheight));
+    int32_t a = (int32_t)(grid_id - z * mapwidth * mapheight);
+    y = (int32_t)(a / mapwidth);
+    x = (int32_t)(a % mapwidth);
+}
+
 // convert from one address space to another
 //inline uint32_t
 //convert_id_sn_to_xy(warthog::sn_id_t in) { return (uint32_t)in; }

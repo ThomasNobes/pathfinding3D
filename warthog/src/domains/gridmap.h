@@ -29,7 +29,7 @@
 namespace warthog
 {
 
-const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
+// const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
 class gridmap
 {
 	public:
@@ -157,7 +157,28 @@ class gridmap
 			// highest bit position of tiles[1]
 			tiles[0] = (uint32_t)(*((uint64_t*)(db_+pos1)) >> (bit_offset+1));
 			tiles[1] = (uint32_t)(*((uint64_t*)(db_+pos2)) >> (bit_offset+1));
-			tiles[2] = (uint32_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset+1));
+            tiles[2] = (uint32_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset+1));
+		}
+
+		// fetches a contiguous set of tiles from three adjacent rows. 
+		// the middle row contains tile grid_id_p. 
+        // the other tiles are from the row above and below grid_id_p.
+		void
+		get_neighbours_64bit(uint32_t grid_id_p, uint64_t tiles[3])
+		{
+			// convert grid_id_p into a 64bit db_ index.
+			uint32_t dbindex = grid_id_p >> 6;
+
+			// compute 64bit dbword indexes for the tiles 
+            // above and below node_id
+			uint32_t pos1 = dbindex - dbwidth64_;
+ 			uint32_t pos2 = dbindex;
+			uint32_t pos3 = dbindex + dbwidth64_;
+
+            // read 64bits of tile data from each of the three rows
+			tiles[0] = *((uint64_t*)(db_)+pos1);
+			tiles[1] = *((uint64_t*)(db_)+pos2);
+			tiles[2] = *((uint64_t*)(db_)+pos3);
 		}
 
 		// get the label associated with the padded coordinate pair (x, y)
@@ -285,6 +306,7 @@ class gridmap
 		char filename_[256];
 
 		uint32_t dbwidth_;
+        uint32_t dbwidth64_;
 		uint32_t dbheight_;
 		uint32_t db_size_;
 		uint32_t padded_width_;

@@ -47,6 +47,9 @@ class bch_expansion_policy : public  expansion_policy
             g_->get_xy((uint32_t)node_id, x, y);
         }
 
+        virtual void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+
         inline size_t
         get_num_nodes() { return g_->get_num_nodes(); }
 

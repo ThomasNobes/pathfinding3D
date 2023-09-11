@@ -19,14 +19,22 @@
 #include "greedy_depth_first_search.h"
 #include "gridmap.h"
 #include "gridmap_expansion_policy.h"
+#include "voxelmap.h"
+#include "voxelmap_expansion_policy.h"
 #include "jps_expansion_policy.h"
 #include "jps2_expansion_policy.h"
 #include "jps2plus_expansion_policy.h"
 #include "jps4c_expansion_policy.h"
 #include "jpsplus_expansion_policy.h"
+#include "jps6c_expansion_policy.h"
+#include "jps26c_expansion_policy.h"
+#include "jps26c_iprun_expansion_policy.h"
+#include "jps26c_cc_expansion_policy.h"
 #include "ll_expansion_policy.h"
 #include "manhattan_heuristic.h"
 #include "octile_heuristic.h"
+#include "manhattan3D_heuristic.h"
+#include "voxel_heuristic.h"
 #include "scenario_manager.h"
 #include "timer.h"
 #include "labelled_gridmap.h"
@@ -34,6 +42,9 @@
 #include "vl_gridmap_expansion_policy.h"
 #include "jpsw_expansion_policy.h"
 #include "zero_heuristic.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
 
 #include "getopt.h"
 
@@ -52,8 +63,18 @@
 int checkopt = 0;
 // print debugging info during search
 int verbose = 0;
+// add solution path and map dims to output
+int solpath = 0;
+// add map dimensions to output
+int mapdims = 0;
+// add number of nodes scanned to output
+int scanned = 0;
+// add time spent jumping (scanning) to output
+int jumptime = 0;
 // display program help on startup
 int print_help = 0;
+// captures additional outputs
+std::vector<std::string> add_out;
 
 void
 help()
@@ -71,6 +92,9 @@ help()
     << "\t--costs [costs file] (required if using a weighted terrain algorithm)\n"
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
+	<< "\t--jumplimit (optional; defines respective value for a constant scan bound or slack parameter t)\n"
+	<< "\t--solpath (optional; adds solution path and map dimensions to output)\n"
+	<< "\t--scanned (optional; adds number of nodes scanned to output)\n"
     << "Invoking the program this way solves all instances in [scen file] with algorithm [alg]\n"
     << "Currently recognised values for [alg]:\n"
     << "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp\n"
@@ -113,24 +137,36 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
     return true;
 }
 
+template< class E>
 void
 run_experiments(warthog::search* algo, std::string alg_name,
         warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
-        std::ostream& out)
+        bool mapdims, bool solpath, E* expander, std::ostream& out)
 {
-	std::cout 
+    std::unordered_map<std::string, double> add_metrics;
+    expander->get_search_metrics(add_metrics);
+
+	out 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-        << "\tnanos\tpcost\tplen\tmap\n";
+        << "\tnanos\tpcost\tplen\tmap";
+    for(auto p : add_metrics) { out << "\t" << p.first; }
+    if(mapdims || solpath){ out << "\tmapwidth\tmapheight\tmapdepth"; }
+    if(solpath) { out << "\tsolpath"; }
+    out << "\n";
+
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
 	{
 		warthog::experiment* exp = scenmgr.get_experiment(i);
 
-		uint32_t startid = exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goaly() * exp->mapwidth() + exp->goalx();
+		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
+                + exp->starty() * exp->mapwidth() + exp->startx();
+		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+                + exp->goaly() * exp->mapwidth()+ exp->goalx();
         warthog::problem_instance pi(startid, goalid, verbose);
         warthog::solution sol;
 
         algo->get_path(pi, sol);
+        expander->get_search_metrics(add_metrics);
 
 		out
             << i<<"\t" 
@@ -141,10 +177,22 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.met_.nodes_surplus_ << "\t"
             << sol.met_.heap_ops_ << "\t"
             << sol.met_.time_elapsed_nano_ << "\t"
-            << sol.sum_of_edge_costs_ << "\t" 
-            << (sol.path_.size()-1) << "\t" 
-            << scenmgr.last_file_loaded()
-            << std::endl;
+            << sol.sum_of_edge_costs_ << "\t"
+            << (sol.path_.size()-1) << "\t"
+            << scenmgr.last_file_loaded();
+        for (auto p : add_metrics)
+        {
+            out << "\t" << p.second;
+        }
+        if(mapdims || solpath)
+        {
+            out
+                << "\t" << exp->mapwidth()
+                << "\t" << exp->mapheight()
+                << "\t" << exp->mapdepth();
+        }
+        if(solpath) { sol.print_path(out); }
+        out << std::endl;
 
         if(checkopt) { check_optimality(sol, exp); }
 	}
@@ -166,7 +214,7 @@ run_jpsplus(warthog::scenario_manager& scenmgr, std::string mapname, std::string
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
@@ -185,7 +233,7 @@ run_jps2plus(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
         warthog::pqueue_min> astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
@@ -205,7 +253,7 @@ run_jps2(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -224,7 +272,7 @@ run_jps(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -243,8 +291,217 @@ run_jps4c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    warthog::voxelmap map(mapname.c_str());
+	warthog::jps6c_expansion_policy expander(&map);
+    warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+	   	warthog::jps6c_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_iprun_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string alg_val)
+{
+    // runs JPS-3D w/ a constant scanning limit
+    if(alg_val == "")
+    {
+        std::cerr
+            << "err; constant bounding policy requires an integer bound\n"
+            << "usage: --alg jps26c_csl [bound]\n";
+        exit(0);
+    }
+    uint32_t bound = std::stoul(alg_val.c_str());
+
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::constant_bounding_policy jumplimit(bound);
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string alg_val)
+{
+    // runs JPS-3D w/ intermediate jumpnode pruning and a constant scanning limit
+    if(alg_val == "")
+    {
+        std::cerr
+            << "err; constant bounding policy requires specification of an integer bound\n"
+            << "usage: --alg jps26c_iprun_csl [bound]\n";
+        exit(0);
+    }
+    uint32_t bound = std::stoul(alg_val.c_str());
+
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::constant_bounding_policy jumplimit(bound);
+	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_iprun_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string alg_val)
+{
+    // runs JPS-3D w/ an adaptive scanning limit
+    if(alg_val == "")
+    {
+        std::cerr
+            << "err; adaptive bounding policy requires specification of a slack parameter\n"
+            << "usage: --alg jps26c_asl [slack]\n";
+        exit(0);
+    }
+    double slack = std::stod(alg_val.c_str());
+
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::adaptive_bounding_policy jumplimit(&heuristic);
+    jumplimit.set_slack_param(slack);
+	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string alg_val)
+{
+    // runs JPS-3D w/ intermediate jumpnode pruning and an adaptive scanning limit
+    if(alg_val == "")
+    {
+        std::cerr
+            << "err; adaptive bounding policy requires specification of a slack parameter\n"
+            << "usage: --alg jps26c_iprun_asl [slack]\n";
+        exit(0);
+    }
+    double slack = std::stod(alg_val.c_str());
+
+    warthog::voxelmap map(mapname.c_str());
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::adaptive_bounding_policy jumplimit(&heuristic);
+    jumplimit.set_slack_param(slack);
+	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_iprun_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    // runs JPS-3D with allowed corner-cutting
+    warthog::voxelmap map(mapname.c_str());
+	warthog::jps26c_cc_expansion_policy expander(&map);
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::jps26c_cc_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
 void
@@ -262,7 +519,7 @@ run_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -270,7 +527,7 @@ void
 run_astar4c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
     warthog::gridmap map(mapname.c_str());
-	warthog::gridmap_expansion_policy expander(&map, true);
+	warthog::gridmap_expansion_policy expander(&map, true); // true for 4c
 	warthog::manhattan_heuristic heuristic(map.width(), map.height());
     warthog::pqueue_min open;
 
@@ -281,8 +538,48 @@ run_astar4c(warthog::scenario_manager& scenmgr, std::string mapname, std::string
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_astar6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    warthog::voxelmap map(mapname.c_str());
+	warthog::voxelmap_expansion_policy expander(&map, true); // true for 6c
+    warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+	   	warthog::voxelmap_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_astar26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    warthog::voxelmap map(mapname.c_str());
+	warthog::voxelmap_expansion_policy expander(&map);
+    warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+	   	warthog::voxelmap_expansion_policy,
+        warthog::pqueue_min>
+            astar(&heuristic, &expander, &open);
+    astar.set_three_dim(true);
+
+    run_experiments(&astar, alg_name, scenmgr, 
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
+    std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
 void
@@ -300,7 +597,7 @@ run_sipp(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
         warthog::pqueue_min> astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -374,7 +671,7 @@ run_cbs_ll_w(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 
 }
@@ -394,7 +691,7 @@ run_dijkstra(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -422,7 +719,7 @@ run_wgm_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -480,7 +777,7 @@ run_wgm_sssp(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -499,7 +796,7 @@ run_sssp(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             astar(&heuristic, &expander, &open);
 
     run_experiments(&astar, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
@@ -518,7 +815,7 @@ run_dfs(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg
             alg(&heuristic, &expander, &open);
 
     run_experiments(&alg, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< alg.mem() + scenmgr.mem() << "\n";
 }
 
@@ -537,7 +834,7 @@ run_gdfs(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             alg(&heuristic, &expander, &open);
 
     run_experiments(&alg, alg_name, scenmgr, 
-            verbose, checkopt, std::cout);
+            verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< alg.mem() + scenmgr.mem() << "\n";
 }
 
@@ -554,6 +851,10 @@ main(int argc, char** argv)
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
+        {"mapdims",  no_argument, &mapdims, 1},
+		{"scanned",  no_argument, &scanned, 1},
+		{"jumptime",  no_argument, &jumptime, 1},
+        {"sol",  no_argument, &solpath, 1},
         {"costs", required_argument, 0, 1},
 		{0,  0, 0, 0}
 	};
@@ -573,6 +874,13 @@ main(int argc, char** argv)
     std::string mapfile = cfg.get_param_value("map");
     std::string costfile = cfg.get_param_value("costs");
 
+    // specific algs may take additional arguments
+    std::string alg_val = "";
+    if(cfg.get_num_values("alg") > 0)
+    {
+        alg_val = cfg.get_param_value("alg");
+    }
+
 	if(gen != "")
 	{
 		warthog::scenario_manager sm;
@@ -581,6 +889,12 @@ main(int argc, char** argv)
 		sm.write_scenario(std::cout);
         exit(0);
 	}
+
+    // adding additional search metrics to ouput
+    if(alg == "jps26c_csl" || alg == "jps26c_iprun_csl") { add_out.push_back("bound"); }
+    if(alg == "jps26c_asl" || alg == "jps26c_iprun_asl") { add_out.push_back("slack"); }
+    if(scanned) { add_out.push_back("scanned"); }
+    if(jumptime) { add_out.push_back("jumptime"); }
 
     // running experiments
 	if(alg == "" || sfile == "")
@@ -643,9 +957,44 @@ main(int argc, char** argv)
     {
         run_jps(scenmgr, mapfile, alg);
     }
+
     else if(alg == "jps4c")
     {
         run_jps4c(scenmgr, mapfile, alg);
+    }
+
+    else if(alg == "jps6c")
+    {
+        run_jps6c(scenmgr, mapfile, alg);
+    }
+
+    else if(alg == "jps26c")
+    {
+        run_jps26c(scenmgr, mapfile, alg);
+    }
+    else if(alg == "jps26c_iprun")
+    {
+        run_jps26c_iprun(scenmgr, mapfile, alg);
+    }
+    else if(alg == "jps26c_csl")
+    {
+        run_jps26c_csl(scenmgr, mapfile, alg, alg_val);
+    }
+    else if(alg == "jps26c_iprun_csl")
+    {
+        run_jps26c_iprun_csl(scenmgr, mapfile, alg, alg_val);
+    }
+    else if(alg == "jps26c_asl")
+    {
+        run_jps26c_asl(scenmgr, mapfile, alg, alg_val);
+    }
+    else if(alg == "jps26c_iprun_asl")
+    {
+        run_jps26c_iprun_asl(scenmgr, mapfile, alg, alg_val);
+    }
+    else if(alg == "jps26c_cc")
+    {
+        run_jps26c_cc(scenmgr, mapfile, alg);
     }
 
     else if(alg == "dijkstra")
@@ -660,6 +1009,14 @@ main(int argc, char** argv)
     else if(alg == "astar4c")
     {
         run_astar4c(scenmgr, mapfile, alg); 
+    }
+    else if(alg == "astar6c")
+    {
+        run_astar6c(scenmgr, mapfile, alg); 
+    }
+    else if(alg == "astar26c")
+    {
+        run_astar26c(scenmgr, mapfile, alg); 
     }
 
     else if(alg == "cbs_ll")

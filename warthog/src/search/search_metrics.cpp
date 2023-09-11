@@ -11,5 +11,6 @@ std::ostream& operator<<(std::ostream& str, warthog::search_metrics& met)
         << " heap-ops=" << met.heap_ops_
         << " lb=" << met.lb_
         << " ub=" << met.ub_;
+
     return str;
 }

@@ -20,6 +20,8 @@
 #include "sipp/jpst_gridmap.h"
 #include "util/arraylist.h"
 
+#include <unordered_map>
+
 namespace warthog
 {
 
@@ -107,6 +109,9 @@ class temporal_jps_expansion_policy
             y = (int32_t)(xy_id / jpst_gm_->gm_->header_width());
             x = (int32_t)(xy_id % jpst_gm_->gm_->header_width());
         }
+
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
         // SIPP looks for successors among the set of safe intervals stored
         // with each xy location adjacent to that of @param current
@@ -208,6 +213,12 @@ class temporal_jps_expansion_policy
             current_++;
             n(ret, cost);
 		}
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
 
         size_t
         mem()

@@ -188,8 +188,17 @@ class graph_expansion_policy
             g_->get_xy((uint32_t)node_id, x, y);
         }
 
+        void
+        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+
         size_t
-        get_node_pool_size() { return node_pool_size_; } 
+        get_node_pool_size() { return node_pool_size_; }
+
+        void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        void
+        reset_search_metrics() {}
 
         size_t
 		mem() 

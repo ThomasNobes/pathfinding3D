@@ -246,8 +246,6 @@ warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 		warthog::gridmap* mymap)
 {
-	jumpnode_id = node_id;
-
 	uint32_t neis[3] = {0, 0, 0};
 	bool deadend = false;
 
@@ -312,9 +310,7 @@ warthog::jps::online_jump_point_locator2::__rjump_east(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 		warthog::gridmap* mymap)
 {
-	jumpnode_id = node_id;
-
-	uint32_t neis[3] = {0, 0, 0};
+    uint32_t neis[3] = {0, 0, 0};
 	bool deadend = false;
 
 	jumpnode_id = node_id;

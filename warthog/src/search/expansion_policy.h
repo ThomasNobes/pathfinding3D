@@ -18,6 +18,7 @@
 #include "problem_instance.h"
 
 #include <vector>
+#include <unordered_map>
 
 namespace warthog
 {
@@ -95,6 +96,14 @@ class expansion_policy
         inline size_t 
         get_num_successors() { return neis_->size(); } 
 
+        // specifies any algorithm specific metrics we want to track
+        virtual void
+        get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
+
+        // resets any algorithm specific metrics
+        virtual void
+        reset_search_metrics() {}
+
 		virtual size_t
 		mem()
 		{
@@ -140,6 +149,9 @@ class expansion_policy
       
         virtual void
         get_xy(sn_id_t node_id, int32_t& x, int32_t& y) = 0;
+
+        virtual void
+        get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) = 0;
 
         // check if a given search node @param n corresponds to the
         // target. we do this here to decouple the internal 
