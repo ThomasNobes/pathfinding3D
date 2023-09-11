@@ -31,54 +31,54 @@ namespace warthog
 
 struct jl_tracker
 {
-    // the current jump limit
-    double jumplimit = warthog::INF32;
-    // define up to three heuristic-recommended
-    // directions from node n to the goal
-    warthog::jps3D::direction rec_dirs[3];
-    // we also track the remaining number of steps 
-    // to be taken in each respective direction
-    uint32_t rem_steps[3];
+	// the current jump limit
+	double jumplimit = warthog::INF32;
+	// define up to three heuristic-recommended
+	// directions from node n to the goal
+	warthog::jps3D::direction rec_dirs[3];
+	// we also track the remaining number of steps 
+	// to be taken in each respective direction
+	uint32_t rem_steps[3];
 };
 
 class bounding_policy
 {
-    public:
-        bounding_policy() {}
+	public:
+		bounding_policy() {}
 		virtual ~bounding_policy() {}
 
-        virtual void
-        reset() {}
+		virtual void
+		reset() {}
 
-        virtual void
-        expansion_update(uint32_t current_id, uint32_t goal_id,
-                warthog::jl_tracker& jlt) = 0;
+		virtual void
+		expansion_update(uint32_t current_id, uint32_t goal_id,
+				warthog::jl_tracker& jlt) = 0;
 
-        virtual void
-        update_jumplimit(warthog::jps3D::direction d,
-                warthog::jl_tracker& jlt, uint32_t* allowed_steps) = 0;
+		virtual void
+		update_jumplimit(warthog::jps3D::direction d,
+				warthog::jl_tracker& jlt, uint32_t* allowed_steps) = 0;
 
-        virtual bool
-        check_overscan_S(uint32_t steps) = 0;
+		virtual bool
+		check_overscan_S(uint32_t steps) = 0;
 
-        virtual bool
-        check_overscan_2D(uint32_t steps) = 0;
+		virtual bool
+		check_overscan_2D(uint32_t steps) = 0;
 
-        virtual bool
-        check_overscan_3D(uint32_t steps) = 0;
+		virtual bool
+		check_overscan_3D(uint32_t steps) = 0;
 
-        virtual void
-        update_allowed_steps(warthog::jps3D::direction d,
-                warthog::jl_tracker jlt, uint32_t* allowed_steps) = 0;
+		virtual void
+		update_allowed_steps(warthog::jps3D::direction d,
+				warthog::jl_tracker jlt, uint32_t* allowed_steps) = 0;
 
-        virtual uint32_t&
-        get_allowed_steps_S() = 0;
+		virtual uint32_t&
+		get_allowed_steps_S() = 0;
 
-        virtual uint32_t&
-        get_allowed_steps_2D() = 0;
+		virtual uint32_t&
+		get_allowed_steps_2D() = 0;
 
-        virtual uint32_t&
-        get_allowed_steps_3D() = 0;
+		virtual uint32_t&
+		get_allowed_steps_3D() = 0;
 
 };
 

@@ -36,9 +36,9 @@ class online_jump_point_locator26c_cc
 		mem()
 		{
 			return sizeof(this) + 
-                rmap_->mem() +
-                zmap_->mem() +
-                xmap_->mem();
+				rmap_->mem() +
+				zmap_->mem() +
+				xmap_->mem();
 		}
 
 	private:
@@ -120,7 +120,7 @@ class online_jump_point_locator26c_cc
 		void
 		jump_upsouthwest(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
-                
+				
 		// these versions can be passed a map parameter to
 		// use when jumping. they allow switching between
 		// map_ and rmap_ (a rotated counterpart).
@@ -140,15 +140,15 @@ class online_jump_point_locator26c_cc
 		__jump_south(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 				warthog::voxelmap* mymap);
-        void
+		void
 		__jump_down(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 				warthog::voxelmap* mymap);
-        void
+		void
 		__jump_up(uint32_t node_id, uint32_t goal_id, 
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 				warthog::voxelmap* mymap);
-        
+		
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
@@ -158,8 +158,8 @@ class online_jump_point_locator26c_cc
 			uint32_t rx, ry, rz;
 			map_->to_unpadded_xyz(mapid, x, y, z);
 			rx = map_->header_height() - y - 1;
-            ry = x;
-            rz = z;
+			ry = x;
+			rz = z;
 			return rmap_->to_padded_id(rx, ry, rz);
 		}
 
@@ -173,14 +173,14 @@ class online_jump_point_locator26c_cc
 			rmap_->to_unpadded_xyz(rmapid, rx, ry, rz);
 			x = ry;
 			y = rmap_->header_width() - rx - 1;
-            z = rz;
+			z = rz;
 			return map_->to_padded_id(x, y, z);
 		}
 
 		warthog::voxelmap*
 		create_rmap();
 
-        inline uint32_t
+		inline uint32_t
 		map_id_to_zmap_id(uint32_t mapid)
 		{
 			if(mapid == warthog::INF32) { return mapid; }
@@ -188,9 +188,9 @@ class online_jump_point_locator26c_cc
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
 			map_->to_unpadded_xyz(mapid, x, y, z);
-            rx = z;
+			rx = z;
 			ry = y;
-            rz = x;
+			rz = x;
 			return zmap_->to_padded_id(rx, ry, rz);
 		}
 
@@ -204,14 +204,14 @@ class online_jump_point_locator26c_cc
 			zmap_->to_unpadded_xyz(zmapid, rx, ry, rz);
 			x = rz;
 			y = ry;
-            z = rx;
+			z = rx;
 			return map_->to_padded_id(x, y, z);
 		}
 
-        warthog::voxelmap*
-        create_zmap();
+		warthog::voxelmap*
+		create_zmap();
 
-        inline uint32_t
+		inline uint32_t
 		map_id_to_xmap_id(uint32_t mapid)
 		{
 			if(mapid == warthog::INF32) { return mapid; }
@@ -219,36 +219,36 @@ class online_jump_point_locator26c_cc
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
 			map_->to_unpadded_xyz(mapid, x, y, z);
-            rx = x;
+			rx = x;
 			ry = z;
-            rz = y;
+			rz = y;
 			return xmap_->to_padded_id(rx, ry, rz);
 		}
 
-        inline uint32_t
+		inline uint32_t
 		xmap_id_to_map_id(uint32_t xmapid)
 		{
 			if(xmapid == warthog::INF32) { return xmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
-		    xmap_->to_unpadded_xyz(xmapid, rx, ry, rz);
+			xmap_->to_unpadded_xyz(xmapid, rx, ry, rz);
 			x = rx;
 			y = rz;
-            z = ry;
+			z = ry;
 			return map_->to_padded_id(x, y, z);	
 		}
 
-        warthog::voxelmap*
-        create_xmap();
+		warthog::voxelmap*
+		create_xmap();
 
 		warthog::voxelmap* map_;
 		warthog::voxelmap* rmap_;
-        warthog::voxelmap* zmap_;
-        warthog::voxelmap* xmap_;
+		warthog::voxelmap* zmap_;
+		warthog::voxelmap* xmap_;
 		//uint32_t jumplimit_;
 
-        uint32_t nodes_scanned_;
+		uint32_t nodes_scanned_;
 };
 
 }

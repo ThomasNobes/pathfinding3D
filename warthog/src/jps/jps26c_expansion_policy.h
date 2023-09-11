@@ -39,53 +39,53 @@ class jps26c_expansion_policy : public expansion_policy
 {
 	public:
 		jps26c_expansion_policy(warthog::voxelmap* map,
-                warthog::bounding_policy* jumplimit);
+				warthog::bounding_policy* jumplimit);
 		virtual ~jps26c_expansion_policy();
 
-        virtual void
-        expand(warthog::search_node*, warthog::problem_instance*);
+		virtual void
+		expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual void
-        get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { };
+		virtual void
+		get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { };
 
-        virtual void
-        get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
+		virtual void
+		get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
-        void
-        get_search_metrics(std::unordered_map<std::string, double>& metrics)
-        {
-            metrics["nodes_scanned"] = nodes_scanned_;
-            metrics["jumptime"] = jumptime_;
-        }
-
-        void
-        reset_search_metrics()
-        {
-            nodes_scanned_ = 0;
-            jumptime_ = 0;
-        }
-
-        virtual warthog::search_node*
-        generate_start_node(warthog::problem_instance* pi);
-
-        virtual warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
-
-        virtual inline size_t
-		mem()
+		void
+		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
-            return expansion_policy::mem() +
-                sizeof(*this) + map_->mem() + jpl_->mem();
+			metrics["nodes_scanned"] = nodes_scanned_;
+			metrics["jumptime"] = jumptime_;
 		}
 
-    private:
-		warthog::voxelmap* map_;
-        warthog::online_jump_point_locator26c* jpl_;
-        double jumptime_;
-        uint32_t nodes_scanned_;
-        warthog::bounding_policy* jumplimit_;
+		void
+		reset_search_metrics()
+		{
+			nodes_scanned_ = 0;
+			jumptime_ = 0;
+		}
 
-        // computes the direction of travel; from a node n1
+		virtual warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
+
+		virtual warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
+
+		virtual inline size_t
+		mem()
+		{
+			return expansion_policy::mem() +
+				sizeof(*this) + map_->mem() + jpl_->mem();
+		}
+
+	private:
+		warthog::voxelmap* map_;
+		warthog::online_jump_point_locator26c* jpl_;
+		double jumptime_;
+		uint32_t nodes_scanned_;
+		warthog::bounding_policy* jumplimit_;
+
+		// computes the direction of travel; from a node n1
 		// to a node n2.
 		inline warthog::jps3D::direction
 		compute_direction(uint32_t n1_id, uint32_t n2_id);
