@@ -54,8 +54,8 @@ class jps26c_expansion_policy : public expansion_policy
 		void
 		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
-			metrics["nodes_scanned"] = nodes_scanned_;
-			metrics["jumptime"] = jumptime_;
+			if(out_nodes_scanned_) { metrics["nodes_scanned"] = nodes_scanned_; }
+			if(out_jumptime_) { metrics["jumptime"] = jumptime_; }
 			jumplimit_->get_search_metrics(metrics);
 		}
 
@@ -82,9 +82,13 @@ class jps26c_expansion_policy : public expansion_policy
 	private:
 		warthog::voxelmap* map_;
 		warthog::online_jump_point_locator26c* jpl_;
-		double jumptime_;
-		uint32_t nodes_scanned_;
 		warthog::bounding_policy* jumplimit_;
+
+		// search metrics we track
+		double jumptime_;
+		bool out_jumptime_;
+		uint32_t nodes_scanned_;
+		bool out_nodes_scanned_;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.
