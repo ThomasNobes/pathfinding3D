@@ -64,10 +64,6 @@ int verbose = 0;
 int solpath = 0;
 // add map dimensions to output
 int mapdims = 0;
-// add number of nodes scanned to output
-int scanned = 0;
-// add time spent jumping (scanning) to output
-int jumptime = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -808,8 +804,6 @@ main(int argc, char** argv)
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
 		{"mapdims",  no_argument, &mapdims, 1},
-		{"scanned",  no_argument, &scanned, 1},
-		{"jumptime",  no_argument, &jumptime, 1},
 		{"sol",  no_argument, &solpath, 1},
 		{0, 0, 0, 0}
 	};
