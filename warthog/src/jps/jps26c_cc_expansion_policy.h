@@ -60,13 +60,6 @@ class jps26c_cc_expansion_policy : public expansion_policy
 		virtual warthog::search_node*
 		generate_target_node(warthog::problem_instance* pi);
 
-		virtual inline size_t
-		mem()
-		{
-			return expansion_policy::mem() +
-				sizeof(*this) + map_->mem() + jpl_->mem();
-		}
-
 		void
 		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
@@ -81,9 +74,12 @@ class jps26c_cc_expansion_policy : public expansion_policy
 			jumptime_ = 0;
 		}
 
-		inline void
-		reset_jumptime()
-		{ jumptime_ = 0; }
+		virtual inline size_t
+		mem()
+		{
+			return expansion_policy::mem() +
+				sizeof(*this) + map_->mem() + jpl_->mem();
+		}
 
 	private:
 		warthog::voxelmap* map_;
