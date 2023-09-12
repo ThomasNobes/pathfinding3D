@@ -44,8 +44,7 @@ class online_jump_point_locator26c_iprun
 		{
 			return sizeof(this) +
 				rmap_->mem() +
-				zmap_->mem() +
-				xmap_->mem();
+				zmap_->mem();
 		}
 
 	private:
@@ -595,41 +594,9 @@ class online_jump_point_locator26c_iprun
 		warthog::voxelmap*
 		create_zmap();
 
-		inline uint32_t
-		map_id_to_xmap_id(uint32_t mapid)
-		{
-			if(mapid == warthog::INF32) { return mapid; }
-
-			uint32_t x, y, z;
-			uint32_t rx, ry, rz;
-			map_->to_unpadded_xyz(mapid, x, y, z);
-			rx = x;
-			ry = z;
-			rz = y;
-			return xmap_->to_padded_id(rx, ry, rz);
-		}
-
-		inline uint32_t
-		xmap_id_to_map_id(uint32_t xmapid)
-		{
-			if(xmapid == warthog::INF32) { return xmapid; }
-
-			uint32_t x, y, z;
-			uint32_t rx, ry, rz;
-			xmap_->to_unpadded_xyz(xmapid, rx, ry, rz);
-			x = rx;
-			y = rz;
-			z = ry;
-			return map_->to_padded_id(x, y, z);
-		}
-
-		warthog::voxelmap*
-		create_xmap();
-
 		warthog::voxelmap* map_;
 		warthog::voxelmap* rmap_;
 		warthog::voxelmap* zmap_;
-		warthog::voxelmap* xmap_;
 
 		uint32_t current_goal_id_;
 		uint32_t current_rgoal_id_;

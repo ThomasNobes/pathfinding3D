@@ -14,14 +14,12 @@ warthog::online_jump_point_locator6c::online_jump_point_locator6c(warthog::voxel
 {
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
-	xmap_ = create_xmap();
 }
 
 warthog::online_jump_point_locator6c::~online_jump_point_locator6c()
 {
 	delete rmap_;
 	delete zmap_;
-    delete xmap_;
 }
 
 // create a copy of the grid map which is rotated by 90 degrees clockwise.
@@ -88,40 +86,6 @@ warthog::online_jump_point_locator6c::create_zmap()
     }
 
 	return zmap;
-}
-
-// create a copy of the grid map which is rotated by 90 degrees such that the XZ plane is now the bottom of the cube
-// and is then rotated 90 degrees in the new XY plane
-// this version will be used when jumping Down or Up and North or South.
-warthog::voxelmap*
-warthog::online_jump_point_locator6c::create_xmap()
-{
-	uint32_t mapd = map_->header_depth();
-	uint32_t mapw = map_->header_width();
-	uint32_t maph = map_->header_height();
-    // we swap the map depth and width
-	uint32_t xmaph = maph;
-	uint32_t xmapw = mapd;
-    uint32_t xmapd = mapw;
-	warthog::voxelmap* xmap = new warthog::voxelmap(xmapw, xmaph, xmapd);
-
-    for (uint32_t z = 0; z < mapd; z++)
-    {
-        for(uint32_t x = 0; x < mapw; x++)
-        {
-            for(uint32_t y = 0; y < maph; y++)
-            {
-                uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-                uint32_t rx = x;
-                uint32_t ry = z;
-                uint32_t rz = y;
-                uint32_t rid = xmap->to_padded_id(rx, ry, rz);
-                xmap->set_label(rid, label);
-            }
-        }
-    }
-
-	return xmap;
 }
 
 // Finds a jump point successor of node (x, y, z) in Direction d.
