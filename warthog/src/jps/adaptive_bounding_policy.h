@@ -30,9 +30,10 @@ namespace warthog
 class adaptive_bounding_policy : public bounding_policy
 {
 	public:
-		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic)
+		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic, double slack)
 		{
 			heuristic_ = heuristic;
+			slack_ = slack;
 
 			dirmap_east_ = {5, 3, 3, 4, 2, 2, 5, 3, 3,
 							4, 2, 2, 4, 0, 1, 4, 2, 2,
@@ -47,18 +48,6 @@ class adaptive_bounding_policy : public bounding_policy
 			generate_penalty_array();
 		}
 		~adaptive_bounding_policy() {}
-
-		void
-		set_heuristic(warthog::voxel_heuristic* heuristic)
-		{
-			heuristic_ = heuristic;
-		}
-
-		void
-		set_slack_param(double slack)
-		{
-			slack_ = slack;
-		}
 
 		void
 		expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt)
