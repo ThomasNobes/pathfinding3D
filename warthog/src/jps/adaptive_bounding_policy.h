@@ -370,17 +370,26 @@ class adaptive_bounding_policy : public bounding_policy
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 					int ord;
 
-					// determine if the direction is straight, 2D or 3D diagonal
-					if(j < 6)
+					// determine if the direction is a straight
+					if(inn_d == warthog::jps3D::direction::NORTH || inn_d == warthog::jps3D::direction::SOUTH
+						|| inn_d == warthog::jps3D::direction::EAST || inn_d == warthog::jps3D::direction::WEST
+						|| inn_d == warthog::jps3D::direction::UP || inn_d == warthog::jps3D::direction::DOWN)
 					{
 						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_east_);
 					}
-					else if(j < 18)
+					// or a 2D diagonal
+					else if(inn_d == warthog::jps3D::direction::NORTHEAST || inn_d == warthog::jps3D::direction::NORTHWEST
+						|| inn_d == warthog::jps3D::direction::SOUTHEAST || inn_d == warthog::jps3D::direction::SOUTHWEST
+						|| inn_d == warthog::jps3D::direction::DOWNNORTH || inn_d == warthog::jps3D::direction::DOWNSOUTH
+						|| inn_d == warthog::jps3D::direction::DOWNEAST || inn_d == warthog::jps3D::direction::DOWNWEST
+						|| inn_d == warthog::jps3D::direction::UPNORTH || inn_d == warthog::jps3D::direction::UPSOUTH
+						|| inn_d == warthog::jps3D::direction::UPEAST || inn_d == warthog::jps3D::direction::UPWEST)
 					{
 						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_northeast_);
 					}
+					// or a 3D diagonal
 					else
 					{
 						// find its relative penalty
