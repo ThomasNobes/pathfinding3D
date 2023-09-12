@@ -1,11 +1,12 @@
 #include "jps26c_cc_expansion_policy.h"
 #include "timer.h"
 
-warthog::jps26c_cc_expansion_policy::jps26c_cc_expansion_policy(warthog::voxelmap* map)
+warthog::jps26c_cc_expansion_policy::jps26c_cc_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit)
 	: expansion_policy(map->width()*map->height()*map->depth())
 {
 	map_ = map;
-	jpl_ = new warthog::online_jump_point_locator26c_cc(map); // (CC): allow corner cutting
+	jpl_ = new warthog::online_jump_point_locator26c_cc(map, jumplimit); // (CC): allow corner cutting
+	jumplimit_ = jumplimit;
 	reset();
 }
 
@@ -19,22 +20,26 @@ warthog::jps26c_cc_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
 	reset();
+	uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
+	uint32_t goal_id = (uint32_t)problem->target_;
+	uint32_t parent_id = (uint32_t)current->get_parent();
+	uint32_t current_id = (uint32_t)current->get_id();
 	warthog::jps3D::direction dir_c =
-		this->compute_direction((uint32_t)current->get_parent(), (uint32_t)current->get_id());
+		this->compute_direction(parent_id, current_id);
 
 	// get the tiles around the current node c
 	boost::multiprecision::uint128_t c_tiles = 0;
-	uint32_t current_id = (uint32_t)current->get_id();
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-	uint32_t nodes_scanned = 0;
+	// updates jumplimit for current expansion
+	warthog::jl_tracker jlt;
+	jumplimit_->expansion_update(current_id, goal_id, jlt);
 
 	// look for jump points in the direction of each natural
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps3D::compute_successors_cc(dir_c, c_tiles); // (CC): allow corner cutting
-	uint32_t goal_id = (uint32_t)problem->target_;
 	for(uint32_t i = 0; i < 26; i++)
 	{
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
@@ -45,7 +50,7 @@ warthog::jps26c_cc_expansion_policy::expand(
 
 			warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
 			jumptime_ += jumptimer.elapsed_time_nano();
 			nodes_scanned_ += nodes_scanned;
 

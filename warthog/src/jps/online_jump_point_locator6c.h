@@ -18,6 +18,10 @@
 #include "jps3D.h"
 #include "voxelmap.h"
 #include "voxel_heuristic.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
+
 #include <boost/multiprecision/cpp_int.hpp>
 #include <unordered_map>
 #include <limits>
@@ -28,12 +32,13 @@ namespace warthog
 class online_jump_point_locator6c
 {
 	public:
-		online_jump_point_locator6c(warthog::voxelmap* map);
+		online_jump_point_locator6c(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
 		~online_jump_point_locator6c();
 
 		void
 		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goalid,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, uint32_t& nodes_scanned);
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt, uint32_t& nodes_scanned);
 
 		uint32_t
 		mem()
@@ -48,22 +53,28 @@ class online_jump_point_locator6c
 
 		void
 		jump_north(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 		void
 		jump_south(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 		void
 		jump_east(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 		void
 		jump_west(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 		void
 		jump_down(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 		void
 		jump_up(uint32_t node_id, uint32_t goal_id,
-                uint32_t& jumpnode_id, warthog::cost_t& jumpcost);
+                uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt);
 
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
@@ -164,6 +175,8 @@ class online_jump_point_locator6c
         warthog::voxelmap* xmap_;
 
         uint32_t nodes_scanned_;
+
+		warthog::bounding_policy* jumplimit_;
 };
 
 }

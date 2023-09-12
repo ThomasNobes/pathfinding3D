@@ -27,6 +27,10 @@
 #include "online_jump_point_locator6c.h"
 #include "problem_instance.h"
 #include "search_node.h"
+#include "bounding_policy.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
 
 #include "stdint.h"
 
@@ -36,7 +40,7 @@ namespace warthog
 class jps6c_expansion_policy : public expansion_policy
 {
 	public:
-		jps6c_expansion_policy(warthog::voxelmap* map);
+		jps6c_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
 		virtual ~jps6c_expansion_policy();
 
 		virtual void
@@ -80,6 +84,7 @@ class jps6c_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator6c* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
+		warthog::bounding_policy* jumplimit_;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.
