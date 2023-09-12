@@ -7,8 +7,8 @@
 #include <bitset>
 #include <cmath>
 
-warthog::online_jump_point_locator26c_cc::online_jump_point_locator26c_cc(warthog::voxelmap* map)
-	: map_(map)//, jumplimit_(UINT32_MAX)
+warthog::online_jump_point_locator26c_cc::online_jump_point_locator26c_cc(warthog::voxelmap* map,
+		warthog::bounding_policy* jumplimit): map_(map), jumplimit_(jumplimit)
 {
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
@@ -131,89 +131,90 @@ warthog::online_jump_point_locator26c_cc::create_xmap()
 void
 warthog::online_jump_point_locator26c_cc::jump(warthog::jps3D::direction d,
 		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
-		warthog::cost_t& jumpcost, uint32_t& nodes_scanned)
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt,
+		uint32_t& nodes_scanned)
 {
 	// reset nodes scanned
 	nodes_scanned_ = 0;
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			jump_north(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_north(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::SOUTH:
-			jump_south(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_south(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::EAST:
-			jump_east(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_east(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::WEST:
-			jump_west(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_west(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::NORTHEAST:
-			jump_northeast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_northeast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::NORTHWEST:
-			jump_northwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_northwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			jump_southeast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_southeast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			jump_southwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_southwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWN:
-			jump_down(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_down(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNNORTH:
-			jump_downnorth(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downnorth(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNSOUTH:
-			jump_downsouth(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downsouth(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNEAST:
-			jump_downeast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downeast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNWEST:
-			jump_downwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNNORTHEAST:
-			jump_downnortheast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downnortheast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNNORTHWEST:
-			jump_downnorthwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downnorthwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNSOUTHEAST:
-			jump_downsoutheast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downsoutheast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::DOWNSOUTHWEST:
-			jump_downsouthwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_downsouthwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UP:
-			jump_up(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_up(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPNORTH:
-			jump_upnorth(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upnorth(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPSOUTH:
-			jump_upsouth(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upsouth(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPEAST:
-			jump_upeast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upeast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPWEST:
-			jump_upwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPNORTHEAST:
-			jump_upnortheast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upnortheast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPNORTHWEST:
-			jump_upnorthwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upnorthwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPSOUTHEAST:
-			jump_upsoutheast(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upsoutheast(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::UPSOUTHWEST:
-			jump_upsouthwest(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_upsouthwest(d, node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		default:
 			break;
@@ -222,57 +223,60 @@ warthog::online_jump_point_locator26c_cc::jump(warthog::jps3D::direction d,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_north(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_north(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
-	__jump_north(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
+	__jump_north(node_id, goal_id, jumpnode_id, jumpcost, jlt, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c_cc::__jump_north(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
 	// east when we use a version of the map rotated 90 degrees.
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, jlt, mymap);
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_south(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_south(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	node_id = this->map_id_to_rmap_id(node_id);
 	goal_id = this->map_id_to_rmap_id(goal_id);
-	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, rmap_);
+	__jump_south(node_id, goal_id, jumpnode_id, jumpcost, jlt, rmap_);
 	jumpnode_id = this->rmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c_cc::__jump_south(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping north in the original map is the same as jumping
 	// west when we use a version of the map rotated 90 degrees.
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, jlt, mymap);
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_east(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_east(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, map_);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, jlt, map_);
 }
 
 
 void
 warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
@@ -298,6 +302,7 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 	forced_bits |= (~neis[2] << 1) & neis[2];    // row below
 	forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
 	forced_bits |= (~neis[7] << 1) & neis[7];    // same row, plane above
+	// diagonal obstacle checks
 	forced_bits |= (~neis[3] << 1) & neis[3];    // row above, plane below
 	forced_bits |= (~neis[5] << 1) & neis[5];    // row below, plane below
 	forced_bits |= (~neis[6] << 1) & neis[6];    // row above, plane above
@@ -308,6 +313,8 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 	// we ignore obstacles at offsets > bit_offset
 	uint64_t deadend_bits = ~neis[1];
 	deadend_bits &= ~((1LL << bit_offset)-1);
+
+	nodes_scanned_ += 64 - bit_offset;
 
 	// stop jumping if any forced or deadend locations are found
 	uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -342,11 +349,29 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 		return;
 	}
 
+	// don't jump over the target
+	uint32_t goal_dist = goal_id - node_id;
+	uint32_t num_steps = 64 - bit_offset;
+	if(num_steps > goal_dist)
+	{
+		jumpnode_id = goal_id;
+		jumpcost = goal_dist ;
+		return;
+	}
+
+	jumpnode_id = node_id + num_steps;
+
+	// also stop jumping if we have exceeded the jumplimit
+	if(jumplimit_->check_overscan_S(num_steps))
+	{
+		jumpcost = num_steps;
+		return;
+	}
+
 	// keep jumping. the procedure below is implemented
 	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
-	jumpnode_id = node_id + 64 - bit_offset;
-	while(true)
+	while(!jumplimit_->check_overscan_S(jumpnode_id - node_id))
 	{
 		// forced neighbours might occur across
 		// 64bit boundaries. to check for these we keep the
@@ -416,10 +441,11 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 	}
 
 	// figure out how far we jumped
-	uint32_t num_steps = jumpnode_id - node_id;
+	num_steps = jumpnode_id - node_id;
+	nodes_scanned_ += num_steps;
 
 	// don't jump over the target
-	uint32_t goal_dist = goal_id - node_id;
+	goal_dist = goal_id - node_id;
 	if(num_steps > goal_dist)
 	{
 		jumpnode_id = goal_id;
@@ -443,16 +469,17 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 
 // analogous to ::jump_east
 void
-warthog::online_jump_point_locator26c_cc::jump_west(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_west(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, map_);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, jlt, map_);
 }
 
 void
 warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
@@ -478,6 +505,7 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 	forced_bits |= (~neis[2] >> 1) & neis[2];    // row below
 	forced_bits |= (~neis[4] >> 1) & neis[4];    // same row, plane below
 	forced_bits |= (~neis[7] >> 1) & neis[7];    // same row, plane above
+	// diagonal obstacle checks
 	forced_bits |= (~neis[3] >> 1) & neis[3];    // row above, plane below
 	forced_bits |= (~neis[5] >> 1) & neis[5];    // row below, plane below
 	forced_bits |= (~neis[6] >> 1) & neis[6];    // row above, plane above
@@ -488,6 +516,8 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 	// NB: we ignore obstacles at offsets < bit_offset
 	uint64_t deadend_bits = ~neis[1];
 	deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
+
+	nodes_scanned_ += bit_offset + 1;
 
 	// stop jumping if any forced or deadend locations are found
 	uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -522,6 +552,25 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 
 		jumpnode_id = node_id - num_steps;
 		jumpcost = num_steps ;
+		return;
+	}
+
+	// don't jump over the target
+	uint32_t goal_dist = node_id - goal_id;
+	uint32_t num_steps = bit_offset + 1;
+	if(num_steps > goal_dist)
+	{
+		jumpnode_id = goal_id;
+		jumpcost = goal_dist ;
+		return;
+	}
+
+	jumpnode_id = node_id - num_steps;
+
+	// also stop jumping if we have exceeded the jumplimit
+	if(jumplimit_->check_overscan_S(num_steps))
+	{
+		jumpcost = num_steps;
 		return;
 	}
 
@@ -599,10 +648,11 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 	}
 
 	// figure out how far we jumped
-	uint32_t num_steps = node_id - jumpnode_id;
+	num_steps = node_id - jumpnode_id;
+	nodes_scanned_ += num_steps;
 
 	// don't jump over the target
-	uint32_t goal_dist = node_id - goal_id;
+	goal_dist = node_id - goal_id;
 	if(num_steps > goal_dist)
 	{
 		jumpnode_id = goal_id;
@@ -625,14 +675,15 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_down(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_down(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	// jumping down in the original map is the same as jumping
 	// west when we use the rotated zmap
 	node_id = this->map_id_to_zmap_id(node_id);
 	goal_id = this->map_id_to_zmap_id(goal_id);
-	__jump_down(node_id, goal_id, jumpnode_id, jumpcost, zmap_);
+	__jump_down(node_id, goal_id, jumpnode_id, jumpcost, jlt, zmap_);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
@@ -640,41 +691,45 @@ warthog::online_jump_point_locator26c_cc::jump_down(uint32_t node_id,
 void
 warthog::online_jump_point_locator26c_cc::__jump_down(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping down in the original map is the same as jumping
 	// east when we use a version of the map rotated
-	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, mymap);
+	__jump_west(node_id, goal_id, jumpnode_id, jumpcost, jlt, mymap);
 }
 
 // analogous to ::jump_down
 void
-warthog::online_jump_point_locator26c_cc::jump_up(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_up(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	// jumping down in the original map is the same as jumping
 	// east when we use the rotated zmap
 	node_id = this->map_id_to_zmap_id(node_id);
 	goal_id = this->map_id_to_zmap_id(goal_id);
-	__jump_up(node_id, goal_id, jumpnode_id, jumpcost, zmap_);
+	__jump_up(node_id, goal_id, jumpnode_id, jumpcost, jlt, zmap_);
 	jumpnode_id = this->zmap_id_to_map_id(jumpnode_id);
 }
 
 void
 warthog::online_jump_point_locator26c_cc::__jump_up(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		warthog::voxelmap* mymap)
+		warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 {
 	// jumping up in the original map is the same as jumping
 	// west when we use a version of the map rotated
-	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, mymap);
+	__jump_east(node_id, goal_id, jumpnode_id, jumpcost, jlt, mymap);
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_northeast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_northeast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -692,7 +747,8 @@ warthog::online_jump_point_locator26c_cc::jump_northeast(uint32_t node_id,
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
 	uint32_t rmapw = rmap_->width();
 
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw + 1;
@@ -719,23 +775,31 @@ warthog::online_jump_point_locator26c_cc::jump_northeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_northwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_northwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -751,7 +815,8 @@ warthog::online_jump_point_locator26c_cc::jump_northwest(uint32_t node_id,
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
 	uint32_t rmapw = rmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw - 1;
@@ -778,23 +843,31 @@ warthog::online_jump_point_locator26c_cc::jump_northwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_southeast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_southeast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -811,7 +884,8 @@ warthog::online_jump_point_locator26c_cc::jump_southeast(uint32_t node_id,
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
 	uint32_t rmapw = rmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw + 1;
@@ -838,23 +912,31 @@ warthog::online_jump_point_locator26c_cc::jump_southeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_southwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_southwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -870,7 +952,8 @@ warthog::online_jump_point_locator26c_cc::jump_southwest(uint32_t node_id,
 	uint32_t rnext_id = map_id_to_rmap_id(next_id);
 	uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
 	uint32_t rmapw = rmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw - 1;
@@ -897,23 +980,31 @@ warthog::online_jump_point_locator26c_cc::jump_southwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downnorth(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downnorth(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -935,7 +1026,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnorth(uint32_t node_id,
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph - mapw;
@@ -963,23 +1055,31 @@ warthog::online_jump_point_locator26c_cc::jump_downnorth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downsouth(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downsouth(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1001,7 +1101,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsouth(uint32_t node_id,
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph + mapw;
@@ -1029,23 +1130,31 @@ warthog::online_jump_point_locator26c_cc::jump_downsouth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downeast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downeast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1064,7 +1173,8 @@ warthog::online_jump_point_locator26c_cc::jump_downeast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph + 1;
@@ -1091,23 +1201,31 @@ warthog::online_jump_point_locator26c_cc::jump_downeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_east(next_id, goal_id, jp_id1, cost1, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id1, cost1, jlt, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1126,7 +1244,8 @@ warthog::online_jump_point_locator26c_cc::jump_downwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph - 1;
@@ -1153,23 +1272,31 @@ warthog::online_jump_point_locator26c_cc::jump_downwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_west(next_id, goal_id, jp_id1, cost1, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id1, cost1, jlt, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upnorth(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upnorth(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1191,7 +1318,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnorth(uint32_t node_id,
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph - mapw;
@@ -1219,23 +1347,31 @@ warthog::online_jump_point_locator26c_cc::jump_upnorth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upsouth(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upsouth(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1257,7 +1393,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsouth(uint32_t node_id,
 	uint32_t znext_id = map_id_to_zmap_id(next_id);
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph + mapw;
@@ -1285,23 +1422,31 @@ warthog::online_jump_point_locator26c_cc::jump_upsouth(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upeast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upeast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1320,7 +1465,8 @@ warthog::online_jump_point_locator26c_cc::jump_upeast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph + 1;
@@ -1347,23 +1493,31 @@ warthog::online_jump_point_locator26c_cc::jump_upeast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_east(next_id, goal_id, jp_id1, cost1, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id1, cost1, jlt, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1382,7 +1536,8 @@ warthog::online_jump_point_locator26c_cc::jump_upwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph - 1;
@@ -1409,23 +1564,31 @@ warthog::online_jump_point_locator26c_cc::jump_upwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2;
 		warthog::cost_t cost1, cost2;
-		__jump_west(next_id, goal_id, jp_id1, cost1, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id1, cost1, jlt, map_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id2, cost2, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id2, cost2, jlt, zmap_);
 		if(jp_id2 != warthog::INF32) { break; }
 
 		// couldn't move in either straight dir; node_id is an obstacle
 		if(!(cost1 && cost2)) { next_id = warthog::INF32; break; }
 	}
+	nodes_scanned_ += num_steps;
 	jumpnode_id = next_id;
-	jumpcost = num_steps*warthog::DBL_ROOT_TWO;
+	jumpcost = num_steps * warthog::DBL_ROOT_TWO;
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downnortheast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1448,7 +1611,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph - mapw + 1;
@@ -1469,17 +1633,29 @@ warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_northeast(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_northeast(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_downnorth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNNORTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downnorth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_downeast(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downeast(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1490,10 +1666,13 @@ warthog::online_jump_point_locator26c_cc::jump_downnortheast(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downnorthwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1516,7 +1695,8 @@ warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw = zmap_->width();
 	uint32_t zmaph = zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph - mapw - 1;
@@ -1537,17 +1717,29 @@ warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_northwest(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_northwest(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_downnorth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNNORTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downnorth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_downwest(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downwest(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1558,10 +1750,13 @@ warthog::online_jump_point_locator26c_cc::jump_downnorthwest(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downsoutheast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1584,7 +1779,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph + mapw + 1;
@@ -1605,17 +1801,29 @@ warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_southeast(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_southeast(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_downsouth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNSOUTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downsouth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_downeast(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downeast(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1626,10 +1834,13 @@ warthog::online_jump_point_locator26c_cc::jump_downsoutheast(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_downsouthwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1652,7 +1863,8 @@ warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id - mapw*maph + mapw - 1;
@@ -1673,17 +1885,29 @@ warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_down(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWN,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_down(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_southwest(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_southwest(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_downsouth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNSOUTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downsouth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_downwest(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::DOWNWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_downwest(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1694,10 +1918,13 @@ warthog::online_jump_point_locator26c_cc::jump_downsouthwest(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upnortheast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1720,7 +1947,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph - mapw + 1;
@@ -1741,17 +1969,29 @@ warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_northeast(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_northeast(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_upnorth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPNORTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upnorth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_upeast(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upeast(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1762,10 +2002,13 @@ warthog::online_jump_point_locator26c_cc::jump_upnortheast(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upnorthwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1788,7 +2031,8 @@ warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph - mapw - 1;
@@ -1809,17 +2053,29 @@ warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_north(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_northwest(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTHWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_northwest(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_upnorth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPNORTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upnorth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_upwest(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upwest(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1830,10 +2086,13 @@ warthog::online_jump_point_locator26c_cc::jump_upnorthwest(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upsoutheast(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1856,7 +2115,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph + mapw + 1;
@@ -1877,17 +2137,29 @@ warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_east(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_east(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_southeast(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_southeast(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_upsouth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPSOUTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upsouth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_upeast(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPEAST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upeast(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle
@@ -1898,10 +2170,13 @@ warthog::online_jump_point_locator26c_cc::jump_upsoutheast(uint32_t node_id,
 }
 
 void
-warthog::online_jump_point_locator26c_cc::jump_upsouthwest(uint32_t node_id,
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+warthog::online_jump_point_locator26c_cc::jump_upsouthwest(warthog::jps3D::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
+	// calculate a step bound according to jumplimit policy
+	jumplimit_->update_allowed_steps(d, jlt, &jumplimit_->get_allowed_steps_2D());
 
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
@@ -1924,7 +2199,8 @@ warthog::online_jump_point_locator26c_cc::jump_upsouthwest(uint32_t node_id,
 	uint32_t zgoal_id = map_id_to_zmap_id(goal_id);
 	uint32_t zmapw= zmap_->width();
 	uint32_t zmaph= zmap_->height();
-	while(true)
+	// halt if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_2D(num_steps))
 	{
 		num_steps++;
 		next_id = next_id + mapw*maph + mapw - 1;
@@ -1945,17 +2221,29 @@ warthog::online_jump_point_locator26c_cc::jump_upsouthwest(uint32_t node_id,
 		// (ensures we do not miss any optimal turning points)
 		uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 		warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
-		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, rmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_south(rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 		if(jp_id1 != warthog::INF32) { break; }
-		__jump_west(next_id, goal_id, jp_id2, cost2, map_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_west(next_id, goal_id, jp_id2, cost2, jlt, map_);
 		if(jp_id2 != warthog::INF32) { break; }
-		__jump_up(znext_id, zgoal_id, jp_id3, cost3, zmap_);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UP,
+			jlt, &jumplimit_->get_allowed_steps_S());
+		__jump_up(znext_id, zgoal_id, jp_id3, cost3, jlt, zmap_);
 		if(jp_id3 != warthog::INF32) { break; }
-		jump_southwest(next_id, goal_id, jp_id4, cost4);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTHWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_southwest(d, next_id, goal_id, jp_id4, cost4, jlt);
 		if(jp_id4 != warthog::INF32) { break; }
-		jump_upsouth(next_id, goal_id, jp_id5, cost5);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPSOUTH,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upsouth(d, next_id, goal_id, jp_id5, cost5, jlt);
 		if(jp_id5 != warthog::INF32) { break; }
-		jump_upwest(next_id, goal_id, jp_id6, cost6);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::UPWEST,
+			jlt, &jumplimit_->get_allowed_steps_2D());
+		jump_upwest(d, next_id, goal_id, jp_id6, cost6, jlt);
 		if(jp_id6 != warthog::INF32) { break; }
 
 		// couldn't move in any lessor straight or diagonal; node_id is an obstacle

@@ -1,11 +1,12 @@
 #include "jps6c_expansion_policy.h"
 #include "timer.h"
 
-warthog::jps6c_expansion_policy::jps6c_expansion_policy(warthog::voxelmap* map)
+warthog::jps6c_expansion_policy::jps6c_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit)
 	: expansion_policy(map->width()*map->height()*map->depth())
 {
 	map_ = map;
-	jpl_ = new warthog::online_jump_point_locator6c(map);
+	jpl_ = new warthog::online_jump_point_locator6c(map, jumplimit);
+	jumplimit_ = jumplimit;
 	reset();
 }
 
@@ -19,12 +20,12 @@ warthog::jps6c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
 	reset();
-
-	uint32_t current_id = (uint32_t)current->get_id();
-	uint32_t parent_id = (uint32_t)current->get_parent();
-	uint32_t goal_id = (uint32_t)problem->target_;
+	uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
+	uint32_t goal_id = (uint32_t)problem->target_;
+	uint32_t current_id = (uint32_t)current->get_id();
+	uint32_t parent_id = (uint32_t)current->get_parent();
 	warthog::jps3D::direction dir_c =
 		this->compute_direction(parent_id, current_id);
 	assert( dir_c == warthog::jps3D::NONE  ||
@@ -36,7 +37,9 @@ warthog::jps6c_expansion_policy::expand(
 	boost::multiprecision::uint128_t c_tiles = 0;
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-	uint32_t nodes_scanned = 0;
+	// updates jumplimit for current expansion
+	warthog::jl_tracker jlt;
+	jumplimit_->expansion_update(current_id, goal_id, jlt);
 
 	// look for jump points in the direction of each natural
 	// and forced neighbour
@@ -51,7 +54,7 @@ warthog::jps6c_expansion_policy::expand(
 
 			warthog::timer jumptimer;
 			jumptimer.start();
-			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, nodes_scanned);
+			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
 			jumptime_ += jumptimer.elapsed_time_nano();
 			nodes_scanned_ += nodes_scanned;
 

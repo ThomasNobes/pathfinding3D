@@ -9,8 +9,8 @@
 #include <cmath>
 
 
-warthog::online_jump_point_locator6c::online_jump_point_locator6c(warthog::voxelmap* map)
-	: map_(map)
+warthog::online_jump_point_locator6c::online_jump_point_locator6c(warthog::voxelmap* map,
+		warthog::bounding_policy* jumplimit): map_(map), jumplimit_(jumplimit)
 {
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
@@ -133,29 +133,30 @@ warthog::online_jump_point_locator6c::create_xmap()
 void
 warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
         uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
-        warthog::cost_t& jumpcost, uint32_t& nodes_scanned)
+        warthog::cost_t& jumpcost, warthog::jl_tracker jlt,
+		uint32_t& nodes_scanned)
 {
     // reset nodes scanned
     nodes_scanned_ = 0;
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			jump_north(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_north(node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::SOUTH:
-			jump_south(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_south(node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::EAST:
-			jump_east(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_east(node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
 		case warthog::jps3D::WEST:
-			jump_west(node_id, goal_id, jumpnode_id, jumpcost);
+			jump_west(node_id, goal_id, jumpnode_id, jumpcost, jlt);
 			break;
         case warthog::jps3D::DOWN:
-            jump_down(node_id, goal_id, jumpnode_id, jumpcost);
+            jump_down(node_id, goal_id, jumpnode_id, jumpcost, jlt);
             break;
         case warthog::jps3D::UP:
-            jump_up(node_id, goal_id, jumpnode_id, jumpcost);
+            jump_up(node_id, goal_id, jumpnode_id, jumpcost, jlt);
             break;
 		default:
 			break;
@@ -165,7 +166,8 @@ warthog::online_jump_point_locator6c::jump(warthog::jps3D::direction d,
 
 void
 warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+        uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
     uint32_t num_steps = 0;
     uint32_t mapw = map_->width();
@@ -181,7 +183,7 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
     warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
-    while(true)
+    while(!jumplimit_->check_overscan_S(num_steps))
     {
         next_id += (mapw * mapd);
         num_steps++;
@@ -190,15 +192,24 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-        jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
-        jump_north(next_id, goal_id, jp_n_id, jp_n_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 		if(jp_n_id != warthog::INF32) { break; }
-        jump_south(next_id, goal_id, jp_s_id, jp_s_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 		if(jp_s_id != warthog::INF32) { break; }
     }
+	nodes_scanned_ += num_steps;
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
@@ -209,7 +220,8 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+		uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
     uint32_t num_steps = 0;
     uint32_t mapw = map_->width();
@@ -225,7 +237,7 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
     warthog::cost_t jp_e_cost;
 
     uint32_t next_id = node_id;
-    while(true)
+    while(!jumplimit_->check_overscan_S(num_steps))
     {
         next_id -= (mapw * mapd);
         num_steps++;
@@ -234,15 +246,24 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
 		if(!map_->get_label(next_id))
         { next_id = warthog::INF32; break; }
 
-        jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-        jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
-        jump_north(next_id, goal_id, jp_n_id, jp_n_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 		if(jp_n_id != warthog::INF32) { break; }
-        jump_south(next_id, goal_id, jp_s_id, jp_s_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 		if(jp_s_id != warthog::INF32) { break; }
     }
+	nodes_scanned_ += num_steps;
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
@@ -253,7 +274,8 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+		uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
     uint32_t num_steps = 0;
     uint32_t mapw = map_->width();
@@ -271,7 +293,7 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
 	if((neis & 514) != 514) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
-    while(true)
+    while(!jumplimit_->check_overscan_S(num_steps))
     {
         next_id -= mapw;
         num_steps++;
@@ -287,11 +309,16 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
         if((neis & 2207613190144) == 8589934592) {break;} // D forced
         if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
 
-        jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-        jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
     }
+	nodes_scanned_ += num_steps;
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
@@ -302,7 +329,8 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+        uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint32_t num_steps = 0;
     uint32_t mapw = map_->width();
@@ -320,7 +348,7 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
 	if((neis & 131584) != 131584) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
-    while(true)
+    while(!jumplimit_->check_overscan_S(num_steps))
     {
         next_id += mapw;
         num_steps++;
@@ -336,11 +364,16 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
         if((neis & 8623489024) == 8589934592) {break;} // D forced
         if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
 
-        jump_east(next_id, goal_id, jp_e_id, jp_e_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-        jump_west(next_id, goal_id, jp_w_id, jp_w_cost);
+		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &jumplimit_->get_allowed_steps_S());
+        jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
     }
+	nodes_scanned_ += num_steps;
     jumpnode_id = next_id;
     jumpcost = num_steps;
 
@@ -351,7 +384,8 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+        uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 	bool deadend = false;
@@ -383,6 +417,8 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     // we ignore obstacles at offsets > bit_offset
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= ~((1LL << bit_offset)-1);
+
+	nodes_scanned_ += 64 - bit_offset;
 
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -417,11 +453,29 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
         return;
     }
 
+	// don't jump over the target
+	uint32_t goal_dist = goal_id - node_id;
+	uint32_t num_steps = 64 - bit_offset;
+	if(num_steps > goal_dist)
+	{
+		jumpnode_id = goal_id;
+		jumpcost = goal_dist ;
+		return;
+	}
+
+	jumpnode_id = node_id + num_steps;
+
+	// also stop jumping if we have exceeded the jumplimit
+	if(jumplimit_->check_overscan_S(num_steps))
+	{
+		jumpcost = num_steps;
+		return;
+	}
+
     // keep jumping. the procedure below is implemented
     // similarly to the above. but now the stride is a
     // fixed 64bit and the jumps are word-aligned.
-    jumpnode_id = node_id + 64 - bit_offset;
-	while(true)
+	while(!jumplimit_->check_overscan_S(jumpnode_id - node_id))
 	{
 		// forced neighbours might occur across
         // 64bit boundaries. to check for these we keep the
@@ -455,11 +509,11 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
     }
 
     // figure out how far we jumped
-	uint32_t num_steps = jumpnode_id - node_id;
+	num_steps = jumpnode_id - node_id;
     nodes_scanned_ += num_steps;
 
     // don't jump over the target
-	uint32_t goal_dist = goal_id - node_id;
+	goal_dist = goal_id - node_id;
 	if(num_steps > goal_dist)
 	{
 		jumpnode_id = goal_id;
@@ -483,7 +537,8 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
 
 void
 warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
-        uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost)
+        uint32_t goal_id, uint32_t& jumpnode_id,
+		warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
 {
 	uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
     bool deadend = false;
@@ -515,6 +570,8 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
     // NB: we ignore obstacles at offsets < bit_offset
     uint64_t deadend_bits = ~neis[1];
     deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
+
+	nodes_scanned_ += bit_offset + 1;
 
     // stop jumping if any forced or deadend locations are found
     uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -552,11 +609,29 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
         return;
     }
 
+	// don't jump over the target
+	uint32_t goal_dist = node_id - goal_id;
+	uint32_t num_steps = bit_offset + 1;
+	if(num_steps > goal_dist)
+	{
+		jumpnode_id = goal_id;
+		jumpcost = goal_dist ;
+		return;
+	}
+
+	jumpnode_id = node_id - num_steps;
+
+	// also stop jumping if we have exceeded the jumplimit
+	if(jumplimit_->check_overscan_S(num_steps))
+	{
+		jumpcost = num_steps;
+		return;
+	}
+
 	// keep jumping. the procedure below is implemented
     // similarly to the above. but now the stride is a
     // fixed 64bit and the jumps are word-aligned.
-    jumpnode_id = node_id - (bit_offset+1);
-	while(true)
+	while(!jumplimit_->check_overscan_S(node_id - jumpnode_id))
 	{
         // forced neighbours might occur across
         // 64bit boundaries. To check for these we keep the
@@ -590,11 +665,11 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 	}
 
     // figure out how far we jumped
-	uint32_t num_steps = node_id - jumpnode_id;
+	num_steps = node_id - jumpnode_id;
     nodes_scanned_ += num_steps;
 
     // don't jump over the target
-	uint32_t goal_dist = node_id - goal_id;
+	goal_dist = node_id - goal_id;
 	if(num_steps > goal_dist)
 	{
 		jumpnode_id = goal_id;

@@ -289,8 +289,9 @@ void
 run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
 	warthog::voxelmap map(mapname.c_str());
-	warthog::jps6c_expansion_policy expander(&map);
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_expansion_policy expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
@@ -478,8 +479,10 @@ run_jps26c_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
 {
 	// runs JPS-3D with allowed corner-cutting
 	warthog::voxelmap map(mapname.c_str());
-	warthog::jps26c_cc_expansion_policy expander(&map);
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_cc_expansion_policy expander(&map, &jumplimit);
+
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
