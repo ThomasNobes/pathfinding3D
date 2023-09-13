@@ -43,7 +43,7 @@ in the scenario file.
 Various metrics are printed to the screen during execution. One line per instance.
 Metrics are: nodes expanded, nodes generated (i.e. put on open), nodes touched
 (i.e. evaluated, possibly resulting in an priority update), search time 
-in microseconds (wallclock time) and path cost.
+in nanoseconds (wallclock time) and path cost.
 
 ### Other options for the warthog program 
 
@@ -66,6 +66,12 @@ Used to specify a scenario file for experiments.
 --verbose
 Set this parameter to print debugging information (use in conjunction with 
 'make dev').
+
+--mapdims
+Adds the map dimensions to search output.
+
+--sol
+Adds the solution path as a list of search node IDs to the output. Also adds map dimensions to the output to facilitate converting these IDs to (x, y, z) coordinates.
 
 --wgm
 Set this parameter to treat the map as a weighted-cost grid 
