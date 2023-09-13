@@ -84,7 +84,7 @@ help()
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
 	<< "\t--mapdims (optional; adds map dimensions to output)\n"
-	<< "\t--solpath (optional; adds solution path and map dimensions to output)\n"
+	<< "\t--sol (optional; adds solution path and map dimensions to output)\n"
 	<< "Invoking the program this way solves all instances in [scen file] with algorithm [alg]\n"
 	<< "Currently recognised values for [alg]:\n"
 	<< "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp, sssp\n"
