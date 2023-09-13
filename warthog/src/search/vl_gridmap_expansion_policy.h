@@ -9,17 +9,17 @@
 // costs 1 and sqrt(2) respectively.
 //
 // The edge costs are weighted by the average of
-// the vertices they connect. 
+// the vertices they connect.
 //
 // Example:
 //
 // ab
 // cd
 //
-// In the case of a cardial move from cell a to b, 
-// we compute the dge weight by computing the average 
+// In the case of a cardial move from cell a to b,
+// we compute the dge weight by computing the average
 // of the the labels found at vertex a and vertex b.
-// Diagonal moves are similar but we take the 
+// Diagonal moves are similar but we take the
 // average of four cells
 //
 //
@@ -44,14 +44,14 @@ class vl_gridmap_expansion_policy : public expansion_policy
 		vl_gridmap_expansion_policy(warthog::vl_gridmap* map, warthog::cost_table& costs);
 		virtual ~vl_gridmap_expansion_policy();
 
-		virtual void 
+		virtual void
 		expand(warthog::search_node*, warthog::problem_instance*);
 
 		virtual size_t
 		mem()
 		{
-			return 
-                expansion_policy::mem() + 
+			return
+                expansion_policy::mem() +
                 sizeof(*this) + map_->mem();
 		}
 
@@ -59,9 +59,9 @@ class vl_gridmap_expansion_policy : public expansion_policy
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
         virtual void
-        get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
+        get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) {}
 
-        virtual warthog::search_node* 
+        virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
         virtual warthog::search_node*

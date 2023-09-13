@@ -9,12 +9,14 @@
 // the parent of n but not n itself.
 //
 // An extension of this idea is to generate jump nodes located in the
-// same direction as the remaining neighbours. 
+// same direction as the remaining neighbours.
+//
+// This version operates on 6-connected voxelmaps.
 //
 // Theoretical details:
 // [Harabor D. and Grastien A., 2011, Online Node Pruning for Pathfinding
-// On Grid Maps, AAAI] 
-// [Nobes T. et. al., 2022, JPS in 3D, SoCS] 
+// On Grid Maps, AAAI]
+// [Nobes T. et. al., 2022, JPS in 3D, SoCS]
 //
 // @author: dharabor, tnobes
 // @created: 10/04/2022
@@ -25,6 +27,10 @@
 #include "online_jump_point_locator6c.h"
 #include "problem_instance.h"
 #include "search_node.h"
+#include "bounding_policy.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
 
 #include "stdint.h"
 
@@ -34,52 +40,50 @@ namespace warthog
 class jps6c_expansion_policy : public expansion_policy
 {
 	public:
-		jps6c_expansion_policy(warthog::voxelmap* map);
+		jps6c_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
 		virtual ~jps6c_expansion_policy();
 
-        virtual void
-        expand(warthog::search_node*, warthog::problem_instance*);
+		virtual void
+		expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual void
-        get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { };
+		virtual void
+		get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { };
 
-        virtual void
-        get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
+		virtual void
+		get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z);
 
-        virtual warthog::search_node*
-        generate_start_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
 
-        virtual warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
 
-        void
-        get_search_metrics(std::unordered_map<std::string, double>& metrics)
-        {
-            metrics["nodes_scanned"] = nodes_scanned_;
-            metrics["jumptime"] = jumptime_;
-        }
-
-        void
-        reset_search_metrics()
-        {
-            nodes_scanned_ = 0;
-            jumptime_ = 0;
-        }
-
-        virtual inline size_t
-		mem()
+		void
+		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
-            return expansion_policy::mem() +
-                sizeof(*this) + map_->mem() + jpl_->mem();
+			metrics["nodes_scanned"] = nodes_scanned_;
 		}
 
-    private:
-		warthog::voxelmap* map_;
-        warthog::online_jump_point_locator6c* jpl_;
-        double jumptime_;
-        uint32_t nodes_scanned_;
+		void
+		reset_search_metrics()
+		{
+			nodes_scanned_ = 0;
+		}
 
-        // computes the direction of travel; from a node n1
+		virtual inline size_t
+		mem()
+		{
+			return expansion_policy::mem() +
+				sizeof(*this) + map_->mem() + jpl_->mem();
+		}
+
+	private:
+		warthog::voxelmap* map_;
+		warthog::online_jump_point_locator6c* jpl_;
+		uint32_t nodes_scanned_;
+		warthog::bounding_policy* jumplimit_;
+
+		// computes the direction of travel; from a node n1
 		// to a node n2.
 		inline warthog::jps3D::direction
 		compute_direction(uint32_t n1_id, uint32_t n2_id);
