@@ -47,7 +47,10 @@ warthog::jps26c_iprun_expansion_policy::expand(
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 		if(succ_dirs & d)
 		{
+			warthog::timer jumptimer;
+			jumptimer.start();
 			jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
+			jumptime_ += jumptimer.elapsed_time_nano();
 			nodes_scanned_ += nodes_scanned;
 		}
 	}

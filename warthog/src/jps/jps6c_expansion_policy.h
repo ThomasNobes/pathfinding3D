@@ -62,12 +62,14 @@ class jps6c_expansion_policy : public expansion_policy
 		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
 			metrics["nodes_scanned"] = nodes_scanned_;
+			metrics["jumptime"] = jumptime_;
 		}
 
 		void
 		reset_search_metrics()
 		{
 			nodes_scanned_ = 0;
+			jumptime_ = 0;
 		}
 
 		virtual inline size_t
@@ -80,6 +82,7 @@ class jps6c_expansion_policy : public expansion_policy
 	private:
 		warthog::voxelmap* map_;
 		warthog::online_jump_point_locator6c* jpl_;
+		double jumptime_;
 		uint32_t nodes_scanned_;
 		warthog::bounding_policy* jumplimit_;
 

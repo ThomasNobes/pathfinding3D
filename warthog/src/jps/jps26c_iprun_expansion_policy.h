@@ -61,6 +61,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		get_search_metrics(std::unordered_map<std::string, double>& metrics)
 		{
 			metrics["nodes_scanned"] = nodes_scanned_;
+			metrics["jumptime"] = jumptime_;
 			jumplimit_->get_search_metrics(metrics);
 		}
 
@@ -68,6 +69,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		reset_search_metrics()
 		{
 			nodes_scanned_ = 0;
+			jumptime_ = 0;
 		}
 
 		virtual inline size_t
@@ -82,6 +84,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator26c_iprun* jpl_;
 		std::vector<uint32_t> jp_ids_;
 		std::vector<warthog::cost_t> jp_costs_;
+		double jumptime_;
 		uint32_t nodes_scanned_;
 		warthog::bounding_policy* jumplimit_;
 
