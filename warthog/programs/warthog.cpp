@@ -73,7 +73,8 @@ help()
 	std::cerr
 		<< "==> manual <==\n"
 		<< "This program solves/generates grid-based pathfinding problems using the\n"
-		<< "map/scenario format from the 2014 Grid-based Path Planning Competition\n\n";
+		<< "map/scenario format from the 2014 Grid-based Path Planning Competition.\n"
+		<< "This format is consistent through present (last updated: 2023).\n\n";
 
 	std::cerr
 	<< "The following are valid parameters for SOLVING instances:\n"
