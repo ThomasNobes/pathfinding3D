@@ -38,22 +38,22 @@ template< class B = warthog::unbounded_bounding_policy>
 class jps26c_expansion_policy : public expansion_policy
 {
 	public:
-		warthog::jps26c_expansion_policy::jps26c_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
+		jps26c_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
 			: expansion_policy(map->width() * map->height() * map->depth())
 		{
 			map_ = map;
-			jpl_ = new warthog::online_jump_point_locator26c(map, bounding_policy);
+			jpl_ = new warthog::online_jump_point_locator26c<B>(map, bounding_policy);
 			jumplimit_ = bounding_policy;
 			reset();
 		}
 
-		warthog::jps26c_expansion_policy::~jps26c_expansion_policy()
+		~jps26c_expansion_policy()
 		{
 			delete jpl_;
 		}
 
 		void
-		warthog::jps26c_expansion_policy::expand(
+		expand(
 				warthog::search_node* current, warthog::problem_instance* problem)
 		{
 			reset();
@@ -101,14 +101,14 @@ class jps26c_expansion_policy : public expansion_policy
 		}
 
 		void
-		warthog::jps26c_expansion_policy::get_xyz(
+		get_xyz(
 				warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
 		{
 			map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 		}
 
 		warthog::search_node*
-		warthog::jps26c_expansion_policy::generate_start_node(
+		generate_start_node(
 				warthog::problem_instance* pi)
 		{
 			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
@@ -119,7 +119,7 @@ class jps26c_expansion_policy : public expansion_policy
 		}
 
 		warthog::search_node*
-		warthog::jps26c_expansion_policy::generate_target_node(
+		generate_target_node(
 				warthog::problem_instance* pi)
 		{
 			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
@@ -151,7 +151,7 @@ class jps26c_expansion_policy : public expansion_policy
 
 	private:
 		warthog::voxelmap* map_;
-		warthog::online_jump_point_locator26c* jpl_;
+		warthog::online_jump_point_locator26c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
 		B* bounding_policy_;
@@ -159,7 +159,7 @@ class jps26c_expansion_policy : public expansion_policy
 		// computes the direction of travel; from a node n1
 		// to a node n2.
 		inline warthog::jps3D::direction
-		warthog::jps26c_expansion_policy::compute_direction(
+		compute_direction(
 				uint32_t n1_id, uint32_t n2_id)
 		{
 			if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
