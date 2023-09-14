@@ -28,10 +28,11 @@
 namespace warthog
 {
 
+template< class B >
 class online_jump_point_locator26c
 {
 	public:
-		online_jump_point_locator26c(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
+		online_jump_point_locator26c(warthog::voxelmap* map, B* jumplimit);
 		~online_jump_point_locator26c();
 
 		void
@@ -224,7 +225,7 @@ class online_jump_point_locator26c
 
 		uint32_t nodes_scanned_;
 
-		warthog::bounding_policy* jumplimit_;
+		B* jumplimit_;
 };
 
 }
