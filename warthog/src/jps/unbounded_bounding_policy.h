@@ -15,6 +15,7 @@
 // @author: dharabor, tnobes
 // @created: 10/04/2022
 
+#include "jps3D.h"
 
 namespace warthog
 {
