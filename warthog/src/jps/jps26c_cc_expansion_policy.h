@@ -39,7 +39,7 @@
 namespace warthog
 {
 
-template< class B >
+template< class B = warthog::unbounded_bounding_policy >
 class jps26c_cc_expansion_policy : public expansion_policy
 {
 	public:

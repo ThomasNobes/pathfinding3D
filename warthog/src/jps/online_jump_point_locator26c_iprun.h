@@ -28,7 +28,7 @@
 namespace warthog
 {
 
-template< class B >
+template< class B = warthog::unbounded_bounding_policy >
 class online_jump_point_locator26c_iprun
 {
 	public:
