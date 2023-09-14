@@ -97,6 +97,16 @@ class adaptive_bounding_policy : public bounding_policy
 		}
 
 		bool
+		check_overscan_S(uint32_t val1, uint32_t val2)
+		{
+			// NB: assume that we subtract val1 from val2
+			// to calculate the number of steps taken.
+			// We do this here to avoid overhead for unbounded
+			// for straight jumps (unknown number of steps)
+			return val2 - val1 > allowed_steps_S_;
+		}
+
+		bool
 		check_overscan_2D(uint32_t steps)
 		{
 			return steps > allowed_steps_2D_;
