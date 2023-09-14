@@ -122,9 +122,6 @@ class ll_expansion_policy
         get_time_constraints() { return cons_; }
 
         void
-        get_search_metrics(std::unordered_map<std::string, double>& metrics) { }
-
-        void
         reset_search_metrics() {}
 
 		size_t 
