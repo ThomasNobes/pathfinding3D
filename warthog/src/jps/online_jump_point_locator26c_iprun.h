@@ -32,7 +32,7 @@ template< class B = warthog::unbounded_bounding_policy >
 class online_jump_point_locator26c_iprun
 {
 	public:
-		online_jump_point_locator26c_iprun(warthog::voxelmap* map, B* jumplimit);
+		online_jump_point_locator26c_iprun(warthog::voxelmap* map, B* bounding_policy);
 		~online_jump_point_locator26c_iprun();
 
 		void
@@ -610,7 +610,7 @@ class online_jump_point_locator26c_iprun
 
 		uint32_t nodes_scanned_;
 
-		B* jumplimit_;
+		B* bounding_policy_;
 };
 
 }

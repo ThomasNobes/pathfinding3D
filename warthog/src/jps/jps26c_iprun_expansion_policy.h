@@ -39,12 +39,12 @@ template< class B = warthog::unbounded_bounding_policy >
 class jps26c_iprun_expansion_policy : public expansion_policy
 {
 	public:
-		warthog::jps26c_iprun_expansion_policy::jps26c_iprun_expansion_policy(warthog::voxelmap* map, B* jumplimit)
+		warthog::jps26c_iprun_expansion_policy::jps26c_iprun_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
 			map_ = map;
-			jpl_ = new warthog::online_jump_point_locator26c_iprun(map, jumplimit);
-			jumplimit_ = jumplimit;
+			jpl_ = new warthog::online_jump_point_locator26c_iprun(map, bounding_policy);
+			jumplimit_ = bounding_policy;
 			jp_ids_.reserve(100);
 		}
 
@@ -159,7 +159,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		std::vector<warthog::cost_t> jp_costs_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
-		B* jumplimit_;
+		B* bounding_policy_;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.

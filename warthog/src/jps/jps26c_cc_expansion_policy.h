@@ -42,12 +42,12 @@ template< class B = warthog::unbounded_bounding_policy >
 class jps26c_cc_expansion_policy : public expansion_policy
 {
 	public:
-		warthog::jps26c_cc_expansion_policy::jps26c_cc_expansion_policy(warthog::voxelmap* map, B* jumplimit)
+		warthog::jps26c_cc_expansion_policy::jps26c_cc_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
 			map_ = map;
-			jpl_ = new warthog::online_jump_point_locator26c_cc(map, jumplimit); // (CC): allow corner cutting
-			jumplimit_ = jumplimit;
+			jpl_ = new warthog::online_jump_point_locator26c_cc(map, bounding_policy); // (CC): allow corner cutting
+			jumplimit_ = bounding_policy;
 			reset();
 		}
 
@@ -158,7 +158,7 @@ class jps26c_cc_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator26c_cc* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
-		B* jumplimit_;
+		B* bounding_policy_;
 
 		inline warthog::jps3D::direction
 		warthog::jps26c_cc_expansion_policy::compute_direction(
