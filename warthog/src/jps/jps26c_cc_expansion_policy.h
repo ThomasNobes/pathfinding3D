@@ -39,10 +39,11 @@
 namespace warthog
 {
 
+template< class B >
 class jps26c_cc_expansion_policy : public expansion_policy
 {
 	public:
-		jps26c_cc_expansion_policy(warthog::voxelmap* map, warthog::bounding_policy* jumplimit);
+		jps26c_cc_expansion_policy(warthog::voxelmap* map, B* jumplimit);
 		virtual ~jps26c_cc_expansion_policy();
 
 		virtual void
@@ -85,7 +86,7 @@ class jps26c_cc_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator26c_cc* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
-		warthog::bounding_policy* jumplimit_;
+		B* jumplimit_;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.
