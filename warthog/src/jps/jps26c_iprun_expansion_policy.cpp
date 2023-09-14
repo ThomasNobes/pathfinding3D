@@ -22,6 +22,7 @@ warthog::jps26c_iprun_expansion_policy::expand(
 	reset();
 	jp_ids_.clear();
 	jp_costs_.clear();
+	warthog::timer jumptimer;
 	uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
@@ -47,7 +48,6 @@ warthog::jps26c_iprun_expansion_policy::expand(
 		warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 		if(succ_dirs & d)
 		{
-			warthog::timer jumptimer;
 			jumptimer.start();
 			jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
 			jumptime_ += jumptimer.elapsed_time_nano();

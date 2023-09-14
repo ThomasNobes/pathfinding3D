@@ -20,6 +20,7 @@ warthog::jps26c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
 	reset();
+	warthog::timer jumptimer;
 	uint32_t nodes_scanned = 0;
 
 	// compute the direction of travel used to reach the current node.
@@ -48,7 +49,6 @@ warthog::jps26c_expansion_policy::expand(
 			warthog::cost_t jumpcost;
 			uint32_t succ_id;
 
-			warthog::timer jumptimer;
 			jumptimer.start();
 			jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
 			jumptime_ += jumptimer.elapsed_time_nano();
