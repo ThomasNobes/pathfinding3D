@@ -27,7 +27,7 @@ namespace warthog
 {
 
 // adaptive scan limit from the JPS-3D SoCS paper
-class adaptive_bounding_policy : public bounding_policy
+class adaptive_bounding_policy
 {
 	public:
 		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic, double slack)
