@@ -29,6 +29,10 @@
 #include "online_jump_point_locator26c_iprun.h"
 #include "problem_instance.h"
 #include "search_node.h"
+#include "unbounded_bounding_policy.h"
+#include "constant_bounding_policy.h"
+#include "adaptive_bounding_policy.h"
+#include "timer.h"
 
 #include "stdint.h"
 

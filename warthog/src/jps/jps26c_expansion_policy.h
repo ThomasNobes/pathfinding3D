@@ -28,6 +28,7 @@
 #include "unbounded_bounding_policy.h"
 #include "constant_bounding_policy.h"
 #include "adaptive_bounding_policy.h"
+#include "timer.h"
 
 #include "stdint.h"
 
