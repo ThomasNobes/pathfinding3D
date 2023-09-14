@@ -15,7 +15,12 @@
 // @author: dharabor, tnobes
 // @created: 10/04/2022
 
-#include "bounding_policy.h"
+#include "jps3D.h"
+#include "voxel_heuristic.h"
+#include "unbounded_bounding_policy.h"
+
+#include "stdint.h"
+#include <vector>
 
 namespace warthog
 {

@@ -29,7 +29,6 @@
 #include "online_jump_point_locator26c_cc.h"
 #include "problem_instance.h"
 #include "search_node.h"
-#include "bounding_policy.h"
 #include "unbounded_bounding_policy.h"
 #include "constant_bounding_policy.h"
 #include "adaptive_bounding_policy.h"

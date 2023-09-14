@@ -17,7 +17,7 @@
 
 #include "jps3D.h"
 #include "voxel_heuristic.h"
-#include "bounding_policy.h"
+#include "unbounded_bounding_policy.h"
 
 #include "stdint.h"
 #include <vector>
