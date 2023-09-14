@@ -688,19 +688,19 @@ run_dijkstra(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
 void
 run_wgm_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string costfile)
 {
-    warthog::cost_table costs(costfile.c_str());
-    warthog::vl_gridmap map(mapname.c_str());
+	warthog::cost_table costs(costfile.c_str());
+	warthog::vl_gridmap map(mapname.c_str());
 	warthog::vl_gridmap_expansion_policy expander(&map, costs);
 	warthog::octile_heuristic heuristic(map.width(), map.height());
-    warthog::pqueue_min open;
+	warthog::pqueue_min open;
 
-    double lowest_cost = costs.lowest_cost(map);
-    if (std::isnan(lowest_cost))
-    {
-        std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
-        exit(1);
-    }
-    heuristic.set_hscale(lowest_cost);
+	double lowest_cost = costs.lowest_cost(map);
+	if (std::isnan(lowest_cost))
+	{
+		std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
+		exit(1);
+	}
+	heuristic.set_hscale(lowest_cost);
 
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
@@ -716,30 +716,30 @@ run_wgm_astar(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
 void
 run_jpsw(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string costfile)
 {
-    warthog::cost_table costs(costfile.c_str());
-    warthog::vl_gridmap map(mapname.c_str());
-    warthog::nbcache nbs(costs);
+	warthog::cost_table costs(costfile.c_str());
+	warthog::vl_gridmap map(mapname.c_str());
+	warthog::nbcache nbs(costs);
 	warthog::jpsw_expansion_policy expander(nbs, map, costs);
 	warthog::octile_heuristic heuristic(map.width(), map.height());
-    warthog::pqueue_min open;
+	warthog::pqueue_min open;
 
-    double lowest_cost = costs.lowest_cost(map);
-    if (std::isnan(lowest_cost))
-    {
-        std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
-        exit(1);
-    }
-    heuristic.set_hscale(lowest_cost);
+	double lowest_cost = costs.lowest_cost(map);
+	if (std::isnan(lowest_cost))
+	{
+		std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
+		exit(1);
+	}
+	heuristic.set_hscale(lowest_cost);
 
-    expander.fill_nb_cache();
+	expander.fill_nb_cache();
 
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
 	   	warthog::jpsw_expansion_policy,
-        warthog::pqueue_min>
-            astar(&heuristic, &expander, &open);
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
 
-    run_experiments(&astar, alg_name, scenmgr,
+	run_experiments(&astar, alg_name, scenmgr,
             verbose, checkopt, mapdims, solpath, &expander, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
@@ -747,18 +747,18 @@ run_jpsw(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
 void
 run_wgm_sssp(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::string costfile)
 {
-    warthog::cost_table costs(costfile.c_str());
-    warthog::vl_gridmap map(mapname.c_str());
+	warthog::cost_table costs(costfile.c_str());
+	warthog::vl_gridmap map(mapname.c_str());
 	warthog::vl_gridmap_expansion_policy expander(&map, costs);
 	warthog::zero_heuristic heuristic;
 	warthog::pqueue_min open;
 
-    double lowest_cost = costs.lowest_cost(map);
-    if (std::isnan(lowest_cost))
-    {
-        std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
-        exit(1);
-    }
+	double lowest_cost = costs.lowest_cost(map);
+	if (std::isnan(lowest_cost))
+	{
+		std::cerr << "err; costs file does not specify cost of some terrains" << std::endl;
+		exit(1);
+	}
 
 	warthog::flexible_astar<
 		warthog::zero_heuristic,
@@ -856,11 +856,11 @@ main(int argc, char** argv)
 		exit(0);
 	}
 
-    std::string sfile = cfg.get_param_value("scen");
-    std::string alg = cfg.get_param_value("alg");
-    std::string gen = cfg.get_param_value("gen");
-    std::string mapfile = cfg.get_param_value("map");
-    std::string costfile = cfg.get_param_value("costs");
+	std::string sfile = cfg.get_param_value("scen");
+	std::string alg = cfg.get_param_value("alg");
+	std::string gen = cfg.get_param_value("gen");
+	std::string mapfile = cfg.get_param_value("map");
+	std::string costfile = cfg.get_param_value("costs");
 
 	// specific algs may take additional arguments
 	std::string alg_val = "";
@@ -889,162 +889,162 @@ main(int argc, char** argv)
 	warthog::scenario_manager scenmgr;
 	scenmgr.load_scenario(sfile.c_str());
 
-    if(scenmgr.num_experiments() == 0)
-    {
-        std::cerr << "err; scenario file does not contain any instances\n";
-        exit(0);
-    }
+	if(scenmgr.num_experiments() == 0)
+	{
+		std::cerr << "err; scenario file does not contain any instances\n";
+		exit(0);
+	}
 
-    // the map filename can be given or (default) taken from the scenario file
-    if(mapfile == "")
-    {
-        // first, try to load the map from the scenario file
-        mapfile = scenmgr.get_experiment(0)->map().c_str();
-        if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-        {
-            // else, look for the map in the current directory
-            mapfile = std::filesystem::path(mapfile).filename();
-            if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-            {
-                // else, try to infer the map name from the scenario filename
-                std::filesystem::path p(sfile);
-                mapfile = std::filesystem::path(sfile).replace_extension("");
-                if(!std::filesystem::exists(std::filesystem::path(mapfile)))
-                {
-                    std::cerr << "could not locate a corresponding map file\n";
-                    help();
-                    exit(0);
-                }
-            }
-        }
-    }
-    std::cerr << "mapfile=" << mapfile <<std::endl;
+	// the map filename can be given or (default) taken from the scenario file
+	if(mapfile == "")
+	{
+		// first, try to load the map from the scenario file
+		mapfile = scenmgr.get_experiment(0)->map().c_str();
+		if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+		{
+			// else, look for the map in the current directory
+			mapfile = std::filesystem::path(mapfile).filename();
+			if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+			{
+				// else, try to infer the map name from the scenario filename
+				std::filesystem::path p(sfile);
+				mapfile = std::filesystem::path(sfile).replace_extension("");
+				if(!std::filesystem::exists(std::filesystem::path(mapfile)))
+				{
+					std::cerr << "could not locate a corresponding map file\n";
+					help();
+					exit(0);
+				}
+			}
+		}
+	}
+	std::cerr << "mapfile=" << mapfile <<std::endl;
 
-    if(alg == "jps+")
-    {
-        run_jpsplus(scenmgr, mapfile, alg);
-    }
+	if(alg == "jps+")
+	{
+		run_jpsplus(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps2")
-    {
-        run_jps2(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps2")
+	{
+		run_jps2(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps2+")
-    {
-        run_jps2plus(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps2+")
+	{
+		run_jps2plus(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps")
-    {
-        run_jps(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps")
+	{
+		run_jps(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps4c")
-    {
-        run_jps4c(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps4c")
+	{
+		run_jps4c(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps6c")
-    {
-        run_jps6c(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps6c")
+	{
+		run_jps6c(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "jps26c")
-    {
-        run_jps26c(scenmgr, mapfile, alg);
-    }
-    else if(alg == "jps26c_iprun")
-    {
-        run_jps26c_iprun(scenmgr, mapfile, alg);
-    }
-    else if(alg == "jps26c_csl")
-    {
-        run_jps26c_csl(scenmgr, mapfile, alg, alg_val);
-    }
-    else if(alg == "jps26c_iprun_csl")
-    {
-        run_jps26c_iprun_csl(scenmgr, mapfile, alg, alg_val);
-    }
-    else if(alg == "jps26c_asl")
-    {
-        run_jps26c_asl(scenmgr, mapfile, alg, alg_val);
-    }
-    else if(alg == "jps26c_iprun_asl")
-    {
-        run_jps26c_iprun_asl(scenmgr, mapfile, alg, alg_val);
-    }
-    else if(alg == "jps26c_cc")
-    {
-        run_jps26c_cc(scenmgr, mapfile, alg);
-    }
+	else if(alg == "jps26c")
+	{
+		run_jps26c(scenmgr, mapfile, alg);
+	}
+	else if(alg == "jps26c_iprun")
+	{
+		run_jps26c_iprun(scenmgr, mapfile, alg);
+	}
+	else if(alg == "jps26c_csl")
+	{
+		run_jps26c_csl(scenmgr, mapfile, alg, alg_val);
+	}
+	else if(alg == "jps26c_iprun_csl")
+	{
+		run_jps26c_iprun_csl(scenmgr, mapfile, alg, alg_val);
+	}
+	else if(alg == "jps26c_asl")
+	{
+		run_jps26c_asl(scenmgr, mapfile, alg, alg_val);
+	}
+	else if(alg == "jps26c_iprun_asl")
+	{
+		run_jps26c_iprun_asl(scenmgr, mapfile, alg, alg_val);
+	}
+	else if(alg == "jps26c_cc")
+	{
+		run_jps26c_cc(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "dijkstra")
-    {
-        run_dijkstra(scenmgr, mapfile, alg);
-    }
+	else if(alg == "dijkstra")
+	{
+		run_dijkstra(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "astar")
-    {
-        run_astar(scenmgr, mapfile, alg);
-    }
-    else if(alg == "astar4c")
-    {
-        run_astar4c(scenmgr, mapfile, alg);
-    }
-    else if(alg == "astar6c")
-    {
-        run_astar6c(scenmgr, mapfile, alg);
-    }
-    else if(alg == "astar26c")
-    {
-        run_astar26c(scenmgr, mapfile, alg);
-    }
+	else if(alg == "astar")
+	{
+		run_astar(scenmgr, mapfile, alg);
+	}
+	else if(alg == "astar4c")
+	{
+		run_astar4c(scenmgr, mapfile, alg);
+	}
+	else if(alg == "astar6c")
+	{
+		run_astar6c(scenmgr, mapfile, alg);
+	}
+	else if(alg == "astar26c")
+	{
+		run_astar26c(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "cbs_ll")
-    {
-        run_cbs_ll(scenmgr, mapfile, alg);
-    }
-    else if(alg == "cbs_ll_w")
-    {
-        run_cbs_ll_w(scenmgr, mapfile, alg);
-    }
-    else if(alg == "sipp")
-    {
-        run_sipp(scenmgr, mapfile, alg);
-    }
+	else if(alg == "cbs_ll")
+	{
+		run_cbs_ll(scenmgr, mapfile, alg);
+	}
+	else if(alg == "cbs_ll_w")
+	{
+		run_cbs_ll_w(scenmgr, mapfile, alg);
+	}
+	else if(alg == "sipp")
+	{
+		run_sipp(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "astar_wgm")
-    {
-        run_wgm_astar(scenmgr, mapfile, alg, costfile);
-    }
+	else if(alg == "astar_wgm")
+	{
+		run_wgm_astar(scenmgr, mapfile, alg, costfile);
+	}
 
-    else if(alg == "jpsw")
-    {
-        run_jpsw(scenmgr, mapfile, alg, costfile);
-    }
+	else if(alg == "jpsw")
+	{
+		run_jpsw(scenmgr, mapfile, alg, costfile);
+	}
 
-    else if(alg == "sssp")
-    {
-        run_sssp(scenmgr, mapfile, alg);
-    }
+	else if(alg == "sssp")
+	{
+		run_sssp(scenmgr, mapfile, alg);
+	}
 
-    else if(alg == "sssp")
-    {
-        run_wgm_sssp(scenmgr, mapfile, alg, costfile);
-    }
-    else if(alg == "dfs")
-    {
-        run_dfs(scenmgr, mapfile, alg);
-    }
-    else if(alg == "gdfs")
-    {
-        run_gdfs(scenmgr, mapfile, alg);
-    }
-    else
-    {
-        std::cerr << "err; invalid search algorithm: " << alg << "\n";
-    }
+	else if(alg == "sssp")
+	{
+		run_wgm_sssp(scenmgr, mapfile, alg, costfile);
+	}
+	else if(alg == "dfs")
+	{
+		run_dfs(scenmgr, mapfile, alg);
+	}
+	else if(alg == "gdfs")
+	{
+		run_gdfs(scenmgr, mapfile, alg);
+	}
+	else
+	{
+		std::cerr << "err; invalid search algorithm: " << alg << "\n";
+	}
 }
 
 
