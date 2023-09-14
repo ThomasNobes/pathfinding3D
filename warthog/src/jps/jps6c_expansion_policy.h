@@ -45,7 +45,7 @@ class jps6c_expansion_policy : public expansion_policy
 		{
 			map_ = map;
 			jpl_ = new warthog::online_jump_point_locator6c<B>(map, bounding_policy);
-			jumplimit_ = bounding_policy;
+			bounding_policy_ = bounding_policy;
 			reset();
 		}
 
@@ -79,7 +79,7 @@ class jps6c_expansion_policy : public expansion_policy
 
 			// updates jumplimit for current expansion
 			warthog::jl_tracker jlt;
-			jumplimit_->expansion_update(current_id, goal_id, jlt);
+			bounding_policy_->expansion_update(current_id, goal_id, jlt);
 
 			// look for jump points in the direction of each natural
 			// and forced neighbour

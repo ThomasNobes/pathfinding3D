@@ -10,7 +10,7 @@
 
 
 warthog::online_jump_point_locator6c::online_jump_point_locator6c(warthog::voxelmap* map,
-		warthog::bounding_policy* jumplimit): map_(map), jumplimit_(jumplimit)
+		warthog::bounding_policy* jumplimit): map_(map), bounding_policy_(jumplimit)
 {
 	rmap_ = create_rmap();
 	zmap_ = create_zmap();
@@ -147,7 +147,7 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
 	warthog::cost_t jp_e_cost;
 
 	uint32_t next_id = node_id;
-	while(!jumplimit_->check_overscan_S(num_steps))
+	while(!bounding_policy_->check_overscan_S(num_steps))
 	{
 		next_id += (mapw * mapd);
 		num_steps++;
@@ -156,20 +156,20 @@ warthog::online_jump_point_locator6c::jump_up(uint32_t node_id,
 		if(!map_->get_label(next_id))
 		{ next_id = warthog::INF32; break; }
 
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 		if(jp_n_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 		if(jp_s_id != warthog::INF32) { break; }
 	}
@@ -201,7 +201,7 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
 	warthog::cost_t jp_e_cost;
 
 	uint32_t next_id = node_id;
-	while(!jumplimit_->check_overscan_S(num_steps))
+	while(!bounding_policy_->check_overscan_S(num_steps))
 	{
 		next_id -= (mapw * mapd);
 		num_steps++;
@@ -210,20 +210,20 @@ warthog::online_jump_point_locator6c::jump_down(uint32_t node_id,
 		if(!map_->get_label(next_id))
 		{ next_id = warthog::INF32; break; }
 
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::NORTH,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 		if(jp_n_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 		if(jp_s_id != warthog::INF32) { break; }
 	}
@@ -257,7 +257,7 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
 	if((neis & 514) != 514) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
-	while(!jumplimit_->check_overscan_S(num_steps))
+	while(!bounding_policy_->check_overscan_S(num_steps))
 	{
 		next_id -= mapw;
 		num_steps++;
@@ -273,12 +273,12 @@ warthog::online_jump_point_locator6c::jump_north(uint32_t node_id,
 		if((neis & 2207613190144) == 8589934592) {break;} // D forced
 		if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
 
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
 	}
@@ -312,7 +312,7 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 	map_->get_neighbours(next_id, (uint8_t*)&neis);
 	if((neis & 131584) != 131584) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
-	while(!jumplimit_->check_overscan_S(num_steps))
+	while(!bounding_policy_->check_overscan_S(num_steps))
 	{
 		next_id += mapw;
 		num_steps++;
@@ -328,12 +328,12 @@ warthog::online_jump_point_locator6c::jump_south(uint32_t node_id,
 		if((neis & 8623489024) == 8589934592) {break;} // D forced
 		if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
 
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::EAST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 		if(jp_e_id != warthog::INF32) { break; }
-		jumplimit_->update_allowed_steps(warthog::jps3D::direction::WEST,
-			jlt, &jumplimit_->get_allowed_steps_S());
+		bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
+			jlt, &bounding_policy_->get_allowed_steps_S());
 		jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 		if(jp_w_id != warthog::INF32) { break; }
 	}
@@ -430,7 +430,7 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
 	jumpnode_id = node_id + num_steps;
 
 	// also stop jumping if we have exceeded the jumplimit
-	if(jumplimit_->check_overscan_S(num_steps))
+	if(bounding_policy_->check_overscan_S(num_steps))
 	{
 		jumpcost = num_steps;
 		return;
@@ -439,7 +439,7 @@ warthog::online_jump_point_locator6c::jump_east(uint32_t node_id,
 	// keep jumping. the procedure below is implemented
 	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
-	while(!jumplimit_->check_overscan_S(jumpnode_id - node_id))
+	while(!bounding_policy_->check_overscan_S(jumpnode_id - node_id))
 	{
 		// forced neighbours might occur across
 		// 64bit boundaries. to check for these we keep the
@@ -586,7 +586,7 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 	jumpnode_id = node_id - num_steps;
 
 	// also stop jumping if we have exceeded the jumplimit
-	if(jumplimit_->check_overscan_S(num_steps))
+	if(bounding_policy_->check_overscan_S(num_steps))
 	{
 		jumpcost = num_steps;
 		return;
@@ -595,7 +595,7 @@ warthog::online_jump_point_locator6c::jump_west(uint32_t node_id,
 	// keep jumping. the procedure below is implemented
 	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
-	while(!jumplimit_->check_overscan_S(node_id - jumpnode_id))
+	while(!bounding_policy_->check_overscan_S(node_id - jumpnode_id))
 	{
 		// forced neighbours might occur across
 		// 64bit boundaries. To check for these we keep the
