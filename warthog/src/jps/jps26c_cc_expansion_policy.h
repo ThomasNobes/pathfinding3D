@@ -60,12 +60,11 @@ class jps26c_cc_expansion_policy : public expansion_policy
 		virtual warthog::search_node*
 		generate_target_node(warthog::problem_instance* pi);
 
-		void
-		get_search_metrics(std::unordered_map<std::string, double>& metrics)
-		{
-			metrics["nodes_scanned"] = nodes_scanned_;
-			metrics["jumptime"] = jumptime_;
-		}
+		uint32_t
+		get_nodes_scanned() { return nodes_scanned_; }
+
+		double
+		get_jumptime() { return jumptime_; }
 
 		void
 		reset_search_metrics()

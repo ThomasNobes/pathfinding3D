@@ -96,10 +96,6 @@ class expansion_policy
 		inline size_t
 		get_num_successors() { return neis_->size(); }
 
-		// specifies any algorithm specific metrics we want to track
-		virtual void
-		get_search_metrics(std::unordered_map<std::string, double>& metrics) {}
-
 		// resets any algorithm specific metrics
 		virtual void
 		reset_search_metrics() {}
