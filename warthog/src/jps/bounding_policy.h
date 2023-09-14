@@ -62,6 +62,11 @@ class bounding_policy
 		virtual bool
 		check_overscan_S(uint32_t steps) = 0;
 
+		// used to avoid overhead of calculating steps
+		// when using unbounded jumping
+		virtual bool
+		check_overscan_S(uint32_t val1, uint32_t val2) = 0;
+
 		virtual bool
 		check_overscan_2D(uint32_t steps) = 0;
 

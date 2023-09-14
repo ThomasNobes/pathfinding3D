@@ -335,7 +335,8 @@ warthog::online_jump_point_locator26c_cc::__jump_east(uint32_t node_id,
 	// keep jumping. the procedure below is implemented
 	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
-	while(!jumplimit_->check_overscan_S(jumpnode_id - node_id))
+	// halt scan if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_S(node_id, jumpnode_id))
 	{
 		// forced neighbours might occur across
 		// 64bit boundaries. to check for these we keep the
@@ -541,8 +542,8 @@ warthog::online_jump_point_locator26c_cc::__jump_west(uint32_t node_id,
 	// keep jumping. the procedure below is implemented
 	// similarly to the above. but now the stride is a
 	// fixed 64bit and the jumps are word-aligned.
-	jumpnode_id = node_id - (bit_offset+1);
-	while(true)
+	// halt scan if we exceed the jumplimit
+	while(!jumplimit_->check_overscan_S(jumpnode_id, node_id))
 	{
 		// forced neighbours might occur across
 		// 64bit boundaries. To check for these we keep the

@@ -30,9 +30,10 @@ namespace warthog
 class adaptive_bounding_policy : public bounding_policy
 {
 	public:
-		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic)
+		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic, double slack)
 		{
 			heuristic_ = heuristic;
+			slack_ = slack;
 
 			dirmap_east_ = {5, 3, 3, 4, 2, 2, 5, 3, 3,
 							4, 2, 2, 4, 0, 1, 4, 2, 2,
@@ -47,18 +48,6 @@ class adaptive_bounding_policy : public bounding_policy
 			generate_penalty_array();
 		}
 		~adaptive_bounding_policy() {}
-
-		void
-		set_heuristic(warthog::voxel_heuristic* heuristic)
-		{
-			heuristic_ = heuristic;
-		}
-
-		void
-		set_slack_param(double slack)
-		{
-			slack_ = slack;
-		}
 
 		void
 		expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt)
@@ -105,6 +94,16 @@ class adaptive_bounding_policy : public bounding_policy
 		check_overscan_S(uint32_t steps)
 		{
 			return steps > allowed_steps_S_;
+		}
+
+		bool
+		check_overscan_S(uint32_t val1, uint32_t val2)
+		{
+			// NB: assume that we subtract val1 from val2
+			// to calculate the number of steps taken.
+			// We do this here to avoid overhead for unbounded
+			// for straight jumps (unknown number of steps)
+			return val2 - val1 > allowed_steps_S_;
 		}
 
 		bool
@@ -367,17 +366,26 @@ class adaptive_bounding_policy : public bounding_policy
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 					int ord;
 
-					// determine if the direction is straight, 2D or 3D diagonal
-					if(j < 6)
+					// determine if the direction is a straight
+					if(inn_d == warthog::jps3D::direction::NORTH || inn_d == warthog::jps3D::direction::SOUTH
+						|| inn_d == warthog::jps3D::direction::EAST || inn_d == warthog::jps3D::direction::WEST
+						|| inn_d == warthog::jps3D::direction::UP || inn_d == warthog::jps3D::direction::DOWN)
 					{
 						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_east_);
 					}
-					else if(j < 18)
+					// or a 2D diagonal
+					else if(inn_d == warthog::jps3D::direction::NORTHEAST || inn_d == warthog::jps3D::direction::NORTHWEST
+						|| inn_d == warthog::jps3D::direction::SOUTHEAST || inn_d == warthog::jps3D::direction::SOUTHWEST
+						|| inn_d == warthog::jps3D::direction::DOWNNORTH || inn_d == warthog::jps3D::direction::DOWNSOUTH
+						|| inn_d == warthog::jps3D::direction::DOWNEAST || inn_d == warthog::jps3D::direction::DOWNWEST
+						|| inn_d == warthog::jps3D::direction::UPNORTH || inn_d == warthog::jps3D::direction::UPSOUTH
+						|| inn_d == warthog::jps3D::direction::UPEAST || inn_d == warthog::jps3D::direction::UPWEST)
 					{
 						// find its relative penalty
 						ord = get_rotated_penalty(d, inn_d, dirmap_northeast_);
 					}
+					// or a 3D diagonal
 					else
 					{
 						// find its relative penalty
