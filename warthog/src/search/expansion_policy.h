@@ -149,6 +149,9 @@ class expansion_policy
 		virtual void
 		get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) = 0;
 
+		virtual void
+		print_node(warthog::search_node* n, std::ostream& out) = 0;
+
 		// check if a given search node @param n corresponds to the
 		// target. we do this here to decouple the internal
 		// representation of states from the search algorithm which

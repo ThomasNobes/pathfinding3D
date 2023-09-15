@@ -308,7 +308,7 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 		warthog::manhattan3D_heuristic,
 		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	run_experiments(&astar, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout);
@@ -328,7 +328,7 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 		warthog::voxel_heuristic,
 		warthog::jps26c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -354,7 +354,7 @@ run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::s
 		warthog::voxel_heuristic,
 		warthog::jps26c_iprun_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -390,7 +390,7 @@ run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 		warthog::voxel_heuristic,
 		warthog::jps26c_expansion_policy<warthog::constant_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -427,7 +427,7 @@ run_jps26c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, st
 		warthog::voxel_heuristic,
 		warthog::jps26c_iprun_expansion_policy<warthog::constant_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -464,7 +464,7 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 		warthog::voxel_heuristic,
 		warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -501,7 +501,7 @@ run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, st
 		warthog::voxel_heuristic,
 		warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -531,7 +531,7 @@ run_jps26c_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
 		warthog::voxel_heuristic,
 		warthog::jps26c_cc_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
 	{
@@ -594,7 +594,7 @@ run_astar6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string
 		warthog::manhattan3D_heuristic,
 		warthog::voxelmap_expansion_policy,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	run_experiments(&astar, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout);
@@ -613,7 +613,7 @@ run_astar26c(warthog::scenario_manager& scenmgr, std::string mapname, std::strin
 		warthog::voxel_heuristic,
 		warthog::voxelmap_expansion_policy,
 		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open, 0, true);
+			astar(&heuristic, &expander, &open);
 
 	run_experiments(&astar, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout);
