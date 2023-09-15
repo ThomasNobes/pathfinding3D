@@ -15,13 +15,25 @@
 // @author: dharabor, tnobes
 // @created: 10/04/2022
 
-#include "bounding_policy.h"
+#include "jps3D.h"
 
 namespace warthog
 {
 
+struct jl_tracker
+{
+	// the current jump limit
+	double jumplimit = warthog::INF32;
+	// define up to three heuristic-recommended
+	// directions from node n to the goal
+	warthog::jps3D::direction rec_dirs[3];
+	// we also track the remaining number of steps
+	// to be taken in each respective direction
+	uint32_t rem_steps[3];
+};
+
 // adaptive scan limit from the JPS-3D SoCS paper
-class unbounded_bounding_policy : public bounding_policy
+class unbounded_bounding_policy
 {
 	public:
 		unbounded_bounding_policy() {}

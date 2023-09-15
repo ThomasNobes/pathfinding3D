@@ -301,12 +301,12 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 	warthog::voxelmap map(mapname.c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_expansion_policy expander(&map, &jumplimit);
+	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::manhattan3D_heuristic,
-		warthog::jps6c_expansion_policy,
+		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -321,12 +321,12 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_expansion_policy,
+		warthog::jps26c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -347,12 +347,12 @@ run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::s
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_iprun_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_iprun_expansion_policy,
+		warthog::jps26c_iprun_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -383,12 +383,12 @@ run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::constant_bounding_policy jumplimit(bound);
-	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_expansion_policy<warthog::constant_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_expansion_policy,
+		warthog::jps26c_expansion_policy<warthog::constant_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -420,12 +420,12 @@ run_jps26c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, st
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::constant_bounding_policy jumplimit(bound);
-	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_iprun_expansion_policy<warthog::constant_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_iprun_expansion_policy,
+		warthog::jps26c_iprun_expansion_policy<warthog::constant_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -457,12 +457,12 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_expansion_policy,
+		warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -494,12 +494,12 @@ run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, st
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_iprun_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_iprun_expansion_policy,
+		warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
@@ -523,13 +523,13 @@ run_jps26c_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::stri
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps26c_cc_expansion_policy expander(&map, &jumplimit);
+	warthog::jps26c_cc_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_cc_expansion_policy,
+		warthog::jps26c_cc_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open, 0, true);
 
