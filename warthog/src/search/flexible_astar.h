@@ -42,9 +42,9 @@ template< class H,
 class flexible_astar: public warthog::search
 {
 	public:
-		flexible_astar(H* heuristic, E* expander, Q* queue, L* listener = 0, bool three_dim = false) :
+		flexible_astar(H* heuristic, E* expander, Q* queue, L* listener = 0) :
             heuristic_(heuristic), expander_(expander), open_(queue),
-            listener_(listener), three_dim_(three_dim)
+            listener_(listener)
 		{
 			cost_cutoff_ = warthog::COST_MAX;
 			exp_cutoff_ = UINT32_MAX;
@@ -127,10 +127,6 @@ class flexible_astar: public warthog::search
 		set_listener(L* listener)
 		{ listener_ = listener; }
 
-        void
-        set_three_dim(bool is_three_dim)
-        { three_dim_ = is_three_dim; }
-
 		virtual inline size_t
 		mem()
 		{
@@ -152,8 +148,6 @@ class flexible_astar: public warthog::search
 		E* expander_;
 		Q* open_;
 		L* listener_;
-
-		bool three_dim_;
 
 		// early termination limits
 		warthog::cost_t cost_cutoff_;
