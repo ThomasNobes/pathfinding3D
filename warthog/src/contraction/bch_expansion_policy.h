@@ -50,6 +50,16 @@ class bch_expansion_policy : public  expansion_policy
         virtual void
         get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
+		void
+		print_node(warthog::search_node* n, std::ostream& out)
+		{
+			int32_t x, y;
+			get_xy(n->get_id(), x, y);
+			out
+				<< "(" << x << ", " << y << ")...";
+			n->print(out);
+		}
+
         inline size_t
         get_num_nodes() { return g_->get_num_nodes(); }
 
