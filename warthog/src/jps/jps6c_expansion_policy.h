@@ -108,6 +108,9 @@ class jps6c_expansion_policy : public expansion_policy
 		}
 
 		void
+		get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { }
+
+		void
 		get_xyz(
 				warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
 		{
