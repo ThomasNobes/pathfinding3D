@@ -26,10 +26,11 @@ struct jl_tracker
 	double jumplimit = warthog::INF32;
 	// define up to three heuristic-recommended
 	// directions from node n to the goal
-	warthog::jps3D::direction rec_dirs[3];
+	warthog::jps3D::direction rec_dirs[3] = {warthog::jps3D::direction::NONE,
+		warthog::jps3D::direction::NONE, warthog::jps3D::direction::NONE};
 	// we also track the remaining number of steps
 	// to be taken in each respective direction
-	uint32_t rem_steps[3];
+	uint32_t rem_steps[3] = {0, 0, 0};
 };
 
 // adaptive scan limit from the JPS-3D SoCS paper
