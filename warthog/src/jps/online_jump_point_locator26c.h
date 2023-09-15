@@ -52,10 +52,9 @@ class online_jump_point_locator26c
 		//
 		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
 		void
-		jump(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
-				warthog::cost_t& jumpcost, warthog::jl_tracker jlt,
-				uint32_t& nodes_scanned)
+		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt, uint32_t& nodes_scanned)
 		{
 			// reset nodes scanned
 			nodes_scanned_ = 0;
@@ -157,8 +156,10 @@ class online_jump_point_locator26c
 	private:
 
 		void
-		jump_north(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_north(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -170,8 +171,9 @@ class online_jump_point_locator26c
 		}
 
 		void
-		__jump_north(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_north(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping north in the original map is the same as jumping
@@ -180,8 +182,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_south(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_south(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -193,8 +197,9 @@ class online_jump_point_locator26c
 		}
 
 		void
-		__jump_south(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_south(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping north in the original map is the same as jumping
@@ -203,8 +208,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_east(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_east(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -214,8 +221,9 @@ class online_jump_point_locator26c
 
 
 		void
-		__jump_east(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_east(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -383,8 +391,10 @@ class online_jump_point_locator26c
 
 		// analogous to ::jump_east
 		void
-		jump_west(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_west(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -393,8 +403,9 @@ class online_jump_point_locator26c
 		}
 
 		void
-		__jump_west(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_west(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -561,8 +572,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_down(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_down(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -576,8 +589,9 @@ class online_jump_point_locator26c
 		}
 
 		void
-		__jump_down(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_down(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping down in the original map is the same as jumping
@@ -587,8 +601,10 @@ class online_jump_point_locator26c
 
 		// analogous to ::jump_down
 		void
-		jump_up(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_up(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
 			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_S());
@@ -602,8 +618,9 @@ class online_jump_point_locator26c
 		}
 
 		void
-		__jump_up(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		__jump_up(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping up in the original map is the same as jumping
@@ -612,8 +629,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_northeast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_northeast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -672,8 +691,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_northwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_northwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -733,8 +754,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_southeast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_southeast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -795,8 +818,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_southwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_southwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -855,8 +880,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downnorth(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downnorth(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -922,8 +949,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downsouth(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downsouth(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -989,8 +1018,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downeast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downeast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1052,8 +1083,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1115,8 +1148,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upnorth(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upnorth(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1182,8 +1217,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upsouth(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upsouth(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1249,8 +1286,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upeast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upeast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1312,8 +1351,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1375,8 +1416,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downnortheast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downnortheast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1444,8 +1487,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downnorthwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downnorthwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1513,8 +1558,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downsoutheast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downsoutheast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1582,8 +1629,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_downsouthwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_downsouthwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1651,8 +1700,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upnortheast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upnortheast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1720,8 +1771,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upnorthwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upnorthwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1789,8 +1842,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upsoutheast(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upsoutheast(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
@@ -1858,8 +1913,10 @@ class online_jump_point_locator26c
 		}
 
 		void
-		jump_upsouthwest(warthog::jps3D::direction d, uint32_t node_id,
-				uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, warthog::jl_tracker jlt)
+		jump_upsouthwest(warthog::jps3D::direction d,
+				uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy

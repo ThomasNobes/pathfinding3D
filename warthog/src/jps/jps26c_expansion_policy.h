@@ -35,7 +35,7 @@
 namespace warthog
 {
 
-template< class B = warthog::unbounded_bounding_policy>
+template< class B = warthog::unbounded_bounding_policy >
 class jps26c_expansion_policy : public expansion_policy
 {
 	public:
@@ -54,8 +54,7 @@ class jps26c_expansion_policy : public expansion_policy
 		}
 
 		void
-		expand(
-				warthog::search_node* current, warthog::problem_instance* problem)
+		expand(warthog::search_node* current, warthog::problem_instance* problem)
 		{
 			reset();
 			warthog::timer jumptimer;
@@ -105,15 +104,13 @@ class jps26c_expansion_policy : public expansion_policy
 		get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { }
 
 		void
-		get_xyz(
-				warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
+		get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
 		{
 			map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
 		}
 
 		warthog::search_node*
-		generate_start_node(
-				warthog::problem_instance* pi)
+		generate_start_node(warthog::problem_instance* pi)
 		{
 			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
 			if((uint32_t)pi->start_ >= max_id) { return 0; }
@@ -123,8 +120,7 @@ class jps26c_expansion_policy : public expansion_policy
 		}
 
 		warthog::search_node*
-		generate_target_node(
-				warthog::problem_instance* pi)
+		generate_target_node(warthog::problem_instance* pi)
 		{
 			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
 			if((uint32_t)pi->target_ >= max_id) { return 0; }
@@ -163,8 +159,7 @@ class jps26c_expansion_policy : public expansion_policy
 		// computes the direction of travel; from a node n1
 		// to a node n2.
 		inline warthog::jps3D::direction
-		compute_direction(
-				uint32_t n1_id, uint32_t n2_id)
+		compute_direction(uint32_t n1_id, uint32_t n2_id)
 		{
 			if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
 
