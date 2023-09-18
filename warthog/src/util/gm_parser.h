@@ -24,17 +24,17 @@ namespace warthog
 			{
 			}
 
-			gm_header() : height_(0), width_(0), type_("") 
-			{ 
+			gm_header() : height_(0), width_(0), type_("")
+			{
 			}
 
-			gm_header(const warthog::gm_header& other) 
+			gm_header(const warthog::gm_header& other)
 			{
 				(*this) = other;
 			}
 
-			virtual ~gm_header() 
-			{ 
+			virtual ~gm_header()
+			{
 			}
 
 			gm_header& operator=(const warthog::gm_header& other)
@@ -63,21 +63,21 @@ namespace warthog
 			}
 
 			inline size_t
-			get_num_tiles() 
-			{ 
-				return this->map_.size(); 
+			get_num_tiles()
+			{
+				return this->map_.size();
 			}
 
 			inline unsigned char
-			get_tile_at(unsigned int index) 
-			{ 
+			get_tile_at(unsigned int index)
+			{
 				if(index >= this->map_.size())
 				{
 					std::cerr << "err; gm_parser::get_tile_at "
 						"invalid index " << index << std::endl;
 					exit(1);
 				}
-				return this->map_.at(index); 
+				return this->map_.at(index);
 			}
 
 		private:

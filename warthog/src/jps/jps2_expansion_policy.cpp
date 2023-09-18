@@ -1,7 +1,7 @@
 #include "jps2_expansion_policy.h"
 
 warthog::jps2_expansion_policy::jps2_expansion_policy(warthog::gridmap* map)
-    : expansion_policy(map->height() * map->width())
+	: expansion_policy(map->height() * map->width())
 {
 	map_ = map;
 	jpl_ = new warthog::jps::online_jump_point_locator2(map);
@@ -13,19 +13,19 @@ warthog::jps2_expansion_policy::~jps2_expansion_policy()
 	delete jpl_;
 }
 
-void 
+void
 warthog::jps2_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
-    reset();
-    jp_ids_.clear();
-    jp_costs_.clear();
+	reset();
+	jp_ids_.clear();
+	jp_costs_.clear();
 
 	// compute the direction of travel used to reach the current node.
-    // TODO: store this value with the jump point location so we don't need
-    // to compute it all the time
-    uint32_t p_id = current->get_parent();
-    uint32_t c_id = current->get_id();
+	// TODO: store this value with the jump point location so we don't need
+	// to compute it all the time
+	uint32_t p_id = current->get_parent();
+	uint32_t c_id = current->get_id();
 	warthog::jps::direction dir_c =
 	   	warthog::jps::from_direction(p_id, c_id, map_->width());
 
@@ -34,7 +34,7 @@ warthog::jps2_expansion_policy::expand(
 	uint32_t current_id = (uint32_t)current->get_id();
 	map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-	// look for jump points in the direction of each natural 
+	// look for jump points in the direction of each natural
 	// and forced neighbour
 	uint32_t succ_dirs = warthog::jps::compute_successors(dir_c, c_tiles);
 	uint32_t goal_id = (uint32_t)problem->target_;
@@ -54,7 +54,7 @@ warthog::jps2_expansion_policy::expand(
 		// bits 0-23 store the id of the jump point
 		// bits 24-31 store the direction to the parent
 		uint32_t jp_id = jp_ids_.at(i);
-        warthog::cost_t jp_cost = jp_costs_.at(i);
+		warthog::cost_t jp_cost = jp_costs_.at(i);
 
 		warthog::search_node* mynode = generate(jp_id);
 		add_neighbour(mynode, jp_cost);
@@ -66,7 +66,7 @@ warthog::jps2_expansion_policy::expand(
 //{
 //    uint32_t jp_id = jp_ids_.at(this->get_current_successor_index());
 //    assert(n->get_id() == (jp_id & warthog::jps::JPS_ID_MASK));
-//    warthog::jps::direction pdir = 
+//    warthog::jps::direction pdir =
 //        (warthog::jps::direction)*(((uint8_t*)(&jp_id))+3);
 //    n->set_pdir(pdir);
 //}
@@ -74,31 +74,31 @@ warthog::jps2_expansion_policy::expand(
 void
 warthog::jps2_expansion_policy::get_xy(warthog::sn_id_t sn_id, int32_t& x, int32_t& y)
 {
-    map_->to_unpadded_xy((uint32_t)sn_id, (uint32_t&)x, (uint32_t&)y);
+	map_->to_unpadded_xy((uint32_t)sn_id, (uint32_t&)x, (uint32_t&)y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::jps2_expansion_policy::generate_start_node(
-        warthog::problem_instance* pi)
-{ 
-    uint32_t start = (uint32_t)pi->start_;
-    uint32_t max_id = map_->header_width() * map_->header_height();
+		warthog::problem_instance* pi)
+{
+	uint32_t start = (uint32_t)pi->start_;
+	uint32_t max_id = map_->header_width() * map_->header_height();
 
-    if(start >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id(start);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+	if(start >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id(start);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }
 
 warthog::search_node*
 warthog::jps2_expansion_policy::generate_target_node(
-        warthog::problem_instance* pi)
+		warthog::problem_instance* pi)
 {
-    uint32_t target = (uint32_t)pi->target_;
-    uint32_t max_id = map_->header_width() * map_->header_height();
+	uint32_t target = (uint32_t)pi->target_;
+	uint32_t max_id = map_->header_width() * map_->header_height();
 
-    if(target  >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id(target);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+	if(target  >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id(target);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }

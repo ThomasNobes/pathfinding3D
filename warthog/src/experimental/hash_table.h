@@ -45,7 +45,7 @@ class hash_table
 			delete [] elements_;
 		}
 
-		inline bool 
+		inline bool
 		contains(unsigned int value)
 		{
 			unsigned int index = jenkins32(value);
@@ -154,7 +154,7 @@ class hash_table
 					n = n->next;
 				}
 			}
-		}	
+		}
 
 	private:
 

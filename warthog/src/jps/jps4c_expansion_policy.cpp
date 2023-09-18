@@ -1,7 +1,7 @@
 #include "jps4c_expansion_policy.h"
 
 warthog::jps4c_expansion_policy::jps4c_expansion_policy(warthog::gridmap* map)
-    : expansion_policy(map->height()*map->width())
+	: expansion_policy(map->height()*map->width())
 {
 	map_ = map;
 	jpl_ = new warthog::four_connected_jps_locator(map);
@@ -13,23 +13,23 @@ warthog::jps4c_expansion_policy::~jps4c_expansion_policy()
 	delete jpl_;
 }
 
-void 
+void
 warthog::jps4c_expansion_policy::expand(
 		warthog::search_node* current, warthog::problem_instance* problem)
 {
 	reset();
 
 	uint32_t current_id = (uint32_t)current->get_id();
-    uint32_t parent_id = (uint32_t)current->get_parent();
+	uint32_t parent_id = (uint32_t)current->get_parent();
 	uint32_t goal_id = (uint32_t)problem->target_;
 
 	// compute the direction of travel used to reach the current node.
-	warthog::jps::direction dir_c = 
-        warthog::jps::from_direction_4c(
-            parent_id, current_id, map_->width());
-    assert( dir_c == warthog::jps::NONE ||
-            dir_c == warthog::jps::NORTH || dir_c == warthog::jps::SOUTH ||
-            dir_c == warthog::jps::EAST  || dir_c == warthog::jps::WEST );
+	warthog::jps::direction dir_c =
+		warthog::jps::from_direction_4c(
+			parent_id, current_id, map_->width());
+	assert( dir_c == warthog::jps::NONE ||
+			dir_c == warthog::jps::NORTH || dir_c == warthog::jps::SOUTH ||
+			dir_c == warthog::jps::EAST  || dir_c == warthog::jps::WEST );
 
 
 	// get the tiles around the current node c and determine
@@ -49,9 +49,9 @@ warthog::jps4c_expansion_policy::expand(
 
 			if(succ_id != warthog::INF32)
 			{
-                warthog::search_node* jp_succ = this->generate(succ_id);
-                //if(jp_succ->get_searchid() != search_id) { jp_succ->reset(search_id); }
-                add_neighbour(jp_succ, jumpcost);
+				warthog::search_node* jp_succ = this->generate(succ_id);
+				//if(jp_succ->get_searchid() != search_id) { jp_succ->reset(search_id); }
+				add_neighbour(jp_succ, jumpcost);
 			}
 		}
 	}
@@ -59,29 +59,29 @@ warthog::jps4c_expansion_policy::expand(
 
 void
 warthog::jps4c_expansion_policy::get_xy(
-        warthog::sn_id_t nid, int32_t& x, int32_t& y)
+		warthog::sn_id_t nid, int32_t& x, int32_t& y)
 {
-    map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
+	map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::jps4c_expansion_policy::generate_start_node(
-        warthog::problem_instance* pi)
-{ 
-    uint32_t max_id = map_->header_width() * map_->header_height();
-    if((uint32_t)pi->start_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+		warthog::problem_instance* pi)
+{
+	uint32_t max_id = map_->header_width() * map_->header_height();
+	if((uint32_t)pi->start_ >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }
 
 warthog::search_node*
 warthog::jps4c_expansion_policy::generate_target_node(
-        warthog::problem_instance* pi)
+		warthog::problem_instance* pi)
 {
-    uint32_t max_id = map_->header_width() * map_->header_height();
-    if((uint32_t)pi->target_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+	uint32_t max_id = map_->header_width() * map_->header_height();
+	if((uint32_t)pi->target_ >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }

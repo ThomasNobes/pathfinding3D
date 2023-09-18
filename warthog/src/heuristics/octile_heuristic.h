@@ -21,8 +21,8 @@ class octile_heuristic
 {
 	public:
 		octile_heuristic(uint32_t mapwidth, uint32_t mapheight)
-	    	: mapwidth_(mapwidth), hscale_(1.0)
-        { }
+			: mapwidth_(mapwidth), hscale_(1.0)
+		{ }
 
 		~octile_heuristic() { }
 
@@ -48,18 +48,18 @@ class octile_heuristic
 			return this->h(x, y, x2, y2);
 		}
 
-        inline void
-        set_hscale(double hscale) { hscale_ = hscale; }
+		inline void
+		set_hscale(double hscale) { hscale_ = hscale; }
 
-        inline double
-        get_hscale() { return hscale_; }
+		inline double
+		get_hscale() { return hscale_; }
 
-        size_t
-        mem() { return sizeof(this); }
+		size_t
+		mem() { return sizeof(this); }
 
 	private:
 		unsigned int mapwidth_;
-        double hscale_;
+		double hscale_;
 };
 
 }

@@ -88,24 +88,24 @@ std::vector<T>load_vector(std::FILE*file){
  */
 template<class T>
 std::vector<T> load_vector(const char* &ss) {
-        // unsigned char temp;
-        int s, i = 0, st = sizeof(T);
+		// unsigned char temp;
+		int s, i = 0, st = sizeof(T);
 
-        memcpy(&s, ss, sizeof(int));
-        ss += sizeof(int);
+		memcpy(&s, ss, sizeof(int));
+		ss += sizeof(int);
 
-        std::vector<T> v(s);
+		std::vector<T> v(s);
 
-        while (i < s) {
-          T c;
+		while (i < s) {
+		  T c;
 
-          memcpy(&c, ss, st);
-          ss += st;
-          v.at(i) = c;
-          i++;
-        }
+		  memcpy(&c, ss, st);
+		  ss += st;
+		  v.at(i) = c;
+		  i++;
+		}
 
-        return v;
+		return v;
 }
 
 #endif

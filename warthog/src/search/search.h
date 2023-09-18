@@ -21,19 +21,19 @@ namespace warthog
 
 class search
 {
-    public:
+	public:
 
-        search() { }
-        virtual ~search() { }
-        
-        virtual void
-        get_path(warthog::problem_instance&, warthog::solution&) = 0;
+		search() { }
+		virtual ~search() { }
 
-        virtual void
-        get_pathcost(warthog::problem_instance&, warthog::solution&) = 0;
+		virtual void
+		get_path(warthog::problem_instance&, warthog::solution&) = 0;
 
-        virtual size_t
-        mem() = 0;
+		virtual void
+		get_pathcost(warthog::problem_instance&, warthog::solution&) = 0;
+
+		virtual size_t
+		mem() = 0;
 };
 
 }

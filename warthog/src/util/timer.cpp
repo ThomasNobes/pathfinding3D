@@ -6,7 +6,7 @@ warthog::timer::timer()
 
 #ifdef OS_MAC
 	start_time = 0;
-    mach_timebase_info(&timebase);
+	mach_timebase_info(&timebase);
 
 #else
 	start_time.tv_sec = 0;
@@ -15,16 +15,16 @@ warthog::timer::timer()
 
 }
 
-double 
+double
 warthog::timer::get_time_nano()
 {
 #ifdef OS_MAC
-    uint64_t raw_time = mach_absolute_time();
-    return (double)(raw_time * timebase.numer / timebase.denom);
+	uint64_t raw_time = mach_absolute_time();
+	return (double)(raw_time * timebase.numer / timebase.denom);
 #else
-    timespec raw_time;
-    clock_gettime(CLOCK_MONOTONIC , &raw_time);
-    return (double)(raw_time.tv_sec*1e09+raw_time.tv_nsec);
+	timespec raw_time;
+	clock_gettime(CLOCK_MONOTONIC , &raw_time);
+	return (double)(raw_time.tv_sec*1e09+raw_time.tv_nsec);
 #endif
 }
 
@@ -42,13 +42,13 @@ double warthog::timer::elapsed_time_nano()
 {
 #ifdef OS_MAC
 	uint64_t elapsed_time = mach_absolute_time() - start_time;
-    return (double)(elapsed_time * timebase.numer / timebase.denom);
+	return (double)(elapsed_time * timebase.numer / timebase.denom);
 
 #else
-    timespec current_time;
+	timespec current_time;
 	clock_gettime(CLOCK_MONOTONIC , &current_time);
-    return (current_time.tv_sec*1e09 + current_time.tv_nsec) - 
-           (start_time.tv_sec*1e09 + start_time.tv_nsec);
+	return (current_time.tv_sec*1e09 + current_time.tv_nsec) -
+		   (start_time.tv_sec*1e09 + start_time.tv_nsec);
 #endif
 }
 

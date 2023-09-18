@@ -3,7 +3,7 @@
 
 // experiment.h
 //
-// An object for holding experiments read from Nathan Sturtevant's 
+// An object for holding experiments read from Nathan Sturtevant's
 // .scenario files.
 // Based on an implementation from HOG by Renee Jansen.
 //
@@ -13,7 +13,7 @@
 //
 // NB2: The attributes ::mapwidth_ and ::mapheight_ refer to the x/y dimensions
 // that ::map should be scaled to. The individial node
-// coordinates (::startx_, ::starty_ etc.) are taken with respect to the 
+// coordinates (::startx_, ::starty_ etc.) are taken with respect to the
 // dimensions of the scaled map.
 //
 // @author: dharabor
@@ -31,19 +31,19 @@ namespace warthog
 class experiment
 {
 	public:
-		experiment(uint32_t sx, uint32_t sy, uint32_t gx, 
+		experiment(uint32_t sx, uint32_t sy, uint32_t gx,
 				uint32_t gy, uint32_t mapwidth, uint32_t mapheight,
 			   	double d, std::string m) :
 			startx_(sx), starty_(sy), startz_(0), goalx_(gx), goaly_(gy),
-            goalz_(0), mapwidth_(mapwidth), mapheight_(mapheight),
-            mapdepth_(1), distance_(d), map_(m), precision_(4)
+			goalz_(0), mapwidth_(mapwidth), mapheight_(mapheight),
+			mapdepth_(1), distance_(d), map_(m), precision_(4)
 		{}
-        experiment(uint32_t sx, uint32_t sy, uint32_t sz, uint32_t gx, 
-                uint32_t gy, uint32_t gz, uint32_t mapwidth, uint32_t mapheight,
-                uint32_t mapdepth, double d, std::string m) :
+		experiment(uint32_t sx, uint32_t sy, uint32_t sz, uint32_t gx,
+				uint32_t gy, uint32_t gz, uint32_t mapwidth, uint32_t mapheight,
+				uint32_t mapdepth, double d, std::string m) :
 			startx_(sx), starty_(sy), startz_(sz), goalx_(gx), goaly_(gy),
-            goalz_(gz), mapwidth_(mapwidth), mapheight_(mapheight), 
-            mapdepth_(mapdepth), distance_(d), map_(m), precision_(4)
+			goalz_(gz), mapwidth_(mapwidth), mapheight_(mapheight),
+			mapdepth_(mapdepth), distance_(d), map_(m), precision_(4)
 		{}
 		~experiment() {}
 
@@ -53,28 +53,28 @@ class experiment
 		inline uint32_t
 		starty() { return starty_; }
 
-        inline uint32_t
+		inline uint32_t
 		startz() { return startz_; }
 
 		inline uint32_t
-		goalx() { return goalx_; } 
+		goalx() { return goalx_; }
 
 		inline uint32_t
 		goaly() { return goaly_; }
 
-        inline uint32_t
+		inline uint32_t
 		goalz() { return goalz_; }
 
 		inline double
 		distance() { return distance_; }
 
 		inline std::string
-		map() { return map_; } 
+		map() { return map_; }
 
 		inline uint32_t
 		mapwidth() { return mapwidth_; }
 
-        inline uint32_t
+		inline uint32_t
 		mapheight() { return mapheight_; }
 
 		inline uint32_t
@@ -89,15 +89,15 @@ class experiment
 		void
 		print(std::ostream& out);
 
-        warthog::problem_instance
-        get_instance()
-        {
-            return warthog::problem_instance(
-                    startz_ * mapwidth_ * mapheight_ 
-                    + starty_ * mapwidth_ + startx_, 
-                    goalz_ * mapwidth_ * mapheight_
-                    + goaly_ * mapwidth_ + goalx_);
-        }
+		warthog::problem_instance
+		get_instance()
+		{
+			return warthog::problem_instance(
+					startz_ * mapwidth_ * mapheight_
+					+ starty_ * mapwidth_ + startx_,
+					goalz_ * mapwidth_ * mapheight_
+					+ goaly_ * mapwidth_ + goalx_);
+		}
 
 	private:
 		uint32_t startx_, starty_, startz_, goalx_, goaly_, goalz_;
@@ -107,7 +107,7 @@ class experiment
 		int32_t precision_;
 
 		// no copy
-		experiment(const experiment& other) {} 
+		experiment(const experiment& other) {}
 		experiment& operator=(const experiment& other) { return *this; }
 };
 

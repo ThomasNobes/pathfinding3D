@@ -7,7 +7,7 @@
 // Jump points are identified using a pre-computed database that stores
 // distances from each node to jump points in every direction.
 // This version additionally prunes all jump points that do not have at
-// least one forced neighbour. 
+// least one forced neighbour.
 //
 // @author: dharabor
 // @created: 05/05/2013
@@ -26,7 +26,7 @@ class offline_jump_point_locator2
 		~offline_jump_point_locator2();
 
 		void
-		jump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid, 
+		jump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid,
 				std::vector<uint32_t>& neighbours, std::vector<double>& costs);
 
 		uint32_t
@@ -44,20 +44,20 @@ class offline_jump_point_locator2
 		bool
 		load(const char* filename);
 
-		void 
+		void
 		save(const char* filename);
 
 		void
-		jump_northwest(uint32_t node_id, uint32_t goal_id, 
+		jump_northwest(uint32_t node_id, uint32_t goal_id,
 				std::vector<uint32_t>& neighbours, std::vector<double>& costs);
 		void
-		jump_northeast(uint32_t node_id, uint32_t goal_id, 
+		jump_northeast(uint32_t node_id, uint32_t goal_id,
 				std::vector<uint32_t>& neighbours, std::vector<double>& costs);
 		void
-		jump_southwest(uint32_t node_id, uint32_t goal_id, 
+		jump_southwest(uint32_t node_id, uint32_t goal_id,
 				std::vector<uint32_t>& neighbours, std::vector<double>& costs);
 		void
-		jump_southeast(uint32_t node_id, uint32_t goal_id, 
+		jump_southeast(uint32_t node_id, uint32_t goal_id,
 				std::vector<uint32_t>& neighbours, std::vector<double>& costs);
 		void
 		jump_north(uint32_t node_id, uint32_t goal_id, double cost_to_node_id,
@@ -74,7 +74,7 @@ class offline_jump_point_locator2
 
 		warthog::gridmap* map_;
 		uint32_t dbsize_;
-		uint16_t* db_;	
+		uint16_t* db_;
 };
 
 }

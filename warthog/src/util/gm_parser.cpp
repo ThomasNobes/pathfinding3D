@@ -22,7 +22,7 @@ warthog::gm_parser::~gm_parser()
 {
 }
 
-void 
+void
 warthog::gm_parser::parse_header(std::fstream& mapfs)
 {
 	// read header fields
@@ -40,7 +40,7 @@ warthog::gm_parser::parse_header(std::fstream& mapfs)
 			}
 			else
 			{
-				std::cerr << "err; map load failed. could not read header." << 
+				std::cerr << "err; map load failed. could not read header." <<
 					hfield << std::endl;
 				exit(1);
 			}
@@ -55,7 +55,7 @@ warthog::gm_parser::parse_header(std::fstream& mapfs)
 	this->header_.type_ = contents[std::string("type")];
 	if(this->header_.type_.compare("octile") != 0)
 	{
-		std::cerr << "err; map type " << this->header_.type_ << 
+		std::cerr << "err; map type " << this->header_.type_ <<
 			"is unknown. known types: octile "<<std::endl;;
 		exit(1);
 	}
@@ -76,16 +76,16 @@ warthog::gm_parser::parse_header(std::fstream& mapfs)
 
 }
 
-void 
+void
 warthog::gm_parser::parse_map(std::fstream& mapfs)
 {
 	std::string hfield;
 	mapfs >> hfield;
 	if(hfield.compare("map") != 0)
 	{
-		std::cerr << "err; map load failed. missing 'map' keyword." 
+		std::cerr << "err; map load failed. missing 'map' keyword."
 			<< std::endl;
-        exit(1);
+		exit(1);
 	}
 
 	// read map data
@@ -93,7 +93,7 @@ warthog::gm_parser::parse_map(std::fstream& mapfs)
 	uint32_t max_tiles = this->header_.height_*this->header_.width_;
 	while(true)
 	{
-		unsigned char c = (unsigned char)mapfs.get();	
+		unsigned char c = (unsigned char)mapfs.get();
 		if( !mapfs.good() )
 		{
 			// eof

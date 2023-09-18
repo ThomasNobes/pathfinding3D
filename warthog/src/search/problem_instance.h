@@ -12,58 +12,58 @@ template <typename STATE>
 class problem_instance_base
 {
 	public:
-        problem_instance_base(STATE start, STATE target, bool verbose=0) :
-            start_(start), 
-            target_(target), 
-            instance_id_(++instance_counter_),
-            verbose_(verbose),
-            extra_params_(0)
+		problem_instance_base(STATE start, STATE target, bool verbose=0) :
+			start_(start),
+			target_(target),
+			instance_id_(++instance_counter_),
+			verbose_(verbose),
+			extra_params_(0)
 
-        { }
+		{ }
 
 		problem_instance_base(const warthog::problem_instance_base<STATE>&other)
-        {
-            this->start_ = other.start_;
-            this->target_ = other.target_;
-            this->instance_id_ = instance_counter_++;
-            this->verbose_ = other.verbose_;
-            this->extra_params_ = other.extra_params_;
-        }
+		{
+			this->start_ = other.start_;
+			this->target_ = other.target_;
+			this->instance_id_ = instance_counter_++;
+			this->verbose_ = other.verbose_;
+			this->extra_params_ = other.extra_params_;
+		}
 
 		~problem_instance_base() { }
 
-        void
-        reset()
-        {
-            instance_id_ = instance_counter_++;
-        }
+		void
+		reset()
+		{
+			instance_id_ = instance_counter_++;
+		}
 
 		warthog::problem_instance_base<STATE>&
 		operator=(const warthog::problem_instance_base<STATE>& other)
-        {
-            this->start_ = other.start_;
-            this->target_ = other.target_;
-            this->instance_id_ = instance_counter_++;
-            this->verbose_ = other.verbose_;
-            this->extra_params_ = other.extra_params_;
-            return *this;
-        }
+		{
+			this->start_ = other.start_;
+			this->target_ = other.target_;
+			this->instance_id_ = instance_counter_++;
+			this->verbose_ = other.verbose_;
+			this->extra_params_ = other.extra_params_;
+			return *this;
+		}
 
-        void
-        print(std::ostream& out)
-        {
-            out << "problem instance; start = " << start_ << " "
-                << " target " << target_ << " " << " search_id "
-                << instance_id_;
-        }
+		void
+		print(std::ostream& out)
+		{
+			out << "problem instance; start = " << start_ << " "
+				<< " target " << target_ << " " << " search_id "
+				<< instance_id_;
+		}
 
 		STATE start_;
 		STATE target_;
 		uint32_t instance_id_;
-        bool verbose_;
+		bool verbose_;
 
-        // stuff we might want to pass in
-        void* extra_params_;
+		// stuff we might want to pass in
+		void* extra_params_;
 
 };
 

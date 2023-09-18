@@ -30,24 +30,24 @@ class cfg
 		cfg();
 		~cfg();
 
-		void 
+		void
 		parse_args(int argc, char** argv, warthog::util::param params[]);
 
-        void
-		parse_args(int argc, char** argv, const char* short_opts, 
-                warthog::util::param params[]);
+		void
+		parse_args(int argc, char** argv, const char* short_opts,
+				warthog::util::param params[]);
 
 		std::string
 		get_param_value(std::string);
 
-        uint32_t
-        get_num_values(std::string);
+		uint32_t
+		get_num_values(std::string);
 
 		void
 		print(std::ostream& out);
 
-        void
-        print_values(const std::string&, std::ostream& out);
+		void
+		print_values(const std::string&, std::ostream& out);
 
 	private:
 		// no copy

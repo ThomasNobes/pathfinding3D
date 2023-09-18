@@ -77,7 +77,7 @@ void test_alloc()
 //		warthog::search_node** c = new warthog::search_node*[10000];
 //		for(int i=0; i < 10000; i++)
 //		{
-//			c[i] = new warthog::search_node(i);	
+//			c[i] = new warthog::search_node(i);
 //		}
 //		for(int i=0; i < 10000; i++)
 //		{
@@ -102,13 +102,13 @@ void online_jps_test()
 
 	warthog::jps_expansion_policy expander(&map);
 	warthog::octile_heuristic heuristic(map.width(), map.height());
-    warthog::pqueue_min open;
+	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
 	   	warthog::jps_expansion_policy,
-        warthog::pqueue_min> 
-            astar(&heuristic, &expander, &open);
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
 	//astar.set_verbose(true);
 
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
@@ -117,17 +117,17 @@ void online_jps_test()
 
 		warthog::sn_id_t startid = exp->starty() * exp->mapwidth() + exp->startx();
 		warthog::sn_id_t goalid = exp->goaly() * exp->mapwidth() + exp->goalx();
-        warthog::solution sol;
-        warthog::problem_instance pi(startid, goalid);
+		warthog::solution sol;
+		warthog::problem_instance pi(startid, goalid);
 		astar.get_path(pi, sol);
-        double len = sol.sum_of_edge_costs_;
+		double len = sol.sum_of_edge_costs_;
 
 		if(!check_opt)
 			continue;
 
 		std::cerr << "exp "<<i<<" ";
 		exp->print(std::cerr);
-        sol.print_metrics(std::cerr);
+		sol.print_metrics(std::cerr);
 		std::cerr << std::endl;
 
 		std::stringstream stroptlen;
@@ -166,13 +166,13 @@ void flexible_astar_test()
 	//map.print(std::cerr << "\n");
 	warthog::gridmap_expansion_policy expander(&map);
 	warthog::octile_heuristic heuristic(map.width(), map.height());
-    warthog::pqueue_min open;
+	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
-	   	warthog::gridmap_expansion_policy, 
-        warthog::pqueue_min>
-            astar(&heuristic, &expander, &open);
+	   	warthog::gridmap_expansion_policy,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
 	//astar.set_verbose(true);
 
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
@@ -181,9 +181,9 @@ void flexible_astar_test()
 
 		warthog::sn_id_t startid = exp->starty() * exp->mapwidth() + exp->startx();
 		warthog::sn_id_t goalid = exp->goaly() * exp->mapwidth() + exp->goalx();
-        warthog::problem_instance pi(startid, goalid);
-        warthog::solution sol;
-        astar.get_path(pi, sol);
+		warthog::problem_instance pi(startid, goalid);
+		warthog::solution sol;
+		astar.get_path(pi, sol);
 		double len = sol.sum_of_edge_costs_;
 
 		if(!check_opt)
@@ -191,7 +191,7 @@ void flexible_astar_test()
 
 		std::cerr << "exp "<<i<<" ";
 		exp->print(std::cerr);
-        sol.print_metrics(std::cerr);
+		sol.print_metrics(std::cerr);
 		std::cerr << std::endl;
 
 		std::stringstream stroptlen;

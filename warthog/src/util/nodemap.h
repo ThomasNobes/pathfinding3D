@@ -20,7 +20,7 @@ namespace warthog
 class nodemap
 {
 	public:
-		nodemap(unsigned int size) 
+		nodemap(unsigned int size)
 			: size_(size), map_(new unsigned int[size_])
 		{
 			clear();

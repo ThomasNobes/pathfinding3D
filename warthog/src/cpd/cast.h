@@ -15,11 +15,11 @@ namespace cpd
 template<class T, class U>
 T conv(const U& x)
 {
-    static_assert(sizeof(T) == sizeof(U),
-                  "Should bit-cast between values of equal size");
-    T ret;
-    memcpy(&ret, &x, sizeof(U));
-    return ret;
+	static_assert(sizeof(T) == sizeof(U),
+				  "Should bit-cast between values of equal size");
+	T ret;
+	memcpy(&ret, &x, sizeof(U));
+	return ret;
 }
 
 uintptr_t

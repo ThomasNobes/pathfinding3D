@@ -45,42 +45,42 @@ class ch_data
 {
 
 public:
-    ch_data(bool store_incoming_edges=false)
-    {
-        g_ = new warthog::graph::xy_graph(0,"",store_incoming_edges);
-        level_ = new std::vector<uint32_t>();
-        up_degree_ = new std::vector<uint32_t>();
-        type_ = warthog::ch::ch_type::UP_DOWN;
-    }
+	ch_data(bool store_incoming_edges=false)
+	{
+		g_ = new warthog::graph::xy_graph(0,"",store_incoming_edges);
+		level_ = new std::vector<uint32_t>();
+		up_degree_ = new std::vector<uint32_t>();
+		type_ = warthog::ch::ch_type::UP_DOWN;
+	}
 
-    virtual ~ch_data()
-    {
-        up_degree_->clear();
-        delete up_degree_;
-        up_degree_ = 0;
+	virtual ~ch_data()
+	{
+		up_degree_->clear();
+		delete up_degree_;
+		up_degree_ = 0;
 
-        level_->clear();
-        delete level_;
-        level_ = 0;
+		level_->clear();
+		delete level_;
+		level_ = 0;
 
-        delete g_;
-        g_ = 0;
-    }
+		delete g_;
+		g_ = 0;
+	}
 
-    size_t
-    mem()
-    {
-        return
-            g_->mem() +
-            sizeof(uint32_t)*level_->size() +
-            sizeof(uint32_t)*up_degree_->size() +
-            sizeof(this);
-    }
+	size_t
+	mem()
+	{
+		return
+			g_->mem() +
+			sizeof(uint32_t)*level_->size() +
+			sizeof(uint32_t)*up_degree_->size() +
+			sizeof(this);
+	}
 
-    warthog::graph::xy_graph* g_;
-    std::vector<uint32_t>* level_;
-    std::vector<uint32_t>* up_degree_;
-    warthog::ch::ch_type type_;
+	warthog::graph::xy_graph* g_;
+	std::vector<uint32_t>* level_;
+	std::vector<uint32_t>* up_degree_;
+	warthog::ch::ch_type type_;
 };
 
 std::ofstream&

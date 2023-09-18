@@ -4,8 +4,8 @@
 // arraylist.h
 //
 // A dumb but dynamically-sized array for both simple and complex types.
-// The array is initialised with an initial size. New objects are added 
-// to the end of the collection. When the number of elements exceeds 
+// The array is initialised with an initial size. New objects are added
+// to the end of the collection. When the number of elements exceeds
 // the capacity of the array, its size increases by a factor of 2.
 //
 // @author: dharabor
@@ -25,7 +25,7 @@ namespace warthog
 
 			arraylist(size_t size=100) : max_size_(size), terminator_(0)
 			{
-				collection_ = new uint8_t[max_size_*sizeof(T)];	
+				collection_ = new uint8_t[max_size_*sizeof(T)];
 				next_ = 0;
 			}
 
@@ -51,7 +51,7 @@ namespace warthog
 			{
 				if(next_ < max_size_)
 				{
-					((T*)collection_)[next_] = element;	
+					((T*)collection_)[next_] = element;
 					next_++;
 				}
 				else
@@ -72,7 +72,7 @@ namespace warthog
 			}
 
 			inline void
-			clear() 
+			clear()
 			{
 				next_ = 0;
 			}
@@ -83,11 +83,11 @@ namespace warthog
 				return next_;
 			}
 
-            inline size_t
-            capacity()
-            {
-                return max_size_;
-            }
+			inline size_t
+			capacity()
+			{
+				return max_size_;
+			}
 
 			size_t
 			mem() { return sizeof(T)*max_size_;}
@@ -99,7 +99,7 @@ namespace warthog
 			size_t max_size_;
 			const typename warthog::arraylist<T>::iterator terminator_;
 
-			inline void 
+			inline void
 			grow(size_t newsize)
 			{
 				if(newsize <= max_size_) { return; }

@@ -3,8 +3,8 @@
 EINVAL=22;
 if [ $# -lt 3 ]
 then
-    echo "Usage: [labelling type] [gr file] [co file] [job size (#nodes)]"
-    exit $EINVAL;
+	echo "Usage: [labelling type] [gr file] [co file] [job size (#nodes)]"
+	exit $EINVAL;
 fi;
 
 LAB_TYPE=$1

@@ -39,7 +39,7 @@ warthog::blockmap::blockmap(const char* filename)
 		switch(c)
 		{
 			case 'S':
-			case 'W': 
+			case 'W':
 			case 'T':
 			case '@':
 			case 'O':
@@ -66,7 +66,7 @@ warthog::blockmap::~blockmap()
 	delete header_;
 }
 
-void 
+void
 warthog::blockmap::print(std::ostream& out)
 {
 	for(unsigned int y = 0; y < this->height(); y++)

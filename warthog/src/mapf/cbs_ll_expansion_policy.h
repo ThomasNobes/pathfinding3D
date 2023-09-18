@@ -28,11 +28,11 @@
 namespace warthog
 {
 
-class cbs_ll_expansion_policy 
+class cbs_ll_expansion_policy
 {
 	public:
 		cbs_ll_expansion_policy(
-            warthog::gridmap* map, warthog::cbs_ll_heuristic* h);
+			warthog::gridmap* map, warthog::cbs_ll_heuristic* h);
 
 		~cbs_ll_expansion_policy();
 
@@ -40,46 +40,46 @@ class cbs_ll_expansion_policy
 		reset()
 		{
 			current_ = 0;
-            neis_->clear();
+			neis_->clear();
 		}
 
 		inline void
 		first(warthog::search_node*& ret, double& cost)
 		{
-            current_ = 0;
-            n(ret, cost);
+			current_ = 0;
+			n(ret, cost);
 		}
 
 		inline void
 		n(warthog::search_node*& ret, double& cost)
 		{
-            if(current_ < neis_->size())
-            {
-                ret = (*neis_)[current_].node_;
-                cost = (*neis_)[current_].cost_;
-            }
-            else
-            {
-                ret = 0;
-                cost = 0;
-            }
+			if(current_ < neis_->size())
+			{
+				ret = (*neis_)[current_].node_;
+				cost = (*neis_)[current_].cost_;
+			}
+			else
+			{
+				ret = 0;
+				cost = 0;
+			}
 		}
 
 		inline void
 		next(warthog::search_node*& ret, double& cost)
 		{
-            current_++;
-            n(ret, cost);
+			current_++;
+			n(ret, cost);
 		}
 
-		void 
+		void
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        void
-        get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y);
+		void
+		get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y);
 
-        void
-        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+		void
+		get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
 		void
 		print_node(warthog::search_node* n, std::ostream& out)
@@ -91,137 +91,137 @@ class cbs_ll_expansion_policy
 			n->print(out);
 		}
 
-        warthog::search_node* 
-        generate_start_node(warthog::problem_instance* pi);
+		warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
 
-        warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
-        
-        warthog::search_node*
-        generate(warthog::sn_id_t node_id)
-        {
-            uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
-            uint32_t timestep = (uint32_t)(node_id >> 32);
-            return __generate(xy_id, timestep);
-        }
+		warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
 
-        // an agent arrives at its target if:
-        // (1) its current location is the xy location of the target
-        // (2) the agent is never required to move again
-        // this function returns true only if both conditions are satisfied,
-        // with @param n acting as the current location
-        inline bool
-        is_target(warthog::search_node* n, warthog::problem_instance* pi)
-        {
-            // agents must arrive at the xy location of the target
-            uint32_t xy_id = (uint32_t)(n->get_id() & UINT32_MAX);
-            if(xy_id != (uint32_t)pi->target_) { return false; }
+		warthog::search_node*
+		generate(warthog::sn_id_t node_id)
+		{
+			uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
+			uint32_t timestep = (uint32_t)(node_id >> 32);
+			return __generate(xy_id, timestep);
+		}
 
-            // ENABLE THIS CODE FOR MAPF TARGET CONDITION
-            //uint32_t arrival_time = (uint32_t)(n->get_id() >> 32);
-            //std::vector<warthog::cbs::cbs_constraint>& xy_cons = 
-            //    cons_->get_constraint_set((uint32_t)(n->get_id()));
+		// an agent arrives at its target if:
+		// (1) its current location is the xy location of the target
+		// (2) the agent is never required to move again
+		// this function returns true only if both conditions are satisfied,
+		// with @param n acting as the current location
+		inline bool
+		is_target(warthog::search_node* n, warthog::problem_instance* pi)
+		{
+			// agents must arrive at the xy location of the target
+			uint32_t xy_id = (uint32_t)(n->get_id() & UINT32_MAX);
+			if(xy_id != (uint32_t)pi->target_) { return false; }
 
-            //// the arrival is _safe_ if the agent never has to move again
-            //for(uint32_t i = 0; i < xy_cons.size(); i++)
-            //{
-            //    if((xy_cons.at(i).timestep_ >= arrival_time) &&
-            //        xy_cons.at(i).v_) 
-            //    { return false; }
-            //}
-            return true;
-        }
+			// ENABLE THIS CODE FOR MAPF TARGET CONDITION
+			//uint32_t arrival_time = (uint32_t)(n->get_id() >> 32);
+			//std::vector<warthog::cbs::cbs_constraint>& xy_cons =
+			//    cons_->get_constraint_set((uint32_t)(n->get_id()));
 
-        // adds constraints on the location @param node_id
-        // the constraints can block the cell itself, by setting 
-        // @param block_cell or the constraints can block specific
-        // outgoing edges/moves, by setting @param block_edges.
-        // 
-        // NB: at each cell agents can move in up to 5 possible directions: 
-        // four cardinal and one wait. To block a specific move simply pass 
-        // its move index into the array and set NONE for all the
-        // rest of the values. 
-        // e.g. to block only the NORTH move we can pass in to @param
-        // block_edges the following array {NORTH, NONE, NONE, NONE, NONE}
-        inline void
-        add_constraint(
-            warthog::sn_id_t node_id, bool block_cell, 
-            warthog::cbs::move* block_edges)
-        { 
-            uint32_t xy_id = node_id & UINT32_MAX;
+			//// the arrival is _safe_ if the agent never has to move again
+			//for(uint32_t i = 0; i < xy_cons.size(); i++)
+			//{
+			//    if((xy_cons.at(i).timestep_ >= arrival_time) &&
+			//        xy_cons.at(i).v_)
+			//    { return false; }
+			//}
+			return true;
+		}
 
-            warthog::cbs::cbs_constraint con;
-            con.v_ = (uint8_t)block_cell;
-            if(block_cell) { con.e_ = 255; }
-            else for(uint32_t i = 0; i < 5; i++)
-            {
-                    con.e_ |= (uint8_t)(1 << block_edges[i]);
-            }
-            cons_->add_constraint(xy_id, con);
-        }
+		// adds constraints on the location @param node_id
+		// the constraints can block the cell itself, by setting
+		// @param block_cell or the constraints can block specific
+		// outgoing edges/moves, by setting @param block_edges.
+		//
+		// NB: at each cell agents can move in up to 5 possible directions:
+		// four cardinal and one wait. To block a specific move simply pass
+		// its move index into the array and set NONE for all the
+		// rest of the values.
+		// e.g. to block only the NORTH move we can pass in to @param
+		// block_edges the following array {NORTH, NONE, NONE, NONE, NONE}
+		inline void
+		add_constraint(
+			warthog::sn_id_t node_id, bool block_cell,
+			warthog::cbs::move* block_edges)
+		{
+			uint32_t xy_id = node_id & UINT32_MAX;
 
-        warthog::cbs::cbs_constraint*
-        get_constraint(warthog::sn_id_t node_id)
-        {
-            uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
-            uint32_t timestep = (uint32_t)(node_id >> 32);
-            return cons_->get_or_create_constraint(xy_id, timestep);
-        }
-    
-        warthog::mapf::time_constraints<warthog::cbs::cbs_constraint>*
-        get_time_constraints() { return cons_; }
+			warthog::cbs::cbs_constraint con;
+			con.v_ = (uint8_t)block_cell;
+			if(block_cell) { con.e_ = 255; }
+			else for(uint32_t i = 0; i < 5; i++)
+			{
+					con.e_ |= (uint8_t)(1 << block_edges[i]);
+			}
+			cons_->add_constraint(xy_id, con);
+		}
 
-        void
-        reset_search_metrics() {}
+		warthog::cbs::cbs_constraint*
+		get_constraint(warthog::sn_id_t node_id)
+		{
+			uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
+			uint32_t timestep = (uint32_t)(node_id >> 32);
+			return cons_->get_or_create_constraint(xy_id, timestep);
+		}
 
-		size_t 
-        mem();
+		warthog::mapf::time_constraints<warthog::cbs::cbs_constraint>*
+		get_time_constraints() { return cons_; }
 
-	
+		void
+		reset_search_metrics() {}
+
+		size_t
+		mem();
+
+
 	private:
 		warthog::gridmap* map_;
-        uint32_t map_xy_sz_;
-        std::vector<warthog::mem::node_pool*>* time_map_;
-        warthog::cbs_ll_heuristic* h_;
+		uint32_t map_xy_sz_;
+		std::vector<warthog::mem::node_pool*>* time_map_;
+		warthog::cbs_ll_heuristic* h_;
 
-        warthog::mapf::time_constraints<warthog::cbs::cbs_constraint>* cons_;
+		warthog::mapf::time_constraints<warthog::cbs::cbs_constraint>* cons_;
 
-        struct neighbour_record
-        {
-            neighbour_record(warthog::search_node* node, double cost)
-            {
-                node_ = node;
-                cost_ = cost;
-            }
-            warthog::search_node* node_;
-            double cost_;
-        };
+		struct neighbour_record
+		{
+			neighbour_record(warthog::search_node* node, double cost)
+			{
+				node_ = node;
+				cost_ = cost;
+			}
+			warthog::search_node* node_;
+			double cost_;
+		};
 
-        arraylist<neighbour_record>* neis_;
-        uint32_t current_;
+		arraylist<neighbour_record>* neis_;
+		uint32_t current_;
 
-        inline warthog::search_node* 
-        __generate(uint32_t xy_id, uint32_t timestep)
-        {
-            while(timestep >= time_map_->size())
-            {
-                time_map_->push_back(
-                            new warthog::mem::node_pool(
-                                map_->height() * map_->width()));
-            }
-            warthog::search_node* nei = time_map_->at(timestep)->generate(xy_id);
-            warthog::sn_id_t node_id = ((uint64_t)timestep << 32) | xy_id;
-            nei->set_id(node_id);
-            return nei;
-        }
+		inline warthog::search_node*
+		__generate(uint32_t xy_id, uint32_t timestep)
+		{
+			while(timestep >= time_map_->size())
+			{
+				time_map_->push_back(
+							new warthog::mem::node_pool(
+								map_->height() * map_->width()));
+			}
+			warthog::search_node* nei = time_map_->at(timestep)->generate(xy_id);
+			warthog::sn_id_t node_id = ((uint64_t)timestep << 32) | xy_id;
+			nei->set_id(node_id);
+			return nei;
+		}
 
 
-        inline void 
-        add_neighbour(warthog::search_node* nei, double cost)
-        {
-            neis_->push_back(neighbour_record(nei, cost));
-            //std::cout << " neis_.size() == " << neis_->size() << std::endl;
-        }
+		inline void
+		add_neighbour(warthog::search_node* nei, double cost)
+		{
+			neis_->push_back(neighbour_record(nei, cost));
+			//std::cout << " neis_.size() == " << neis_->size() << std::endl;
+		}
 
 };
 

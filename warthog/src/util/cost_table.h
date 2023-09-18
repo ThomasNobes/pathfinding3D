@@ -26,30 +26,30 @@ namespace warthog
 
 class cost_table
 {
-    public:
-        cost_table()
-        {
-            // Tiles out-of-bounds of the map have terrain type 0, so make it untraversable.
-            costs_[0] = 0.0;
-            for (int i = 1; i < 256; i++)
-            {
-                costs_[i] = 0.0 / 0.0;
-            }
-        }
+	public:
+		cost_table()
+		{
+			// Tiles out-of-bounds of the map have terrain type 0, so make it untraversable.
+			costs_[0] = 0.0;
+			for (int i = 1; i < 256; i++)
+			{
+				costs_[i] = 0.0 / 0.0;
+			}
+		}
 
-        cost_table(const char* filename);
+		cost_table(const char* filename);
 
-        warthog::cost_t
-        lowest_cost(warthog::vl_gridmap& map);
+		warthog::cost_t
+		lowest_cost(warthog::vl_gridmap& map);
 
-        warthog::cost_t&
-        operator[](uint8_t index)
-        {
-            return costs_[index];
-        }
+		warthog::cost_t&
+		operator[](uint8_t index)
+		{
+			return costs_[index];
+		}
 
-    private:
-        std::array<warthog::cost_t, 256> costs_;
+	private:
+		std::array<warthog::cost_t, 256> costs_;
 };
 
 }

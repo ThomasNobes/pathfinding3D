@@ -6,7 +6,7 @@
 #include <climits>
 
 warthog::jps::online_jump_point_locator2::online_jump_point_locator2(
-        warthog::gridmap* map) : map_(map)//, jumplimit_(UINT32_MAX)
+		warthog::gridmap* map) : map_(map)//, jumplimit_(UINT32_MAX)
 {
 	rmap_ = create_rmap();
 	current_node_id_ = current_rnode_id_ = warthog::INF32;
@@ -19,7 +19,7 @@ warthog::jps::online_jump_point_locator2::~online_jump_point_locator2()
 }
 
 // create a copy of the grid map which is rotated by 90 degrees clockwise.
-// this version will be used when jumping North or South. 
+// this version will be used when jumping North or South.
 warthog::gridmap*
 warthog::jps::online_jump_point_locator2::create_rmap()
 {
@@ -29,7 +29,7 @@ warthog::jps::online_jump_point_locator2::create_rmap()
 	uint32_t rmapw = maph;
 	warthog::gridmap* rmap = new warthog::gridmap(rmaph, rmapw);
 
-	for(uint32_t x = 0; x < mapw; x++) 
+	for(uint32_t x = 0; x < mapw; x++)
 	{
 		for(uint32_t y = 0; y < maph; y++)
 		{
@@ -46,18 +46,18 @@ warthog::jps::online_jump_point_locator2::create_rmap()
 
 // Finds a jump point successor of node (x, y) in Direction d.
 // Also given is the location of the goal node (goalx, goaly) for a particular
-// search instance. If encountered, the goal node is always returned as a 
+// search instance. If encountered, the goal node is always returned as a
 // jump point successor.
 //
 // @return: the id of a jump point successor or warthog::INF if no jp exists.
 void
 warthog::jps::online_jump_point_locator2::jump(warthog::jps::direction d,
-	   	uint32_t node_id, uint32_t goal_id, 
+	   	uint32_t node_id, uint32_t goal_id,
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-    __jump_east_fp = &warthog::jps::online_jump_point_locator2::__jump_east;
-    __jump_west_fp = &warthog::jps::online_jump_point_locator2::__jump_west;
+	__jump_east_fp = &warthog::jps::online_jump_point_locator2::__jump_east;
+	__jump_west_fp = &warthog::jps::online_jump_point_locator2::__jump_west;
 
 	// cache node and goal ids so we don't need to convert all the time
 	if(goal_id != current_goal_id_)
@@ -104,18 +104,18 @@ warthog::jps::online_jump_point_locator2::jump(warthog::jps::direction d,
 }
 
 // Similar to ::jump. The main difference is that, when jumping, the parent
-// is assumed to be reversed; i.e. in the opposite direction to the jump 
+// is assumed to be reversed; i.e. in the opposite direction to the jump
 // direction (usually the parent and the jump direction are the same)
 //
 // @return: the id of a jump point successor or warthog::INF if no jp exists.
 void
 warthog::jps::online_jump_point_locator2::rjump(warthog::jps::direction d,
-	   	uint32_t node_id, uint32_t goal_id, 
+	   	uint32_t node_id, uint32_t goal_id,
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-    __jump_east_fp = &warthog::jps::online_jump_point_locator2::__rjump_east;
-    __jump_west_fp = &warthog::jps::online_jump_point_locator2::__rjump_west;
+	__jump_east_fp = &warthog::jps::online_jump_point_locator2::__rjump_east;
+	__jump_west_fp = &warthog::jps::online_jump_point_locator2::__rjump_west;
 
 	// cache node and goal ids so we don't need to convert all the time
 	if(goal_id != current_goal_id_)
@@ -182,7 +182,7 @@ warthog::jps::online_jump_point_locator2::jump_north(
 }
 
 void
-warthog::jps::online_jump_point_locator2::__jump_north(uint32_t node_id, 
+warthog::jps::online_jump_point_locator2::__jump_north(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
@@ -193,7 +193,7 @@ warthog::jps::online_jump_point_locator2::__jump_north(uint32_t node_id,
 
 void
 warthog::jps::online_jump_point_locator2::jump_south(
-		std::vector<uint32_t>& jpoints, 
+		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
 	uint32_t rnode_id = current_rnode_id_;
@@ -212,7 +212,7 @@ warthog::jps::online_jump_point_locator2::jump_south(
 }
 
 void
-warthog::jps::online_jump_point_locator2::__jump_south(uint32_t node_id, 
+warthog::jps::online_jump_point_locator2::__jump_south(uint32_t node_id,
 		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
@@ -223,7 +223,7 @@ warthog::jps::online_jump_point_locator2::__jump_south(uint32_t node_id,
 
 void
 warthog::jps::online_jump_point_locator2::jump_east(
-		std::vector<uint32_t>& jpoints, 
+		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
 	uint32_t node_id = current_node_id_;
@@ -242,8 +242,8 @@ warthog::jps::online_jump_point_locator2::jump_east(
 
 
 void
-warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id, 
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id,
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
 	uint32_t neis[3] = {0, 0, 0};
@@ -252,19 +252,19 @@ warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id,
 	jumpnode_id = node_id;
 	while(true)
 	{
-		// read in tiles from 3 adjacent rows. the curent node 
+		// read in tiles from 3 adjacent rows. the curent node
 		// is in the low byte of the middle row
 		mymap->get_neighbours_32bit(jumpnode_id, neis);
 
-		// identify forced neighbours and deadend tiles. 
-		// forced neighbours are found in the top or bottom row. they 
+		// identify forced neighbours and deadend tiles.
+		// forced neighbours are found in the top or bottom row. they
 		// can be identified as a non-obstacle tile that follows
 		// immediately  after an obstacle tile. A dead-end tile is
-		// an obstacle found  on the middle row; 
-		uint32_t 
+		// an obstacle found  on the middle row;
+		uint32_t
 		forced_bits = (~neis[0] << 1) & neis[0];
 		forced_bits |= (~neis[2] << 1) & neis[2];
-		uint32_t 
+		uint32_t
 		deadend_bits = ~neis[1];
 
 		// stop if we found any forced or dead-end tiles
@@ -272,14 +272,14 @@ warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id,
 		if(stop_bits)
 		{
 			int stop_pos = __builtin_ffs(stop_bits)-1; // returns idx+1
-			jumpnode_id += (uint32_t)stop_pos; 
+			jumpnode_id += (uint32_t)stop_pos;
 			deadend = deadend_bits & (1 << stop_pos);
 			break;
 		}
 
 		// jump to the last position in the cache. we do not jump past the end
 		// in case the last tile from the row above or below is an obstacle.
-		// Such a tile, followed by a non-obstacle tile, would yield a forced 
+		// Such a tile, followed by a non-obstacle tile, would yield a forced
 		// neighbour that we don't want to miss.
 		jumpnode_id += 31;
 	}
@@ -302,52 +302,52 @@ warthog::jps::online_jump_point_locator2::__jump_east(uint32_t node_id,
 		jumpnode_id = warthog::INF32;
 	}
 	jumpcost = num_steps ;
-	
+
 }
 
 void
-warthog::jps::online_jump_point_locator2::__rjump_east(uint32_t node_id, 
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+warthog::jps::online_jump_point_locator2::__rjump_east(uint32_t node_id,
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
-    uint32_t neis[3] = {0, 0, 0};
+	uint32_t neis[3] = {0, 0, 0};
 	bool deadend = false;
 
 	jumpnode_id = node_id;
 	while(true)
 	{
-		// read in tiles from 3 adjacent rows. the curent node 
+		// read in tiles from 3 adjacent rows. the curent node
 		// is in the low byte of the middle row
 		mymap->get_neighbours_32bit(jumpnode_id, neis);
 
-		// identify forced neighbours and deadend tiles. 
-		// forced neighbours are found in the top or bottom row. they 
+		// identify forced neighbours and deadend tiles.
+		// forced neighbours are found in the top or bottom row. they
 		// can be identified as a non-obstacle tile that follows
 		// immediately  after an obstacle tile. A dead-end tile is
-		// an obstacle found  on the middle row; 
-		uint32_t 
+		// an obstacle found  on the middle row;
+		uint32_t
 		forced_bits =  (~neis[0] >> 1) & neis[0];
 		forced_bits |= (~neis[2] >> 1) & neis[2];
-        
-		uint32_t 
+
+		uint32_t
 		deadend_bits = ~neis[1];
 
-        // hacky: yields false positives without this
-        deadend_bits = deadend_bits >> 1;
+		// hacky: yields false positives without this
+		deadend_bits = deadend_bits >> 1;
 
 		// stop if we found any forced or dead-end tiles
 		int stop_bits = (int)(forced_bits | deadend_bits);
 		if(stop_bits)
 		{
 			int stop_pos = __builtin_ffs(stop_bits)-1; // returns idx+1
-			jumpnode_id += (uint32_t)stop_pos; 
+			jumpnode_id += (uint32_t)stop_pos;
 			deadend = deadend_bits & (1 << stop_pos);
 			break;
 		}
 
 		// jump to the last position in the cache. we do not jump past the end
 		// in case the last tile from the row above or below is an obstacle.
-		// Such a tile, followed by a non-obstacle tile, would yield a forced 
+		// Such a tile, followed by a non-obstacle tile, would yield a forced
 		// neighbour that we don't want to miss.
 		jumpnode_id += 31;
 	}
@@ -367,17 +367,17 @@ warthog::jps::online_jump_point_locator2::__rjump_east(uint32_t node_id,
 		// correct here since we just inverted neis[1] and then
 		// looked for the first set bit. need -1 to fix it.
 		num_steps -= (1 && num_steps);
-        //num_steps++; // fix sideeffect of previous hacky fix
+		//num_steps++; // fix sideeffect of previous hacky fix
 		jumpnode_id = warthog::INF32;
 	}
 	jumpcost = num_steps ;
-	
+
 }
 
-// analogous to ::jump_east 
+// analogous to ::jump_east
 void
 warthog::jps::online_jump_point_locator2::jump_west(
-		std::vector<uint32_t>& jpoints, 
+		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
 	uint32_t node_id = current_node_id_;
@@ -395,8 +395,8 @@ warthog::jps::online_jump_point_locator2::jump_west(
 }
 
 void
-warthog::jps::online_jump_point_locator2::__jump_west(uint32_t node_id, 
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+warthog::jps::online_jump_point_locator2::__jump_west(uint32_t node_id,
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
 	bool deadend = false;
@@ -410,10 +410,10 @@ warthog::jps::online_jump_point_locator2::__jump_west(uint32_t node_id,
 		mymap->get_neighbours_upper_32bit(jumpnode_id, neis);
 
 		// identify forced and dead-end nodes
-		uint32_t 
+		uint32_t
 		forced_bits = (~neis[0] >> 1) & neis[0];
 		forced_bits |= (~neis[2] >> 1) & neis[2];
-		uint32_t 
+		uint32_t
 		deadend_bits = ~neis[1];
 
 		// stop if we encounter any forced or deadend nodes
@@ -428,7 +428,7 @@ warthog::jps::online_jump_point_locator2::__jump_west(uint32_t node_id,
 		// jump to the end of cache. jumping +32 involves checking
 		// for forced neis between adjacent sets of contiguous tiles
 		jumpnode_id -= 31;
-	
+
 	}
 
 	uint32_t num_steps = node_id - jumpnode_id;
@@ -452,8 +452,8 @@ warthog::jps::online_jump_point_locator2::__jump_west(uint32_t node_id,
 }
 
 void
-warthog::jps::online_jump_point_locator2::__rjump_west(uint32_t node_id, 
-		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+warthog::jps::online_jump_point_locator2::__rjump_west(uint32_t node_id,
+		uint32_t goal_id, uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		warthog::gridmap* mymap)
 {
 	bool deadend = false;
@@ -467,14 +467,14 @@ warthog::jps::online_jump_point_locator2::__rjump_west(uint32_t node_id,
 		mymap->get_neighbours_upper_32bit(jumpnode_id, neis);
 
 		// identify forced and dead-end nodes
-		uint32_t 
+		uint32_t
 		forced_bits = (~neis[0] << 1) & neis[0];
 		forced_bits |= (~neis[2] << 1) & neis[2];
-		uint32_t 
+		uint32_t
 		deadend_bits = ~neis[1];
 
-        // hacky: need this to avoid false positives
-        deadend_bits = deadend_bits << 1; 
+		// hacky: need this to avoid false positives
+		deadend_bits = deadend_bits << 1;
 
 		// stop if we encounter any forced or deadend nodes
 		uint32_t stop_bits = (forced_bits | deadend_bits);
@@ -505,7 +505,7 @@ warthog::jps::online_jump_point_locator2::__rjump_west(uint32_t node_id,
 		// correct here since we just inverted neis[1] and then
 		// counted leading zeroes. need -1 to fix it.
 		num_steps -= (1 && num_steps);
-        //num_steps++;  // fix sideeffect of hacky fix
+		//num_steps++;  // fix sideeffect of hacky fix
 		jumpnode_id = warthog::INF32;
 	}
 	jumpcost = num_steps ;
@@ -540,7 +540,7 @@ warthog::jps::online_jump_point_locator2::jump_northeast(
 		__jump_northeast(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
-				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
+				jumpnode_id, jumpcost, jp1_id, jp1_cost,
 				jp2_id, jp2_cost);
 
 		if(jp1_id != warthog::INF32)
@@ -564,9 +564,9 @@ warthog::jps::online_jump_point_locator2::jump_northeast(
 
 void
 warthog::jps::online_jump_point_locator2::__jump_northeast(
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
-		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2)
 {
@@ -588,10 +588,10 @@ warthog::jps::online_jump_point_locator2::__jump_northeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 
 	}
@@ -628,7 +628,7 @@ warthog::jps::online_jump_point_locator2::jump_northwest(
 		__jump_northwest(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
-				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
+				jumpnode_id, jumpcost, jp1_id, jp1_cost,
 				jp2_id, jp2_cost);
 
 		if(jp1_id != warthog::INF32)
@@ -652,10 +652,10 @@ warthog::jps::online_jump_point_locator2::jump_northwest(
 
 void
 warthog::jps::online_jump_point_locator2::__jump_northwest(
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		uint32_t& jp_id1, warthog::cost_t& cost1, 
+		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2)
 
 {
@@ -677,10 +677,10 @@ warthog::jps::online_jump_point_locator2::__jump_northwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
-		   	break; 
+		   	break;
 		}
 	}
 	jumpnode_id = node_id;
@@ -706,7 +706,7 @@ warthog::jps::online_jump_point_locator2::jump_southeast(
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t neis;
 	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	
+
 	// early return if the first diagonal step is invalid
 	// (validity of subsequent steps is checked by straight jump functions)
 	if((neis & 394752) != 394752) { return; }
@@ -716,7 +716,7 @@ warthog::jps::online_jump_point_locator2::jump_southeast(
 		__jump_southeast(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
-				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
+				jumpnode_id, jumpcost, jp1_id, jp1_cost,
 				jp2_id, jp2_cost);
 
 		if(jp1_id != warthog::INF32)
@@ -740,10 +740,10 @@ warthog::jps::online_jump_point_locator2::jump_southeast(
 
 void
 warthog::jps::online_jump_point_locator2::__jump_southeast(
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		uint32_t& jp_id1, warthog::cost_t& cost1, 
+		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2)
 
 {
@@ -765,10 +765,10 @@ warthog::jps::online_jump_point_locator2::__jump_southeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
-			node_id = jp_id1 = jp_id2 = warthog::INF32; 
-			break; 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
+			node_id = jp_id1 = jp_id2 = warthog::INF32;
+			break;
 		}
 	}
 	jumpnode_id = node_id;
@@ -789,7 +789,7 @@ warthog::jps::online_jump_point_locator2::jump_southwest(
 	uint32_t goal_id = current_goal_id_;
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
-	
+
 	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 	// from the grid. next_id at centre. Assume little endian format.
 	uint32_t neis;
@@ -803,7 +803,7 @@ warthog::jps::online_jump_point_locator2::jump_southwest(
 		__jump_southwest(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
-				jumpnode_id, jumpcost, 
+				jumpnode_id, jumpcost,
 				jp1_id, jp1_cost, jp2_id, jp2_cost);
 
 		if(jp1_id != warthog::INF32)
@@ -827,10 +827,10 @@ warthog::jps::online_jump_point_locator2::jump_southwest(
 
 void
 warthog::jps::online_jump_point_locator2::__jump_southwest(
-		uint32_t& node_id, uint32_t& rnode_id, 
+		uint32_t& node_id, uint32_t& rnode_id,
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-		uint32_t& jp_id1, warthog::cost_t& cost1, 
+		uint32_t& jp_id1, warthog::cost_t& cost1,
 		uint32_t& jp_id2, warthog::cost_t& cost2)
 {
 	// jump a single step (no corner cutting)
@@ -850,10 +850,10 @@ warthog::jps::online_jump_point_locator2::__jump_southwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
-		{ 
+		if(!((uint64_t)cost1 && (uint64_t)cost2))
+		{
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
-		   	break; 
+		   	break;
 		}
 	}
 	jumpnode_id = node_id;

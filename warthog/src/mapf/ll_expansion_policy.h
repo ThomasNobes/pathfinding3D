@@ -31,12 +31,12 @@
 namespace warthog
 {
 
-class ll_expansion_policy 
+class ll_expansion_policy
 {
 	public:
 		ll_expansion_policy(
-                warthog::gridmap* map, 
-                warthog::cbs_ll_heuristic* h);
+				warthog::gridmap* map,
+				warthog::cbs_ll_heuristic* h);
 
 		~ll_expansion_policy();
 
@@ -44,46 +44,46 @@ class ll_expansion_policy
 		reset()
 		{
 			current_ = 0;
-            neis_->clear();
+			neis_->clear();
 		}
 
 		inline void
 		first(warthog::search_node*& ret, double& cost)
 		{
-            current_ = 0;
-            n(ret, cost);
+			current_ = 0;
+			n(ret, cost);
 		}
 
 		inline void
 		n(warthog::search_node*& ret, double& cost)
 		{
-            if(current_ < neis_->size())
-            {
-                ret = (*neis_)[current_].first;
-                cost = (*neis_)[current_].second;
-            }
-            else
-            {
-                ret = 0;
-                cost = 0;
-            }
+			if(current_ < neis_->size())
+			{
+				ret = (*neis_)[current_].first;
+				cost = (*neis_)[current_].second;
+			}
+			else
+			{
+				ret = 0;
+				cost = 0;
+			}
 		}
 
 		inline void
 		next(warthog::search_node*& ret, double& cost)
 		{
-            current_++;
-            n(ret, cost);
+			current_++;
+			n(ret, cost);
 		}
 
-		void 
+		void
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        void
-        get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
+		void
+		get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
-        void
-        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+		void
+		get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
 		void
 		print_node(warthog::search_node* n, std::ostream& out)
@@ -95,82 +95,82 @@ class ll_expansion_policy
 			n->print(out);
 		}
 
-        warthog::search_node* 
-        generate_start_node(warthog::problem_instance* pi);
+		warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
 
-        warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
-        
-        warthog::search_node*
-        generate(warthog::sn_id_t node_id)
-        {
-            return __generate((uint32_t)node_id, node_id>>32);
-        }
+		warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
 
-        inline bool
-        is_target(warthog::search_node* n, warthog::problem_instance* pi)
-        {
-            // agents must arrive at the xy location of the target
-            uint32_t xy_id = (uint32_t)(n->get_id() & UINT32_MAX);
-            if(xy_id != (uint32_t)pi->target_) { return false; }
+		warthog::search_node*
+		generate(warthog::sn_id_t node_id)
+		{
+			return __generate((uint32_t)node_id, node_id>>32);
+		}
 
-            uint32_t arrival_time = (uint32_t)(n->get_id() >> 32);
-            std::vector<warthog::mapf::cell_constraint>& xy_cons = 
-                cons_->get_constraint_set((uint32_t)(n->get_id()));
+		inline bool
+		is_target(warthog::search_node* n, warthog::problem_instance* pi)
+		{
+			// agents must arrive at the xy location of the target
+			uint32_t xy_id = (uint32_t)(n->get_id() & UINT32_MAX);
+			if(xy_id != (uint32_t)pi->target_) { return false; }
 
-            // the arrival is _safe_ if the agent never has to move again
-            for(uint32_t i = 0; i < xy_cons.size(); i++)
-            {
-                if((xy_cons.at(i).timestep_ >= arrival_time) &&
-                    xy_cons.at(i).v_) 
-                { return false; }
-            }
-            return true;
-        }
+			uint32_t arrival_time = (uint32_t)(n->get_id() >> 32);
+			std::vector<warthog::mapf::cell_constraint>& xy_cons =
+				cons_->get_constraint_set((uint32_t)(n->get_id()));
 
-        warthog::mapf::time_constraints<warthog::mapf::cell_constraint>*
-        get_time_constraints() { return cons_; }
+			// the arrival is _safe_ if the agent never has to move again
+			for(uint32_t i = 0; i < xy_cons.size(); i++)
+			{
+				if((xy_cons.at(i).timestep_ >= arrival_time) &&
+					xy_cons.at(i).v_)
+				{ return false; }
+			}
+			return true;
+		}
 
-        void
-        reset_search_metrics() {}
+		warthog::mapf::time_constraints<warthog::mapf::cell_constraint>*
+		get_time_constraints() { return cons_; }
 
-		size_t 
-        mem();
+		void
+		reset_search_metrics() {}
 
-	
+		size_t
+		mem();
+
+
 	private:
-        typedef std::pair<warthog::search_node*, double> neighbour_record;
+		typedef std::pair<warthog::search_node*, double> neighbour_record;
 
 		warthog::gridmap* map_;
-        uint32_t map_xy_sz_;
-        warthog::cbs_ll_heuristic* h_;
+		uint32_t map_xy_sz_;
+		warthog::cbs_ll_heuristic* h_;
 
-        std::vector<warthog::mem::node_pool*>* search_node_pool_;
-        warthog::mapf::time_constraints<warthog::mapf::cell_constraint>* cons_;
+		std::vector<warthog::mem::node_pool*>* search_node_pool_;
+		warthog::mapf::time_constraints<warthog::mapf::cell_constraint>* cons_;
 
-        arraylist<neighbour_record>* neis_;
-        uint32_t current_;
+		arraylist<neighbour_record>* neis_;
+		uint32_t current_;
 
-        inline warthog::search_node* 
-        __generate(uint32_t xy_id, uint32_t timestep)
-        {
-            while(timestep >= search_node_pool_->size())
-            {
-                search_node_pool_->push_back(
-                            new warthog::mem::node_pool(
-                                map_->height() * map_->width()));
-            }
-            warthog::search_node* nei = search_node_pool_->at(timestep)->generate(xy_id);
-            nei->set_id((((warthog::sn_id_t)timestep) << 32) | xy_id);
-            return nei;
-        }
+		inline warthog::search_node*
+		__generate(uint32_t xy_id, uint32_t timestep)
+		{
+			while(timestep >= search_node_pool_->size())
+			{
+				search_node_pool_->push_back(
+							new warthog::mem::node_pool(
+								map_->height() * map_->width()));
+			}
+			warthog::search_node* nei = search_node_pool_->at(timestep)->generate(xy_id);
+			nei->set_id((((warthog::sn_id_t)timestep) << 32) | xy_id);
+			return nei;
+		}
 
 
-        inline void 
-        add_neighbour(warthog::search_node* nei, double cost)
-        {
-            neis_->push_back(neighbour_record(nei, cost));
-        }
+		inline void
+		add_neighbour(warthog::search_node* nei, double cost)
+		{
+			neis_->push_back(neighbour_record(nei, cost));
+		}
 
 };
 

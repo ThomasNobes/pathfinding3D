@@ -36,14 +36,14 @@ warthog::offline_jump_point_locator::preproc()
 //			std::cout << mapid << " ";
 			for(uint32_t i = 0; i < 8; i++)
 			{
-				warthog::jps::direction dir = 
+				warthog::jps::direction dir =
 					(warthog::jps::direction)(1 << i);
 //				std::cout << dir << ": ";
 				uint32_t jumpnode_id;
 				double jumpcost;
 				jpl.jump(dir, mapid,
 						warthog::INF32, jumpnode_id, jumpcost);
-				
+
 				// convert from cost to number of steps
 				if(dir > 8)
 				{
@@ -62,7 +62,7 @@ warthog::offline_jump_point_locator::preproc()
 				//if(num_steps > 32767)
 				//{
 				//	num_steps = 32767;
-				//	jumpnode_id = 0; 
+				//	jumpnode_id = 0;
 				//}
 
 				db_[mapid*8 + i] |= num_steps;
@@ -89,12 +89,12 @@ warthog::offline_jump_point_locator::load(const char* filename)
 	strcat(fname, ".jps+");
 	FILE* f = fopen(fname, "rb");
 	std::cerr << "loading "<<fname << "... ";
-	if(f == NULL) 
+	if(f == NULL)
 	{
 		std::cerr << "no dice. oh well. keep going.\n"<<std::endl;
 		return false;
 	}
-	
+
 	fread(&dbsize_, sizeof(dbsize_), 1, f);
 	std::cerr <<"#labels="<<dbsize_<<std::endl;
 
@@ -104,7 +104,7 @@ warthog::offline_jump_point_locator::load(const char* filename)
 	return true;
 }
 
-void 
+void
 warthog::offline_jump_point_locator::save(const char* filename)
 {
 	char fname[256];
@@ -113,7 +113,7 @@ warthog::offline_jump_point_locator::save(const char* filename)
 	std::cerr << "saving to file "<<fname<<"; nodes="<<dbsize_<<" size: "<<sizeof(db_[0])<<std::endl;
 
 	FILE* f = fopen(fname, "wb");
-	if(f == NULL) 
+	if(f == NULL)
 	{
 		std::cerr << "err; cannot write jump-point graph to file "
 			<<fname<<". oh well. try to keep going.\n"<<std::endl;
@@ -127,8 +127,8 @@ warthog::offline_jump_point_locator::save(const char* filename)
 }
 
 void
-warthog::offline_jump_point_locator::jump(warthog::jps::direction d, 
-		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id, 
+warthog::offline_jump_point_locator::jump(warthog::jps::direction d,
+		uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
 		double& jumpcost)
 {
 	current_ = max_ = 0;
@@ -180,7 +180,7 @@ warthog::offline_jump_point_locator::jump_northwest(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (ny - gy);
-		uint32_t xdelta = (nx - gx); 
+		uint32_t xdelta = (nx - gx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			jumpnode_id = warthog::INF32;
@@ -235,7 +235,7 @@ warthog::offline_jump_point_locator::jump_northeast(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (ny - gy);
-		uint32_t xdelta = (gx - nx); 
+		uint32_t xdelta = (gx - nx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			jumpnode_id = warthog::INF32;
@@ -290,7 +290,7 @@ warthog::offline_jump_point_locator::jump_southwest(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (gy - ny);
-		uint32_t xdelta = (nx - gx); 
+		uint32_t xdelta = (nx - gx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			jumpnode_id = warthog::INF32;
@@ -301,10 +301,10 @@ warthog::offline_jump_point_locator::jump_southwest(uint32_t node_id,
 				nid = node_id + (mapw - 1) * steps_to_nid;
 				jump_west(nid, goal_id, jumpnode_id, jumpcost);
 				if(jumpnode_id == goal_id)
-				{ 
+				{
 					jumpnode_id = goal_id;
 					jumpcost = steps_to_nid * warthog::DBL_ROOT_TWO + jumpcost;
-					return; 
+					return;
 				}
 			}
 			else if(xdelta <= num_steps)
@@ -313,10 +313,10 @@ warthog::offline_jump_point_locator::jump_southwest(uint32_t node_id,
 				nid = node_id + (mapw - 1) * steps_to_nid;
 				jump_south(nid, goal_id, jumpnode_id, jumpcost);
 				if(jumpnode_id == goal_id)
-				{ 
+				{
 					jumpnode_id = goal_id;
 					jumpcost = steps_to_nid * warthog::DBL_ROOT_TWO + jumpcost;
-					return; 
+					return;
 				}
 			}
 		}
@@ -336,7 +336,7 @@ warthog::offline_jump_point_locator::jump_southeast(uint32_t node_id,
 	uint16_t label = db_[8*node_id + 6];
 	uint16_t num_steps = label & 32767;
 	uint32_t mapw = map_->width();
-	
+
 	// goal test (so many div ops! and branches! how ugly!)
 	if((goal_id - node_id) < map_->padded_mapsize())
 	{
@@ -345,7 +345,7 @@ warthog::offline_jump_point_locator::jump_southeast(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (gy - ny);
-		uint32_t xdelta = (gx - nx); 
+		uint32_t xdelta = (gx - nx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			uint32_t nid, steps_to_nid;
@@ -356,10 +356,10 @@ warthog::offline_jump_point_locator::jump_southeast(uint32_t node_id,
 				nid = node_id + (mapw + 1) * steps_to_nid;
 				jump_east(nid, goal_id, jumpnode_id, jumpcost);
 				if(jumpnode_id == goal_id)
-				{ 
+				{
 					jumpnode_id = goal_id;
 					jumpcost = steps_to_nid * warthog::DBL_ROOT_TWO + jumpcost;
-					return; 
+					return;
 				}
 			}
 			else if(xdelta <= num_steps)
@@ -368,10 +368,10 @@ warthog::offline_jump_point_locator::jump_southeast(uint32_t node_id,
 				nid = node_id + (mapw + 1) * steps_to_nid;
 				jump_south(nid, goal_id, jumpnode_id, jumpcost);
 				if(jumpnode_id == goal_id)
-				{ 
+				{
 					jumpnode_id = goal_id;
 					jumpcost = steps_to_nid * warthog::DBL_ROOT_TWO + jumpcost;
-					return; 
+					return;
 				}
 			}
 		}
@@ -397,9 +397,9 @@ warthog::offline_jump_point_locator::jump_north(uint32_t node_id,
 	{
 		uint32_t gx = goal_id % map_->width();
 		uint32_t nx = node_id % map_->width();
-		if(nx == gx) 
-		{ 
-			jumpnode_id = goal_id; 
+		if(nx == gx)
+		{
+			jumpnode_id = goal_id;
 			jumpcost = (goal_delta / map_->width());
 			return;
 		}
@@ -417,7 +417,7 @@ warthog::offline_jump_point_locator::jump_south(uint32_t node_id,
 {
 	uint16_t label = db_[8*node_id + 1];
 	uint16_t num_steps = label & 32767;
-	
+
 	// do not jump over the goal
 	uint32_t id_delta = num_steps * map_->width();
 	uint32_t goal_delta = goal_id - node_id;
@@ -425,9 +425,9 @@ warthog::offline_jump_point_locator::jump_south(uint32_t node_id,
 	{
 		uint32_t gx = goal_id % map_->width();
 		uint32_t nx = node_id % map_->width();
-		if(nx == gx) 
-		{ 
-			jumpnode_id = goal_id; 
+		if(nx == gx)
+		{
+			jumpnode_id = goal_id;
 			jumpcost = goal_delta / map_->width();
 			return;
 		}

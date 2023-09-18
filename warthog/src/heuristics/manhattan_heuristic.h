@@ -19,15 +19,15 @@ class manhattan_heuristic
 {
 	public:
 		manhattan_heuristic(uint32_t mapwidth, uint32_t mapheight)
-		 : mapwidth_(mapwidth) 
-        { }
+		 : mapwidth_(mapwidth)
+		{ }
 
 		~manhattan_heuristic() {}
 
 		inline double
 		h(int32_t x, int32_t y, int32_t x2, int32_t y2)
 		{
-            // NB: precision loss when double is an integer
+			// NB: precision loss when double is an integer
 			return (abs(x-x2) + abs(y-y2));
 		}
 
@@ -41,8 +41,8 @@ class manhattan_heuristic
 			return this->h(x, y, x2, y2);
 		}
 
-        size_t
-        mem() { return sizeof(this); }
+		size_t
+		mem() { return sizeof(this); }
 
 	private:
 		uint32_t mapwidth_;

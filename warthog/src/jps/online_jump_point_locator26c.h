@@ -749,7 +749,7 @@ class online_jump_point_locator26c
 		{
 			uint32_t num_steps = 0;
 			// calculate a step bound according to jumplimit policy
-			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_2D()); // TODO: its the bloody 2D case no? this happens twic eand overwrites the other one.
+			bounding_policy_->update_allowed_steps(d, jlt, &bounding_policy_->get_allowed_steps_2D());
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.

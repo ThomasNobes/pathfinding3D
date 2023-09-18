@@ -2,7 +2,7 @@
 
 std::ostream& operator<<(std::ostream& str, warthog::problem_instance& pi)
 {
-    pi.print(str);
+	pi.print(str);
 
-    return str;
+	return str;
 }

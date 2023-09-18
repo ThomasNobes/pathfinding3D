@@ -8,7 +8,7 @@
 //
 // In the case where diagonal moves are allowed
 // corner-cutting is forbidden.
-// i.e. 
+// i.e.
 //
 // ab
 // cd
@@ -36,11 +36,11 @@ class gridmap_expansion_policy : public expansion_policy
 		gridmap_expansion_policy(warthog::gridmap* map, bool manhattan = false);
 		virtual ~gridmap_expansion_policy() { }
 
-		virtual void 
+		virtual void
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual void
-        get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
+		virtual void
+		get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
 
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
@@ -55,18 +55,18 @@ class gridmap_expansion_policy : public expansion_policy
 			n->print(out);
 		}
 
-        virtual warthog::search_node* 
-        generate_start_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
 
-        virtual warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
 
 		virtual size_t
 		mem();
-	
+
 	private:
 		warthog::gridmap* map_;
-        bool manhattan_;
+		bool manhattan_;
 };
 
 }

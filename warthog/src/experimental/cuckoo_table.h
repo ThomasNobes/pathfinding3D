@@ -47,7 +47,7 @@ class cuckoo_bucket
 		{
 			delete [] elts_;
 		}
-		
+
 		inline bool
 		insert(unsigned int value)
 		{
@@ -70,7 +70,7 @@ class cuckoo_bucket
 			return tmp;
 		}
 
-		inline bool 
+		inline bool
 		contains(unsigned int value)
 		{
 			for(unsigned int i=0; i < warthog::hash::BUCKET_SIZE; i++)
@@ -96,7 +96,7 @@ class cuckoo_bucket
 			}
 			return false;
 		}
-		
+
 		inline void
 		clear()
 		{
@@ -106,7 +106,7 @@ class cuckoo_bucket
 			}
 		}
 
-		inline unsigned int 
+		inline unsigned int
 		get(unsigned int index)
 		{
 			if(index > warthog::hash::BUCKET_SIZE)
@@ -126,16 +126,16 @@ class cuckoo_table
 		cuckoo_table(unsigned int num_elements) ;
 		virtual ~cuckoo_table();
 
-		void 
+		void
 		clear();
 
-		unsigned int 
+		unsigned int
 		max_elements()
 		{
 			return max_buckets_*2*warthog::hash::BUCKET_SIZE;
 		}
 
-		void 
+		void
 		rehash(unsigned int num_elements);
 
 		// @return true if an element was erased; else false
@@ -150,7 +150,7 @@ class cuckoo_table
 		}
 
 		// @return: true if insertion successful, else false
-		inline bool 
+		inline bool
 		insert(unsigned int value)
 		{
 			if(value == UINT_MAX)
@@ -176,17 +176,17 @@ class cuckoo_table
 			return true;
 		}
 
-		
+
 		inline bool
 		contains(unsigned int value)
 		{
-			return 
+			return
 				f_[h1(value)].contains(value) ||
 			   	s_[h2(value)].contains(value);
 		}
 
 		// @return load factor for the table
-		inline double 
+		inline double
 		load()
 		{
 			return stored_elements_ /
@@ -201,7 +201,7 @@ class cuckoo_table
 			<< "cuckoo_table::max_elements: " << max_buckets_*2*warthog::hash::BUCKET_SIZE<<"\n";
 		}
 
-		inline void 
+		inline void
 		set_verbose(bool verbose)
 		{
 			this->verbose_ = verbose;
@@ -217,22 +217,22 @@ class cuckoo_table
 
 	private:
 		cuckoo_table(const cuckoo_table& other) {}
-		cuckoo_table& operator=(const cuckoo_table& other) 
-		{ 
-			return *this; 
+		cuckoo_table& operator=(const cuckoo_table& other)
+		{
+			return *this;
 		}
 
 		// @return fnv_hash(value) -- truncated to the maximum number of
 		// buckets available in the table.
-		unsigned int 
+		unsigned int
 		h1(unsigned int value)
 		{
 			return this->fnv_hash(value) & (max_buckets_-1);
 		}
 
-		// @return ~h1(value) -- truncated to the maxmimum number of buckets 
+		// @return ~h1(value) -- truncated to the maxmimum number of buckets
 		// available in the table
-		unsigned int 
+		unsigned int
 		h2(unsigned int value)
 		{
 			value += (value << 12);
@@ -246,10 +246,10 @@ class cuckoo_table
 			return value & (max_buckets_-1);
 		}
 
-		// 32bit FNV variant due to Bret Mulvey; uses a modified mixin to 
+		// 32bit FNV variant due to Bret Mulvey; uses a modified mixin to
 		// improve avalanching properties.
 		// See http://bretm.home.comcast.net/~bretm/hash/6.html
-		unsigned int 
+		unsigned int
 		fnv_hash(unsigned int value)
 		{
 			unsigned int hash = warthog::FNV32_offset_basis;

@@ -35,29 +35,29 @@ namespace label
 
 struct dfs_label
 {
-    typedef uint8_t T_FLAG;
-    dfs_label() { }
+	typedef uint8_t T_FLAG;
+	dfs_label() { }
 
-    dfs_label&
-    operator=(const dfs_label& other)
-    {
-        bbox_ = other.bbox_;
-        return *this;
-    }
+	dfs_label&
+	operator=(const dfs_label& other)
+	{
+		bbox_ = other.bbox_;
+		return *this;
+	}
 
-    void
-    merge(const dfs_label& other)
-    {
-        bbox_.grow(other.bbox_);
-    }
+	void
+	merge(const dfs_label& other)
+	{
+		bbox_.grow(other.bbox_);
+	}
 
-    void
-    print(std::ostream& out)
-    {
-        out << " dfs_label";
-        bbox_.print(out);
-    }
-    warthog::geom::rectangle bbox_;
+	void
+	print(std::ostream& out)
+	{
+		out << " dfs_label";
+		bbox_.print(out);
+	}
+	warthog::geom::rectangle bbox_;
 };
 
 std::istream&
@@ -68,80 +68,80 @@ operator<<(std::ostream& out, warthog::label::dfs_label& label);
 
 class dfs_labelling
 {
-    friend std::ostream&
-    operator<<(std::ostream& out, dfs_labelling& lab);
+	friend std::ostream&
+	operator<<(std::ostream& out, dfs_labelling& lab);
 
-    friend std::istream&
-    operator>>(std::istream& in, warthog::label::dfs_labelling& lab);
+	friend std::istream&
+	operator>>(std::istream& in, warthog::label::dfs_labelling& lab);
 
-    public:
+	public:
 
-        dfs_labelling(warthog::ch::ch_data*);
+		dfs_labelling(warthog::ch::ch_data*);
 
-        ~dfs_labelling();
+		~dfs_labelling();
 
-        inline warthog::ch::ch_data*
-        get_ch_data()
-        {
-            return chd_;
-        }
+		inline warthog::ch::ch_data*
+		get_ch_data()
+		{
+			return chd_;
+		}
 
-        dfs_label&
-        get_label(uint32_t node_id, uint32_t edge_idx)
-        {
-            assert(edge_idx < lab_->at(node_id).size());
-            return lab_->at(node_id).at(edge_idx);
-        }
+		dfs_label&
+		get_label(uint32_t node_id, uint32_t edge_idx)
+		{
+			assert(edge_idx < lab_->at(node_id).size());
+			return lab_->at(node_id).at(edge_idx);
+		}
 
-        inline uint32_t
-        get_dfs_index(uint32_t graph_id) { return dfs_order_->at(graph_id); }
+		inline uint32_t
+		get_dfs_index(uint32_t graph_id) { return dfs_order_->at(graph_id); }
 
-        inline size_t
-        mem()
-        {
-            size_t retval = sizeof(this);
-            for(uint32_t i = 0; i < lab_->size(); i++)
-            {
-                retval += (sizeof(dfs_label) )
-                    * lab_->at(i).size();
-            }
-            retval += sizeof(int32_t) * dfs_order_->size();
-            return retval;
-        }
+		inline size_t
+		mem()
+		{
+			size_t retval = sizeof(this);
+			for(uint32_t i = 0; i < lab_->size(); i++)
+			{
+				retval += (sizeof(dfs_label) )
+					* lab_->at(i).size();
+			}
+			retval += sizeof(int32_t) * dfs_order_->size();
+			return retval;
+		}
 
-        // compute labels for all nodes specified by the given workload
-        void
-        precompute(warthog::util::workload_manager* workload);
+		// compute labels for all nodes specified by the given workload
+		void
+		precompute(warthog::util::workload_manager* workload);
 
-    private:
+	private:
 
-        warthog::ch::ch_data* chd_;
+		warthog::ch::ch_data* chd_;
 
-        // these two pointers are populated from ::chd_
-        warthog::graph::xy_graph* g_;
-        std::vector<uint32_t>* level_;
+		// these two pointers are populated from ::chd_
+		warthog::graph::xy_graph* g_;
+		std::vector<uint32_t>* level_;
 
-        uint32_t apex_id_;
+		uint32_t apex_id_;
 
-        std::vector<uint32_t>* dfs_order_;
-        std::vector< std::vector< dfs_label >>* lab_;
+		std::vector<uint32_t>* dfs_order_;
+		std::vector< std::vector< dfs_label >>* lab_;
 
-        // Computes a DFS post-order id for every node in a contraction
-        // hierarchy (i.e. a top-down traversal)
-        // @param id of the highest node in the contraction hierarchy
-        uint32_t
-        compute_dfs_postorder_ids_ch(std::vector<uint32_t>* dfs_ids);
+		// Computes a DFS post-order id for every node in a contraction
+		// hierarchy (i.e. a top-down traversal)
+		// @param id of the highest node in the contraction hierarchy
+		uint32_t
+		compute_dfs_postorder_ids_ch(std::vector<uint32_t>* dfs_ids);
 
-        // Perform a DFS traversal through the contraction hierarchy
-        // and compute a bounding box for each up and down edge.
-        // For down edges, the box contains all nodes in the down closure.
-        // For up edges, the box contains all nodes in the up closure C
-        // PLUS for every node n \in C, the set of nodes found in the down
-        // closure for n.
-        //
-        // @param workload specifies which nodes to
-        void
-        compute_dfs_labels(warthog::util::workload_manager* workload);
+		// Perform a DFS traversal through the contraction hierarchy
+		// and compute a bounding box for each up and down edge.
+		// For down edges, the box contains all nodes in the down closure.
+		// For up edges, the box contains all nodes in the up closure C
+		// PLUS for every node n \in C, the set of nodes found in the down
+		// closure for n.
+		//
+		// @param workload specifies which nodes to
+		void
+		compute_dfs_labels(warthog::util::workload_manager* workload);
 };
 
 std::istream&

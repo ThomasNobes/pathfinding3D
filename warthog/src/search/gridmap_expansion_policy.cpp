@@ -8,7 +8,7 @@ warthog::gridmap_expansion_policy::gridmap_expansion_policy(
 {
 }
 
-void 
+void
 warthog::gridmap_expansion_policy::expand(warthog::search_node* current,
 		warthog::problem_instance* problem)
 {
@@ -38,39 +38,39 @@ warthog::gridmap_expansion_policy::expand(warthog::search_node* current,
 	uint32_t nid_p_w = nodeid + map_->width();
 
 	// generate cardinal moves
-    if((tiles & 514) == 514) // N
-	{  
+	if((tiles & 514) == 514) // N
+	{
 		add_neighbour(this->generate(nid_m_w), 1);
-	} 
+	}
 	if((tiles & 1536) == 1536) // E
 	{
 		add_neighbour(this->generate(nodeid + 1), 1);
 	}
 	if((tiles & 131584) == 131584) // S
-	{ 
+	{
 		add_neighbour(this->generate(nid_p_w), 1);
 	}
 	if((tiles & 768) == 768) // W
-	{ 
+	{
 		add_neighbour(this->generate(nodeid - 1), 1);
 	}
-    if(manhattan_) { return; }
+	if(manhattan_) { return; }
 
-    // generate diagonal moves
+	// generate diagonal moves
 	if((tiles & 1542) == 1542) // NE
-	{ 
-        add_neighbour(this->generate(nid_m_w + 1), warthog::DBL_ROOT_TWO);
+	{
+		add_neighbour(this->generate(nid_m_w + 1), warthog::DBL_ROOT_TWO);
 	}
 	if((tiles & 394752) == 394752) // SE
-	{	
-        add_neighbour(this->generate(nid_p_w + 1), warthog::DBL_ROOT_TWO);
+	{
+		add_neighbour(this->generate(nid_p_w + 1), warthog::DBL_ROOT_TWO);
 	}
 	if((tiles & 197376) == 197376) // SW
-	{ 
-        add_neighbour(this->generate(nid_p_w - 1), warthog::DBL_ROOT_TWO);
+	{
+		add_neighbour(this->generate(nid_p_w - 1), warthog::DBL_ROOT_TWO);
 	}
 	if((tiles & 771) == 771) // NW
-	{ 
+	{
 		add_neighbour(this->generate(nid_m_w - 1), warthog::DBL_ROOT_TWO);
 	}
 
@@ -80,37 +80,37 @@ warthog::gridmap_expansion_policy::expand(warthog::search_node* current,
 void
 warthog::gridmap_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y)
 {
-    
-    map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
+
+	map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
 }
 
 warthog::search_node* 
 warthog::gridmap_expansion_policy::generate_start_node(
-        warthog::problem_instance* pi)
-{ 
-    uint32_t max_id = map_->header_width() * map_->header_height();
-    if((uint32_t)pi->start_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+		warthog::problem_instance* pi)
+{
+	uint32_t max_id = map_->header_width() * map_->header_height();
+	if((uint32_t)pi->start_ >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }
 
 warthog::search_node*
 warthog::gridmap_expansion_policy::generate_target_node(
-        warthog::problem_instance* pi)
+		warthog::problem_instance* pi)
 {
-    uint32_t max_id = map_->header_width() * map_->header_height();
-    if((uint32_t)pi->target_ >= max_id) { return 0; }
-    uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
-    if(map_->get_label(padded_id) == 0) { return 0; }
-    return generate(padded_id);
+	uint32_t max_id = map_->header_width() * map_->header_height();
+	if((uint32_t)pi->target_ >= max_id) { return 0; }
+	uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
+	if(map_->get_label(padded_id) == 0) { return 0; }
+	return generate(padded_id);
 }
 
 size_t
 warthog::gridmap_expansion_policy::mem()
 {
-    return 
-        expansion_policy::mem() + 
-        sizeof(*this) + 
-        map_->mem();
+	return
+		expansion_policy::mem() +
+		sizeof(*this) +
+		map_->mem();
 }

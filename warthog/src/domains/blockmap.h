@@ -18,11 +18,11 @@
 
 namespace warthog
 {
-	
+
 // blockmap constants
 static const uint32_t BLOCKSIZE = 256; // NB: must be a power of 2!!
-static const uint32_t LOG_BLOCKSIZE = 
-    static_cast<uint32_t>(ceil(log10(BLOCKSIZE) / log10(2)));
+static const uint32_t LOG_BLOCKSIZE =
+	static_cast<uint32_t>(ceil(log10(BLOCKSIZE) / log10(2)));
 
 class gm_parser;
 class gridmap;
@@ -45,7 +45,7 @@ class blockmap
 			return block->get_label(block->to_padded_id(x, y));
 		}
 
-		inline void 
+		inline void
 		set_label(unsigned int x, unsigned int y, bool label)
 		{
 			unsigned int block_x = x >> warthog::LOG_BLOCKSIZE;
@@ -59,10 +59,10 @@ class blockmap
 		inline unsigned int height() { return header_->height_; }
 		inline unsigned int width() { return header_->width_; }
 
-		inline unsigned int 
-		get_num_blocks() 
-		{ 
-			return this->dbheight()*this->dbwidth(); 
+		inline unsigned int
+		get_num_blocks()
+		{
+			return this->dbheight()*this->dbwidth();
 		}
 
 	private:

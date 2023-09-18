@@ -7,7 +7,7 @@
 // successors of an arbitrary nodes in a uniform-cost grid map.
 //
 // For theoretical details see:
-// [Harabor D. and Grastien A, 2011, 
+// [Harabor D. and Grastien A, 2011,
 // Online Graph Pruning Pathfinding on Grid Maps, AAAI]
 //
 // @author: dharabor
@@ -26,23 +26,23 @@ namespace jps
 
 class online_jump_point_locator2
 {
-	public: 
+	public:
 		online_jump_point_locator2(warthog::gridmap* map);
 		~online_jump_point_locator2();
 
 		void
-		jump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid, 
+		jump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid,
 				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 
-        // similar to ::jump but assuming the parent is in the opposite 
-        // direction to @param d
+		// similar to ::jump but assuming the parent is in the opposite
+		// direction to @param d
 		void
-		rjump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid, 
+		rjump(warthog::jps::direction d, uint32_t node_id, uint32_t goalid,
 				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 
-		size_t 
+		size_t
 		mem()
 		{
 			return sizeof(this) + rmap_->mem();
@@ -51,99 +51,99 @@ class online_jump_point_locator2
 	private:
 		void
 		jump_north(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_south(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_east(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_west(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_northeast(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_northwest(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_southeast(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 		void
 		jump_southwest(
-				std::vector<uint32_t>& jpoints, 
+				std::vector<uint32_t>& jpoints,
 				std::vector<warthog::cost_t>& costs);
 
 		// these versions can be passed a map parameter to
 		// use when jumping. they allow switching between
 		// map_ and rmap_ (a rotated counterpart).
 		void
-		__jump_north(uint32_t node_id, uint32_t goal_id, 
+		__jump_north(uint32_t node_id, uint32_t goal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 		void
-		__jump_south(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_south(uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 		void
-		__jump_east(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_east(uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 		void
-		__jump_west(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__jump_west(uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 
 		// these versions perform a single diagonal jump, returning
-		// the intermediate diagonal jump point and the straight 
+		// the intermediate diagonal jump point and the straight
 		// jump points that caused the jumping process to stop
 		void
 		__jump_northeast(
-				uint32_t& node_id, uint32_t& rnode_id, 
+				uint32_t& node_id, uint32_t& rnode_id,
 				uint32_t goal_id, uint32_t rgoal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				uint32_t& jp1_id, warthog::cost_t& jp1_cost,
 				uint32_t& jp2_id, warthog::cost_t& jp2_cost);
 		void
 		__jump_northwest(
-				uint32_t& node_id, uint32_t& rnode_id, 
+				uint32_t& node_id, uint32_t& rnode_id,
 				uint32_t goal_id, uint32_t rgoal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				uint32_t& jp1_id, warthog::cost_t& jp1_cost,
 				uint32_t& jp2_id, warthog::cost_t& jp2_cost);
 		void
 		__jump_southeast(
-				uint32_t& node_id, uint32_t& rnode_id, 
+				uint32_t& node_id, uint32_t& rnode_id,
 				uint32_t goal_id, uint32_t rgoal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				uint32_t& jp1_id, warthog::cost_t& jp1_cost,
 				uint32_t& jp2_id, warthog::cost_t& jp2_cost);
 		void
 		__jump_southwest(
-				uint32_t& node_id, uint32_t& rnode_id, 
+				uint32_t& node_id, uint32_t& rnode_id,
 				uint32_t goal_id, uint32_t rgoal_id,
 				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				uint32_t& jp1_id, warthog::cost_t& jp1_cost,
 				uint32_t& jp2_id, warthog::cost_t& jp2_cost);
 
-        // these jump functions assume the parent is in
-        // the opposite direction to the jump direction
+		// these jump functions assume the parent is in
+		// the opposite direction to the jump direction
 		void
-		__rjump_east(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__rjump_east(uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 
 		void
-		__rjump_west(uint32_t node_id, uint32_t goal_id, 
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
+		__rjump_west(uint32_t node_id, uint32_t goal_id,
+				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::gridmap* mymap);
 
 
@@ -151,7 +151,7 @@ class online_jump_point_locator2
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
-            if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF32) { return mapid; }
 
 			uint32_t x, y;
 			uint32_t rx, ry;
@@ -165,7 +165,7 @@ class online_jump_point_locator2
 		inline uint32_t
 		rmap_id_to_map_id(uint32_t rmapid)
 		{
-            if(rmapid == warthog::INF32) { return rmapid; }
+			if(rmapid == warthog::INF32) { return rmapid; }
 
 			uint32_t x, y;
 			uint32_t rx, ry;
@@ -187,15 +187,15 @@ class online_jump_point_locator2
 		uint32_t current_node_id_;
 		uint32_t current_rnode_id_;
 
-        // these function pointers allow us to switch between forward jumping
-        // and backward jumping (i.e. with the parent direction reversed)
-        void (warthog::jps::online_jump_point_locator2::*__jump_east_fp)
-            (uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id, 
-             warthog::cost_t& jumpcost, warthog::gridmap* mymap);
+		// these function pointers allow us to switch between forward jumping
+		// and backward jumping (i.e. with the parent direction reversed)
+		void (warthog::jps::online_jump_point_locator2::*__jump_east_fp)
+			(uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+			 warthog::cost_t& jumpcost, warthog::gridmap* mymap);
 
-        void (warthog::jps::online_jump_point_locator2::*__jump_west_fp)
-            (uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id, 
-             warthog::cost_t& jumpcost, warthog::gridmap* mymap);
+		void (warthog::jps::online_jump_point_locator2::*__jump_west_fp)
+			(uint32_t node_id, uint32_t goal_id, uint32_t& jumpnode_id,
+			 warthog::cost_t& jumpcost, warthog::gridmap* mymap);
 
 };
 }

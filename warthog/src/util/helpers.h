@@ -20,22 +20,22 @@ namespace warthog
 namespace helpers
 {
 
-// convert a one-dimensional grid index into x/y coordinates 
+// convert a one-dimensional grid index into x/y coordinates
 inline void
 index_to_xy(uint32_t grid_id, uint32_t mapwidth, int32_t& x, int32_t& y)
-{	
+{
 	y = (int32_t)(grid_id / mapwidth);
 	x = (int32_t)(grid_id  % mapwidth);
 }
 
-// convert a one-dimensional grid index into x/y/z coordinates 
+// convert a one-dimensional grid index into x/y/z coordinates
 inline void
 index_to_xyz(uint32_t grid_id, uint32_t mapwidth, uint32_t mapheight, int32_t& x, int32_t& y, int32_t& z)
-{	
-    z = (int32_t)(grid_id / (mapwidth * mapheight));
-    int32_t a = (int32_t)(grid_id - z * mapwidth * mapheight);
-    y = (int32_t)(a / mapwidth);
-    x = (int32_t)(a % mapwidth);
+{
+	z = (int32_t)(grid_id / (mapwidth * mapheight));
+	int32_t a = (int32_t)(grid_id - z * mapwidth * mapheight);
+	y = (int32_t)(a / mapwidth);
+	x = (int32_t)(a % mapwidth);
 }
 
 // convert from one address space to another
@@ -53,8 +53,8 @@ bool
 load_integer_labels(const char* filename, std::vector<uint32_t>& labels);
 
 bool
-load_integer_labels_dimacs(const char* filename, 
-        std::vector<uint32_t>& labels);
+load_integer_labels_dimacs(const char* filename,
+		std::vector<uint32_t>& labels);
 
 // re-maps @param vec s.t. for each x and i
 // v[i] = x becomes v[x] = i
@@ -63,17 +63,17 @@ value_index_swap_array(std::vector<uint32_t>& vec);
 
 struct thread_params
 {
-    // thread data
-    uint32_t thread_id_;
-    uint32_t max_threads_;
-    bool thread_finished_;
-    void*(*fn_worker_)(void*);
+	// thread data
+	uint32_t thread_id_;
+	uint32_t max_threads_;
+	bool thread_finished_;
+	void*(*fn_worker_)(void*);
 
-    // task data
-    uint32_t nprocessed_;
-    uint32_t first_id_;
-    uint32_t last_id_;
-    void* shared_;
+	// task data
+	uint32_t nprocessed_;
+	uint32_t first_id_;
+	uint32_t last_id_;
+	void* shared_;
 };
 
 // helper code for simple parallel computations.
@@ -81,15 +81,15 @@ struct thread_params
 // @param fn_worker: the actual precompute function:
 //          - it takes as input a pointer whose actual type is
 //          warthog::label::thread_params
-//          - it returns a (possibly null) pointer to a result 
-// @param shared_data: 
-//         a pointer to data which will be shared among all worker 
+//          - it returns a (possibly null) pointer to a result
+// @param shared_data:
+//         a pointer to data which will be shared among all worker
 //         threads
 // @param task_total: the total number of tasks in the workload
 // @return: 0 (the function always succeeds)
 void*
-parallel_compute(void*(*fn_worker)(void*), void* shared_data, 
-                 uint32_t task_total);
+parallel_compute(void*(*fn_worker)(void*), void* shared_data,
+				 uint32_t task_total);
 }
 }
 

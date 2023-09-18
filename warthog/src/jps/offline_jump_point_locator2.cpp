@@ -11,7 +11,7 @@
 warthog::offline_jump_point_locator2::offline_jump_point_locator2(
 		warthog::gridmap* map) : map_(map)
 {
-	if(map_->padded_mapsize() > ((1 << 23)-1)) 
+	if(map_->padded_mapsize() > ((1 << 23)-1))
 	{
 		// search nodes are stored as 32bit quantities.
 		// bit 0 stores the expansion status
@@ -47,14 +47,14 @@ warthog::offline_jump_point_locator2::preproc()
 //			std::cout << mapid << " ";
 			for(uint32_t i = 0; i < 8; i++)
 			{
-				warthog::jps::direction dir = 
+				warthog::jps::direction dir =
 					(warthog::jps::direction)(1 << i);
 //				std::cout << dir << ": ";
 				uint32_t jumpnode_id;
 				double jumpcost;
 				jpl.jump(dir, mapid,
 						warthog::INF32, jumpnode_id, jumpcost);
-				
+
 				// convert from cost to number of steps
 				if(dir > 8)
 				{
@@ -73,7 +73,7 @@ warthog::offline_jump_point_locator2::preproc()
 				//if(num_steps > 32767)
 				//{
 				//	num_steps = 32767;
-				//	jumpnode_id = 0; 
+				//	jumpnode_id = 0;
 				//}
 
 				db_[mapid*8 + i] |= num_steps;
@@ -100,12 +100,12 @@ warthog::offline_jump_point_locator2::load(const char* filename)
 	strcat(fname, ".jps+");
 	FILE* f = fopen(fname, "rb");
 	std::cerr << "loading "<<fname << "... ";
-	if(f == NULL) 
+	if(f == NULL)
 	{
 		std::cerr << "no dice. oh well. keep going.\n"<<std::endl;
 		return false;
 	}
-	
+
 	fread(&dbsize_, sizeof(dbsize_), 1, f);
 	std::cerr <<"#labels="<<dbsize_<<std::endl;
 
@@ -115,7 +115,7 @@ warthog::offline_jump_point_locator2::load(const char* filename)
 	return true;
 }
 
-void 
+void
 warthog::offline_jump_point_locator2::save(const char* filename)
 {
 	char fname[256];
@@ -124,7 +124,7 @@ warthog::offline_jump_point_locator2::save(const char* filename)
 	std::cerr << "saving to file "<<fname<<"; nodes="<<dbsize_<<" size: "<<sizeof(db_[0])<<std::endl;
 
 	FILE* f = fopen(fname, "wb");
-	if(f == NULL) 
+	if(f == NULL)
 	{
 		std::cerr << "err; cannot write jump-point graph to file "
 			<<fname<<". oh well. try to keep going.\n"<<std::endl;
@@ -138,8 +138,8 @@ warthog::offline_jump_point_locator2::save(const char* filename)
 }
 
 void
-warthog::offline_jump_point_locator2::jump(warthog::jps::direction d, 
-		uint32_t node_id, uint32_t goal_id, 
+warthog::offline_jump_point_locator2::jump(warthog::jps::direction d,
+		uint32_t node_id, uint32_t goal_id,
 		std::vector<uint32_t>& neighbours, std::vector<double>& costs)
 {
 	switch(d)
@@ -183,12 +183,12 @@ warthog::offline_jump_point_locator2::jump_northwest(uint32_t node_id,
 	uint16_t num_steps = 0;
 	uint32_t mapw = map_->width();
 	uint32_t diag_step_delta = (mapw + 1);
-	
+
 	// keep jumping until we hit a dead-end. take note of the
 	// points reachable by a vertical or horizontal jump from
 	// each intermediate location that we reach diagonally.
 	uint32_t jump_from = node_id;
-	
+
 	// step diagonally to an intermediate location jump_from
 	label = db_[8*jump_from + 5];
 	num_steps += label & 32767;
@@ -196,9 +196,9 @@ warthog::offline_jump_point_locator2::jump_northwest(uint32_t node_id,
 	while(!(label & 32768))
 	{
 		// north of jump_from
-		uint16_t label_straight1 = db_[8*jump_from]; 
-		if(!(label_straight1 & 32768)) 
-		{ 
+		uint16_t label_straight1 = db_[8*jump_from];
+		if(!(label_straight1 & 32768))
+		{
 			uint32_t jp_cost = (label_straight1 & 32767);
 			uint32_t jp_id = jump_from - mapw *  jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::NORTH;
@@ -207,8 +207,8 @@ warthog::offline_jump_point_locator2::jump_northwest(uint32_t node_id,
 		}
 		// west of jump_from
 		uint16_t label_straight2 = db_[8*jump_from+3]; // west of next jp
-		if(!(label_straight2 & 32768)) 
-		{ 
+		if(!(label_straight2 & 32768))
+		{
 			uint32_t jp_cost = (label_straight2 & 32767);
 			uint32_t jp_id = jump_from - jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::WEST;
@@ -228,7 +228,7 @@ warthog::offline_jump_point_locator2::jump_northwest(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (ny - gy);
-		uint32_t xdelta = (nx - gx); 
+		uint32_t xdelta = (nx - gx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			if(ydelta < xdelta && ydelta <= num_steps)
@@ -249,14 +249,14 @@ warthog::offline_jump_point_locator2::jump_northwest(uint32_t node_id,
 
 void
 warthog::offline_jump_point_locator2::jump_northeast(uint32_t node_id,
-	  	uint32_t goal_id, 
+	  	uint32_t goal_id,
 		std::vector<uint32_t>& neighbours, std::vector<double>& costs)
 {
 	uint16_t label = 0;
 	uint16_t num_steps = 0;
 	uint32_t mapw = map_->width();
 	uint32_t diag_step_delta = (mapw - 1);
-	
+
 	uint32_t jump_from = node_id;
 	// step diagonally to an intermediate location jump_from
 	label = db_[8*jump_from + 4];
@@ -266,9 +266,9 @@ warthog::offline_jump_point_locator2::jump_northeast(uint32_t node_id,
 	{
 
 		// north of jump_from
-		uint16_t label_straight1 = db_[8*jump_from]; 
-		if(!(label_straight1 & 32768)) 
-		{ 
+		uint16_t label_straight1 = db_[8*jump_from];
+		if(!(label_straight1 & 32768))
+		{
 			uint32_t jp_cost = (label_straight1 & 32767);
 			uint32_t jp_id = jump_from - mapw *  jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::NORTH;
@@ -276,9 +276,9 @@ warthog::offline_jump_point_locator2::jump_northeast(uint32_t node_id,
 			costs.push_back(jp_cost + num_steps * warthog::DBL_ROOT_TWO);
 		}
 		// east of jump_from
-		uint16_t label_straight2 = db_[8*jump_from+2]; 
-		if(!(label_straight2 & 32768)) 
-		{ 
+		uint16_t label_straight2 = db_[8*jump_from+2];
+		if(!(label_straight2 & 32768))
+		{
 			uint32_t jp_cost = (label_straight2 & 32767);
 			uint32_t jp_id = jump_from + jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::EAST;
@@ -298,7 +298,7 @@ warthog::offline_jump_point_locator2::jump_northeast(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (ny - gy);
-		uint32_t xdelta = (gx - nx); 
+		uint32_t xdelta = (gx - nx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			if(ydelta < xdelta && ydelta <= num_steps)
@@ -319,7 +319,7 @@ warthog::offline_jump_point_locator2::jump_northeast(uint32_t node_id,
 
 void
 warthog::offline_jump_point_locator2::jump_southwest(uint32_t node_id,
-	  	uint32_t goal_id, 
+	  	uint32_t goal_id,
 		std::vector<uint32_t>& neighbours, std::vector<double>& costs)
 {
 	uint32_t mapw = map_->width();
@@ -335,9 +335,9 @@ warthog::offline_jump_point_locator2::jump_southwest(uint32_t node_id,
 	while(!(label & 32768))
 	{
 		// south of jump_from
-		uint16_t label_straight1 = db_[8*jump_from+1]; 
-		if(!(label_straight1 & 32768)) 
-		{ 
+		uint16_t label_straight1 = db_[8*jump_from+1];
+		if(!(label_straight1 & 32768))
+		{
 			uint32_t jp_cost = (label_straight1 & 32767);
 			uint32_t jp_id = jump_from + mapw *  jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::SOUTH;
@@ -345,9 +345,9 @@ warthog::offline_jump_point_locator2::jump_southwest(uint32_t node_id,
 			costs.push_back(jp_cost + num_steps * warthog::DBL_ROOT_TWO);
 		}
 		// west of jump_from
-		uint16_t label_straight2 = db_[8*jump_from+3]; 
-		if(!(label_straight2 & 32768)) 
-		{ 
+		uint16_t label_straight2 = db_[8*jump_from+3];
+		if(!(label_straight2 & 32768))
+		{
 			uint32_t jp_cost = (label_straight2 & 32767);
 			uint32_t jp_id = jump_from - jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::WEST;
@@ -367,7 +367,7 @@ warthog::offline_jump_point_locator2::jump_southwest(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (gy - ny);
-		uint32_t xdelta = (nx - gx); 
+		uint32_t xdelta = (nx - gx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			if(ydelta < xdelta && ydelta <= num_steps)
@@ -388,17 +388,17 @@ warthog::offline_jump_point_locator2::jump_southwest(uint32_t node_id,
 
 void
 warthog::offline_jump_point_locator2::jump_southeast(uint32_t node_id,
-	  	uint32_t goal_id, 
+	  	uint32_t goal_id,
 		std::vector<uint32_t>& neighbours, std::vector<double>& costs)
-	
+
 {
 	uint16_t label = 0;
 	uint16_t num_steps = 0;
 	uint32_t mapw = map_->width();
 	uint32_t diag_step_delta = (mapw + 1);
-	
+
 	uint32_t jump_from = node_id;
-	
+
 	// step diagonally to an intermediate location jump_from
 	label = db_[8*jump_from + 6];
 	num_steps += label & 32767;
@@ -406,9 +406,9 @@ warthog::offline_jump_point_locator2::jump_southeast(uint32_t node_id,
 	while(!(label & 32768))
 	{
 		// south of jump_from
-		uint16_t label_straight1 = db_[8*jump_from + 1]; 
-		if(!(label_straight1 & 32768)) 
-		{ 
+		uint16_t label_straight1 = db_[8*jump_from + 1];
+		if(!(label_straight1 & 32768))
+		{
 			uint32_t jp_cost = (label_straight1 & 32767);
 			uint32_t jp_id = jump_from + mapw * jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::SOUTH;
@@ -416,9 +416,9 @@ warthog::offline_jump_point_locator2::jump_southeast(uint32_t node_id,
 			costs.push_back(jp_cost + num_steps * warthog::DBL_ROOT_TWO);
 		}
 		// east of jump_from
-		uint16_t label_straight2 = db_[8*jump_from + 2]; 
-		if(!(label_straight2 & 32768)) 
-		{ 
+		uint16_t label_straight2 = db_[8*jump_from + 2];
+		if(!(label_straight2 & 32768))
+		{
 			uint32_t jp_cost = (label_straight2 & 32767);
 			uint32_t jp_id = jump_from + jp_cost;
 			*(((uint8_t*)&jp_id)+3) = warthog::jps::EAST;
@@ -439,7 +439,7 @@ warthog::offline_jump_point_locator2::jump_southeast(uint32_t node_id,
 		map_->to_padded_xy(node_id, nx, ny);
 
 		uint32_t ydelta = (gy - ny);
-		uint32_t xdelta = (gx - nx); 
+		uint32_t xdelta = (gx - nx);
 		if(xdelta < mapw && ydelta < map_->height())
 		{
 			if(ydelta < xdelta && ydelta <= num_steps)
@@ -473,8 +473,8 @@ warthog::offline_jump_point_locator2::jump_north(uint32_t node_id,
 	{
 		uint32_t gx = goal_id % map_->width();
 		uint32_t nx = node_id % map_->width();
-		if(nx == gx) 
-		{ 
+		if(nx == gx)
+		{
 			*(((uint8_t*)&goal_id)+3) = warthog::jps::NORTH;
 			neighbours.push_back(goal_id);
 			costs.push_back((goal_delta / map_->width()) + cost_to_node_id);
@@ -483,8 +483,8 @@ warthog::offline_jump_point_locator2::jump_north(uint32_t node_id,
 	}
 
 	// return the jump point at hand (if it isn't sterile)
-	if(!(label & 32768)) 
-	{ 
+	if(!(label & 32768))
+	{
 		uint32_t jp_id = node_id - id_delta;
 		*(((uint8_t*)&jp_id)+3) = warthog::jps::NORTH;
 		neighbours.push_back(jp_id);
@@ -494,12 +494,12 @@ warthog::offline_jump_point_locator2::jump_north(uint32_t node_id,
 
 void
 warthog::offline_jump_point_locator2::jump_south(uint32_t node_id,
-	  	uint32_t goal_id, double cost_to_node_id, 
+	  	uint32_t goal_id, double cost_to_node_id,
 		std::vector<uint32_t>& neighbours, std::vector<double>& costs)
 {
 	uint16_t label = db_[8*node_id + 1];
 	uint16_t num_steps = label & 32767;
-	
+
 	// do not jump over the goal
 	uint32_t id_delta = num_steps * map_->width();
 	uint32_t goal_delta = goal_id - node_id;
@@ -507,8 +507,8 @@ warthog::offline_jump_point_locator2::jump_south(uint32_t node_id,
 	{
 		uint32_t gx = goal_id % map_->width();
 		uint32_t nx = node_id % map_->width();
-		if(nx == gx) 
-		{ 
+		if(nx == gx)
+		{
 			*(((uint8_t*)&goal_id)+3) = warthog::jps::SOUTH;
 			neighbours.push_back(goal_id);
 			costs.push_back((goal_delta / map_->width() ) + cost_to_node_id);

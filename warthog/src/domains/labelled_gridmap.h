@@ -4,9 +4,9 @@
 // domains/labelled_gridmap.h
 //
 // A gridmap with weights/labels. This data structure supports
-// labels on grid edges as well as vertices. 
+// labels on grid edges as well as vertices.
 // This implementation stores the map as a flat 1d array of "cell"
-// objects. We add some padding around the map to simplify access 
+// objects. We add some padding around the map to simplify access
 // operations:
 //  - a terminator character is added to indicate end-of-row.
 //  - a line of terminator characters are added before the first row.
@@ -14,7 +14,7 @@
 //
 // @author: dharabor
 // @created: 2018-11-08
-// 
+//
 
 #include "constants.h"
 #include "helpers.h"
@@ -31,39 +31,39 @@ template<class CELL>
 class labelled_gridmap
 {
 	public:
-        labelled_gridmap(unsigned int h, unsigned int w)
-            : header_(h, w, "octile")
-        {	
-            this->init_db();
-        }
+		labelled_gridmap(unsigned int h, unsigned int w)
+			: header_(h, w, "octile")
+		{
+			this->init_db();
+		}
 
-        labelled_gridmap(const char* filename)
-        {
-            warthog::gm_parser parser(filename);
-            header_ = parser.get_header();
-            strcpy(filename_, filename);
-            init_db();
+		labelled_gridmap(const char* filename)
+		{
+			warthog::gm_parser parser(filename);
+			header_ = parser.get_header();
+			strcpy(filename_, filename);
+			init_db();
 
-            for(unsigned int i = 0; i < parser.get_num_tiles(); i++)
-            {
-                CELL cell = parser.get_tile_at(i);;
-                set_label(to_padded_id(i), cell);
-                assert(get_label(to_padded_id(i)) == cell);
-            }
-        }
+			for(unsigned int i = 0; i < parser.get_num_tiles(); i++)
+			{
+				CELL cell = parser.get_tile_at(i);;
+				set_label(to_padded_id(i), cell);
+				assert(get_label(to_padded_id(i)) == cell);
+			}
+		}
 
-        ~labelled_gridmap()
-        {
-            delete [] db_;
-        }
+		~labelled_gridmap()
+		{
+			delete [] db_;
+		}
 
-        
-		// here we convert from the coordinate space of 
-		// the original grid to the coordinate space of db_. 
+
+		// here we convert from the coordinate space of
+		// the original grid to the coordinate space of db_.
 		inline uint32_t
 		to_padded_id(uint32_t node_id)
 		{
-			return node_id + 
+			return node_id +
 				// padded rows before the actual map data starts
 				padded_rows_before_first_row_*padded_width_ +
 			   	// padding from each row of data before this one
@@ -87,7 +87,7 @@ class labelled_gridmap
 		inline CELL&
 		get_label(uint32_t padded_id)
 		{
-            return db_[padded_id];
+			return db_[padded_id];
 		}
 
 		// set the label associated with the padded coordinate pair (x, y)
@@ -97,31 +97,31 @@ class labelled_gridmap
 			this->set_label(y*padded_width_+x, label);
 		}
 
-		inline void 
+		inline void
 		set_label(uint32_t padded_id, CELL label)
 		{
-            db_[padded_id] = label;
+			db_[padded_id] = label;
 		}
 
-		inline uint32_t 
+		inline uint32_t
 		height() const
-		{ 
+		{
 			return this->padded_height_;
-		} 
+		}
 
-		inline uint32_t 
-		width() const 
-		{ 
+		inline uint32_t
+		width() const
+		{
 			return this->padded_width_;
 		}
 
-		inline uint32_t 
+		inline uint32_t
 		header_height()
 		{
 			return this->header_.height_;
 		}
 
-		inline uint32_t 
+		inline uint32_t
 		header_width()
 		{
 			return this->header_.width_;
@@ -133,7 +133,7 @@ class labelled_gridmap
 			return this->filename_;
 		}
 
-		inline uint32_t 
+		inline uint32_t
 		mem()
 		{
 			return sizeof(*this) +
@@ -147,41 +147,41 @@ class labelled_gridmap
 		warthog::gm_header header_;
 		CELL* db_;
 
-        uint32_t db_size_;
-        uint32_t padding_per_row_;
+		uint32_t db_size_;
+		uint32_t padding_per_row_;
 		uint32_t padded_rows_before_first_row_;
 		uint32_t padded_rows_after_last_row_;
-        uint32_t padded_width_;
-        uint32_t padded_height_;
+		uint32_t padded_width_;
+		uint32_t padded_height_;
 
 		labelled_gridmap(const warthog::labelled_gridmap<CELL>& other) {}
 		labelled_gridmap& operator=(const warthog::labelled_gridmap<CELL>& other) { return *this; }
 
-        void
-        init_db()
-        {
-            // when storing the grid we pad the edges of the map.
-            // this eliminates the need for bounds checking when
-            // fetching the neighbours of a node. 
-            this->padded_rows_before_first_row_ = 3;
-            this->padded_rows_after_last_row_ = 3;
-            this->padding_per_row_ = 1;
+		void
+		init_db()
+		{
+			// when storing the grid we pad the edges of the map.
+			// this eliminates the need for bounds checking when
+			// fetching the neighbours of a node.
+			this->padded_rows_before_first_row_ = 3;
+			this->padded_rows_after_last_row_ = 3;
+			this->padding_per_row_ = 1;
 
-            this->padded_width_ = this->header_.width_ + this->padding_per_row_;
-            this->padded_height_ = this->header_.height_ + 
-                this->padded_rows_after_last_row_ +
-                this->padded_rows_before_first_row_;
+			this->padded_width_ = this->header_.width_ + this->padding_per_row_;
+			this->padded_height_ = this->header_.height_ +
+				this->padded_rows_after_last_row_ +
+				this->padded_rows_before_first_row_;
 
-            this->db_size_ = this->padded_height_ * padded_width_;
+			this->db_size_ = this->padded_height_ * padded_width_;
 
-            // create a one dimensional dbword array to store the grid
-            this->db_ = new CELL[db_size_];
+			// create a one dimensional dbword array to store the grid
+			this->db_ = new CELL[db_size_];
 
 			for(uint32_t i = 0; i < this->db_size_; i++)
 			{
 				this->db_[i] = 0;
 			}
-        }
+		}
 };
 
 // vertex-labelled gridmap

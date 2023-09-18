@@ -23,7 +23,7 @@ warthog::cuckoo_table::rehash(unsigned int num_elements)
 
 	if(num_elements <= (max_buckets_*2*warthog::hash::BUCKET_SIZE))
 	{
-		std::cerr << "err; cuckoo_table::rehash "<<num_elements<<" <= " 
+		std::cerr << "err; cuckoo_table::rehash "<<num_elements<<" <= "
 			<< max_buckets_*2*warthog::hash::BUCKET_SIZE<< std::endl;
 		return;
 	}
@@ -74,7 +74,7 @@ warthog::cuckoo_table::rehash(unsigned int num_elements)
 		}
 	}
 	else
-	{  
+	{
 		// failed rehash; undo
 		delete [] f_;
 		delete [] s_;

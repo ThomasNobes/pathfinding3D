@@ -22,65 +22,65 @@ namespace warthog
 // allows passing apex-related data to certain expanders that support it
 class apex_filter
 {
-    public:
+	public:
 
-        apex_filter(
-                std::vector<uint32_t>* order, 
-                warthog::graph::xy_graph* g)
-        {
-            g_ = g;
-            apex_id_ = warthog::INF32;
-            apex_reached_ = false;
-            order_ = order;
-            prune_after_apex_ = true;
-            prune_before_apex_ = true;
-        }
+		apex_filter(
+				std::vector<uint32_t>* order,
+				warthog::graph::xy_graph* g)
+		{
+			g_ = g;
+			apex_id_ = warthog::INF32;
+			apex_reached_ = false;
+			order_ = order;
+			prune_after_apex_ = true;
+			prune_before_apex_ = true;
+		}
 
-        inline bool
-        filter(uint32_t node_id, uint32_t edge_idx)
-        {
-            // have we reached the apex yet?
-            if(node_id == apex_id_)
-            { apex_reached_ = true; }
+		inline bool
+		filter(uint32_t node_id, uint32_t edge_idx)
+		{
+			// have we reached the apex yet?
+			if(node_id == apex_id_)
+			{ apex_reached_ = true; }
 
-            warthog::graph::node* n = g_->get_node(node_id);
-            warthog::graph::edge* e = n->outgoing_begin() + edge_idx;
+			warthog::graph::node* n = g_->get_node(node_id);
+			warthog::graph::edge* e = n->outgoing_begin() + edge_idx;
 
-            uint32_t n_rank = order_->at(node_id);
-            uint32_t s_rank = order_->at(e->node_id_);
-            if(apex_reached_)
-            {
-                // never follow up edges after the apex is reached
-                if((s_rank > n_rank) && prune_after_apex_) { return true; }
-                return false;
-            }
-            
-            // never follow down edges before the apex is reached
-            if((s_rank < n_rank) && prune_before_apex_) { return true; }
+			uint32_t n_rank = order_->at(node_id);
+			uint32_t s_rank = order_->at(e->node_id_);
+			if(apex_reached_)
+			{
+				// never follow up edges after the apex is reached
+				if((s_rank > n_rank) && prune_after_apex_) { return true; }
+				return false;
+			}
+
+			// never follow down edges before the apex is reached
+			if((s_rank < n_rank) && prune_before_apex_) { return true; }
 
 
-            // always follow up edges before the apex is reached
-            return false;
-        }
+			// always follow up edges before the apex is reached
+			return false;
+		}
 
-        inline void
-        set_apex(uint32_t node_id)
-        {
-            apex_id_ = node_id;
-            apex_reached_ = false;
-        }
+		inline void
+		set_apex(uint32_t node_id)
+		{
+			apex_id_ = node_id;
+			apex_reached_ = false;
+		}
 
-        inline uint32_t
-        get_apex() { return apex_id_; }
-        
-        bool prune_before_apex_;
-        bool prune_after_apex_;
-    
-    private:
-        uint32_t apex_id_;
-        bool apex_reached_;
-        std::vector<uint32_t>* order_;
-        warthog::graph::xy_graph* g_;
+		inline uint32_t
+		get_apex() { return apex_id_; }
+
+		bool prune_before_apex_;
+		bool prune_after_apex_;
+
+	private:
+		uint32_t apex_id_;
+		bool apex_reached_;
+		std::vector<uint32_t>* order_;
+		warthog::graph::xy_graph* g_;
 };
 }
 

@@ -31,20 +31,20 @@ namespace warthog
 
 class fch_bb_expansion_policy : public expansion_policy
 {
-    public:
-        fch_bb_expansion_policy(warthog::label::dfs_labelling* lab);
+	public:
+		fch_bb_expansion_policy(warthog::label::dfs_labelling* lab);
 
-        virtual
-        ~fch_bb_expansion_policy() { }
+		virtual
+		~fch_bb_expansion_policy() { }
 
 		virtual void
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual void
-        get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
+		virtual void
+		get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
-        virtual void
-        get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
+		virtual void
+		get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
 		void
 		print_node(warthog::search_node* n, std::ostream& out)
@@ -56,59 +56,59 @@ class fch_bb_expansion_policy : public expansion_policy
 			n->print(out);
 		}
 
-        virtual warthog::search_node*
-        generate_start_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_start_node(warthog::problem_instance* pi);
 
-        virtual warthog::search_node*
-        generate_target_node(warthog::problem_instance* pi);
+		virtual warthog::search_node*
+		generate_target_node(warthog::problem_instance* pi);
 
-        virtual inline size_t
-        mem()
-        {
-            size_t retval = sizeof(this);
-            retval += chd_->mem();
-            retval += expansion_policy::mem();
-            return retval;
-        }
+		virtual inline size_t
+		mem()
+		{
+			size_t retval = sizeof(this);
+			retval += chd_->mem();
+			retval += expansion_policy::mem();
+			return retval;
+		}
 
-    private:
-        warthog::ch::ch_data* chd_;
+	private:
+		warthog::ch::ch_data* chd_;
 
-        warthog::label::dfs_labelling* lab_;
-        uint32_t s_label, t_label;
-        int32_t tx_, ty_;
-        uint32_t t_graph_id;
-        uint32_t t_level;
+		warthog::label::dfs_labelling* lab_;
+		uint32_t s_label, t_label;
+		int32_t tx_, ty_;
+		uint32_t t_graph_id;
+		uint32_t t_level;
 
-        typedef bool
-                (warthog::fch_bb_expansion_policy::*filter_fn)
-                (uint32_t node_idx, uint32_t edge_idx);
+		typedef bool
+				(warthog::fch_bb_expansion_policy::*filter_fn)
+				(uint32_t node_idx, uint32_t edge_idx);
 
-        filter_fn filter;
+		filter_fn filter;
 
-        inline bool
-        filter_all(uint32_t node_idx, uint32_t edge_idx)
-        {
-            warthog::label::dfs_label& label =
-                lab_->get_label(node_idx, edge_idx);
-            bool retval = label.bbox_.contains(tx_, ty_);
-            return !retval;
-        }
+		inline bool
+		filter_all(uint32_t node_idx, uint32_t edge_idx)
+		{
+			warthog::label::dfs_label& label =
+				lab_->get_label(node_idx, edge_idx);
+			bool retval = label.bbox_.contains(tx_, ty_);
+			return !retval;
+		}
 
-        inline bool
-        filter_bb_only(uint32_t node_idx, uint32_t edge_idx)
-        {
-            warthog::label::dfs_label& label =
-                lab_->get_label(node_idx, edge_idx);
-            bool retval = label.bbox_.contains(tx_, ty_);
-            return !retval;
-        }
+		inline bool
+		filter_bb_only(uint32_t node_idx, uint32_t edge_idx)
+		{
+			warthog::label::dfs_label& label =
+				lab_->get_label(node_idx, edge_idx);
+			bool retval = label.bbox_.contains(tx_, ty_);
+			return !retval;
+		}
 
-        inline uint32_t
-        get_level(uint32_t id)
-        {
-            return chd_->level_->at(id);
-        }
+		inline uint32_t
+		get_level(uint32_t id)
+		{
+			return chd_->level_->at(id);
+		}
 };
 }
 

@@ -10,7 +10,7 @@ static uint32_t head_offset = 0;
 static uint32_t tail_offset = 0;
 static const int MAXTRIES=10000000;
 
-warthog::scenario_manager::scenario_manager() 
+warthog::scenario_manager::scenario_manager()
 {
 }
 
@@ -23,17 +23,17 @@ warthog::scenario_manager::~scenario_manager()
 	experiments_.clear();
 }
 
-void 	
+void
 warthog::scenario_manager::generate_experiments(
-		warthog::gridmap* map, int num) 
+		warthog::gridmap* map, int num)
 {
 	assert(map); // need a test here; throw exception if absMap is null
-	
+
 	head_offset = tail_offset = 0;
 	int tries=0;
 	int generated=0;
 	while(generated < num)
-	{	
+	{
 		if(tries >= MAXTRIES)
 		{
 			std::cerr << "err; scenario_manager::generate_experiments"
@@ -41,9 +41,9 @@ warthog::scenario_manager::generate_experiments(
 				"a valid experiment. giving up.\n";
 			exit(1);
 		}
-		
-		experiment* exp = generate_single_experiment(map); 
-		if(exp != NULL) 
+
+		experiment* exp = generate_single_experiment(map);
+		if(exp != NULL)
 		{
 			this->add_experiment(exp);
 			generated++;
@@ -66,18 +66,18 @@ warthog::scenario_manager::generate_experiments(
 	sort();
 }
 
-warthog::experiment* 
+warthog::experiment*
 warthog::scenario_manager::generate_single_experiment(warthog::gridmap* map)
 {
 	warthog::gridmap_expansion_policy expander(map);
 	warthog::octile_heuristic heuristic(map->width(), map->height());
-    warthog::pqueue_min open;
-    warthog::dummy_listener listener;
+	warthog::pqueue_min open;
+	warthog::dummy_listener listener;
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
-	   	warthog::gridmap_expansion_policy, 
-        warthog::pqueue_min, warthog::dummy_listener>
-            astar(&heuristic, &expander, &open, &listener);
+	   	warthog::gridmap_expansion_policy,
+		warthog::pqueue_min, warthog::dummy_listener>
+			astar(&heuristic, &expander, &open, &listener);
 
 	warthog::experiment* newexp;
 	uint32_t raw_mapsize = map->header_height() * map->header_width();
@@ -88,14 +88,14 @@ warthog::scenario_manager::generate_single_experiment(warthog::gridmap* map)
 	if(tail_offset + window_size >= raw_mapsize)
 		tail_offset = 0;
 
-	uint32_t id1 = 
-        map->to_padded_id(
-            (((uint32_t)rand() % window_size) + head_offset) % raw_mapsize);
-	uint32_t id2 = 
-        map->to_padded_id(
-            (raw_mapsize - (((uint32_t)rand() % window_size) + tail_offset)) % raw_mapsize);
-    warthog::problem_instance pi(id1, id2);
-    warthog::solution sol;
+	uint32_t id1 =
+		map->to_padded_id(
+			(((uint32_t)rand() % window_size) + head_offset) % raw_mapsize);
+	uint32_t id2 =
+		map->to_padded_id(
+			(raw_mapsize - (((uint32_t)rand() % window_size) + tail_offset)) % raw_mapsize);
+	warthog::problem_instance pi(id1, id2);
+	warthog::solution sol;
 	astar.get_path(pi, sol);
 
 	if(sol.sum_of_edge_costs_ == warthog::INF32)
@@ -104,17 +104,17 @@ warthog::scenario_manager::generate_single_experiment(warthog::gridmap* map)
 		return 0;
 	}
 	//std::cout << " found path;" << std::endl;
-		
+
 	uint32_t x1, x2, y1, y2;
 	map->to_unpadded_xy(id1,x1,y1);
 	map->to_unpadded_xy(id2, x2, y2);
-	newexp = new experiment(x1, y1, x2, y2, 
-			map->header_width(), map->header_height(), 
+	newexp = new experiment(x1, y1, x2, y2,
+			map->header_width(), map->header_height(),
 			sol.sum_of_edge_costs_, std::string(map->filename()));
 	return newexp;
 }
 
-void 
+void
 warthog::scenario_manager::load_scenario(const char* filelocation)
 {
 	std::ifstream infile;
@@ -129,53 +129,53 @@ warthog::scenario_manager::load_scenario(const char* filelocation)
 	}
 
 	sfile_ = filelocation;
-    std::string str_filelocation = filelocation;
+	std::string str_filelocation = filelocation;
 
-    char buf[1024];
-    infile.getline(buf, 1024);
-    if(strstr(buf, "version 1"))
+	char buf[1024];
+	infile.getline(buf, 1024);
+	if(strstr(buf, "version 1"))
 	{
-        int oldpos = infile.tellg();  // stores the line position
-        char buf2[1024];
-        infile.getline(buf2, 1024);
-        char *tmp = strstr(buf2, ".3dmap");
-        if (tmp)
-        {
-            // Moving AI format voxel scenarios
-            char ch = '/';
-            std::string maplocation = 
-                str_filelocation.substr(0, str_filelocation.rfind(ch)+1)
-                + (std::string)buf2;
-            load_movingai_voxel_scenario(infile, maplocation);
-        }
-        else
-        {
-            infile.seekg(oldpos); // return to previous line
-            // GPPC format scenarios
-		    load_gppc_scenario(infile);
-        }
+		int oldpos = infile.tellg();  // stores the line position
+		char buf2[1024];
+		infile.getline(buf2, 1024);
+		char *tmp = strstr(buf2, ".3dmap");
+		if (tmp)
+		{
+			// Moving AI format voxel scenarios
+			char ch = '/';
+			std::string maplocation =
+				str_filelocation.substr(0, str_filelocation.rfind(ch)+1)
+				+ (std::string)buf2;
+			load_movingai_voxel_scenario(infile, maplocation);
+		}
+		else
+		{
+			infile.seekg(oldpos); // return to previous line
+			// GPPC format scenarios
+			load_gppc_scenario(infile);
+		}
 	}
-    else if(strstr(buf, "version 2"))
+	else if(strstr(buf, "version 2"))
 	{
-        int oldpos = infile.tellg();  // stores the line position
-        char buf2[1024];
-        infile.getline(buf2, 1024);
-        char *tmp = strstr(buf2, ".3dmap");
-        if (tmp) // we assume that MovingAI formats do not have a version 2
-        {
-            // ShortestPathLab format voxel scenarios (include directional bias)
-            char ch = '/';
-            std::string maplocation = 
-                str_filelocation.substr(0, str_filelocation.rfind(ch)+1)
-                + (std::string)buf2;
-            load_spl_voxel_scenario(infile, maplocation);
-        }
-        else
-        {
-            infile.seekg(oldpos); // return to previous line
-            // GPPC format scenarios
-		    load_gppc_scenario(infile);
-        }
+		int oldpos = infile.tellg();  // stores the line position
+		char buf2[1024];
+		infile.getline(buf2, 1024);
+		char *tmp = strstr(buf2, ".3dmap");
+		if (tmp) // we assume that MovingAI formats do not have a version 2
+		{
+			// ShortestPathLab format voxel scenarios (include directional bias)
+			char ch = '/';
+			std::string maplocation =
+				str_filelocation.substr(0, str_filelocation.rfind(ch)+1)
+				+ (std::string)buf2;
+			load_spl_voxel_scenario(infile, maplocation);
+		}
+		else
+		{
+			infile.seekg(oldpos); // return to previous line
+			// GPPC format scenarios
+			load_gppc_scenario(infile);
+		}
 	}
 	else
 	{
@@ -188,12 +188,12 @@ warthog::scenario_manager::load_scenario(const char* filelocation)
 }
 
 // V1.0 is the version officially supported by HOG
-void 
+void
 warthog::scenario_manager::load_gppc_scenario(std::ifstream& infile)
 {
-	uint32_t sizeX = 0, sizeY = 0; 
+	uint32_t sizeX = 0, sizeY = 0;
 	uint32_t bucket;
-	std::string map;  
+	std::string map;
 	uint32_t xs, ys, xg, yg;
 	std::string dist;
 
@@ -212,14 +212,14 @@ warthog::scenario_manager::load_gppc_scenario(std::ifstream& infile)
 	}
 }
 
-void 
+void
 warthog::scenario_manager::load_movingai_voxel_scenario(std::ifstream& infile, std::string map)
 {
-    std::cout << "map: " << map << "\n";
-    // obtain the map size
-    unsigned int sizeX, sizeY, sizeZ;
-    std::ifstream mapfile;
-    mapfile.open(map,std::ios::in);
+	std::cout << "map: " << map << "\n";
+	// obtain the map size
+	unsigned int sizeX, sizeY, sizeZ;
+	std::ifstream mapfile;
+	mapfile.open(map,std::ios::in);
 	if(!mapfile.good())
 	{
 		std::cerr << "err; scenario_manager::load_scenario "
@@ -228,12 +228,12 @@ warthog::scenario_manager::load_movingai_voxel_scenario(std::ifstream& infile, s
 		exit(1);
 	}
 
-    unsigned int sx, sy, sz, gx, gy, gz;
+	unsigned int sx, sy, sz, gx, gy, gz;
 	std::string dist, h_error;
 
-    std::string type;
-    mapfile >> type >> sizeX >> sizeY >> sizeZ;
-    mapfile.close();
+	std::string type;
+	mapfile >> type >> sizeX >> sizeY >> sizeZ;
+	mapfile.close();
 
 	while(infile>>sx>>sy>>sz>>gx>>gy>>gz>>dist>>h_error)
 	{
@@ -249,54 +249,54 @@ warthog::scenario_manager::load_movingai_voxel_scenario(std::ifstream& infile, s
 		experiments_.back()->set_precision(precision);
 	}
 
-    // sanity check
-    if(experiments_.size() == 0) { return; }
+	// sanity check
+	if(experiments_.size() == 0) { return; }
 
-    warthog::voxelmap vm(experiments_.at(0)->map().c_str());
-    for(uint32_t i = 0; i < experiments_.size(); i++)
-    {
-        if(experiments_.at(i)->map() != experiments_.at(0)->map())
-        {
-            std::cerr << "err; scenario file contains instances for multiple different maps\n";
-            exit(EINVAL);
-        }
-        if(vm.header_width() != experiments_.at(i)->mapwidth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
-            exit(EINVAL);
-        }
-        if(vm.header_height() != experiments_.at(i)->mapheight())
-        {
-            std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
-            exit(EINVAL);
-        }
-        if(vm.header_depth() != experiments_.at(i)->mapdepth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
-            exit(EINVAL);
-        }
-    }
+	warthog::voxelmap vm(experiments_.at(0)->map().c_str());
+	for(uint32_t i = 0; i < experiments_.size(); i++)
+	{
+		if(experiments_.at(i)->map() != experiments_.at(0)->map())
+		{
+			std::cerr << "err; scenario file contains instances for multiple different maps\n";
+			exit(EINVAL);
+		}
+		if(vm.header_width() != experiments_.at(i)->mapwidth())
+		{
+			std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
+			exit(EINVAL);
+		}
+		if(vm.header_height() != experiments_.at(i)->mapheight())
+		{
+			std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
+			exit(EINVAL);
+		}
+		if(vm.header_depth() != experiments_.at(i)->mapdepth())
+		{
+			std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
+			exit(EINVAL);
+		}
+		if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
+		{
+			std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
+			exit(EINVAL);
+		}
+		if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
+		{
+			std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
+			exit(EINVAL);
+		}
+	}
 }
 
-void 
+void
 warthog::scenario_manager::load_spl_voxel_scenario(std::ifstream& infile, std::string map)
 {
-    // differs from movingai_voxel_scenarios in that it includes directional bias ratios
-    std::cout << "map: " << map << "\n";
-    // obtain the map size
-    unsigned int sizeX, sizeY, sizeZ;
-    std::ifstream mapfile;
-    mapfile.open(map,std::ios::in);
+	// differs from movingai_voxel_scenarios in that it includes directional bias ratios
+	std::cout << "map: " << map << "\n";
+	// obtain the map size
+	unsigned int sizeX, sizeY, sizeZ;
+	std::ifstream mapfile;
+	mapfile.open(map,std::ios::in);
 	if(!mapfile.good())
 	{
 		std::cerr << "err; scenario_manager::load_scenario "
@@ -305,12 +305,12 @@ warthog::scenario_manager::load_spl_voxel_scenario(std::ifstream& infile, std::s
 		exit(1);
 	}
 
-    unsigned int sx, sy, sz, gx, gy, gz;
+	unsigned int sx, sy, sz, gx, gy, gz;
 	std::string dist, h_error, d_bias;
 
-    std::string type;
-    mapfile >> type >> sizeX >> sizeY >> sizeZ;
-    mapfile.close();
+	std::string type;
+	mapfile >> type >> sizeX >> sizeY >> sizeZ;
+	mapfile.close();
 
 	while(infile>>sx>>sy>>sz>>gx>>gy>>gz>>dist>>h_error>>d_bias)
 	{
@@ -326,46 +326,46 @@ warthog::scenario_manager::load_spl_voxel_scenario(std::ifstream& infile, std::s
 		experiments_.back()->set_precision(precision);
 	}
 
-    // sanity check
-    if(experiments_.size() == 0) { return; }
+	// sanity check
+	if(experiments_.size() == 0) { return; }
 
-    warthog::voxelmap vm(experiments_.at(0)->map().c_str());
-    for(uint32_t i = 0; i < experiments_.size(); i++)
-    {
-        if(experiments_.at(i)->map() != experiments_.at(0)->map())
-        {
-            std::cerr << "err; scenario file contains instances for multiple different maps\n";
-            exit(EINVAL);
-        }
-        if(vm.header_width() != experiments_.at(i)->mapwidth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
-            exit(EINVAL);
-        }
-        if(vm.header_height() != experiments_.at(i)->mapheight())
-        {
-            std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
-            exit(EINVAL);
-        }
-        if(vm.header_depth() != experiments_.at(i)->mapdepth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
-            exit(EINVAL);
-        }
-    }
+	warthog::voxelmap vm(experiments_.at(0)->map().c_str());
+	for(uint32_t i = 0; i < experiments_.size(); i++)
+	{
+		if(experiments_.at(i)->map() != experiments_.at(0)->map())
+		{
+			std::cerr << "err; scenario file contains instances for multiple different maps\n";
+			exit(EINVAL);
+		}
+		if(vm.header_width() != experiments_.at(i)->mapwidth())
+		{
+			std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
+			exit(EINVAL);
+		}
+		if(vm.header_height() != experiments_.at(i)->mapheight())
+		{
+			std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
+			exit(EINVAL);
+		}
+		if(vm.header_depth() != experiments_.at(i)->mapdepth())
+		{
+			std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
+			exit(EINVAL);
+		}
+		if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
+		{
+			std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
+			exit(EINVAL);
+		}
+		if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
+		{
+			std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
+			exit(EINVAL);
+		}
+	}
 }
 
-void 
+void
 warthog::scenario_manager::write_scenario(std::ostream& scenariofile)
 {
 
@@ -379,15 +379,15 @@ warthog::scenario_manager::write_scenario(std::ostream& scenariofile)
 	scenariofile << "version 1" << std::endl;
 
 	for(unsigned int i=0; i<experiments_.size(); i++)
-	{	
+	{
 		experiment*	cur = experiments_.at(i);
 		cur->print(scenariofile);
 		scenariofile << std::endl;
 	}
-	//scenariofile.close();		
+	//scenariofile.close();
 }
 
-void 
+void
 warthog::scenario_manager::sort()
 {
 	for(unsigned int i=0; i < experiments_.size(); i++)
