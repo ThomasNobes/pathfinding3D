@@ -19,6 +19,7 @@
 #include "cpool.h"
 #include "search/dummy_listener.h"
 #include "pqueue.h"
+#include "hotqueue.h"
 #include "problem_instance.h"
 #include "search.h"
 #include "search_node.h"
@@ -308,6 +309,7 @@ class flexible_astar: public warthog::search
 						#endif
 					}
 				}
+                open_->maintain_heap();
 			}
 
 			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
