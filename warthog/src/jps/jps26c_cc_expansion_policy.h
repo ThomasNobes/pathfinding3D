@@ -121,7 +121,6 @@ class jps26c_cc_expansion_policy : public expansion_policy
 			out
 				<< "(" << x << ", " << y << ", " << z << ")...";
 			n->print(out);
-			out << std::endl;
 		}
 
 		warthog::search_node*

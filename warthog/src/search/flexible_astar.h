@@ -255,8 +255,7 @@ class flexible_astar: public warthog::search
 						if(pi->verbose_)
 						{
 							std::cerr
-								<< sol->met_.nodes_expanded_
-								<< ". generating (edgecost="
+								<< "  generating (edgecost="
 								<< cost_to_n<<") ";
 							expander_->print_node(n, std::cerr);
 							std::cerr << std::endl;
