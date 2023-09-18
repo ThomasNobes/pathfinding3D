@@ -400,6 +400,10 @@ class online_jump_point_locator6c
 			// also stop jumping if we have exceeded the jumplimit
 			if(bounding_policy_->check_overscan_S(num_steps))
 			{
+				// NB: need to check that the last node in the current window
+				// is free. Otherwise we can return a "jump point" at the edge
+				// of the jumplimit outside of the map
+				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -407,7 +411,7 @@ class online_jump_point_locator6c
 			// keep jumping. the procedure below is implemented
 			// similarly to the above. but now the stride is a
 			// fixed 64bit and the jumps are word-aligned.
-			while(!bounding_policy_->check_overscan_S(jumpnode_id - node_id))
+			while(true)
 			{
 				// forced neighbours might occur across
 				// 64bit boundaries. to check for these we keep the
@@ -438,6 +442,29 @@ class online_jump_point_locator6c
 					break;
 				}
 				jumpnode_id += 64;
+
+				// halt if we exceed the jumplimit
+				if(bounding_policy_->check_overscan_S(node_id, jumpnode_id))
+				{
+					// NB: need to check that the last node in the current window
+					// is free. Otherwise we can return a "jump point" at the edge
+					// of the jumplimit outside of the map
+					if(map_->get_label(jumpnode_id) == 0)
+					{
+						// don't jump over the target
+						goal_dist = goal_id - node_id;
+						if(jumpnode_id - node_id > goal_dist)
+						{
+							jumpnode_id = goal_id;
+							jumpcost = goal_dist;
+							return;
+						}
+						jumpnode_id = warthog::INF32;
+						jumpcost = jumpnode_id - node_id;
+						return;
+					}
+					break;
+				}
 			}
 
 			// figure out how far we jumped
@@ -556,6 +583,10 @@ class online_jump_point_locator6c
 			// also stop jumping if we have exceeded the jumplimit
 			if(bounding_policy_->check_overscan_S(num_steps))
 			{
+				// NB: need to check that the last node in the current window
+				// is free. Otherwise we could return a "jump point" at the edge
+				// of the jumplimit outside of the map
+				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -563,7 +594,7 @@ class online_jump_point_locator6c
 			// keep jumping. the procedure below is implemented
 			// similarly to the above. but now the stride is a
 			// fixed 64bit and the jumps are word-aligned.
-			while(!bounding_policy_->check_overscan_S(node_id - jumpnode_id))
+			while(true)
 			{
 				// forced neighbours might occur across
 				// 64bit boundaries. To check for these we keep the
@@ -594,6 +625,29 @@ class online_jump_point_locator6c
 					break;
 				}
 				jumpnode_id -= 64;
+
+				// halt if we exceed the jumplimit
+				if(bounding_policy_->check_overscan_S(jumpnode_id, node_id))
+				{
+					// NB: need to check that the last node in the current window
+					// is free. Otherwise we can return a "jump point" at the edge
+					// of the jumplimit outside of the map
+					if(map_->get_label(jumpnode_id) == 0)
+					{
+						// don't jump over the target
+						goal_dist = node_id - goal_id;
+						if(node_id - jumpnode_id > goal_dist)
+						{
+							jumpnode_id = goal_id;
+							jumpcost = goal_dist;
+							return;
+						}
+						jumpnode_id = warthog::INF32;
+						jumpcost = node_id - jumpnode_id;
+						return;
+					}
+					break;
+				}
 			}
 
 			// figure out how far we jumped
