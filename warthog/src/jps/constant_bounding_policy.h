@@ -41,16 +41,6 @@ class constant_bounding_policy
 			jlt.jumplimit = init_jump_limit_;
 		}
 
-		// updates the jumplimit for an inner jump recursion.
-		// for constant bounding, we simply decrement the jumplimit.
-		// NB: we assume that scan halts before jumplimit reaches 0.
-		void
-		update_jumplimit(warthog::jps3D::direction d,
-				warthog::jl_tracker& jlt, uint32_t* allowed_steps)
-		{
-			jlt.jumplimit--;
-		}
-
 		bool
 		check_overscan_S(uint32_t steps)
 		{

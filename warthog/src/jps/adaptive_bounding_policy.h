@@ -60,35 +60,6 @@ class adaptive_bounding_policy
 			jlt.jumplimit = h_n * (slack_ - 1);
 		}
 
-		// updates the jumplimit for an inner jump recursion.
-		// for adaptive bounding, we subtract the current penalty
-		// with nonzero remaining moves in the respective direction.
-		// NB: we assume that scan halts before jumplimit reaches 0.
-		void
-		update_jumplimit(warthog::jps3D::direction d,
-			   warthog::jl_tracker& jlt, uint32_t* allowed_steps)
-		{
-			if(jlt.rem_steps[0] > 0)
-			{
-				jlt.rem_steps[0]--;
-				jlt.jumplimit -= penalty1_;
-			}
-			else if(jlt.rem_steps[1])
-			{
-				jlt.rem_steps[1]--;
-				jlt.jumplimit -= penalty2_;
-			}
-			else if(jlt.rem_steps[2])
-			{
-				jlt.rem_steps[2]--;
-				jlt.jumplimit -= penalty3_;
-			}
-			else
-			{
-				jlt.jumplimit = 0;
-			}
-		}
-
 		// return True for jump termination if current steps exceed the jump limit,
 		bool
 		check_overscan_S(uint32_t steps)

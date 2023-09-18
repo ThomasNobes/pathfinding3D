@@ -44,10 +44,6 @@ class unbounded_bounding_policy
 		expansion_update(uint32_t current_id, uint32_t goal_id,
 				warthog::jl_tracker& jlt) {}
 
-		void
-		update_jumplimit(warthog::jps3D::direction d,
-				warthog::jl_tracker& jlt, uint32_t* allowed_steps) {}
-
 		bool
 		check_overscan_S(uint32_t steps) { return false; }
 
