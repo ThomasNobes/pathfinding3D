@@ -18,102 +18,102 @@ namespace warthog
 
 class search_node
 {
-	public:
-		search_node(warthog::sn_id_t id = warthog::SN_ID_MAX) :
+    public:
+        search_node(warthog::sn_id_t id = warthog::SN_ID_MAX) :
             id_(id), parent_id_(warthog::SN_ID_MAX),
             g_(warthog::COST_MAX), f_(warthog::COST_MAX), ub_(warthog::COST_MAX),
             status_(0), priority_(warthog::INF32), search_number_(UINT32_MAX)
-		{
-			refcount_++;
-		}
+        {
+            refcount_++;
+        }
 
-		~search_node()
-		{ refcount_--; }
+        ~search_node()
+        { refcount_--; }
 
-		inline void
-		init(uint32_t search_number,
+        inline void
+        init(uint32_t search_number,
              warthog::sn_id_t parent_id,
              warthog::cost_t g,
              warthog::cost_t f,
              warthog::cost_t ub=warthog::COST_MAX)
-		{
+        {
             parent_id_= parent_id;
             f_ = f;
             g_ = g;
             ub_ = ub;
-			search_number_ = search_number;
+            search_number_ = search_number;
             status_ = false;
-		}
+        }
 
-		inline uint32_t
-		get_search_number() const 
+        inline uint32_t
+        get_search_number() const
         { return search_number_; }
 
         inline void
         set_search_number(uint32_t search_number)
         { search_number_ = search_number; }
 
-		inline warthog::sn_id_t
-		get_id() const 
+        inline warthog::sn_id_t
+        get_id() const
         { return id_; }
 
-		inline void
-		set_id(warthog::sn_id_t id)
-		{ id_ = id; }
+        inline void
+        set_id(warthog::sn_id_t id)
+        { id_ = id; }
 
-		inline bool
-		get_expanded() const 
+        inline bool
+        get_expanded() const
         { return status_; }
 
-		inline void
-		set_expanded(bool expanded)
-		{ status_ = expanded; }
+        inline void
+        set_expanded(bool expanded)
+        { status_ = expanded; }
 
-		inline warthog::sn_id_t
-		get_parent() const 
+        inline warthog::sn_id_t
+        get_parent() const
         { return parent_id_; }
 
-		inline void
-		set_parent(warthog::sn_id_t parent_id) { parent_id_ = parent_id; }
+        inline void
+        set_parent(warthog::sn_id_t parent_id) { parent_id_ = parent_id; }
 
-		inline uint32_t
-		get_priority() const 
+        inline uint32_t
+        get_priority() const
         { return priority_; }
 
-		inline void
-		set_priority(uint32_t priority) { priority_ = priority; }
+        inline void
+        set_priority(uint32_t priority) { priority_ = priority; }
 
-		inline warthog::cost_t
-		get_g() const { return g_; }
+        inline warthog::cost_t
+        get_g() const { return g_; }
 
-		inline void
-		set_g(warthog::cost_t g) { g_ = g; }
+        inline void
+        set_g(warthog::cost_t g) { g_ = g; }
 
-		inline warthog::cost_t
-		get_f() const { return f_; }
+        inline warthog::cost_t
+        get_f() const { return f_; }
 
-		inline void
-		set_f(warthog::cost_t f) { f_ = f; }
+        inline void
+        set_f(warthog::cost_t f) { f_ = f; }
 
-		inline warthog::cost_t
-		get_ub() const { return ub_; }
+        inline warthog::cost_t
+        get_ub() const { return ub_; }
 
-		inline void
-		set_ub(warthog::cost_t ub) { ub_ = ub; }
+        inline void
+        set_ub(warthog::cost_t ub) { ub_ = ub; }
 
-		inline void
-		relax(warthog::cost_t g, warthog::sn_id_t parent_id)
-		{
-			assert(g < g_);
-			f_ = (f_ - g_) + g;
-			g_ = g;
-			if (ub_ < warthog::COST_MAX) { ub_ = (ub_ - g_) + g; }
-			parent_id_ = parent_id;
-		}
+        inline void
+        relax(warthog::cost_t g, warthog::sn_id_t parent_id)
+        {
+            assert(g < g_);
+            f_ = (f_ - g_) + g;
+            g_ = g;
+            if (ub_ < warthog::COST_MAX) { ub_ = (ub_ - g_) + g; }
+            parent_id_ = parent_id;
+        }
 
-		inline bool
-		operator<(const warthog::search_node& other) const
-		{
+        inline bool
+        operator<(const warthog::search_node& other) const
+        {
         //    static uint64_t SIGN_MASK = UINT64_MAX & (1ULL<<63);
         //    warthog::cost_t result = this->f_ - other.f_;
         //    uint64_t sign = ((uint64_t)result) >> 63;
@@ -124,103 +124,103 @@ class search_node
         //    }
         //    return sign;
 
-			if(f_ < other.f_)
-			{
-				return true;
-			}
-			if(f_ > other.f_)
-			{
-				return false;
-			}
+            if(f_ < other.f_)
+            {
+                return true;
+            }
+            if(f_ > other.f_)
+            {
+                return false;
+            }
 
-			// break ties in favour of larger g
-			if(g_ > other.g_)
-			{
-				return true;
-			}
-			return false;
-		}
+            // break ties in favour of larger g
+            if(g_ > other.g_)
+            {
+                return true;
+            }
+            return false;
+        }
 
-		inline bool
-		operator>(const warthog::search_node& other) const
-		{
-			if(f_ > other.f_)
-			{
-				return true;
-			}
-			if(f_ < other.f_)
-			{
-				return false;
-			}
+        inline bool
+        operator>(const warthog::search_node& other) const
+        {
+            if(f_ > other.f_)
+            {
+                return true;
+            }
+            if(f_ < other.f_)
+            {
+                return false;
+            }
 
-			// break ties in favour of larger g
-			if(g_ > other.g_)
-			{
-				return true;
-			}
-			return false;
-		}
+            // break ties in favour of larger g
+            if(g_ > other.g_)
+            {
+                return true;
+            }
+            return false;
+        }
 
-		inline bool
-		operator==(const warthog::search_node& other) const
-		{
-			if( !(*this < other) && !(*this > other))
-			{
-				return true;
-			}
-			return false;
-		}
+        inline bool
+        operator==(const warthog::search_node& other) const
+        {
+            if( !(*this < other) && !(*this > other))
+            {
+                return true;
+            }
+            return false;
+        }
 
-		inline bool
-		operator<=(const warthog::search_node& other) const
-		{
-			if(*this < other)
-			{
-				return true;
-			}
-			if(!(*this > other))
-			{
-				return true;
-			}
-			return false;
-		}
+        inline bool
+        operator<=(const warthog::search_node& other) const
+        {
+            if(*this < other)
+            {
+                return true;
+            }
+            if(!(*this > other))
+            {
+                return true;
+            }
+            return false;
+        }
 
-		inline bool
-		operator>=(const warthog::search_node& other) const
-		{
-			if(*this > other)
-			{
-				return true;
-			}
-			if(!(*this < other))
-			{
-				return true;
-			}
-			return false;
-		}
+        inline bool
+        operator>=(const warthog::search_node& other) const
+        {
+            if(*this > other)
+            {
+                return true;
+            }
+            if(!(*this < other))
+            {
+                return true;
+            }
+            return false;
+        }
 
-		inline void
-		print(std::ostream&  out) const
-		{
-			out << "search_node id:" << get_id();
+        inline void
+        print(std::ostream&  out) const
+        {
+            out << "search_node id:" << get_id();
             out << " p_id: ";
             out << parent_id_;
             out << " g: "<<g_ <<" f: "<<this->get_f() << " ub: " << ub_
                 << " expanded: " << get_expanded() << " "
                 << " search_number_: " << search_number_;
-		}
+        }
 
-		uint32_t
-		mem()
-		{
-			return sizeof(*this);
-		}
+        uint32_t
+        mem()
+        {
+            return sizeof(*this);
+        }
 
         static uint32_t
         get_refcount() { return refcount_; }
 
-	private:
-		warthog::sn_id_t id_;
+    private:
+        warthog::sn_id_t id_;
         warthog::sn_id_t parent_id_;
 
         warthog::cost_t g_;
@@ -229,9 +229,9 @@ class search_node
 
         // TODO steal the high-bit from priority instead of ::status_ ?
         uint8_t status_; // open or closed
-		uint32_t priority_; // expansion priority
+        uint32_t priority_; // expansion priority
 
-		uint32_t search_number_;
+        uint32_t search_number_;
         static uint32_t refcount_;
 };
 

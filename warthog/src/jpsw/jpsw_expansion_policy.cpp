@@ -540,7 +540,7 @@ warthog::jpsw_expansion_policy::reach(
         uint32_t id, warthog::jps::direction direction, double g, warthog::problem_instance* pi)
 {
     constexpr uint8_t ORTHO_DIRS =
-        warthog::jps::NORTH | warthog::jps::SOUTH | 
+        warthog::jps::NORTH | warthog::jps::SOUTH |
          warthog::jps::EAST | warthog::jps::WEST;
 
     jpsw_extra& extra = extra_[id];

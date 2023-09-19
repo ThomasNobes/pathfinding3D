@@ -21,7 +21,7 @@ namespace warthog
 namespace graph
 {
 
-// adjustable limit on the maximum edge capacity (== degree) of a node. 
+// adjustable limit on the maximum edge capacity (== degree) of a node.
 // smaller values make node manipulation operations more cache friendly
 typedef uint16_t ECAP_T;
 const uint16_t ECAP_MAX = UINT16_MAX;
@@ -49,12 +49,12 @@ class edge_base
             label_ = 0;
         }
 
-        edge_base(const warthog::graph::edge_base<LABEL_T>& other) 
+        edge_base(const warthog::graph::edge_base<LABEL_T>& other)
         { node_id_ = other.node_id_; wt_ = other.wt_; label_ = other.label_; }
 
         edge_base&
-        operator=(const warthog::graph::edge_base<LABEL_T>& other) 
-        { 
+        operator=(const warthog::graph::edge_base<LABEL_T>& other)
+        {
             node_id_ = other.node_id_; wt_ = other.wt_; label_ = other.label_;
             return *this;
         }
@@ -81,7 +81,7 @@ operator==(const warthog::graph::edge& e1, const warthog::graph::edge& e2)
     uint32_t qword = 0;
     for( ; qword < sizeof(e1) >> 3; qword++)
     {
-        if(((uint64_t*)&e1)[qword] != ((uint64_t*)&e2)[qword]) 
+        if(((uint64_t*)&e1)[qword] != ((uint64_t*)&e2)[qword])
         { return false; }
     }
 
@@ -191,10 +191,10 @@ class node
             return add_edge(e, out_cap_, out_deg_, outgoing_);
         }
 
-        // insert an outgoing edge at a fixed position in the 
+        // insert an outgoing edge at a fixed position in the
         // underlying edges array. if the position is anywhere
         // except the end of the array the elements [index, end)
-        // will be shifted to the right to make space. 
+        // will be shifted to the right to make space.
         // NB: this operation may involve a reallocation of storage
         inline warthog::graph::edge_iter
         insert_outgoing(warthog::graph::edge e, uint32_t index)
@@ -256,7 +256,7 @@ class node
         }
 
         inline ECAP_T
-        in_degree() const 
+        in_degree() const
         {
             return in_deg_;
         }
@@ -277,16 +277,16 @@ class node
             out_deg_ = 0;
         }
 
-        // find the index of an outgoing edge whose head 
-        // node is @param to_id. the search begins from 
+        // find the index of an outgoing edge whose head
+        // node is @param to_id. the search begins from
         // the edge iterator specified in @param it
         // (by default, the first outgoing edge).
         // the function returns an iterator for the
         // target edge or ::outgoing_end() if no suh edge
         warthog::graph::edge_iter
         find_edge(
-                uint32_t to_id, 
-                warthog::graph::edge_iter begin, 
+                uint32_t to_id,
+                warthog::graph::edge_iter begin,
                 warthog::graph::edge_iter end)
         {
             for( warthog::graph::edge_iter it = begin; it < end; it++)
@@ -317,7 +317,7 @@ class node
             { tmp_out[i] = outgoing_[i]; }
 
             delete [] incoming_;
-            delete [] outgoing_; 
+            delete [] outgoing_;
             incoming_ = tmp_in;
             outgoing_ = tmp_out;
             out_cap_ = out_deg_;
@@ -327,14 +327,14 @@ class node
         inline size_t
         mem()
         {
-            return 
-                sizeof(warthog::graph::edge) * in_cap_ + 
+            return
+                sizeof(warthog::graph::edge) * in_cap_ +
                 sizeof(warthog::graph::edge) * out_cap_ +
                 sizeof(this);
         }
 
         inline void
-        capacity(warthog::graph::ECAP_T new_in_cap, 
+        capacity(warthog::graph::ECAP_T new_in_cap,
                  warthog::graph::ECAP_T new_out_cap)
         {
             if(new_in_cap > in_cap_)
@@ -366,7 +366,7 @@ class node
             capacity(in_capacity, out_capacity);
         }
 
-        // increase max (incoming or outgoing) edges that can be 
+        // increase max (incoming or outgoing) edges that can be
         // stored along with this node
         ECAP_T
         increase_capacity(ECAP_T newcap, ECAP_T oldcap, edge*& collection)
@@ -385,7 +385,7 @@ class node
         }
 
         // remove an edge and shift the remaining edges
-        // to plug the hole 
+        // to plug the hole
         // NB: doesn't free any memory!!
         inline void
         del_edge(warthog::graph::edge_iter elt, ECAP_T& deg, edge*& elts)
@@ -404,7 +404,7 @@ class node
         // add an edge to one of the collections (in or out) of a node
         // NB: copy semantics
         inline warthog::graph::edge_iter
-        add_edge(warthog::graph::edge& e, 
+        add_edge(warthog::graph::edge& e,
                 ECAP_T& max_elts, ECAP_T& deg, edge*& elts)
         {
             if(deg == ECAP_MAX)
@@ -412,7 +412,7 @@ class node
                 std::cerr << "warthog::graph::node edge-capacity reached!\n";
                 return &elts[deg];
             }
-         
+
             // in case of duplicates, keep the one with smaller cost
             for(uint32_t i = 0; i < deg; i++)
             {
@@ -431,7 +431,7 @@ class node
                 //uint32_t bigmax = (max_elts == 0 ? 1 : (2*max_elts));
                 max_elts = increase_capacity((ECAP_T)(2*max_elts), max_elts, elts);
             }
-            elts[deg] = e; 
+            elts[deg] = e;
             return &elts[deg++];
         }
 
@@ -443,25 +443,25 @@ operator==(const warthog::graph::node& n1, const warthog::graph::node& n2)
 {
     if(!(n1.in_degree() == n2.in_degree()) &&
         (n1.out_degree() == n2.out_degree())) { return false; }
-    
+
     for(uint32_t i = 0; i < n1.in_degree(); i++)
     {
-        if(!(n1.incoming_begin()[i] == n2.incoming_begin()[i])) 
+        if(!(n1.incoming_begin()[i] == n2.incoming_begin()[i]))
         { return false; }
     }
 
     for(uint32_t i = 0; i < n1.out_degree(); i++)
     {
-        if(!(n1.outgoing_begin()[i] == n2.outgoing_begin()[i])) 
+        if(!(n1.outgoing_begin()[i] == n2.outgoing_begin()[i]))
         { return false; }
     }
     return true;
 }
-        
-// grid costs have double precision edge weights 
+
+// grid costs have double precision edge weights
 // but our graphs use integer costs; we scale
 // up all the grid costs to equivalent integers.
-// we also scale the x and y coordinates in the 
+// we also scale the x and y coordinates in the
 // same fashion.
 const uint32_t GRID_TO_GRAPH_SCALE_FACTOR = warthog::ONE;
 

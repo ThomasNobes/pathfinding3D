@@ -4,7 +4,7 @@
 #include "search_node.h"
 
 warthog::fch_bb_expansion_policy::fch_bb_expansion_policy(warthog::label::dfs_labelling* lab)
-    : expansion_policy(lab->get_ch_data()->g_->get_num_nodes()), 
+    : expansion_policy(lab->get_ch_data()->g_->get_num_nodes()),
       chd_(lab->get_ch_data()), lab_(lab)
 {
     t_label = s_label = INT32_MAX;
@@ -15,13 +15,13 @@ void
 warthog::fch_bb_expansion_policy::expand(
         warthog::search_node* current, warthog::problem_instance* instance)
 {
-    // TODO store one extra bit with each search node to indicate 
+    // TODO store one extra bit with each search node to indicate
     // its parent-edge direction in the hierarchy (up or down)
-    // the extra bit is used as an address offset for the 
+    // the extra bit is used as an address offset for the
     // appropriate successor generating function
     // this optimisation removes the need to compare the
-    // level of the current node with the parent which 
-    // currently costs three branching instructions and one 
+    // level of the current node with the parent which
+    // currently costs three branching instructions and one
     // read instruction with the possibility of a cache miss
     reset();
 
@@ -47,7 +47,7 @@ warthog::fch_bb_expansion_policy::expand(
         }
         // generate outgoing down edges
         for(uint32_t i = chd_->up_degree_->at(current_id);
-                i < n->out_degree(); 
+                i < n->out_degree();
                 i++)
         {
             warthog::graph::edge& e = *(n->outgoing_begin() + i);
@@ -64,7 +64,7 @@ warthog::fch_bb_expansion_policy::expand(
     }
     else
     {
-        for(uint32_t i = chd_->up_degree_->at(current_id); 
+        for(uint32_t i = chd_->up_degree_->at(current_id);
                 i < n->out_degree();
                 i++)
         {
@@ -85,7 +85,7 @@ warthog::fch_bb_expansion_policy::get_xy(
     chd_->g_->get_xy((uint32_t)nid, x, y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::fch_bb_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
 {
@@ -106,7 +106,7 @@ warthog::fch_bb_expansion_policy::generate_target_node(
 
     t_level = get_level(t_graph_id);
     t_label = lab_->get_dfs_index(t_graph_id);
-    
+
     get_xy(t_graph_id, tx_, ty_);
 
     return generate(t_graph_id);

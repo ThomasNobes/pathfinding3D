@@ -3,7 +3,7 @@
 #include "vl_gridmap_expansion_policy.h"
 
 warthog::vl_gridmap_expansion_policy::vl_gridmap_expansion_policy(
-		warthog::vl_gridmap* map, warthog::cost_table& costs)
+        warthog::vl_gridmap* map, warthog::cost_table& costs)
     : expansion_policy(map->height() * map->width()), map_(map), costs_(costs)
 {
 }
@@ -14,7 +14,7 @@ warthog::vl_gridmap_expansion_policy::~vl_gridmap_expansion_policy()
 
 void
 warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
-		warthog::problem_instance* problem)
+        warthog::problem_instance* problem)
 {
     reset();
 
@@ -93,7 +93,7 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
     if(costs_[*label_E])
     {
         warthog::search_node* n = generate(id_E);
-		double cost = (costs_[*label] + costs_[*label_E]) * 0.5;
+        double cost = (costs_[*label] + costs_[*label_E]) * 0.5;
         add_neighbour(n, cost);
     }
 
@@ -101,7 +101,7 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
     if(costs_[*label_W])
     {
         warthog::search_node* n = generate(id_W);
-		double cost = (costs_[*label] + costs_[*label_W]) * 0.5;
+        double cost = (costs_[*label] + costs_[*label_W]) * 0.5;
         add_neighbour(n, cost);
     }
 }

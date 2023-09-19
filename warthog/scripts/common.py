@@ -53,7 +53,7 @@ def write_gr(vert, arcs, fname: str):
         f.write("p sp %d %d\n" % (len(vert), len(arcs)))
         for u, v, w in arcs:
             f.write("a %d %d %d\n" % (u+1, v+1, w))
-    
+
 def write_co(vert, fname: str):
     with open(fname, "w") as f:
         f.write("p aux sp co %d\n" % len(vert))

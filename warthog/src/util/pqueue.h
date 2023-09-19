@@ -20,7 +20,7 @@ namespace warthog
 
 class search_node;
 
-struct min_q 
+struct min_q
 { static const bool is_min_ = true; };
 
 struct max_q
@@ -29,50 +29,50 @@ struct max_q
 
 template <class Comparator = warthog::cmp_less_search_node,
           class QType = warthog::min_q>
-class pqueue 
+class pqueue
 {
-	public:
+    public:
         pqueue(Comparator* cmp, unsigned int size=1024)
             : pqueue(size)
         { cmp_ = cmp; }
 
-		pqueue(unsigned int size=1024)
-            : maxsize_(size), minqueue_(QType().is_min_), queuesize_(0), 
+        pqueue(unsigned int size=1024)
+            : maxsize_(size), minqueue_(QType().is_min_), queuesize_(0),
             elts_(0), heap_ops_(0)
         { resize(size); }
 
         ~pqueue()
         { delete [] elts_; }
 
-		// removes all elements from the pqueue
+        // removes all elements from the pqueue
         void
         clear()
-        { 
-            queuesize_ = 0; 
+        {
+            queuesize_ = 0;
             heap_ops_ = 0;
         }
 
-		// reprioritise the specified element (up or down)
-        void 
+        // reprioritise the specified element (up or down)
+        void
         decrease_key(warthog::search_node* val)
-        {	
+        {
             assert(val->get_priority() < queuesize_);
-            minqueue_ ?  
+            minqueue_ ?
                 heapify_up(val->get_priority()) :
                 heapify_down(val->get_priority());
         }
 
-        void 
+        void
         increase_key(warthog::search_node* val)
         {
             assert(val->get_priority() < queuesize_);
-            minqueue_ ? 
+            minqueue_ ?
                 heapify_down(val->get_priority()) :
                 heapify_up(val->get_priority());
         }
 
-		// add a new element to the pqueue
-        void 
+        // add a new element to the pqueue
+        void
         push(warthog::search_node* val)
         {
             if(contains(val))
@@ -91,7 +91,7 @@ class pqueue
             heapify_up(priority);
         }
 
-		// remove the top element from the pqueue
+        // remove the top element from the pqueue
         warthog::search_node*
         pop()
         {
@@ -112,47 +112,47 @@ class pqueue
             return ans;
         }
 
-		// @return true if heap contains search node @param n
-		// and return false if it does not 
-		inline bool
-		contains(warthog::search_node* n)
-		{
-			unsigned int index = n->get_priority();
-			if(index < queuesize_ && &*n == &*elts_[index])
-			{
-				return true;
-			}
-			return false;
-		}
+        // @return true if heap contains search node @param n
+        // and return false if it does not
+        inline bool
+        contains(warthog::search_node* n)
+        {
+            unsigned int index = n->get_priority();
+            if(index < queuesize_ && &*n == &*elts_[index])
+            {
+                return true;
+            }
+            return false;
+        }
 
-		// retrieve the top element without removing it
-		inline warthog::search_node*
-		peek()
-		{
-			if(queuesize_ > 0)
-			{
-				return this->elts_[0];
-			}
-			return 0;
-		}
+        // retrieve the top element without removing it
+        inline warthog::search_node*
+        peek()
+        {
+            if(queuesize_ > 0)
+            {
+                return this->elts_[0];
+            }
+            return 0;
+        }
 
         uint32_t
         get_heap_ops()
         { return heap_ops_; }
 
-		inline uint32_t
-		size()
-		{ return queuesize_; }
+        inline uint32_t
+        size()
+        { return queuesize_; }
 
         inline uint32_t
-		bucket_size()
-		{ return 0; }
+        bucket_size()
+        { return 0; }
 
-		inline bool
-		is_minqueue() 
-		{ return minqueue_; } 
-		
-        void 
+        inline bool
+        is_minqueue()
+        { return minqueue_; }
+
+        void
         print(std::ostream& out)
         {
             for(unsigned int i=0; i < queuesize_; i++)
@@ -162,26 +162,26 @@ class pqueue
             }
         }
 
-		size_t
-		mem()
-		{
-			return maxsize_*sizeof(warthog::search_node*)
-				+ sizeof(*this);
-		}
+        size_t
+        mem()
+        {
+            return maxsize_*sizeof(warthog::search_node*)
+                + sizeof(*this);
+        }
 
         void
         maintain_heap() {}
 
-	private:
-		unsigned int maxsize_;
-		bool minqueue_;
-		unsigned int queuesize_;
-		warthog::search_node** elts_;
+    private:
+        unsigned int maxsize_;
+        bool minqueue_;
+        unsigned int queuesize_;
+        warthog::search_node** elts_;
         Comparator* cmp_;
         uint32_t heap_ops_;
 
-		// reorders the subpqueue containing elts_[index]
-        void 
+        // reorders the subpqueue containing elts_[index]
+        void
         heapify_up(unsigned int index)
         {
             heap_ops_++;
@@ -198,9 +198,9 @@ class pqueue
                 else { break; }
             }
         }
-		
-		// reorders the subpqueue under elts_[index]
-        void 
+
+        // reorders the subpqueue under elts_[index]
+        void
         heapify_down(unsigned int index)
         {
             heap_ops_++;
@@ -211,8 +211,8 @@ class pqueue
                 unsigned int child1 = (index<<1)+1;
                 unsigned int child2 = (index<<1)+2;
                 unsigned int which = child1;
-                if((child2 < queuesize_) && 
-                    (*cmp_)(*elts_[child2], *elts_[child1])) 
+                if((child2 < queuesize_) &&
+                    (*cmp_)(*elts_[child2], *elts_[child1]))
                    //*elts_[child2] < *elts_[child1])
                 { which = child2; }
 
@@ -227,7 +227,7 @@ class pqueue
             }
         }
 
-		// allocates more memory so the pqueue can grow
+        // allocates more memory so the pqueue can grow
         void
         resize(unsigned int newsize)
         {
@@ -247,18 +247,18 @@ class pqueue
             maxsize_ = newsize;
         }
 
-		// swap the positions of two nodes in the underlying array
-		inline void 
-		swap(unsigned int index1, unsigned int index2)
-		{
-			assert(index1 < queuesize_ && index2 < queuesize_);
+        // swap the positions of two nodes in the underlying array
+        inline void
+        swap(unsigned int index1, unsigned int index2)
+        {
+            assert(index1 < queuesize_ && index2 < queuesize_);
 
-			warthog::search_node* tmp = elts_[index1];
-			elts_[index1] = elts_[index2];
-			elts_[index1]->set_priority(index1);
-			elts_[index2] = tmp;
-			tmp->set_priority(index2);
-		}
+            warthog::search_node* tmp = elts_[index1];
+            elts_[index1] = elts_[index2];
+            elts_[index1]->set_priority(index1);
+            elts_[index2] = tmp;
+            tmp->set_priority(index2);
+        }
 };
 
 typedef pqueue<warthog::cmp_less_search_node, warthog::min_q> pqueue_min;

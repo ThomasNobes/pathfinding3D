@@ -19,7 +19,7 @@ struct search_metrics
 {
     search_metrics() { reset(); }
 
-    warthog::search_metrics& 
+    warthog::search_metrics&
     operator=(const warthog::search_metrics& other)
     {
         time_elapsed_nano_ = other.time_elapsed_nano_;
@@ -37,7 +37,7 @@ struct search_metrics
     reset()
     {
         time_elapsed_nano_ = 0;
-        nodes_expanded_ = 0; 
+        nodes_expanded_ = 0;
         nodes_generated_= 0;
         nodes_surplus_ = 0;
         nodes_reopen_ = 0;

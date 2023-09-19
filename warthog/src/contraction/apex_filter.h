@@ -25,7 +25,7 @@ class apex_filter
     public:
 
         apex_filter(
-                std::vector<uint32_t>* order, 
+                std::vector<uint32_t>* order,
                 warthog::graph::xy_graph* g)
         {
             g_ = g;
@@ -54,7 +54,7 @@ class apex_filter
                 if((s_rank > n_rank) && prune_after_apex_) { return true; }
                 return false;
             }
-            
+
             // never follow down edges before the apex is reached
             if((s_rank < n_rank) && prune_before_apex_) { return true; }
 
@@ -72,10 +72,10 @@ class apex_filter
 
         inline uint32_t
         get_apex() { return apex_id_; }
-        
+
         bool prune_before_apex_;
         bool prune_after_apex_;
-    
+
     private:
         uint32_t apex_id_;
         bool apex_reached_;

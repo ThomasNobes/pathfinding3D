@@ -30,12 +30,12 @@ class timer
 {
 
 public:
-	timer();
-	void reset();
-	void start();
-	double elapsed_time_nano();
-	double elapsed_time_micro();
-	double elapsed_time_sec();
+    timer();
+    void reset();
+    void start();
+    double elapsed_time_nano();
+    double elapsed_time_micro();
+    double elapsed_time_sec();
     double get_time_nano();
     inline double get_time_micro() { return get_time_nano() / 1000.0; }
     inline double get_time_sec() { return get_time_nano() / 1e9f; }
@@ -46,7 +46,7 @@ private:
   uint64_t start_time;
   mach_timebase_info_data_t timebase;
 #else
-	timespec start_time;
+    timespec start_time;
 #endif
 
 
@@ -54,4 +54,4 @@ private:
 
 }
 
-#endif 
+#endif

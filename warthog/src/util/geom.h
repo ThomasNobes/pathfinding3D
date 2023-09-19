@@ -25,13 +25,13 @@ struct rectangle
         int32_t x1, y1, x2, y2;
 
     rectangle()
-    { 
+    {
         clear();
     }
 
     rectangle(int32_t x1, int32_t y1, int32_t x2, int32_t y2)
     {
-        this->x1 = x1; this->y1 = y1; 
+        this->x1 = x1; this->y1 = y1;
         this->x2 = x2; this->y2 = y2;
     }
 
@@ -58,7 +58,7 @@ struct rectangle
     bool
     operator==(const rectangle& other)
     {
-        return 
+        return
             x1 == other.x1 && x2 == other.x2 &&
             y1 == other.y1 && y2 == other.y2;
     }
@@ -93,22 +93,22 @@ struct rectangle
     {
         if(r.x1 < x1) { x1 = r.x1; }
         if(r.y1 < y1) { y1 = r.y1; }
-        if(r.x2 > x2) { x2 = r.x2; } 
-        if(r.y2 > y2) { y2 = r.y2; } 
+        if(r.x2 > x2) { x2 = r.x2; }
+        if(r.y2 > y2) { y2 = r.y2; }
     }
 
-    bool 
+    bool
     contains(int32_t x, int32_t y)
     {
         return x >= x1 && x <= x2 && y >= y1 && y <= y2;
     }
 
-    // we compute the intersection of two rectangles 
-    // r1 and r2 as follows: 
+    // we compute the intersection of two rectangles
+    // r1 and r2 as follows:
     // (1) create a bounding box r3 that contains r1 and r2
     // call its area A_r3
     // (2) create a rectangle r4 with dimensions
-    // width = r1.width + r2.width and 
+    // width = r1.width + r2.width and
     // height = r1.height + r2.height
     // Call its area A_r4
     //
@@ -116,12 +116,12 @@ struct rectangle
     // If A_r3 < A_r4 r1 and r2 definitely overlap
     // If A_r3 == A_r4 then r1 and r2 touch
     //
-    // If the area from (2) is less than the area 
-    // of (1) there is no overlap. 
+    // If the area from (2) is less than the area
+    // of (1) there is no overlap.
     // if there is no overlap. On the other hand
-    // if the area from (1) is smaller, the rectangles 
-    // must overlap 
-    bool 
+    // if the area from (1) is smaller, the rectangles
+    // must overlap
+    bool
     intersects(warthog::geom::rectangle& r)
     {
         rectangle r3(*this);
@@ -139,7 +139,7 @@ struct rectangle
         return false;
     }
 
-    bool 
+    bool
     is_valid() { return x2 >= x1 && y2 >= y1; }
 
     void

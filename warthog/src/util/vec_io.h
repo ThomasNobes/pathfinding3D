@@ -12,32 +12,32 @@
 
 template<typename T>
 std::ostream & operator<<(std::ostream& str, const std::unordered_set<T>& v) {
-	str << "[ ";
-	for (auto it=v.begin(); it != v.end(); ++it) {
-		str << *it << " ";
-	}
-	str << "]";
-	return str;
+    str << "[ ";
+    for (auto it=v.begin(); it != v.end(); ++it) {
+        str << *it << " ";
+    }
+    str << "]";
+    return str;
 }
 
 template <typename K, typename V>
 std::ostream& operator <<(std::ostream& stream, const std::unordered_map<K,V>& map) {
-	stream << "{ ";
-	for (auto el : map) {
-		stream << "[" << el.first << ", " << el.second << "], ";
-	}
-	stream << " }";
-	return stream;
+    stream << "{ ";
+    for (auto el : map) {
+        stream << "[" << el.first << ", " << el.second << "], ";
+    }
+    stream << " }";
+    return stream;
 }
 
 template<typename T>
 std::ostream & operator<<(std::ostream& str, const std::vector<T>& v) {
-	str << "[ ";
-	for (auto it=v.cbegin(); it != v.cend(); ++it) {
-		str << *it << " ";
-	}
-	str << "]";
-	return str;
+    str << "[ ";
+    for (auto it=v.cbegin(); it != v.cend(); ++it) {
+        str << *it << " ";
+    }
+    str << "]";
+    return str;
 }
 
 /**
@@ -51,11 +51,11 @@ std::ostream & operator<<(std::ostream& str, const std::vector<T>& v) {
  */
 template<class T>
 void save_vector(std::FILE*file, const std::vector<T>&v){
-	int s = v.size();
-	if(std::fwrite(&s, sizeof(s), 1, file) != 1)
-		throw std::runtime_error("std::fwrite failed");
-	if(std::fwrite(&v[0], sizeof(T), v.size(), file) != v.size())
-		throw std::runtime_error("std::fwrite failed");
+    int s = v.size();
+    if(std::fwrite(&s, sizeof(s), 1, file) != 1)
+        throw std::runtime_error("std::fwrite failed");
+    if(std::fwrite(&v[0], sizeof(T), v.size(), file) != v.size())
+        throw std::runtime_error("std::fwrite failed");
 }
 
 /**
@@ -69,18 +69,18 @@ void save_vector(std::FILE*file, const std::vector<T>&v){
  */
 template<class T>
 std::vector<T>load_vector(std::FILE*file){
-	int s;
-	if(std::fread(&s, sizeof(s), 1, file) != 1)
-		throw std::runtime_error("std::fread failed");
-	std::vector<T>v(s);
+    int s;
+    if(std::fread(&s, sizeof(s), 1, file) != 1)
+        throw std::runtime_error("std::fread failed");
+    std::vector<T>v(s);
 
-	size_t stuffRead = std::fread(&v[0], sizeof(T), s, file);
-	if((int)stuffRead != s) {
-		error("we were expecting to read ", s, " but we read", stuffRead, "elements instead");
-		throw std::runtime_error("std::fread failed");
-	}
+    size_t stuffRead = std::fread(&v[0], sizeof(T), s, file);
+    if((int)stuffRead != s) {
+        error("we were expecting to read ", s, " but we read", stuffRead, "elements instead");
+        throw std::runtime_error("std::fread failed");
+    }
 
-	return v; // NVRO
+    return v; // NVRO
 }
 
 /**

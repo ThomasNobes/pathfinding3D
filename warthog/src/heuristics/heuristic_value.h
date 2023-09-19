@@ -27,14 +27,14 @@ struct heuristic_value
         ub_path_ = 0;
     }
 
-    heuristic_value(warthog::sn_id_t from,  warthog::sn_id_t to, 
+    heuristic_value(warthog::sn_id_t from,  warthog::sn_id_t to,
                std::vector<warthog::sn_id_t>* ub_path=0)
     { this->operator()(from, to, ub_path); }
 
     void
-    operator()(warthog::sn_id_t from,  warthog::sn_id_t to, 
+    operator()(warthog::sn_id_t from,  warthog::sn_id_t to,
                std::vector<warthog::sn_id_t>* ub_path=0)
-    { 
+    {
         from_ = from;
         to_ = to;
         lb_ = warthog::COST_MAX;
@@ -55,7 +55,7 @@ struct heuristic_value
     // actually feasible plans?
     bool feasible_;
 
-    // the container where the upperbound path 
+    // the container where the upperbound path
     // (if any) can be stored
     std::vector<warthog::sn_id_t>* ub_path_;
 };

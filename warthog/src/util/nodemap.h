@@ -19,47 +19,47 @@ namespace warthog
 
 class nodemap
 {
-	public:
-		nodemap(unsigned int size) 
-			: size_(size), map_(new unsigned int[size_])
-		{
-			clear();
-		}
+    public:
+        nodemap(unsigned int size)
+            : size_(size), map_(new unsigned int[size_])
+        {
+            clear();
+        }
 
-		~nodemap()
-		{
-			delete [] map_;
-		}
+        ~nodemap()
+        {
+            delete [] map_;
+        }
 
-		void
-		set_value(unsigned int index, unsigned int value)
-		{
-			assert(index < size_);
-			map_[index] = value;
-		}
+        void
+        set_value(unsigned int index, unsigned int value)
+        {
+            assert(index < size_);
+            map_[index] = value;
+        }
 
-		inline unsigned int
-		get_value(unsigned int index)
-		{
-			if(index < size_)
-			{
-				return map_[index];
-			}
-			return warthog::INF;
-		}
+        inline unsigned int
+        get_value(unsigned int index)
+        {
+            if(index < size_)
+            {
+                return map_[index];
+            }
+            return warthog::INF;
+        }
 
-		void
-		clear()
-		{
-			for(unsigned int i=0; i < size_; i++)
-			{
-				map_[i] = warthog::INF;
-			}
-		}
+        void
+        clear()
+        {
+            for(unsigned int i=0; i < size_; i++)
+            {
+                map_[i] = warthog::INF;
+            }
+        }
 
-	private:
-		unsigned int size_;
-		unsigned int* map_;
+    private:
+        unsigned int size_;
+        unsigned int* map_;
 };
 
 }

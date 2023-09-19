@@ -40,20 +40,20 @@ namespace warthog
 
 class vl_gridmap_expansion_policy : public expansion_policy
 {
-	public:
-		vl_gridmap_expansion_policy(warthog::vl_gridmap* map, warthog::cost_table& costs);
-		virtual ~vl_gridmap_expansion_policy();
+    public:
+        vl_gridmap_expansion_policy(warthog::vl_gridmap* map, warthog::cost_table& costs);
+        virtual ~vl_gridmap_expansion_policy();
 
-		virtual void
-		expand(warthog::search_node*, warthog::problem_instance*);
+        virtual void
+        expand(warthog::search_node*, warthog::problem_instance*);
 
-		virtual size_t
-		mem()
-		{
-			return
+        virtual size_t
+        mem()
+        {
+            return
                 expansion_policy::mem() +
                 sizeof(*this) + map_->mem();
-		}
+        }
 
         virtual void
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
@@ -61,15 +61,15 @@ class vl_gridmap_expansion_policy : public expansion_policy
         virtual void
         get_xyz(sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
-		void
-		print_node(warthog::search_node* n, std::ostream& out)
-		{
-			int32_t x, y;
-			get_xy(n->get_id(), x, y);
-			out
-				<< "(" << x << ", " << y << ")...";
-			n->print(out);
-		}
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
@@ -78,9 +78,9 @@ class vl_gridmap_expansion_policy : public expansion_policy
         generate_target_node(warthog::problem_instance* pi);
 
 
-	private:
-		warthog::vl_gridmap* map_;
-		warthog::cost_table& costs_;
+    private:
+        warthog::vl_gridmap* map_;
+        warthog::cost_table& costs_;
 };
 
 }

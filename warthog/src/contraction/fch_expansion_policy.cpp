@@ -4,7 +4,7 @@
 #include "search_node.h"
 
 warthog::fch_expansion_policy::fch_expansion_policy(
-        warthog::ch::ch_data* chd) 
+        warthog::ch::ch_data* chd)
     : expansion_policy(chd->g_->get_num_nodes()), chd_(chd)
 { }
 
@@ -12,13 +12,13 @@ void
 warthog::fch_expansion_policy::expand(
         warthog::search_node* current, warthog::problem_instance*)
 {
-    // TODO store one extra bit with each search node to indicate 
+    // TODO store one extra bit with each search node to indicate
     // its parent-edge direction in the hierarchy (up or down)
-    // the extra bit is used as an address offset for the 
+    // the extra bit is used as an address offset for the
     // appropriate successor generating function
     // this optimisation removes the need to compare the
-    // level of the current node with the parent which 
-    // currently costs three branching instructions and one 
+    // level of the current node with the parent which
+    // currently costs three branching instructions and one
     // read instruction with the possibility of a cache miss
     reset();
 
@@ -42,8 +42,8 @@ warthog::fch_expansion_policy::expand(
         }
 
         // generate down edges
-        for(uint32_t i = chd_->up_degree_->at(current_id); 
-                i < n->out_degree(); 
+        for(uint32_t i = chd_->up_degree_->at(current_id);
+                i < n->out_degree();
                 i++)
         {
             warthog::graph::edge& e = *(n->outgoing_begin() + i);
@@ -54,7 +54,7 @@ warthog::fch_expansion_policy::expand(
     else
     {
         // down travel
-        for(uint32_t i = chd_->up_degree_->at(current_id); 
+        for(uint32_t i = chd_->up_degree_->at(current_id);
                 i < n->out_degree();
                 i++)
         {
@@ -71,7 +71,7 @@ warthog::fch_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t&
     chd_->g_->get_xy((uint32_t)nid, x, y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::fch_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
 {

@@ -63,18 +63,18 @@ class jpsw_expansion_policy : public expansion_policy
             map_.to_unpadded_xy(nid, (uint32_t&) x, (uint32_t&) y);
         }
 
-		virtual void
-		get_xyz(warthog::sn_id_t nid, int32_t& x, int32_t& y, int32_t& z) { }
+        virtual void
+        get_xyz(warthog::sn_id_t nid, int32_t& x, int32_t& y, int32_t& z) { }
 
-		void
-		print_node(warthog::search_node* n, std::ostream& out)
-		{
-			int32_t x, y;
-			get_xy(n->get_id(), x, y);
-			out
-				<< "(" << x << ", " << y << ")...";
-			n->print(out);
-		}
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
         virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);

@@ -29,37 +29,37 @@ namespace jps3D
 
 typedef enum
 {
-	NONE = 0,                   // 00000000 00000000 00000000 00000000
-	NORTH = 1,                  // 00000000 00000000 00000000 00000001
-	SOUTH = 2,                  // 00000000 00000000 00000000 00000010
-	EAST = 4,                   // 00000000 00000000 00000000 00000100
-	WEST = 8,                   // 00000000 00000000 00000000 00001000
-	NORTHEAST = 16,             // 00000000 00000000 00000000 00010000
-	NORTHWEST = 32,             // 00000000 00000000 00000000 00100000
-	SOUTHEAST = 64,             // 00000000 00000000 00000000 01000000
-	SOUTHWEST = 128,            // 00000000 00000000 00000000 10000000
+    NONE = 0,                   // 00000000 00000000 00000000 00000000
+    NORTH = 1,                  // 00000000 00000000 00000000 00000001
+    SOUTH = 2,                  // 00000000 00000000 00000000 00000010
+    EAST = 4,                   // 00000000 00000000 00000000 00000100
+    WEST = 8,                   // 00000000 00000000 00000000 00001000
+    NORTHEAST = 16,             // 00000000 00000000 00000000 00010000
+    NORTHWEST = 32,             // 00000000 00000000 00000000 00100000
+    SOUTHEAST = 64,             // 00000000 00000000 00000000 01000000
+    SOUTHWEST = 128,            // 00000000 00000000 00000000 10000000
 
-	DOWN = 256,                 // 00000000 00000000 00000001 00000000
-	DOWNNORTH = 512,            // 00000000 00000000 00000010 00000000
-	DOWNSOUTH = 1024,           // 00000000 00000000 00000100 00000000
-	DOWNEAST = 2048,            // 00000000 00000000 00001000 00000000
-	DOWNWEST = 4096,            // 00000000 00000000 00010000 00000000
-	DOWNNORTHEAST = 8192,       // 00000000 00000000 00100000 00000000
-	DOWNNORTHWEST = 16384,      // 00000000 00000000 01000000 00000000
-	DOWNSOUTHEAST = 32768,      // 00000000 00000000 10000000 00000000
-	DOWNSOUTHWEST = 65536,      // 00000000 00000001 00000000 00000000
+    DOWN = 256,                 // 00000000 00000000 00000001 00000000
+    DOWNNORTH = 512,            // 00000000 00000000 00000010 00000000
+    DOWNSOUTH = 1024,           // 00000000 00000000 00000100 00000000
+    DOWNEAST = 2048,            // 00000000 00000000 00001000 00000000
+    DOWNWEST = 4096,            // 00000000 00000000 00010000 00000000
+    DOWNNORTHEAST = 8192,       // 00000000 00000000 00100000 00000000
+    DOWNNORTHWEST = 16384,      // 00000000 00000000 01000000 00000000
+    DOWNSOUTHEAST = 32768,      // 00000000 00000000 10000000 00000000
+    DOWNSOUTHWEST = 65536,      // 00000000 00000001 00000000 00000000
 
-	UP = 131072,                // 00000000 00000010 00000000 00000000
-	UPNORTH = 262144,           // 00000000 00000100 00000010 00000000
-	UPSOUTH = 524288,           // 00000000 00001000 00000000 00000000
-	UPEAST = 1048576,           // 00000000 00010000 00000000 00000000
-	UPWEST = 2097152,           // 00000000 00100000 00000000 00000000
-	UPNORTHEAST = 4194304,      // 00000000 01000000 00000000 00000000
-	UPNORTHWEST = 8388608,      // 00000000 10000000 00000000 00000000
-	UPSOUTHEAST = 16777216,     // 00000001 00000000 00000000 00000000
-	UPSOUTHWEST = 33554432,     // 00000010 00000000 00000000 00000000
+    UP = 131072,                // 00000000 00000010 00000000 00000000
+    UPNORTH = 262144,           // 00000000 00000100 00000010 00000000
+    UPSOUTH = 524288,           // 00000000 00001000 00000000 00000000
+    UPEAST = 1048576,           // 00000000 00010000 00000000 00000000
+    UPWEST = 2097152,           // 00000000 00100000 00000000 00000000
+    UPNORTHEAST = 4194304,      // 00000000 01000000 00000000 00000000
+    UPNORTHWEST = 8388608,      // 00000000 10000000 00000000 00000000
+    UPSOUTHEAST = 16777216,     // 00000001 00000000 00000000 00000000
+    UPSOUTHWEST = 33554432,     // 00000010 00000000 00000000 00000000
 
-	ALL = 67108864,             // 00000100 00000000 00000000 00000000
+    ALL = 67108864,             // 00000100 00000000 00000000 00000000
 } direction;
 
 // Computes the set of "forced" directions in which to search for jump points
@@ -85,8 +85,8 @@ compute_natural(warthog::jps3D::direction d, boost::multiprecision::uint128_t ti
 inline uint32_t
 compute_successors(warthog::jps3D::direction d, boost::multiprecision::uint128_t tiles)
 {
-	return warthog::jps3D::compute_forced(d, tiles) |
-		warthog::jps3D::compute_natural(d, tiles);
+    return warthog::jps3D::compute_forced(d, tiles) |
+        warthog::jps3D::compute_natural(d, tiles);
 }
 
 // These rules ALLOW diagonal transitions that cut corners.
@@ -101,8 +101,8 @@ compute_natural_cc(warthog::jps3D::direction d, boost::multiprecision::uint128_t
 inline uint32_t
 compute_successors_cc(warthog::jps3D::direction d, boost::multiprecision::uint128_t tiles)
 {
-	return warthog::jps3D::compute_forced_cc(d, tiles) |
-		warthog::jps3D::compute_natural_cc(d, tiles);
+    return warthog::jps3D::compute_forced_cc(d, tiles) |
+        warthog::jps3D::compute_natural_cc(d, tiles);
 }
 
 // Modified rules for a 6-connected voxel map.
@@ -125,124 +125,124 @@ compute_natural_6c(warthog::jps3D::direction d, boost::multiprecision::uint128_t
 inline uint32_t
 compute_successors_6c(warthog::jps3D::direction d, boost::multiprecision::uint128_t tiles)
 {
-	uint32_t retval = 0;
-	switch(d)
-	{
-		case warthog::jps3D::UP:
-		{
-			// all natural, nothing forced
-			retval =
-				warthog::jps3D::UP |
-				warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
-				warthog::jps3D::EAST | warthog::jps3D::WEST;
-			break;
-		}
-		case warthog::jps3D::DOWN:
-		{
-			// all natural, nothing forced
-			retval =
-				warthog::jps3D::DOWN |
-				warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
-				warthog::jps3D::EAST | warthog::jps3D::WEST;
-			break;
-		}
-		case warthog::jps3D::NORTH:
-		{
-			// natural
-			retval =
-				warthog::jps3D::NORTH |
-				warthog::jps3D::EAST | warthog::jps3D::WEST;
+    uint32_t retval = 0;
+    switch(d)
+    {
+        case warthog::jps3D::UP:
+        {
+            // all natural, nothing forced
+            retval =
+                warthog::jps3D::UP |
+                warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
+                warthog::jps3D::EAST | warthog::jps3D::WEST;
+            break;
+        }
+        case warthog::jps3D::DOWN:
+        {
+            // all natural, nothing forced
+            retval =
+                warthog::jps3D::DOWN |
+                warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
+                warthog::jps3D::EAST | warthog::jps3D::WEST;
+            break;
+        }
+        case warthog::jps3D::NORTH:
+        {
+            // natural
+            retval =
+                warthog::jps3D::NORTH |
+                warthog::jps3D::EAST | warthog::jps3D::WEST;
 
-			// forced
-			if((tiles & 2207613190144) == 8589934592) // Down of p is blocked
-			{
-				retval |= (warthog::jps3D::DOWN);
-			}
-			if((tiles & warthog::lnum_US_forcedN) == 144115188075855872) // Up of p is blocked
-			{
-				retval |= (warthog::jps3D::UP);
-			}
-			break;
-		}
-		case warthog::jps3D::SOUTH:
-		{
-			// natural
-			retval =
-				warthog::jps3D::SOUTH |
-				warthog::jps3D::EAST | warthog::jps3D::WEST;
+            // forced
+            if((tiles & 2207613190144) == 8589934592) // Down of p is blocked
+            {
+                retval |= (warthog::jps3D::DOWN);
+            }
+            if((tiles & warthog::lnum_US_forcedN) == 144115188075855872) // Up of p is blocked
+            {
+                retval |= (warthog::jps3D::UP);
+            }
+            break;
+        }
+        case warthog::jps3D::SOUTH:
+        {
+            // natural
+            retval =
+                warthog::jps3D::SOUTH |
+                warthog::jps3D::EAST | warthog::jps3D::WEST;
 
-			// forced
-			if((tiles & 8623489024) == 8589934592) // Down of p is blocked
-			{
-				retval |= (warthog::jps3D::DOWN);
-			}
-			if((tiles & 144678138029277184) == 144115188075855872) // Up of p is blocked
-			{
-				retval |= (warthog::jps3D::UP);
-			}
-			break;
-		}
-		case warthog::jps3D::EAST:
-		{
-			// natural
-			retval = warthog::jps3D::EAST;
+            // forced
+            if((tiles & 8623489024) == 8589934592) // Down of p is blocked
+            {
+                retval |= (warthog::jps3D::DOWN);
+            }
+            if((tiles & 144678138029277184) == 144115188075855872) // Up of p is blocked
+            {
+                retval |= (warthog::jps3D::UP);
+            }
+            break;
+        }
+        case warthog::jps3D::EAST:
+        {
+            // natural
+            retval = warthog::jps3D::EAST;
 
-			// forced
-			if((tiles & 3) == 2) // North of p is blocked
-			{
-				retval |= (warthog::jps3D::NORTH);
-			}
-			if((tiles & 196608) == 131072) // South of p is blocked
-			{
-				retval |= (warthog::jps3D::SOUTH);
-			}
-			if((tiles & 12884901888) == 8589934592) // Down of p is blocked
-			{
-				retval |= (warthog::jps3D::DOWN);
-			}
-			if((tiles & 216172782113783808) == 144115188075855872) // Up of p is blocked
-			{
-				retval |= (warthog::jps3D::UP);
-			}
-			break;
-		}
-		case warthog::jps3D::WEST:
-		{
-			// natural
-			retval = warthog::jps3D::WEST;
+            // forced
+            if((tiles & 3) == 2) // North of p is blocked
+            {
+                retval |= (warthog::jps3D::NORTH);
+            }
+            if((tiles & 196608) == 131072) // South of p is blocked
+            {
+                retval |= (warthog::jps3D::SOUTH);
+            }
+            if((tiles & 12884901888) == 8589934592) // Down of p is blocked
+            {
+                retval |= (warthog::jps3D::DOWN);
+            }
+            if((tiles & 216172782113783808) == 144115188075855872) // Up of p is blocked
+            {
+                retval |= (warthog::jps3D::UP);
+            }
+            break;
+        }
+        case warthog::jps3D::WEST:
+        {
+            // natural
+            retval = warthog::jps3D::WEST;
 
-			// forced
-			if((tiles & 6) == 2) // North of p is blocked
-			{
-				retval |= (warthog::jps3D::NORTH);
-			}
-			if((tiles & 393216) == 131072) // South of p is blocked
-			{
-				retval |= (warthog::jps3D::SOUTH);
-			}
-			if((tiles & 25769803776) == 8589934592) // Down of p is blocked
-			{
-				retval |= (warthog::jps3D::DOWN);
-			}
-			if((tiles & 432345564227567616) == 144115188075855872) // Up of p is blocked
-			{
-				retval |= (warthog::jps3D::UP);
-			}
-			break;
-		}
-		case warthog::jps3D::NONE:
-		{
-			// all natural, nothing forced
-			retval =
-				warthog::jps3D::DOWN | warthog::jps3D::UP |
-				warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
-				warthog::jps3D::EAST | warthog::jps3D::WEST;
-			break;
-		}
-		default:
-			break;
-	}
-	return retval;
+            // forced
+            if((tiles & 6) == 2) // North of p is blocked
+            {
+                retval |= (warthog::jps3D::NORTH);
+            }
+            if((tiles & 393216) == 131072) // South of p is blocked
+            {
+                retval |= (warthog::jps3D::SOUTH);
+            }
+            if((tiles & 25769803776) == 8589934592) // Down of p is blocked
+            {
+                retval |= (warthog::jps3D::DOWN);
+            }
+            if((tiles & 432345564227567616) == 144115188075855872) // Up of p is blocked
+            {
+                retval |= (warthog::jps3D::UP);
+            }
+            break;
+        }
+        case warthog::jps3D::NONE:
+        {
+            // all natural, nothing forced
+            retval =
+                warthog::jps3D::DOWN | warthog::jps3D::UP |
+                warthog::jps3D::NORTH | warthog::jps3D::SOUTH |
+                warthog::jps3D::EAST | warthog::jps3D::WEST;
+            break;
+        }
+        default:
+            break;
+    }
+    return retval;
 }
 
 }

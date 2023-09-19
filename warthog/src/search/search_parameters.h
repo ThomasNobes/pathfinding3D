@@ -2,10 +2,10 @@
 #define WARTHOG_SEARCH_PARAMETERS_H
 
 // search/search_parameters.h
-// 
+//
 // A colleciton of parameters that can be used to configure heuristic search.
 // These can take the form of various cutoff limits, that restrict the scope
-// of a search, or they can be admissibility criteria that specify a desired 
+// of a search, or they can be admissibility criteria that specify a desired
 // level of quality for a returned solution.
 //
 // @author: dharabor, amaheo
@@ -21,7 +21,7 @@ struct search_parameters
 
         search_parameters()
         {
-            // defaults: 
+            // defaults:
             // optimal solution cost, no cutoff limits
             cost_cutoff_ = DBL_MAX;
             exp_cutoff_ = UINT32_MAX;
@@ -63,11 +63,11 @@ struct search_parameters
         inline warthog::cost_t
         get_max_cost_cutoff() { return cost_cutoff_; }
 
-        // tells the search an admissible solution is one whose 
-        // cost is not larger than optimal by more than a factor w >= 1 
+        // tells the search an admissible solution is one whose
+        // cost is not larger than optimal by more than a factor w >= 1
         inline void
-        set_w_admissibility(double w) 
-        { 
+        set_w_admissibility(double w)
+        {
             assert(w >= 1);
             w_admissibility_ = w;
         }
@@ -76,7 +76,7 @@ struct search_parameters
         get_w_admissibility() { return w_admissibility_; }
 
 
-        // tells the search an admissible solution is one whose 
+        // tells the search an admissible solution is one whose
         // cost is not larger than optimal by more than an additive
         // factor of epsilon >= 0
         inline void
@@ -92,9 +92,9 @@ struct search_parameters
         bool verbose_;
 
     private:
-        warthog::cost_t cost_cutoff_;  
-        uint32_t exp_cutoff_;           
-        double time_cutoff_ns_;            
+        warthog::cost_t cost_cutoff_;
+        uint32_t exp_cutoff_;
+        double time_cutoff_ns_;
         double w_admissibility_;
         warthog::cost_t eps_admissibility_ = 0;
 

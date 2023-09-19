@@ -247,7 +247,7 @@ SCENARIO("Test CPD search on a modified cross.", "[cpd][astar][cross]")
             REQUIRE(sol.path_.size() == (optipath.size() + 1));
             REQUIRE(sol.sum_of_edge_costs_ == warthog::ONE * 8);
         }
-       
+
         WHEN("We have a bit of time to search")
         {
             astar.set_max_ms_cutoff(1);

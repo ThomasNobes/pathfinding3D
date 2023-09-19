@@ -36,7 +36,7 @@ class dimacs_parser
             uint32_t head_id_;
             uint32_t weight_;
 
-            bool 
+            bool
             operator<(warthog::dimacs_parser::edge& other)
             {
                 return head_id_ < other.head_id_;
@@ -50,7 +50,7 @@ class dimacs_parser
             bool p2p; // true indicates point-to-point instance; else SSSP
 
             warthog::problem_instance
-            get_instance() 
+            get_instance()
             { return warthog::problem_instance(source, target); }
         };
 
@@ -63,19 +63,19 @@ class dimacs_parser
         dimacs_parser(const char* gr_file);
         dimacs_parser(const char* co_file, const char* gr_file);
         ~dimacs_parser();
-        
+
         // load up a DIMACS file (gr or co)
         // NB: upon invocation, this operation will discard all current nodes
-        // (or edges, depending on the type of file passed for loading) and 
+        // (or edges, depending on the type of file passed for loading) and
         // THEN attempt to load new data.
-        bool 
+        bool
         load_graph(const char* dimacs_file);
 
         bool
         load_instance(const char* dimacs_file);
 
         inline uint32_t
-        get_num_nodes() 
+        get_num_nodes()
         {
            return (uint32_t)nodes_->size();
         }
@@ -103,7 +103,7 @@ class dimacs_parser
         {
             return edges_->begin();
         }
-        
+
         inline warthog::dimacs_parser::edge_iterator
         edges_end()
         {
@@ -116,7 +116,7 @@ class dimacs_parser
             return experiments_->begin();
         }
 
-        inline uint32_t 
+        inline uint32_t
         num_experiments() { return (uint32_t)experiments_->size(); }
 
 
@@ -130,17 +130,17 @@ class dimacs_parser
         void
         print(std::ostream&);
 
-        // convert to the graph format used by the METIS 
+        // convert to the graph format used by the METIS
         // graph partitioning library
-        void 
-        print_undirected_unweighted_metis(std::ostream&, 
+        void
+        print_undirected_unweighted_metis(std::ostream&,
                 double core_pct_value=1, std::vector<uint32_t>* lex_order=0);
 
-        inline std::string 
+        inline std::string
         get_problemfile() { return problemfile_; }
 
         inline std::string
-        get_co_filename() { return co_file_; } 
+        get_co_filename() { return co_file_; }
 
         inline std::string
         get_gr_filename() { return gr_file_; }

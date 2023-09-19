@@ -4,12 +4,12 @@
 // search/bitfield_filter.h
 //
 // Sometimes during search it is desriable to ignore certain nodes that
-// are identified as not useful for any query. This filter helps to 
-// achieve the goal by keeping track of a single bit for each node in a 
-// discrete graph. During search the filter can be queried about the 
-// bit-state of each node and those nodes whose bit is set can be ignored 
+// are identified as not useful for any query. This filter helps to
+// achieve the goal by keeping track of a single bit for each node in a
+// discrete graph. During search the filter can be queried about the
+// bit-state of each node and those nodes whose bit is set can be ignored
 // (not generated or expanded).
-// 
+//
 // @author: dharabor
 // @created: 2016-07-19
 
@@ -20,46 +20,46 @@
 namespace warthog
 {
 
-class bitfield_filter 
+class bitfield_filter
 {
-    public:
-        bitfield_filter(size_t num_nodes);
-        virtual ~bitfield_filter();
+	public:
+		bitfield_filter(size_t num_nodes);
+		virtual ~bitfield_filter();
 
-        // returns true if @param node_id is being filtered
-        // otherwise returns false
-        bool
-        filter(sn_id_t node_id);
+		// returns true if @param node_id is being filtered
+		// otherwise returns false
+		bool
+		filter(sn_id_t node_id);
 
-        void
-        set_flag_true(sn_id_t node_id);
+		void
+		set_flag_true(sn_id_t node_id);
 
-        void
-        set_flag_false(sn_id_t node_id);
+		void
+		set_flag_false(sn_id_t node_id);
 
-        bool
-        get_flag(sn_id_t node_id);
+		bool
+		get_flag(sn_id_t node_id);
 
-        // clear all filter flags
-        void
-        reset_filter();
+		// clear all filter flags
+		void
+		reset_filter();
 
-        // not used by this filter
-        // included to satisfy template requirements
-        inline void
-        set_target(sn_id_t node_id) { }
+		// not used by this filter
+		// included to satisfy template requirements
+		inline void
+		set_target(sn_id_t node_id) { }
 
-        inline size_t
-        mem()
-        {
-            return 
-                sizeof(*filter_)*filter_sz_ +
-                sizeof(this);
-        }
+		inline size_t
+		mem()
+		{
+			return
+				sizeof(*filter_)*filter_sz_ +
+				sizeof(this);
+		}
 
-    private:
-        warthog::dbword* filter_;
-        size_t filter_sz_;
+	private:
+		warthog::dbword* filter_;
+		size_t filter_sz_;
 };
 
 }

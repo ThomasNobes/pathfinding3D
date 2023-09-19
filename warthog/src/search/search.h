@@ -25,7 +25,7 @@ class search
 
         search() { }
         virtual ~search() { }
-        
+
         virtual void
         get_path(warthog::problem_instance&, warthog::solution&) = 0;
 

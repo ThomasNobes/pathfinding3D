@@ -32,5 +32,5 @@ warthog::experiment::print(std::ostream& out)
         out << std::fixed << std::setprecision((int)this->precision());
         out << this->distance();
     }
-	
+
 }
