@@ -12,8 +12,8 @@ D_WARTHOG_INCLUDES = -I../../src/ -I../../src/domains -I../../src/util			\
 	-I../../src/mapf -I../../src/sys -I../../src/sipp -I../../src/cpd -I../../src/jpsw	\
 	-I../../third_party -I../../extra
 
-D_INCLUDES = $(D_WARTHOG_INCLUDES) -I/usr/include -I/usr/local/include -I/opt/homebrew/opt/llvm/include
-D_LIBS = -L./lib -L/usr/local/lib -L/opt/homebrew/opt/llvm/lib
+D_INCLUDES = $(D_WARTHOG_INCLUDES) -I/usr/include -I/usr/local/include
+D_LIBS = -L./lib -L/usr/local/lib
 
 warthog = ./lib/libwarthog.a
 extra = ./lib/libwarthog-extra.a
