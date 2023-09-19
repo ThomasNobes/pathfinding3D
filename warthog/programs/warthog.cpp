@@ -318,6 +318,14 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
+// B is a bounding policy
+// Q is a queue type (OPEN list)
+// H is a heuristic function
+// M is a map domain
+template< class B = warthog::unbounded_bounding_policy,
+		  class Q = warthog::pqueue_min,
+		  class H = warthog::voxel_heuristic,
+		  class M = warthog::voxelmap >
 void
 run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
