@@ -273,7 +273,7 @@ run_search(conf_fn& apply_conf, config& conf, const std::string& fifo_out,
 
     debug(conf.verbose, "Spawned a writer on", fifo_out);
     out << n_expanded << "," << n_generated << ","
-        << n_reopen << "," << n_surplus << "," 
+        << n_reopen << "," << n_surplus << ","
         << n_heap_ops << "," << plen << ","
         << finished << "," << t_read << "," << t_astar << ","
         << t.elapsed_time_nano() << std::endl;

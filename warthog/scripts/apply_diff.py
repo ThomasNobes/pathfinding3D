@@ -8,7 +8,7 @@ def main(fgraph, fdiff):
     """
     vert, arcs = load_xy(fgraph)
     gd = load_diff(fdiff)
-    
+
     g = {}
     for arc in arcs:
         u, v, w = arc

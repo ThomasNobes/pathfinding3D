@@ -24,7 +24,7 @@ bool very_verbose = false;
 bool debug=false;
 
 warthog::ch::lazy_graph_contraction::lazy_graph_contraction()
-    : verbose_(false) 
+    : verbose_(false)
 { }
 
 bool
@@ -72,9 +72,9 @@ warthog::ch::lazy_graph_contraction::contract(
 
         if(this->verbose_)
         {
-            std::cerr 
-                << "contracting " << best_id << " pri: " 
-                << hn_pool_[best_id].get_element().cval_ 
+            std::cerr
+                << "contracting " << best_id << " pri: "
+                << hn_pool_[best_id].get_element().cval_
                 //<< " #searches: " << (total_searches_ - search_count)
                 << std::endl;
         }
@@ -85,7 +85,7 @@ warthog::ch::lazy_graph_contraction::contract(
         warthog::graph::node* bestnode = g_->get_node(best_id);
         for(uint32_t i = 0; i < bestnode->out_degree() + bestnode->in_degree(); i++)
         {
-            uint32_t neighbour_id; 
+            uint32_t neighbour_id;
             if(i < bestnode->in_degree())
             {
                 neighbour_id = (bestnode->incoming_begin() + i)->node_id_;
@@ -105,12 +105,12 @@ warthog::ch::lazy_graph_contraction::contract(
 
             total_lazy_updates_++;
 
-            // update heap 
+            // update heap
             if(this->verbose_)
             {
-                std::cerr <<  "updating " << neighbour_id << " old_cval " 
-                          << hn_pool_[neighbour_id].get_element().cval_ 
-                          << " new_cval " << cval 
+                std::cerr <<  "updating " << neighbour_id << " old_cval "
+                          << hn_pool_[neighbour_id].get_element().cval_
+                          << " new_cval " << cval
                           << " expd " << (total_expansions_ - expd)
                           //<< " #searches: " << (total_searches_ - search_count)
                           << std::endl;
@@ -138,10 +138,10 @@ warthog::ch::lazy_graph_contraction::contract(
             std::cerr
                 << "time " << (int)((t_last - t_begin)/1000000) << "s"
                 << " prog " << order_->size()
-                << " nid " << best_id 
+                << " nid " << best_id
                 << " pri " << hn_pool_[best_id].get_element().cval_
-                << " outdeg " << bestnode->out_degree() 
-                << " indeg " << bestnode->in_degree() 
+                << " outdeg " << bestnode->out_degree()
+                << " indeg " << bestnode->in_degree()
                 << " #witness " << num_searches
                 << " #updates " << num_lazy
                 << " #expansions " << num_expansions
@@ -175,10 +175,10 @@ warthog::ch::lazy_graph_contraction::contract(
         << "\ngraph, contracted. " << std::endl
         << "time "
         << ((double)(mytimer.get_time_micro() - t_begin)) / 1e6 << " (s)"
-        << "; edges before " << edges_before 
+        << "; edges before " << edges_before
         << "; edges after " << ret->g_->get_num_edges_out() << std::endl
-        << "total searches " << total_searches_ 
-        << "; total expansions (x 1e6) " << ((double)total_expansions_)/1e6 
+        << "total searches " << total_searches_
+        << "; total expansions (x 1e6) " << ((double)total_expansions_)/1e6
         << std::endl
         << "lazy updates "<< total_lazy_updates_
         << std::endl;
@@ -202,7 +202,7 @@ warthog::ch::lazy_graph_contraction::preliminaries(warthog::ch::ch_data* chd)
                 g_, false, c_filter_);
     bexpander_ = new warthog::bidirectional_expander<warthog::ch::bypass_filter>(
                 g_, true, c_filter_);
-    alg_ = new bidirectional_search< 
+    alg_ = new bidirectional_search<
                  warthog::zero_heuristic,
                  warthog::bidirectional_expander<warthog::ch::bypass_filter>,
                  warthog::bds_traits<warthog::BDS_ALGO::BDIJK>>
@@ -212,7 +212,7 @@ warthog::ch::lazy_graph_contraction::preliminaries(warthog::ch::ch_data* chd)
     // init queue used to track contraction priorities
     heap_ = new warthog::heap<ch_pair>((uint32_t)sz_g, true);
     hn_pool_ = new heap_node<ch_pair>[sz_g];
-    
+
 
     // initial heights of all the nodes is 0
     height_.resize(sz_g, 0);
@@ -223,12 +223,12 @@ warthog::ch::lazy_graph_contraction::preliminaries(warthog::ch::ch_data* chd)
         warthog::graph::node* n = g_->get_node(i);
 
         std::sort(
-                n->outgoing_begin(), n->outgoing_end(), 
+                n->outgoing_begin(), n->outgoing_end(),
                 [](warthog::graph::edge& e1, warthog::graph::edge& e2)
                 { return e1.node_id_ < e2.node_id_; });
 
         std::sort(
-                n->incoming_begin(), n->incoming_end(), 
+                n->incoming_begin(), n->incoming_end(),
                 [](warthog::graph::edge& e1, warthog::graph::edge& e2)
                 { return e1.node_id_ < e2.node_id_; } );
 
@@ -263,13 +263,13 @@ warthog::ch::lazy_graph_contraction::preliminaries(warthog::ch::ch_data* chd)
         if(this->verbose_)
         //if(true)
         {
-            std::cerr << "node " << i << " initial_priority " << priority 
-                      << " queue_pos " << hn_pool_[i].get_index() 
-                      << " exps " << (total_expansions_ - exps) 
+            std::cerr << "node " << i << " initial_priority " << priority
+                      << " queue_pos " << hn_pool_[i].get_index()
+                      << " exps " << (total_expansions_ - exps)
                       << std::endl;
 
         }
-        else 
+        else
         if( (i / (double)g_->get_num_nodes()) >= pct_counter)
         {
             std::cerr << pct_counter*100 << "%...";
@@ -298,7 +298,7 @@ warthog::ch::lazy_graph_contraction::postliminaries()
 
     delete u_filter_;
     u_filter_ = 0;
-    
+
     delete heuristic_;
     heuristic_ = 0;
 
@@ -375,17 +375,17 @@ warthog::ch::lazy_graph_contraction::witness_search(
     return sol_.sum_of_edge_costs_;
 }
 
-// contract a node or compute its contraction priority 
+// contract a node or compute its contraction priority
 // (depending on the value of @param metrics_only)
 // @param n: the id of the node to contract
 //
 // @return the contraction priority (always computed)
 int32_t
-warthog::ch::lazy_graph_contraction::contract_node( 
+warthog::ch::lazy_graph_contraction::contract_node(
         uint32_t node_id, bool metrics_only)
 {
     // expansion limit per witness search (as recommended by RoutingKit)
-    ws_max_expansions_ = 500; 
+    ws_max_expansions_ = 500;
     c_filter_->add(node_id);
 
     // the set of in/out neighbours pairs that we consider as fixed
@@ -417,10 +417,10 @@ warthog::ch::lazy_graph_contraction::contract_node(
             warthog::cost_t via_len = e_in.wt_ + e_out.wt_;
             warthog::cost_t cost_cutoff = e_in.wt_ + e_out.wt_;
             uint32_t expd = total_expansions_;
-            warthog::cost_t witness_len = 
+            warthog::cost_t witness_len =
                 witness_search(e_in.node_id_, e_out.node_id_, cost_cutoff, resume);
             resume = true;
-            
+
             if(witness_len > via_len)
             {
                 // track various metrics related to the contraction operation
@@ -432,12 +432,12 @@ warthog::ch::lazy_graph_contraction::contract_node(
                 {
                     if(this->verbose_)
                     {
-                        std::cerr 
+                        std::cerr
                             << "shortcut "
                             << e_in.node_id_ << ", "
-                            << e_out.node_id_ 
-                            //<< " mid " << node_id 
-                            << " wt " << via_len 
+                            << e_out.node_id_
+                            //<< " mid " << node_id
+                            << " wt " << via_len
                             << " hops " << (e_in.label_ + e_out.label_)
                             << " expd " << (total_expansions_ - expd)
                             << std::endl;
@@ -446,18 +446,18 @@ warthog::ch::lazy_graph_contraction::contract_node(
                     // add shortcuts to search space
                     // NB: these shortcuts can appear on witness paths
                     // for other in/out pairs of node @param node_id
-                    // (this is very subtle + different from simply estimating 
+                    // (this is very subtle + different from simply estimating
                     // the contraction priority of a node)
                     g_->get_node(e_in.node_id_)->add_outgoing(
                     warthog::graph::edge(
                         e_out.node_id_,
-                        (warthog::graph::edge_cost_t)via_len, 
+                        (warthog::graph::edge_cost_t)via_len,
                         shortcut_hops));
 
                     g_->get_node(e_out.node_id_)->add_incoming(
                         warthog::graph::edge(
                             e_in.node_id_,
-                            (warthog::graph::edge_cost_t)via_len, 
+                            (warthog::graph::edge_cost_t)via_len,
                             shortcut_hops));
 
                     // also store the shortcuts separately for later
@@ -467,7 +467,7 @@ warthog::ch::lazy_graph_contraction::contract_node(
         }
     }
 
-    if(metrics_only) 
+    if(metrics_only)
     { c_filter_->clear(); }
     else
     { order_->push_back(node_id); }
@@ -494,12 +494,12 @@ warthog::ch::lazy_graph_contraction::contract_node(
         { u_filter_->add(e_out.node_id_); }
     }
 
-    // compute a value to indicate how attractive it is to 
+    // compute a value to indicate how attractive it is to
     // contract @param node_id (lower is better)
-    // NB: here we use the heuristic from RoutingKit 
+    // NB: here we use the heuristic from RoutingKit
     return (int32_t)
-        1 + 
-        (1000*height_[node_id]) + 
+        1 +
+        (1000*height_[node_id]) +
         (1000*edges_added) / edges_deleted +
         (1000*hops_added) / hops_deleted;
 }
@@ -523,19 +523,19 @@ warthog::ch::lazy_graph_contraction::disconnect_node(uint32_t node_id)
     {
         uint32_t nei_id = (*it).node_id_;
         warthog::graph::node* nei = g_->get_node(nei_id);
-            
-        warthog::graph::edge_iter dit = nei->find_edge(node_id, 
+
+        warthog::graph::edge_iter dit = nei->find_edge(node_id,
                 nei->incoming_begin(), nei->incoming_end());
         if(dit != nei->incoming_end())
         { nei->del_incoming(dit); }
     }
 
-    for(warthog::graph::edge_iter it = n->incoming_begin(); 
+    for(warthog::graph::edge_iter it = n->incoming_begin();
             it != n->incoming_end(); it++)
     {
         uint32_t nei_id = (*it).node_id_;
         warthog::graph::node* nei = g_->get_node(nei_id);
-        warthog::graph::edge_iter dit = nei->find_edge(node_id, 
+        warthog::graph::edge_iter dit = nei->find_edge(node_id,
                 nei->outgoing_begin(), nei->outgoing_end());
         if(dit != nei->outgoing_end())
         { nei->del_outgoing(dit); }

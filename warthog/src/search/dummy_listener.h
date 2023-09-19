@@ -23,19 +23,19 @@ namespace warthog
 
 class dummy_listener
 {
-    public:
+	public:
 
-        inline void
-        generate_node(warthog::search_node* parent, 
-                      warthog::search_node* child, 
-                      warthog::cost_t edge_cost,
-                      uint32_t edge_id) { } 
+		inline void
+		generate_node(warthog::search_node* parent,
+					  warthog::search_node* child,
+					  warthog::cost_t edge_cost,
+					  uint32_t edge_id) { }
 
-        inline void
-        expand_node(warthog::search_node* current) { }
+		inline void
+		expand_node(warthog::search_node* current) { }
 
-        inline void
-        relax_node(warthog::search_node* current) { }
+		inline void
+		relax_node(warthog::search_node* current) { }
 
 };
 

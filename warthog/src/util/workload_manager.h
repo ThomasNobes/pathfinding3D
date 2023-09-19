@@ -3,9 +3,9 @@
 
 // util/workload_manager.h
 //
-// Pre-processing involves applying some operation to the nodes of an input 
+// Pre-processing involves applying some operation to the nodes of an input
 // graph and recording the result in an auxilliary data structure.
-// Usually preprocessing is  performed on all the nodes of the graph but 
+// Usually preprocessing is  performed on all the nodes of the graph but
 // sometimes it is useful to only target a subset.
 // A workload_manager is used to specify the scope of precomputation work
 // by collecting the ids of all nodes intended for preprocessing.
@@ -28,8 +28,8 @@ namespace util
 class workload_manager
 {
     public:
-        
-        // on construction, the workload manager is empty 
+
+        // on construction, the workload manager is empty
         // (i.e. the "work" flag for every node is set to false)
         workload_manager(size_t num_nodes);
         virtual ~workload_manager();
@@ -50,7 +50,7 @@ class workload_manager
         // flip every bit to its opposite value
         // (i.e. take the complement of the set of nodes in the workload)
         void
-        set_all_flags_complement(); 
+        set_all_flags_complement();
 
         // return the number of nodes whose flag is set
         // (i.e. determine the size of the precomputation workload)
@@ -60,7 +60,7 @@ class workload_manager
         inline size_t
         mem()
         {
-            return 
+            return
                 sizeof(*filter_)*filter_sz_ +
                 sizeof(this);
         }

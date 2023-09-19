@@ -35,58 +35,58 @@
 namespace warthog
 {
 
-class scenario_manager 
+class scenario_manager
 {
-	public:
-		scenario_manager();
-		~scenario_manager();
+    public:
+        scenario_manager();
+        ~scenario_manager();
 
-		inline warthog::experiment* 
-		get_experiment(unsigned int which) 
-		{ 
-			if(which < experiments_.size())
-			{
-				return experiments_[which]; 
-		   	}
-			return 0;
-		}
+        inline warthog::experiment*
+        get_experiment(unsigned int which)
+        {
+            if(which < experiments_.size())
+            {
+                return experiments_[which];
+               }
+            return 0;
+        }
 
-		inline void 
-		add_experiment(warthog::experiment* newexp) 
-		{ 
-			experiments_.push_back(newexp); 
-		}
+        inline void
+        add_experiment(warthog::experiment* newexp)
+        {
+            experiments_.push_back(newexp);
+        }
 
-		inline uint32_t 
-		num_experiments() 
-		{ 
-			return (uint32_t)experiments_.size(); 
-		}
+        inline uint32_t
+        num_experiments()
+        {
+            return (uint32_t)experiments_.size();
+        }
 
-		inline size_t 
-		mem()
-		{
-			return sizeof(*this) + 
-				sizeof(warthog::experiment) * experiments_.size();
-		}
+        inline size_t
+        mem()
+        {
+            return sizeof(*this) +
+                sizeof(warthog::experiment) * experiments_.size();
+        }
 
-		inline std::string last_file_loaded() { return sfile_; }
-		inline void clear() { experiments_.clear(); }
-		
-		void generate_experiments(warthog::gridmap*, int num);
-		void load_scenario(const char* filelocation);
-		void write_scenario(std::ostream& out);
-		void sort(); // organise by increasing solution length
+        inline std::string last_file_loaded() { return sfile_; }
+        inline void clear() { experiments_.clear(); }
+
+        void generate_experiments(warthog::gridmap*, int num);
+        void load_scenario(const char* filelocation);
+        void write_scenario(std::ostream& out);
+        void sort(); // organise by increasing solution length
 
 
-	private:
-		experiment* generate_single_experiment(warthog::gridmap*);
-		void load_gppc_scenario(std::ifstream& infile);
+    private:
+        experiment* generate_single_experiment(warthog::gridmap*);
+        void load_gppc_scenario(std::ifstream& infile);
         void load_movingai_voxel_scenario(std::ifstream& infile, std::string map);
         void load_spl_voxel_scenario(std::ifstream& infile, std::string map);
 
-		std::vector<warthog::experiment*> experiments_;		
-		std::string sfile_;
+        std::vector<warthog::experiment*> experiments_;
+        std::string sfile_;
 };
 
 }

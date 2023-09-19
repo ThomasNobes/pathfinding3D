@@ -44,14 +44,14 @@ warthog::helpers::load_integer_labels_dimacs(
         const char* filename, std::vector<uint32_t>& labels)
 {
     // add a dummy to the front of the list if the labels are for use with
-    // a dimacs graph. Such graphs use a 1-indexed scheme for node ids. we 
+    // a dimacs graph. Such graphs use a 1-indexed scheme for node ids. we
     // add the dummy so we can use the dimacs ids without conversion
     labels.push_back(0);
     return load_integer_labels(filename, labels);
 }
 
 void*
-warthog::helpers::parallel_compute(void*(*fn_worker)(void*), 
+warthog::helpers::parallel_compute(void*(*fn_worker)(void*),
         void* shared_data, uint32_t task_total)
 {
     std::cerr << "parallel compute begin. tasks to process: " << task_total << "\n";
@@ -62,7 +62,7 @@ warthog::helpers::parallel_compute(void*(*fn_worker)(void*),
     #ifdef SINGLE_THREADED
     const uint32_t NUM_THREADS = 1;
     #else
-    const uint32_t NUM_THREADS = (uint32_t)std::thread::hardware_concurrency(); 
+    const uint32_t NUM_THREADS = (uint32_t)std::thread::hardware_concurrency();
     #endif
 
     std::vector<pthread_t> threads(NUM_THREADS);
@@ -87,7 +87,7 @@ warthog::helpers::parallel_compute(void*(*fn_worker)(void*),
         task_data[i].fn_worker_ = fn_worker;
 
         // gogogogo
-        pthread_create(&threads[i], NULL, 
+        pthread_create(&threads[i], NULL,
                 fn_task_wrapper, (void*) &task_data[i]);
     }
     std::cerr << "forked " << NUM_THREADS << " threads \n";
@@ -102,8 +102,8 @@ warthog::helpers::parallel_compute(void*(*fn_worker)(void*),
         uint32_t nprocessed = 0;
         uint32_t nfinished = 0;
         for(uint32_t i = 0; i < NUM_THREADS; i++)
-        { 
-            nprocessed += task_data[i].nprocessed_; 
+        {
+            nprocessed += task_data[i].nprocessed_;
             nfinished += task_data[i].thread_finished_;
         }
 

@@ -5,10 +5,10 @@
 #include "xy_graph.h"
 
 // computes the forced neighbours of a node.
-// for a neighbour to be forced we must check that 
+// for a neighbour to be forced we must check that
 // (a) the alt path from the parent is blocked and
 // (b) the neighbour is not an obstacle.
-// if the test succeeds, we set a bit to indicate 
+// if the test succeeds, we set a bit to indicate
 // the direction from the current node (tiles[4])
 // to the forced neighbour.
 //
@@ -23,22 +23,22 @@
 // its NE neighbour is bit 2
 // its W neighbour is bit 8
 // ...
-// its SE neighbour is bit 18 
+// its SE neighbour is bit 18
 // There are optimisations below that use bitmasks in order
-// to speed up forced neighbour computation. 
+// to speed up forced neighbour computation.
 // We use the revised forced neighbour rules described in
 // [Harabor and Grastien, The JPS Pathfinding System, SoCS, 2012]
 // These rules do not allow diagonal transitions that cut corners.
 uint32_t
 warthog::jps::compute_forced(warthog::jps::direction d, uint32_t tiles)
 {
-	// NB: to avoid branching statements, bit operations are
-	// used below to determine which neighbours are traversable
+    // NB: to avoid branching statements, bit operations are
+    // used below to determine which neighbours are traversable
     // and which are obstacles
-	uint32_t ret = 0;
-	switch(d)
-	{
-		case warthog::jps::NORTH:
+    uint32_t ret = 0;
+    switch(d)
+    {
+        case warthog::jps::NORTH:
         {
             uint32_t branch_nw = ((tiles & 65792) == 256);
             ret |= (branch_nw << 3); // force west
@@ -47,9 +47,9 @@ warthog::jps::compute_forced(warthog::jps::direction d, uint32_t tiles)
             uint32_t branch_ne = ((tiles & 263168) == 1024);
             ret |= (branch_ne << 2); // force east
             ret |= (branch_ne << 4); // force northeast
-			break;
+            break;
         }
-		case warthog::jps::SOUTH:
+        case warthog::jps::SOUTH:
         {
             uint32_t branch_sw = ((tiles & 257) == 256);
             ret |= (branch_sw << 3); // force west
@@ -60,35 +60,35 @@ warthog::jps::compute_forced(warthog::jps::direction d, uint32_t tiles)
             ret |= (branch_se << 6); // force southeast
             break;
         }
-		case warthog::jps::EAST:
+        case warthog::jps::EAST:
         {
-			uint32_t branch_ne = ((tiles & 3) == 2);
+            uint32_t branch_ne = ((tiles & 3) == 2);
             ret |= branch_ne;        // force north
             ret |= (branch_ne << 4); // force northeast
 
             uint32_t branch_se= ((tiles & 196608) == 131072);
             ret |= (branch_se << 1); // force south
             ret |= (branch_se << 6); // force southeast
-			break;
+            break;
         }
-		case warthog::jps::WEST:
+        case warthog::jps::WEST:
         {
             uint32_t force_nw = ((tiles & 6) == 2);
             ret |= force_nw;        // force north
             ret |= (force_nw << 5); // force northwest
 
-			uint32_t force_sw = ((tiles & 393216) == 131072);
+            uint32_t force_sw = ((tiles & 393216) == 131072);
             ret |= (force_sw << 1); // force south
             ret |= (force_sw << 7); // force southwest
-			break;
+            break;
         }
-		default:
-			break;
-	}
-	return ret;
+        default:
+            break;
+    }
+    return ret;
 }
 
-// Computes the natural neighbours of a node. 
+// Computes the natural neighbours of a node.
 //
 // NB: the first 3 bits of the first 3 bytes of @param tiles represent
 // a 3x3 block of nodes. the current node is at the centre of
@@ -98,65 +98,65 @@ warthog::jps::compute_forced(warthog::jps::direction d, uint32_t tiles)
 // its NE neighbour is bit 2
 // its W neighbour is bit 8
 // ...
-// its SE neighbour is bit 18 
+// its SE neighbour is bit 18
 // There are optimisations below that use bitmasks in order
-// to speed up forced neighbour computation. 
-uint32_t 
+// to speed up forced neighbour computation.
+uint32_t
 warthog::jps::compute_natural(warthog::jps::direction d, uint32_t tiles)
 {
-	// In the shift operations below the constant values
-	// correspond to bit offsets for warthog::jps::direction
-	uint32_t ret = 0;
-	switch(d)
-	{
-		case warthog::jps::NORTH:
-			ret |= (uint32_t)((tiles & 2) == 2) << 0;
-			break;
-		case warthog::jps::SOUTH:
-			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
-			break;
-		case warthog::jps::EAST: 
-			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			break;
-		case warthog::jps::WEST:
-			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			break;
-		case warthog::jps::NORTHWEST:
-			ret |= (uint32_t)((tiles & 2) == 2) << 0;
-			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 259) == 259) << 5;
-			break;
-		case warthog::jps::NORTHEAST:
-			ret |= (uint32_t)((tiles & 2) == 2) << 0;
-			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
-			break;
-		case warthog::jps::SOUTHWEST:
-			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
-			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
-			break;
-		case warthog::jps::SOUTHEAST:
-			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
-			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
-			break;
-		default:
-			ret |= (uint32_t)((tiles & 2) == 2) << 0;
-			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
-			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 259) == 259) << 5;
-			ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
-			ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
-			ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
-			break;
-	}
-	return ret;
+    // In the shift operations below the constant values
+    // correspond to bit offsets for warthog::jps::direction
+    uint32_t ret = 0;
+    switch(d)
+    {
+        case warthog::jps::NORTH:
+            ret |= (uint32_t)((tiles & 2) == 2) << 0;
+            break;
+        case warthog::jps::SOUTH:
+            ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+            break;
+        case warthog::jps::EAST:
+            ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+            break;
+        case warthog::jps::WEST:
+            ret |= (uint32_t)((tiles & 256) == 256) << 3;
+            break;
+        case warthog::jps::NORTHWEST:
+            ret |= (uint32_t)((tiles & 2) == 2) << 0;
+            ret |= (uint32_t)((tiles & 256) == 256) << 3;
+            ret |= (uint32_t)((tiles & 259) == 259) << 5;
+            break;
+        case warthog::jps::NORTHEAST:
+            ret |= (uint32_t)((tiles & 2) == 2) << 0;
+            ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+            ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
+            break;
+        case warthog::jps::SOUTHWEST:
+            ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+            ret |= (uint32_t)((tiles & 256) == 256) << 3;
+            ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
+            break;
+        case warthog::jps::SOUTHEAST:
+            ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+            ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+            ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
+            break;
+        default:
+            ret |= (uint32_t)((tiles & 2) == 2) << 0;
+            ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+            ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+            ret |= (uint32_t)((tiles & 256) == 256) << 3;
+            ret |= (uint32_t)((tiles & 259) == 259) << 5;
+            ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
+            ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
+            ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
+            break;
+    }
+    return ret;
 }
 
 warthog::graph::xy_graph*
-warthog::jps::create_jump_point_graph(warthog::gridmap* gm) 
+warthog::jps::create_jump_point_graph(warthog::gridmap* gm)
 {
     warthog::graph::xy_graph* graph = new warthog::graph::xy_graph();
     warthog::jps::online_jump_point_locator2 jpl(gm);
@@ -170,7 +170,7 @@ warthog::jps::create_jump_point_graph(warthog::gridmap* gm)
         for(uint32_t x = 0; x < mapwidth; x++)
         {
             uint32_t from_id = gm->to_padded_id(y*mapwidth+x);
-            if(!gm->get_label(gm->to_padded_id(x, y))) { continue; } 
+            if(!gm->get_label(gm->to_padded_id(x, y))) { continue; }
 
             uint32_t w_id = from_id - 1;
             uint32_t e_id = from_id + 1;
@@ -180,18 +180,18 @@ warthog::jps::create_jump_point_graph(warthog::gridmap* gm)
             uint32_t ne_id = (from_id - gm->width()) + 1;
             uint32_t sw_id = (from_id + gm->width()) - 1;
             uint32_t se_id = (from_id + gm->width()) + 1;
-            
-            // detect all corner turning points (== jump points) 
+
+            // detect all corner turning points (== jump points)
             // and add them to the jump point graph
             uint32_t tiles;
             gm->get_neighbours(from_id, (uint8_t*)&tiles);
-            if( (!gm->get_label(nw_id) && 
+            if( (!gm->get_label(nw_id) &&
                     gm->get_label(w_id) && gm->get_label(n_id)) ||
-                (!gm->get_label(ne_id) && 
+                (!gm->get_label(ne_id) &&
                     gm->get_label(e_id) && gm->get_label(n_id)) ||
-                (!gm->get_label(se_id) && 
+                (!gm->get_label(se_id) &&
                     gm->get_label(e_id) && gm->get_label(s_id)) ||
-                (!gm->get_label(sw_id) && 
+                (!gm->get_label(sw_id) &&
                     gm->get_label(w_id) && gm->get_label(s_id)) )
             {
                 uint32_t graph_id = graph->add_node((int32_t)x, (int32_t)y);
@@ -219,7 +219,7 @@ warthog::jps::create_jump_point_graph(warthog::gridmap* gm)
             {
                 uint32_t jp_id = jpoints[idx] & ((1 << 24) - 1);
                 //warthog::jps::direction d = (warthog::jps::direction)(jpoints[idx] >> 24);
-                std::unordered_map<uint32_t, uint32_t>::iterator it_to_id; 
+                std::unordered_map<uint32_t, uint32_t>::iterator it_to_id;
                 it_to_id = id_map.find(jp_id);
                 assert(it_to_id != id_map.end());
                 uint32_t to_id = it_to_id->second;
@@ -245,7 +245,7 @@ warthog::jps::create_corner_map(warthog::gridmap* gm)
         for(uint32_t x = 0; x < mapwidth; x++)
         {
             uint32_t from_id = gm->to_padded_id(y*mapwidth+x);
-            if(!gm->get_label(from_id)) { continue; } 
+            if(!gm->get_label(from_id)) { continue; }
 
             uint32_t w_id = from_id - 1;
             uint32_t e_id = from_id + 1;
@@ -255,18 +255,18 @@ warthog::jps::create_corner_map(warthog::gridmap* gm)
             uint32_t ne_id = (from_id - gm->width()) + 1;
             uint32_t sw_id = (from_id + gm->width()) - 1;
             uint32_t se_id = (from_id + gm->width()) + 1;
-            
-            // detect all corner turning points (== jump points) 
+
+            // detect all corner turning points (== jump points)
             // and add them to the jump point graph
             uint32_t tiles;
             gm->get_neighbours(from_id, (uint8_t*)&tiles);
-            if( (!gm->get_label(nw_id) && 
+            if( (!gm->get_label(nw_id) &&
                     gm->get_label(w_id) && gm->get_label(n_id)) ||
-                (!gm->get_label(ne_id) && 
+                (!gm->get_label(ne_id) &&
                     gm->get_label(e_id) && gm->get_label(n_id)) ||
-                (!gm->get_label(se_id) && 
+                (!gm->get_label(se_id) &&
                     gm->get_label(e_id) && gm->get_label(s_id)) ||
-                (!gm->get_label(sw_id) && 
+                (!gm->get_label(sw_id) &&
                     gm->get_label(w_id) && gm->get_label(s_id)) )
             {
                 corner_map->set_label(from_id, true);

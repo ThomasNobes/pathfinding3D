@@ -10,13 +10,13 @@
 // When expanding a node, look at the level
 // of the parent relative to the current node.
 //
-// If the parent is smaller the search is traveling up in the hierarchy and 
+// If the parent is smaller the search is traveling up in the hierarchy and
 // every neighbour is generated.
 //
 // If the parent is larger the search is traveling down in the hiearchy
 // and only down-ward neighbours are generated.
 //
-// The approach preserves optimality. 
+// The approach preserves optimality.
 //
 // @author: dharabor
 // @created: 2016-07-18
@@ -34,11 +34,11 @@ class fch_expansion_policy : public expansion_policy
     public:
         fch_expansion_policy(warthog::ch::ch_data* chd);
 
-        virtual 
+        virtual
         ~fch_expansion_policy() { }
 
-		virtual void 
-		expand(warthog::search_node*, warthog::problem_instance*);
+        virtual void
+        expand(warthog::search_node*, warthog::problem_instance*);
 
         virtual void
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
@@ -46,17 +46,17 @@ class fch_expansion_policy : public expansion_policy
         virtual void
         get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
-		void
-		print_node(warthog::search_node* n, std::ostream& out)
-		{
-			int32_t x, y;
-			get_xy(n->get_id(), x, y);
-			out
-				<< "(" << x << ", " << y << ")...";
-			n->print(out);
-		}
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
-        virtual warthog::search_node* 
+        virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
         virtual warthog::search_node*
@@ -70,7 +70,7 @@ class fch_expansion_policy : public expansion_policy
         }
 
         warthog::ch::ch_data*
-        get_ch_data() { return chd_; } 
+        get_ch_data() { return chd_; }
 
     private:
         warthog::ch::ch_data* chd_;

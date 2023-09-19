@@ -82,9 +82,9 @@ class cpd_heuristic_base
         {
             h(hv->from_, hv->to_, hv->lb_, hv->ub_);
             hv->feasible_ = true;
-            
+
             // write out the ub path
-            if(hv->ub_path_) { write_ub(hv); } 
+            if(hv->ub_path_) { write_ub(hv); }
         }
 
         inline warthog::cost_t

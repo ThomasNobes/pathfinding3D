@@ -23,14 +23,14 @@ warthog::cbs_ll_heuristic::cbs_ll_heuristic(warthog::gridmap* gm)
     expander_ = new warthog::gridmap_expansion_policy(gm, manhattan);
 
     alg_ = new warthog::flexible_astar<
-        warthog::zero_heuristic, 
+        warthog::zero_heuristic,
         warthog::gridmap_expansion_policy,
-        warthog::pqueue_min, 
-        warthog::cbs_ll_heuristic::listener > 
+        warthog::pqueue_min,
+        warthog::cbs_ll_heuristic::listener >
             (zh_, expander_, open_, listener_);
 }
 
-warthog::cbs_ll_heuristic::~cbs_ll_heuristic() 
+warthog::cbs_ll_heuristic::~cbs_ll_heuristic()
 {
     delete alg_;
     delete expander_;
@@ -47,7 +47,7 @@ warthog::cbs_ll_heuristic::set_current_target(warthog::sn_id_t target)
     std::unordered_map<uint32_t, uint32_t>::iterator it = t_map_.find(target_xy_id);
 
     // already have precomputed h-values for this target
-    if(it != t_map_.end()) 
+    if(it != t_map_.end())
     {
         t_index_ = it->second;
         return;
@@ -65,8 +65,8 @@ warthog::cbs_ll_heuristic::set_current_target(warthog::sn_id_t target)
 }
 
 size_t
-warthog::cbs_ll_heuristic::mem() 
-{ 
+warthog::cbs_ll_heuristic::mem()
+{
     size_t sz = sizeof(this);
     for(uint32_t i = 0; i < h_.size(); i++)
     {

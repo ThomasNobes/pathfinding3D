@@ -5,17 +5,17 @@ warthog::timer::timer()
 {
 
 #ifdef OS_MAC
-	start_time = 0;
+    start_time = 0;
     mach_timebase_info(&timebase);
 
 #else
-	start_time.tv_sec = 0;
-	start_time.tv_nsec = 0;
+    start_time.tv_sec = 0;
+    start_time.tv_nsec = 0;
 #endif
 
 }
 
-double 
+double
 warthog::timer::get_time_nano()
 {
 #ifdef OS_MAC
@@ -32,22 +32,22 @@ warthog::timer::get_time_nano()
 void warthog::timer::start()
 {
 #ifdef OS_MAC
-	start_time = mach_absolute_time();
+    start_time = mach_absolute_time();
 #else
-	clock_gettime(CLOCK_MONOTONIC , &start_time);
+    clock_gettime(CLOCK_MONOTONIC , &start_time);
 #endif
 }
 
 double warthog::timer::elapsed_time_nano()
 {
 #ifdef OS_MAC
-	uint64_t elapsed_time = mach_absolute_time() - start_time;
+    uint64_t elapsed_time = mach_absolute_time() - start_time;
     return (double)(elapsed_time * timebase.numer / timebase.denom);
 
 #else
     timespec current_time;
-	clock_gettime(CLOCK_MONOTONIC , &current_time);
-    return (current_time.tv_sec*1e09 + current_time.tv_nsec) - 
+    clock_gettime(CLOCK_MONOTONIC , &current_time);
+    return (current_time.tv_sec*1e09 + current_time.tv_nsec) -
            (start_time.tv_sec*1e09 + start_time.tv_nsec);
 #endif
 }
@@ -55,21 +55,21 @@ double warthog::timer::elapsed_time_nano()
 void warthog::timer::reset()
 {
 #ifdef OS_MAC
-	start_time = 0;
+    start_time = 0;
 #else
-	start_time.tv_sec = 0;
-	start_time.tv_nsec = 0;
+    start_time.tv_sec = 0;
+    start_time.tv_nsec = 0;
 #endif
 }
 
 double
 warthog::timer::elapsed_time_micro()
 {
-	return elapsed_time_nano() / 1000.0;
+    return elapsed_time_nano() / 1000.0;
 }
 
 double
 warthog::timer::elapsed_time_sec()
 {
-	return elapsed_time_nano() / 1e9f;
+    return elapsed_time_nano() / 1e9f;
 }

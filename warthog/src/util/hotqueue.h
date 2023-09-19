@@ -299,7 +299,7 @@ template <class Comparator = warthog::cmp_less_search_node,
           class KLevelType = warthog::twolevel>
 class hotqueue
 {
-	public:
+    public:
         // k-level buckets with the top bucket being a heap
         hotqueue(double weight, Comparator* cmp, unsigned int size=1024)
             : hotqueue(weight, size)
@@ -382,15 +382,15 @@ class hotqueue
         }
 
         // @return true if heap contains search node @param n
-		// and return false if it does not
-		inline bool
-		contains(warthog::search_node* n)
-		{ return top_->contains(n); }
+        // and return false if it does not
+        inline bool
+        contains(warthog::search_node* n)
+        { return top_->contains(n); }
 
         // retrieve the top element without removing it
-		inline warthog::search_node*
-		peek()
-		{ return top_->peek(); }
+        inline warthog::search_node*
+        peek()
+        { return top_->peek(); }
 
         // reprioritise the specified element (up or down)
         void
@@ -475,16 +475,16 @@ class hotqueue
         { return times_maintained_heap_; }
 
         inline uint32_t
-		num_buckets()
-		{ return k_; }
+        num_buckets()
+        { return k_; }
 
         inline uint32_t
-		size()
-		{ return totsize_; }
+        size()
+        { return totsize_; }
 
         inline bool
-		is_minqueue()
-		{ return top_->is_minqueue(); }
+        is_minqueue()
+        { return top_->is_minqueue(); }
 
         void
         print(std::ostream& out)
@@ -494,14 +494,14 @@ class hotqueue
         }
 
         size_t
-		mem()
-		{
-			return top_->mem()
-				+ sizeof(*this)
+        mem()
+        {
+            return top_->mem()
+                + sizeof(*this)
                 + buckets_.mem();
-		}
+        }
 
-	private:
+    private:
         uint32_t k_;
         double weight_;
         unsigned int maxsize_;

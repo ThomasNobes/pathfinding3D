@@ -4,16 +4,16 @@
 // search/apriori_filter.h
 //
 // Sometimes during search it is desriable to ignore certain nodes that
-// are identified apriori as not useful for any query. This filter helps to 
+// are identified apriori as not useful for any query. This filter helps to
 // achieve the goal by keeping track of a byte-sized label  for each node in a
-// discrete graph. During search the filter can be queried about the 
-// state of each node and those nodes whose bit is set can be ignored 
+// discrete graph. During search the filter can be queried about the
+// state of each node and those nodes whose bit is set can be ignored
 // (not generated or expanded).
 //
 // NB: This class duplicates the functionality of warthog::bitfifield_filter,
 // trading space for a little bit of extra speed (no boolean logic ops).
-// 
-// 
+//
+//
 // @author: dharabor
 // @created: 2016-07-19
 
@@ -25,7 +25,7 @@
 namespace warthog
 {
 
-class apriori_filter 
+class apriori_filter
 {
     public:
         apriori_filter(uint32_t sz)
@@ -68,7 +68,7 @@ class apriori_filter
         inline size_t
         mem()
         {
-            return 
+            return
                 sizeof(*filter_)*filter_sz_ +
                 sizeof(this);
         }

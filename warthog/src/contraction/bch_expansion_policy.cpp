@@ -4,7 +4,7 @@
 #include "search_node.h"
 
 warthog::bch_expansion_policy::bch_expansion_policy(
-        warthog::graph::xy_graph* g, 
+        warthog::graph::xy_graph* g,
         bool backward)
     : expansion_policy(g->get_num_nodes())
 {
@@ -67,12 +67,12 @@ warthog::bch_expansion_policy::expand(warthog::search_node* current,
 size_t
 warthog::bch_expansion_policy::mem()
 {
-    return 
-        expansion_policy::mem() + 
+    return
+        expansion_policy::mem() +
         sizeof(this);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::bch_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
 {

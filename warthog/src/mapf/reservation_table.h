@@ -12,8 +12,8 @@
 // This implementation uses a single bit to represent each
 // cell in a time-expanded grid graph.
 //
-// For more details see: 
-// Sharon, Guni, et al. "Conflict-based search for optimal multi-agent pathfinding." 
+// For more details see:
+// Sharon, Guni, et al. "Conflict-based search for optimal multi-agent pathfinding."
 // Artificial Intelligence 219 (2015): 40-66.
 //
 // @author: dharabor
@@ -33,12 +33,12 @@ class reservation_table
 {
     static const uint32_t LOG2_QWORD_SZ = 6;
     public:
-        reservation_table(uint32_t map_sz) : map_sz_(map_sz) 
+        reservation_table(uint32_t map_sz) : map_sz_(map_sz)
         {
             map_sz_in_qwords_ = (map_sz_ >> LOG2_QWORD_SZ)+1;
             pool_ = new warthog::mem::cpool(map_sz_in_qwords_);
         }
-        ~reservation_table() 
+        ~reservation_table()
         {
             delete pool_;
         }
@@ -47,7 +47,7 @@ class reservation_table
         is_reserved(uint32_t xy_id, uint32_t timestep)
         {
             if(timestep >= table_.size()) { return false; }
-            return table_[timestep][xy_id >> LOG2_QWORD_SZ] & 
+            return table_[timestep][xy_id >> LOG2_QWORD_SZ] &
                    (1 << (xy_id & 63));
         }
 

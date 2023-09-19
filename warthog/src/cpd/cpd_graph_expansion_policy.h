@@ -3,8 +3,8 @@
 
 // cpd/cpd_graph_expansion_policy.h
 //
-// CPD-based pathfinding. The only successors are those which a CPD oracle 
-// tells are on the optimal path, from the currently expanded node to the 
+// CPD-based pathfinding. The only successors are those which a CPD oracle
+// tells are on the optimal path, from the currently expanded node to the
 // target.
 //
 // @author: dharabor
@@ -22,38 +22,38 @@ class cpd_graph_expansion_policy  : public expansion_policy
 {
     public:
 
-        cpd_graph_expansion_policy(warthog::cpd::graph_oracle* oracle) 
-           : expansion_policy(oracle->get_graph()->get_num_nodes()), 
-             oracle_(oracle) 
+        cpd_graph_expansion_policy(warthog::cpd::graph_oracle* oracle)
+           : expansion_policy(oracle->get_graph()->get_num_nodes()),
+             oracle_(oracle)
         { }
 
         virtual ~cpd_graph_expansion_policy()
         { }
 
-		virtual void 
-		expand(warthog::search_node*, warthog::problem_instance*);
+        virtual void
+        expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual warthog::search_node* 
+        virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
         virtual warthog::search_node*
         generate_target_node(warthog::problem_instance* pi);
-      
+
         virtual void
         get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
 
         virtual void
         get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z) { }
 
-		void
-		print_node(warthog::search_node* n, std::ostream& out)
-		{
-			int32_t x, y;
-			get_xy(n->get_id(), x, y);
-			out
-				<< "(" << x << ", " << y << ")...";
-			n->print(out);
-		}
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
     private:
         warthog::cpd::graph_oracle* oracle_;
