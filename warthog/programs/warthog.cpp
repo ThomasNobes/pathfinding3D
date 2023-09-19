@@ -949,10 +949,11 @@ main(int argc, char** argv)
 	std::string costfile = cfg.get_param_value("costs");
 
 	// specific algs may take additional arguments
-	std::string alg_val = "";
-	if(cfg.get_num_values("alg") > 0)
+	std::vector<std::string> alg_vals;
+	while(cfg.get_num_values("alg") > 0)
 	{
-		alg_val = cfg.get_param_value("alg");
+		std::string val = cfg.get_param_value("alg");
+		alg_vals.push_back(val);
 	}
 
 	if(gen != "")
