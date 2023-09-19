@@ -45,8 +45,8 @@
 #include "unbounded_bounding_policy.h"
 #include "constant_bounding_policy.h"
 #include "adaptive_bounding_policy.h"
-
 #include "getopt.h"
+#include "time_constraints.h"
 
 #include <filesystem>
 #include <cmath>
@@ -56,8 +56,6 @@
 #include <sstream>
 #include <unordered_map>
 #include <memory>
-
-#include "time_constraints.h"
 
 // check computed solutions are optimal
 int checkopt = 0;
@@ -94,8 +92,11 @@ help()
 	<< "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp, sssp\n"
 	<< "\tjps, jps2, jpsw, jps+, jps2+, jps4c, jps6c\n"
 	<< "\tjps26c, jps26c_iprun, jps26c_cc\n"
-	<< "\tjps26c_csl [bound], jps26c_iprun_csl [bound], jps26c_cc_csl [bound]\n"
-	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack], jps26c_cc_asl [slack]\n"
+	<< "\tjps26c_csl [bound], jps26c_iprun_csl [bound],"
+	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack],\n"
+	<< "\tjps26c_hotq [slack] [hotq_weight], jps26c_iprun_hotq [slack] [hotq_weight],\n"
+	<< "\tjps26c_csl_hotq [bound] [hotq_weight], jps26c_iprun_csl_hotq [bound] [hotq_weight],\n"
+	<< "\tjps26c_asl_hotq [slack] [hotq_weight], jps26c_iprun_asl_hotq [slack] [hotq_weight],\n"
 	<< "\tdfs, gdfs\n\n"
 	<< ""
 	<< "The following are valid parameters for GENERATING instances:\n"
@@ -351,7 +352,7 @@ run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::st
 	{
 		std::cerr
 			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-			<< "usage: --alg jps26c_hotq [bound]\n";
+			<< "usage: --alg jps26c_hotq [hotq_weight]\n";
 		exit(0);
 	}
 	double hotq_weight = std::stod(alg_vals[0].c_str());
@@ -417,7 +418,7 @@ run_jps26c_iprun_hotq(warthog::scenario_manager& scenmgr, std::string mapname, s
 	{
 		std::cerr
 			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-			<< "usage: --alg jps26c_iprun_hotq [bound]\n";
+			<< "usage: --alg jps26c_iprun_hotq [hotq_weight]\n";
 		exit(0);
 	}
 	double hotq_weight = std::stod(alg_vals[0].c_str());
