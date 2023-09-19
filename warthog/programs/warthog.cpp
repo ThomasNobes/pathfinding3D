@@ -678,6 +678,8 @@ run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 		vec.push_back(std::pair<std::string, double> ("slack", jumplimit.get_slack()));
+		vec.push_back(std::pair<std::string, double> ("hotq_w", hotq_weight));
+		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -756,6 +758,8 @@ run_jps26c_iprun_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapnam
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 		vec.push_back(std::pair<std::string, double> ("slack", jumplimit.get_slack()));
+		vec.push_back(std::pair<std::string, double> ("hotq_w", hotq_weight));
+		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
