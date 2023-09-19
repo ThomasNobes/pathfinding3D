@@ -169,6 +169,9 @@ class pqueue
 				+ sizeof(*this);
 		}
 
+        void
+        maintain_heap() {}
+
 	private:
 		unsigned int maxsize_;
 		bool minqueue_;
