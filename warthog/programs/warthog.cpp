@@ -45,8 +45,8 @@
 #include "unbounded_bounding_policy.h"
 #include "constant_bounding_policy.h"
 #include "adaptive_bounding_policy.h"
-
 #include "getopt.h"
+#include "time_constraints.h"
 
 #include <filesystem>
 #include <cmath>
@@ -57,8 +57,6 @@
 #include <unordered_map>
 #include <memory>
 
-#include "time_constraints.h"
-
 // check computed solutions are optimal
 int checkopt = 0;
 // print debugging info during search
@@ -67,6 +65,8 @@ int verbose = 0;
 int solpath = 0;
 // add map dimensions to output
 int mapdims = 0;
+// swap priority queue for a heap-on-top queue
+int hotq = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -94,8 +94,11 @@ help()
 	<< "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp, sssp\n"
 	<< "\tjps, jps2, jpsw, jps+, jps2+, jps4c, jps6c\n"
 	<< "\tjps26c, jps26c_iprun, jps26c_cc\n"
-	<< "\tjps26c_csl [bound], jps26c_iprun_csl [bound], jps26c_cc_csl [bound]\n"
-	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack], jps26c_cc_asl [slack]\n"
+	<< "\tjps26c_csl [bound], jps26c_iprun_csl [bound],"
+	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack],\n"
+	<< "\tjps26c_hotq [slack] [hotq_weight], jps26c_iprun_hotq [slack] [hotq_weight],\n"
+	<< "\tjps26c_csl_hotq [bound] [hotq_weight], jps26c_iprun_csl_hotq [bound] [hotq_weight],\n"
+	<< "\tjps26c_asl_hotq [slack] [hotq_weight], jps26c_iprun_asl_hotq [slack] [hotq_weight],\n"
 	<< "\tdfs, gdfs\n\n"
 	<< ""
 	<< "The following are valid parameters for GENERATING instances:\n"
@@ -344,17 +347,17 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 
 void
 run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
-		std::vector<std::string> alg_vals)
+		std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ a Heap-on-Top queue (HOT-Q)
-	if(alg_vals[0] == "")
+	if(hotq_vals[0] == "")
 	{
 		std::cerr
 			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-			<< "usage: --alg jps26c_hotq [bound]\n";
+			<< "usage: --hotq [hotq_weight]\n";
 		exit(0);
 	}
-	double hotq_weight = std::stod(alg_vals[0].c_str());
+	double hotq_weight = std::stod(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -410,17 +413,17 @@ run_jps26c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::s
 
 void
 run_jps26c_iprun_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
-		std::vector<std::string> alg_vals)
+		std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ a Heap-on-Top queue (HOT-Q) and intermediate jumpnode pruning
-	if(alg_vals[0] == "")
+	if(hotq_vals[0] == "")
 	{
 		std::cerr
 			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-			<< "usage: --alg jps26c_iprun_hotq [bound]\n";
+			<< "usage: --hotq [hotq_weight]\n";
 		exit(0);
 	}
-	double hotq_weight = std::stod(alg_vals[0].c_str());
+	double hotq_weight = std::stod(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -486,22 +489,19 @@ run_jps26c_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 
 void
 run_jps26c_csl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
-		std::vector<std::string> alg_vals)
+		std::vector<std::string> alg_vals, std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ a Heap-on-Top queue (HOT-Q) and a constant bounding policy
-	for(int i = 0; i > 2; i++)
+	if(alg_vals[0] == "" || hotq_vals[0] == "")
 	{
-		if(alg_vals[i] == "")
-		{
-			std::cerr
-				<< "err; constant bounding policy requires specification of an integer bound\n"
-				<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-				<< "usage: --alg jps26c_csl_hotq [bound] [hotq_weight]\n";
-			exit(0);
-		}
+		std::cerr
+			<< "err; constant bounding policy requires specification of an integer bound\n"
+			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
+			<< "usage: --alg jps26c_csl [bound] --hotq [hotq_weight]\n";
+		exit(0);
 	}
 	uint32_t bound = std::stoul(alg_vals[0].c_str());
-	double hotq_weight = std::stod(alg_vals[1].c_str());
+	double hotq_weight = std::stod(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -567,22 +567,20 @@ run_jps26c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, st
 }
 
 void
-run_jps26c_iprun_csl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::vector<std::string> alg_vals)
+run_jps26c_iprun_csl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
+		std::vector<std::string> alg_vals, std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ intermediate jumpnode pruning and a constant bounding policy
-	for(int i = 0; i > 2; i++)
+	if(alg_vals[0] == "" || hotq_vals[0] == "")
 	{
-		if(alg_vals[i] == "")
-		{
-			std::cerr
-				<< "err; constant bounding policy requires specification of an integer bound\n"
-				<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-				<< "usage: --alg jps26c_iprun_csl_hotq [bound] [hotq_weight]\n";
-			exit(0);
-		}
+		std::cerr
+			<< "err; constant bounding policy requires specification of an integer bound\n"
+			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
+			<< "usage: --alg jps26c_iprun_csl [bound] --hotq [hotq_weight]\n";
+		exit(0);
 	}
 	uint32_t bound = std::stoul(alg_vals[0].c_str());
-	double hotq_weight = std::stoul(alg_vals[1].c_str());
+	double hotq_weight = std::stoul(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -648,22 +646,20 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 }
 
 void
-run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::vector<std::string> alg_vals)
+run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
+		std::vector<std::string> alg_vals, std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ an adaptive scanning limit and a Heap-on-Top queue (HOT-Q)
-	for(int i = 0; i > 2; i++)
+	if(alg_vals[0] == "" || hotq_vals[0] == "")
 	{
-		if(alg_vals[i] == "")
-		{
-			std::cerr
-				<< "err; adaptive bounding policy requires specification of a slack parameter\n"
-				<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-				<< "usage: --alg jps26c_asl_hotq [slack] [hotq_weight]\n";
-			exit(0);
-		}
+		std::cerr
+			<< "err; adaptive bounding policy requires specification of a slack parameter\n"
+			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
+			<< "usage: --alg jps26c_asl [slack] --hotq [hotq_weight]\n";
+		exit(0);
 	}
 	double slack = std::stod(alg_vals[0].c_str());
-	double hotq_weight = std::stod(alg_vals[1].c_str());
+	double hotq_weight = std::stod(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -682,6 +678,8 @@ run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 		vec.push_back(std::pair<std::string, double> ("slack", jumplimit.get_slack()));
+		vec.push_back(std::pair<std::string, double> ("hotq_w", hotq_weight));
+		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -728,22 +726,20 @@ run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, st
 }
 
 void
-run_jps26c_iprun_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::vector<std::string> alg_vals)
+run_jps26c_iprun_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name,
+		std::vector<std::string> alg_vals, std::vector<std::string> hotq_vals)
 {
 	// runs JPS-3D w/ intermediate jumpnode pruning and an adaptive scanning limit
-	for(int i = 0; i > 2; i++)
+	if(alg_vals[0] == "" || hotq_vals[0] == "")
 	{
-		if(alg_vals[i] == "")
-		{
-			std::cerr
-				<< "err; adaptive bounding policy requires specification of a slack parameter\n"
-				<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
-				<< "usage: --alg jps26c_iprun_asl_hotq [slack] [hotq_weight]\n";
-			exit(0);
-		}
+		std::cerr
+			<< "err; adaptive bounding policy requires specification of a slack parameter\n"
+			<< "err; constant hotq requires an weight (w) parameter, where f_max = w * f_curr\n"
+			<< "usage: --alg jps26c_iprun_asl [slack] --hotq [hotq_weight]\n";
+		exit(0);
 	}
 	double slack = std::stod(alg_vals[0].c_str());
-	double hotq_weight = std::stod(alg_vals[1].c_str());
+	double hotq_weight = std::stod(hotq_vals[0].c_str());
 
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
@@ -762,6 +758,8 @@ run_jps26c_iprun_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapnam
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 		vec.push_back(std::pair<std::string, double> ("slack", jumplimit.get_slack()));
+		vec.push_back(std::pair<std::string, double> ("hotq_w", hotq_weight));
+		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -1141,6 +1139,7 @@ main(int argc, char** argv)
 		{"map",  required_argument, 0, 1},
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
+		{"hotq", required_argument, &hotq, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -1170,6 +1169,14 @@ main(int argc, char** argv)
 	{
 		std::string val = cfg.get_param_value("alg");
 		alg_vals.push_back(val);
+	}
+
+	// heap-on-top queue takes additional arguments
+	std::vector<std::string> hotq_vals;
+	while(cfg.get_num_values("hotq") > 0)
+	{
+		std::string val = cfg.get_param_value("hotq");
+		hotq_vals.push_back(val);
 	}
 
 	if(gen != "")
@@ -1255,51 +1262,33 @@ main(int argc, char** argv)
 
 	else if(alg == "jps26c")
 	{
-		run_jps26c(scenmgr, mapfile, alg);
-	}
-	else if(alg == "jps26c_hotq")
-	{
-		run_jps26c_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c(scenmgr, mapfile, alg); }
+		else { run_jps26c_hotq(scenmgr, mapfile, alg, hotq_vals); }
 	}
 	else if(alg == "jps26c_iprun")
 	{
-		run_jps26c_iprun(scenmgr, mapfile, alg);
-	}
-	else if(alg == "jps26c_iprun_hotq")
-	{
-		run_jps26c_iprun_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c_iprun(scenmgr, mapfile, alg); }
+		else { run_jps26c_iprun_hotq(scenmgr, mapfile, alg, hotq_vals); }
 	}
 	else if(alg == "jps26c_csl")
 	{
-		run_jps26c_csl(scenmgr, mapfile, alg, alg_vals);
-	}
-	else if(alg == "jps26c_csl_hotq")
-	{
-		run_jps26c_csl_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c_csl(scenmgr, mapfile, alg, alg_vals); }
+		else { run_jps26c_csl_hotq(scenmgr, mapfile, alg, alg_vals, hotq_vals); }
 	}
 	else if(alg == "jps26c_iprun_csl")
 	{
-		run_jps26c_iprun_csl(scenmgr, mapfile, alg, alg_vals);
-	}
-	else if(alg == "jps26c_iprun_csl_hotq")
-	{
-		run_jps26c_iprun_csl_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c_iprun_csl(scenmgr, mapfile, alg, alg_vals); }
+		else { run_jps26c_iprun_csl_hotq(scenmgr, mapfile, alg, alg_vals, hotq_vals); }
 	}
 	else if(alg == "jps26c_asl")
 	{
-		run_jps26c_asl(scenmgr, mapfile, alg, alg_vals);
-	}
-	else if(alg == "jps26c_asl_hotq")
-	{
-		run_jps26c_asl_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c_asl(scenmgr, mapfile, alg, alg_vals); }
+		else { run_jps26c_asl_hotq(scenmgr, mapfile, alg, alg_vals, hotq_vals); }
 	}
 	else if(alg == "jps26c_iprun_asl")
 	{
-		run_jps26c_iprun_asl(scenmgr, mapfile, alg, alg_vals);
-	}
-	else if(alg == "jps26c_iprun_asl_hotq")
-	{
-		run_jps26c_iprun_asl_hotq(scenmgr, mapfile, alg, alg_vals);
+		if(!hotq) { run_jps26c_iprun_asl(scenmgr, mapfile, alg, alg_vals); }
+		else { run_jps26c_iprun_asl_hotq(scenmgr, mapfile, alg, alg_vals, hotq_vals); }
 	}
 	else if(alg == "jps26c_cc")
 	{
