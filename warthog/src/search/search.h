@@ -32,6 +32,9 @@ class search
         virtual void
         get_pathcost(warthog::problem_instance&, warthog::solution&) = 0;
 
+		virtual void
+		fill(std::vector<warthog::sn_id_t>) { }
+
         virtual size_t
         mem() = 0;
 };

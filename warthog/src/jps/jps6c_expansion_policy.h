@@ -152,6 +152,16 @@ class jps6c_expansion_policy : public expansion_policy
 		get_jumptime() { return jumptime_; }
 
 		void
+		fill(std::vector<warthog::sn_id_t> node_ids)
+		{
+			// set the label of each node to 0 (blocked)
+			for(uint32_t i = 0; i < node_ids.size(); i++)
+			{
+				map_->set_label((uint32_t)node_ids[i], 0);
+			}
+		}
+
+		void
 		reset_search_metrics()
 		{
 			nodes_scanned_ = 0;

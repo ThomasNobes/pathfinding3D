@@ -204,6 +204,10 @@ class graph_expansion_policy
         size_t
         get_node_pool_size() { return node_pool_size_; }
 
+        // resets any algorithm specific metrics
+        void
+        fill(std::vector<warthog::sn_id_t> node_ids) { }
+
         void
         reset_search_metrics() {}
 

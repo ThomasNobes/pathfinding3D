@@ -131,6 +131,17 @@ class ll_expansion_policy
         warthog::mapf::time_constraints<warthog::mapf::cell_constraint>*
         get_time_constraints() { return cons_; }
 
+        // resets any algorithm specific metrics
+        void
+        fill(std::vector<warthog::sn_id_t> node_ids)
+        {
+            // set the label of each node to 0 (blocked)
+            for(uint32_t i = 0; i < node_ids.size(); i++)
+            {
+                map_->set_label((uint32_t)node_ids[i], 0);
+            }
+        }
+
         void
         reset_search_metrics() {}
 

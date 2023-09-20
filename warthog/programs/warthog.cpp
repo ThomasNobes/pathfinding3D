@@ -67,6 +67,8 @@ int solpath = 0;
 int mapdims = 0;
 // swap priority queue for a heap-on-top queue
 int hotq = 0;
+// run as a Pipe-Routing (PR) problem (previous paths are blocked)
+int piperoute = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -86,6 +88,7 @@ help()
 	<< "\t--map [map file] (optional; specify this to override map values in scen file) \n"
 	<< "\t--costs [costs file] (required if using a weighted terrain algorithm)\n"
 	<< "\t--hotq [hotq_weight] (optional; specify this to use a Heap-on-Top queue)\n"
+	<< "\t--piperoute (optional; runs as a Pipe-Routing problem where previous paths are filled-in)\n"
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
 	<< "\t--mapdims (optional; adds map dimensions to output)\n"
@@ -196,6 +199,8 @@ run_experiments(warthog::search* algo, std::string alg_name,
 		out << std::endl;
 
 		if(checkopt) { check_optimality(sol, exp); }
+
+		if(piperoute) { algo->fill(sol.path_); }
 	}
 }
 
@@ -1138,6 +1143,7 @@ main(int argc, char** argv)
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
+		{"piperoute", no_argument, &piperoute, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},

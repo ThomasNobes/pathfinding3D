@@ -225,6 +225,10 @@ class sipp_expansion_policy
             n(ret, cost);
 		}
 
+        // resets any algorithm specific metrics
+        void
+        fill(std::vector<warthog::sn_id_t> node_ids) { }
+
         void
         reset_search_metrics() {}
 

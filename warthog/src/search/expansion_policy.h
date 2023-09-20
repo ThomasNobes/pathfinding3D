@@ -98,6 +98,9 @@ class expansion_policy
 
 		// resets any algorithm specific metrics
 		virtual void
+		fill(std::vector<warthog::sn_id_t> node_ids) {}
+
+		void
 		reset_search_metrics() {}
 
 		virtual size_t

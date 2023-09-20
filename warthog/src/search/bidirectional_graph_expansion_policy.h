@@ -169,6 +169,10 @@ class bidirectional_expander //: public  expansion_policy
         get_num_nodes() 
         { return g_->get_num_nodes(); }
 
+        // resets any algorithm specific metrics
+        void
+        fill(std::vector<warthog::sn_id_t> node_ids) { }
+
         void
         reset_search_metrics() {}
 

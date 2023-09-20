@@ -125,8 +125,10 @@ class flexible_astar: public warthog::search
 		get_max_expansions_cutoff() { return exp_cutoff_; }
 
 		void
-		set_listener(L* listener)
-		{ listener_ = listener; }
+		set_listener(L* listener) { listener_ = listener; }
+
+		void
+		fill(std::vector<warthog::sn_id_t> node_ids) { expander_->fill(node_ids); }
 
 		virtual inline size_t
 		mem()
