@@ -4,12 +4,12 @@
 // label/bb_labelling.h
 //
 // For every outgoing edge of every node in a graph we store a rectangular
-// bounding box. Inside the box can be found all nodes that are reached 
+// bounding box. Inside the box can be found all nodes that are reached
 // optimally by a path whose first edge is the edge at hand.
 // The implementation is based on descriptions in the following paper:
 //
-// [Wager & Willhalm, 2005, 
-// Geometric Containers for Efficient Shortest Path Computation, 
+// [Wager & Willhalm, 2005,
+// Geometric Containers for Efficient Shortest Path Computation,
 // Journal of Experimental Algorithms, vol 10, pp 1-30]
 //
 // @author: dharabor
@@ -35,7 +35,7 @@ namespace label
 struct bb_label
 {
     typedef uint8_t T_FLAG;
-    bb_label() { } 
+    bb_label() { }
 
     bb_label&
     operator=(const bb_label& other)
@@ -65,7 +65,7 @@ operator>>(std::istream& in, warthog::label::bb_label& label);
 std::ostream&
 operator<<(std::ostream& out, warthog::label::bb_label& label);
 
-class bb_labelling 
+class bb_labelling
 {
     friend std::ostream&
     operator<<(std::ostream& out, bb_labelling& lab);
@@ -74,13 +74,13 @@ class bb_labelling
     operator>>(std::istream& in, warthog::label::bb_labelling& lab);
 
     public:
-    
+
         bb_labelling(warthog::graph::xy_graph* g);
         ~bb_labelling();
 
         inline warthog::graph::xy_graph*
-        get_graph() 
-        { 
+        get_graph()
+        {
             return g_;
         }
 
@@ -97,7 +97,7 @@ class bb_labelling
             size_t retval = sizeof(this);
             for(uint32_t i = 0; i < lab_->size(); i++)
             {
-                retval += (sizeof(bb_label) ) 
+                retval += (sizeof(bb_label) )
                     * lab_->at(i).size();
             }
             return retval;

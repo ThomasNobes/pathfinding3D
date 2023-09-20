@@ -19,6 +19,7 @@
 #include "cpool.h"
 #include "search/dummy_listener.h"
 #include "pqueue.h"
+#include "hotqueue.h"
 #include "problem_instance.h"
 #include "search.h"
 #include "search_node.h"
@@ -41,50 +42,51 @@ template< class H,
           class L = warthog::dummy_listener >
 class flexible_astar: public warthog::search
 {
-	public:
-		flexible_astar(H* heuristic, E* expander, Q* queue, L* listener = 0) :
+    public:
+        flexible_astar(H* heuristic, E* expander, Q* queue, L* listener = 0) :
             heuristic_(heuristic), expander_(expander), open_(queue),
             listener_(listener)
-		{
+        {
             cost_cutoff_ = warthog::COST_MAX;
             exp_cutoff_ = UINT32_MAX;
-		}
+        }
 
-		virtual ~flexible_astar() { }
+        virtual ~flexible_astar() { }
 
         virtual void
-		get_pathcost(
+        get_pathcost(
                 warthog::problem_instance& pi, warthog::solution& sol)
         {
 
             sol.reset();
-			warthog::search_node* target_node = search(&pi, &sol);
+            warthog::search_node* target_node = search(&pi, &sol);
 
-			if(target_node)
-			{
+            if(target_node)
+            {
                 sol.sum_of_edge_costs_ = target_node->get_g();
             }
         }
 
         virtual void
-		get_path(warthog::problem_instance& pi, warthog::solution& sol)
-		{
+        get_path(warthog::problem_instance& pi, warthog::solution& sol)
+        {
             sol.reset();
+            expander_->reset_search_metrics();
 
-			warthog::search_node* target = search(&pi, &sol);
-			if(target)
-			{
+            warthog::search_node* target = search(&pi, &sol);
+            if(target)
+            {
                 sol.sum_of_edge_costs_ = target->get_g();
 
-				// follow backpointers to extract the path
-				assert(expander_->is_target(target, &pi));
+                // follow backpointers to extract the path
+                assert(expander_->is_target(target, &pi));
                 warthog::search_node* current = target;
-				while(true)
+                while(true)
                 {
                     sol.path_.push_back(current->get_id());
                     if(current->get_parent() == warthog::SN_ID_MAX) break;
                     current = expander_->generate(current->get_parent());
-				}
+                }
                 std::reverse(sol.path_.begin(), sol.path_.end());
 
                 #ifndef NDEBUG
@@ -92,20 +94,17 @@ class flexible_astar: public warthog::search
                 {
                     for(auto& state : sol.path_)
                     {
-                        int32_t x, y;
-                        expander_->get_xy(state, x, y);
-                        std::cerr
-                            << "final path: (" << x << ", " << y << ")...";
                         warthog::search_node* n =
                             expander_->generate(state);
-                        assert(n->get_search_number() == pi.instance_id_);
-                        n->print(std::cerr);
+                        std::cerr << "final path: ";
+                        expander_->print_node(n, std::cerr);
                         std::cerr << std::endl;
+                        assert(n->get_search_number() == pi.instance_id_);
                     }
                 }
                 #endif
             }
-		}
+        }
 
         // set a cost-cutoff to run a bounded-cost A* search.
         // the search terminates when the target is found or the f-cost
@@ -129,46 +128,46 @@ class flexible_astar: public warthog::search
         set_listener(L* listener)
         { listener_ = listener; }
 
-		virtual inline size_t
-		mem()
-		{
-			size_t bytes =
-				// memory for the priority quete
-				open_->mem() +
-				// gridmap size and other stuff needed to expand nodes
-				expander_->mem() +
+        virtual inline size_t
+        mem()
+        {
+            size_t bytes =
+                // memory for the priority quete
+                open_->mem() +
+                // gridmap size and other stuff needed to expand nodes
+                expander_->mem() +
                 // heuristic uses some memory too
                 heuristic_->mem() +
-				// misc
-				sizeof(*this);
-			return bytes;
-		}
+                // misc
+                sizeof(*this);
+            return bytes;
+        }
 
 
-	private:
-		H* heuristic_;
-		E* expander_;
-		Q* open_;
+    private:
+        H* heuristic_;
+        E* expander_;
+        Q* open_;
         L* listener_;
 
         // early termination limits
         warthog::cost_t cost_cutoff_;
         uint32_t exp_cutoff_;
 
-		// no copy ctor
-		flexible_astar(const flexible_astar& other) { }
-		flexible_astar&
-		operator=(const flexible_astar& other) { return *this; }
+        // no copy ctor
+        flexible_astar(const flexible_astar& other) { }
+        flexible_astar&
+        operator=(const flexible_astar& other) { return *this; }
 
-		warthog::search_node*
-		search(warthog::problem_instance* pi, warthog::solution* sol)
-		{
-			warthog::timer mytimer;
-			mytimer.start();
-			open_->clear();
+        warthog::search_node*
+        search(warthog::problem_instance* pi, warthog::solution* sol)
+        {
+            warthog::timer mytimer;
+            mytimer.start();
+            open_->clear();
 
-			warthog::search_node* start;
-			warthog::search_node* target = 0;
+            warthog::search_node* start;
+            warthog::search_node* target = 0;
 
             // get the internal target id
             if(pi->target_ != warthog::SN_ID_MAX)
@@ -187,29 +186,29 @@ class flexible_astar: public warthog::search
             if(!start) { return 0; } // invalid start location
             pi->start_ = start->get_id();
 
-			start->init(pi->instance_id_, warthog::SN_ID_MAX,
+            start->init(pi->instance_id_, warthog::SN_ID_MAX,
                     0, heuristic_->h(pi->start_, pi->target_));
 
-			open_->push(start);
-            
+            open_->push(start);
+
             listener_->generate_node(0, start, 0, UINT32_MAX);
 
-			#ifndef NDEBUG
-			if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}
-			#endif
+            #ifndef NDEBUG
+            if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}
+            #endif
 
             // begin expanding
-			while(open_->size())
-			{
+            while(open_->size())
+            {
                 // early termination: in case we want bounded-cost
                 // search or if we want to impose some memory limit
                 if(open_->peek()->get_f() > cost_cutoff_) { break; }
                 if(sol->met_.nodes_expanded_ >= exp_cutoff_) { break; }
 
-				warthog::search_node* current = open_->pop();
-				current->set_expanded(true); // NB: set before generating
-				assert(current->get_expanded());
-				sol->met_.nodes_expanded_++;
+                warthog::search_node* current = open_->pop();
+                current->set_expanded(true); // NB: set before generating
+                assert(current->get_expanded());
+                sol->met_.nodes_expanded_++;
 
                 listener_->expand_node(current);
 
@@ -220,32 +219,30 @@ class flexible_astar: public warthog::search
                     break;
                 }
 
-				#ifndef NDEBUG
-				if(pi->verbose_)
-				{
-					int32_t x, y;
-                    expander_->get_xy(current->get_id(), x, y);
-					std::cerr
+                #ifndef NDEBUG
+                if(pi->verbose_)
+                {
+                    std::cerr
                         << sol->met_.nodes_expanded_
-                        << ". expanding ("<<x<<", "<<y<<")...";
-					current->print(std::cerr);
-					std::cerr << std::endl;
-				}
-				#endif
+                        << ". expanding ";
+                    expander_->print_node(current, std::cerr);
+                    std::cerr << std::endl;
+                }
+                #endif
 
                 // generate successors
-				expander_->expand(current, pi);
-				warthog::search_node* n = 0;
-				warthog::cost_t cost_to_n = 0;
+                expander_->expand(current, pi);
+                warthog::search_node* n = 0;
+                warthog::cost_t cost_to_n = 0;
                 uint32_t edge_id = 0;
-				for(expander_->first(n, cost_to_n);
-						n != 0;
-					   	expander_->next(n, cost_to_n))
-				{
+                for(expander_->first(n, cost_to_n);
+                        n != 0;
+                           expander_->next(n, cost_to_n))
+                {
                     listener_->generate_node(current, n, cost_to_n, edge_id++);
                     warthog::cost_t gval = current->get_g() + cost_to_n;
                     sol->met_.nodes_generated_++;
-                    
+
                     if(n->get_search_number() != current->get_search_number())
                     {
                         // add new nodes to the fringe
@@ -258,12 +255,10 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t nx, ny;
-                            expander_->get_xy(n->get_id(), nx, ny);
                             std::cerr
                                 << "  generating (edgecost="
-                                << cost_to_n<<") ("<< nx <<", "<< ny <<")...";
-                            n->print(std::cerr);
+                                << cost_to_n<<") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
@@ -290,12 +285,10 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t x, y;
-                            expander_->get_xy(n->get_id(), x, y);
-                            std::cerr 
+                            std::cerr
                                 << "  updating (edgecost="
-                                << cost_to_n<<") ("<<x<<", "<<y<<")...";
-                            n->print(std::cerr);
+                                << cost_to_n<<") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
@@ -307,20 +300,19 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t x, y;
-                            expander_->get_xy(n->get_id(), x, y);
-                            std::cerr 
-                                << "  dominated (edgecost=" 
-                                << cost_to_n<< ") ("<<x<<", "<<y<<")...";
-                            n->print(std::cerr);
+                            std::cerr
+                                << "  dominated (edgecost="
+                                << cost_to_n<< ") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
-					}
-				}
-			}
+                    }
+                }
+                open_->maintain_heap();
+            }
 
-			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
+            sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
             sol->met_.nodes_surplus_ = open_->size();
             sol->met_.heap_ops_ = open_->get_heap_ops();
 
@@ -334,17 +326,15 @@ class flexible_astar: public warthog::search
                 }
                 else
                 {
-                    int32_t x, y;
-                    expander_->get_xy(target->get_id(), x, y);
-                    std::cerr << "target found ("<<x<<", "<<y<<")...";
-                    target->print(std::cerr);
+                    std::cerr << "target found ";
+                    expander_->print_node(target, std::cerr);
                     std::cerr << std::endl;
                 }
             }
             #endif
 
             return target;
-		}
+        }
 };
 
 }

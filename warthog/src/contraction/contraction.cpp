@@ -303,8 +303,8 @@ warthog::ch::sod_pruning(
 
                     warthog::graph::node* high_node =
                         g->get_node(high->node_id_);
-                    warthog::graph::edge_iter stall_it = 
-                        high_node->find_edge(low->node_id_, 
+                    warthog::graph::edge_iter stall_it =
+                        high_node->find_edge(low->node_id_,
                                 high_node->outgoing_begin(), high_node->outgoing_end());
                     if(stall_it != high_node->outgoing_end() &&
                         (high->wt_ + stall_it->wt_) < low->wt_)

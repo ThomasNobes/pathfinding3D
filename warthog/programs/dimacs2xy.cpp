@@ -79,32 +79,32 @@ orient_edges(warthog::graph::xy_graph& g)
 void
 help()
 {
-    std::cerr 
+    std::cerr
        << "Converts between the graph format used at the 9th DIMACS Implementation\n"
        << "Challenge and the xy graph format used by Warthog.\n"
        << "Usage: ./dimacs2xy --input [dimacs .co file] [dimacs .gr file]\n"
        << "\t--order enforce azimuth ordering of edges in the resulting graph\n";
 }
 
-int 
+int
 main(int argc, char** argv)
 {
     int order = 0;
-	// parse arguments
-	warthog::util::param valid_args[] = 
-	{
-		{"core",  required_argument, 0, 2},
-		{"input",  required_argument, 0, 2},
-		{"order", no_argument, &order, 1},
-		{0,  0, 0, 0}
-	};
+    // parse arguments
+    warthog::util::param valid_args[] =
+    {
+        {"core",  required_argument, 0, 2},
+        {"input",  required_argument, 0, 2},
+        {"order", no_argument, &order, 1},
+        {0,  0, 0, 0}
+    };
 
     warthog::util::cfg cfg;
-	cfg.parse_args(argc, argv, "-hc:", valid_args);
-    
+    cfg.parse_args(argc, argv, "-hc:", valid_args);
+
     if(argc < 2)
     {
-		help();
+        help();
         exit(0);
     }
 
@@ -122,7 +122,7 @@ main(int argc, char** argv)
         return EINVAL;
     }
 
-    // load 
+    // load
     warthog::dimacs_parser parser(co_file.c_str(), gr_file.c_str());
 
     // convert
@@ -138,7 +138,7 @@ main(int argc, char** argv)
     std::filesystem::path gr_path = gr_file;
     std::filesystem::path co_path = co_file;
     // dump
-    std::cout 
+    std::cout
         << "# ******************************************************************************\n"
         << "# This XY graph created with the tool \"dimacs2xy\" from the Warthog pathfinding\n"
         << "# library (https://bitbucket.org/dharabor/pathfinding).\n"

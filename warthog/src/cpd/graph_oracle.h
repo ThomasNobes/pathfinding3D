@@ -2,11 +2,11 @@
 //
 // A Compressed Path Database is an oracle that tells
 // the first move on the optimal path: from any source
-// node in graph V, to any other node, in graph V. 
-// The implementation is based on descriptions from 
+// node in graph V, to any other node, in graph V.
+// The implementation is based on descriptions from
 // the following paper:
 //
-// [A. Botea, B. Strasser and D. Harabor. 2015. 
+// [A. Botea, B. Strasser and D. Harabor. 2015.
 //  Compressing Optimal Paths with Run Length Encoding.
 //  Journal of Artificial Intelligence Research (JAIR)]
 //
@@ -37,7 +37,7 @@ enum symbol {FORWARD, REVERSE, BEARING, TABLE, REV_TABLE};
 template<symbol T>
 class graph_oracle_base
 {
-    public: 
+    public:
         graph_oracle_base(warthog::graph::xy_graph* g)
              : g_(g), div_(1), mod_(0), offset_(0)
         {
@@ -86,8 +86,8 @@ class graph_oracle_base
             return true;
         }
 
-        inline uint32_t 
-        get_move(warthog::sn_id_t source_id, 
+        inline uint32_t
+        get_move(warthog::sn_id_t source_id,
                  warthog::sn_id_t target_id)
         // This should really be an error
         { return warthog::cpd::CPD_FM_NONE; }
@@ -149,8 +149,8 @@ class graph_oracle_base
         //        << fm_.at(source_id).size() << std::endl;
         }
 
-        inline warthog::graph::xy_graph* 
-        get_graph() { return g_; } 
+        inline warthog::graph::xy_graph*
+        get_graph() { return g_; }
 
         inline void
         set_graph(warthog::graph::xy_graph* g)
@@ -159,9 +159,9 @@ class graph_oracle_base
         inline size_t
         mem()
         {
-            size_t retval = 
-                g_->mem() + 
-                sizeof(uint32_t) * order_.size() + 
+            size_t retval =
+                g_->mem() +
+                sizeof(uint32_t) * order_.size() +
                 sizeof(std::vector<warthog::cpd::rle_run32>) * fm_.size();
 
             for(uint32_t i = 0; i < fm_.size(); i++)
@@ -169,7 +169,7 @@ class graph_oracle_base
                 retval += sizeof(warthog::cpd::rle_run32) * fm_.at(i).size();
             }
 
-            return retval; 
+            return retval;
         }
 
         friend std::ostream&
@@ -225,9 +225,9 @@ class graph_oracle_base
                 << "wrote to disk " << row_count
                 << " rows and "
                 << run_count << " runs. "
-                << "(" << ((sizeof(warthog::cpd::rle_run32) * run_count) >> 20) 
+                << "(" << ((sizeof(warthog::cpd::rle_run32) * run_count) >> 20)
                 << " MB)."
-                << " time: " << (double)mytimer.elapsed_time_sec() 
+                << " time: " << (double)mytimer.elapsed_time_sec()
                 << " s \n";
             return out;
         }

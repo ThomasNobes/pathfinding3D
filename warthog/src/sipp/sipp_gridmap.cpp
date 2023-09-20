@@ -10,15 +10,15 @@ warthog::sipp_gridmap::sipp_gridmap(warthog::gridmap* gm)
     {
         uint32_t gm_id = gm->to_padded_id(i);
 
-        warthog::sipp::safe_interval si; 
+        warthog::sipp::safe_interval si;
         if(!gm_->get_label(gm_id))
-        { 
+        {
             si.e_time_ = warthog::COST_MIN;
             si.s_time_ = warthog::COST_MAX;
         }
-        else 
+        else
         {
-            si.s_time_ = 0; 
+            si.s_time_ = 0;
             si.e_time_ = warthog::COST_MAX;
         }
         intervals_.at(i).push_back(si);
@@ -45,11 +45,11 @@ warthog::sipp_gridmap::~sipp_gridmap()
 
 void
 warthog::sipp_gridmap::add_obstacle(
-    uint32_t x, uint32_t y, cost_t start_time, cost_t end_time, 
+    uint32_t x, uint32_t y, cost_t start_time, cost_t end_time,
     warthog::cbs::move action)
 {
     // temporal obstacles need to have a non-zero duration
-    if((end_time - start_time) == 0) { return; } 
+    if((end_time - start_time) == 0) { return; }
 
     uint32_t node_id = y * gm_->header_width() + x;
     std::vector<warthog::sipp::safe_interval> temp;
@@ -65,16 +65,16 @@ warthog::sipp_gridmap::add_obstacle(
         if(start_time <= si.s_time_ && si.e_time_ <= end_time)
         { continue; }
 
-        // these intervals overlap with the obstacle so we adjust them 
+        // these intervals overlap with the obstacle so we adjust them
         if(start_time <= si.s_time_ && end_time < si.e_time_)
         {
-            si.s_time_ = end_time; 
+            si.s_time_ = end_time;
             si.action_  = action;
             temp.push_back(si);
             continue;
         }
 
-        // these intervals overlap with the obstacle so we adjust them 
+        // these intervals overlap with the obstacle so we adjust them
         if(si.s_time_ < start_time && si.e_time_ <= end_time)
         {
             si.e_time_ = start_time;
@@ -82,7 +82,7 @@ warthog::sipp_gridmap::add_obstacle(
             continue;
         }
 
-        // these intervals are divided by the obstacle into two 
+        // these intervals are divided by the obstacle into two
         if(si.s_time_ < start_time && si.e_time_ > end_time)
         {
             // new safe interval, begins after the end of the obstacle
@@ -99,8 +99,8 @@ warthog::sipp_gridmap::add_obstacle(
     }
 
     // sort the new list of safe intervals by start times
-    std::sort(temp.begin(), temp.end(), 
-        [](warthog::sipp::safe_interval first, 
+    std::sort(temp.begin(), temp.end(),
+        [](warthog::sipp::safe_interval first,
            warthog::sipp::safe_interval second) -> bool
         {
             return first.s_time_ < second.s_time_;

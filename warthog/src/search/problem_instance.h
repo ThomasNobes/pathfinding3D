@@ -11,17 +11,17 @@ static uint32_t instance_counter_ = UINT32_MAX;
 template <typename STATE>
 class problem_instance_base
 {
-	public:
+    public:
         problem_instance_base(STATE start, STATE target, bool verbose=0) :
-            start_(start), 
-            target_(target), 
+            start_(start),
+            target_(target),
             instance_id_(++instance_counter_),
             verbose_(verbose),
             extra_params_(0)
 
         { }
 
-		problem_instance_base(const warthog::problem_instance_base<STATE>&other)
+        problem_instance_base(const warthog::problem_instance_base<STATE>&other)
         {
             this->start_ = other.start_;
             this->target_ = other.target_;
@@ -30,7 +30,7 @@ class problem_instance_base
             this->extra_params_ = other.extra_params_;
         }
 
-		~problem_instance_base() { }
+        ~problem_instance_base() { }
 
         void
         reset()
@@ -38,8 +38,8 @@ class problem_instance_base
             instance_id_ = instance_counter_++;
         }
 
-		warthog::problem_instance_base<STATE>&
-		operator=(const warthog::problem_instance_base<STATE>& other)
+        warthog::problem_instance_base<STATE>&
+        operator=(const warthog::problem_instance_base<STATE>& other)
         {
             this->start_ = other.start_;
             this->target_ = other.target_;
@@ -57,9 +57,9 @@ class problem_instance_base
                 << instance_id_;
         }
 
-		STATE start_;
-		STATE target_;
-		uint32_t instance_id_;
+        STATE start_;
+        STATE target_;
+        uint32_t instance_id_;
         bool verbose_;
 
         // stuff we might want to pass in

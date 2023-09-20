@@ -2,12 +2,12 @@
 #include "heuristic_value.h"
 #include "xy_graph.h"
 
-warthog::euclidean_heuristic::euclidean_heuristic(warthog::graph::xy_graph* g) 
-{ 
+warthog::euclidean_heuristic::euclidean_heuristic(warthog::graph::xy_graph* g)
+{
     g_ = g;
 }
 
-warthog::euclidean_heuristic::~euclidean_heuristic() 
+warthog::euclidean_heuristic::~euclidean_heuristic()
 { }
 
 double
@@ -37,8 +37,8 @@ warthog::euclidean_heuristic::h(warthog::heuristic_value* hv)
 }
 
 size_t
-warthog::euclidean_heuristic::mem() 
-{ 
-    return sizeof(this); 
+warthog::euclidean_heuristic::mem()
+{
+    return sizeof(this);
 }
 

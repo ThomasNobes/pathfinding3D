@@ -10,7 +10,7 @@
 using namespace warthog::cbs;
 
 warthog::ll_expansion_policy::ll_expansion_policy(
-		warthog::gridmap* map, warthog::cbs_ll_heuristic* h) : map_(map), h_(h)
+        warthog::gridmap* map, warthog::cbs_ll_heuristic* h) : map_(map), h_(h)
 {
     neis_ = new warthog::arraylist<neighbour_record>(32);
 
@@ -20,7 +20,7 @@ warthog::ll_expansion_policy::ll_expansion_policy(
     cons_ = new warthog::mapf::time_constraints<warthog::mapf::cell_constraint>
              (map_xy_sz_);
 
-    // preallocate memory for search nodes up to some number of timesteps 
+    // preallocate memory for search nodes up to some number of timesteps
     // in advance. for subsequent timesteps memory is allocated
     // dynamically
     search_node_pool_ = new std::vector<warthog::mem::node_pool*>();
@@ -43,22 +43,22 @@ warthog::ll_expansion_policy::~ll_expansion_policy()
 }
 
 
-void 
+void
 warthog::ll_expansion_policy::expand(warthog::search_node* current,
-		warthog::problem_instance* problem)
+        warthog::problem_instance* problem)
 {
-	reset();
+    reset();
 
     // get the xy id of the current node and extract current timestep
-	uint32_t xy_id = (uint32_t)current->get_id();
+    uint32_t xy_id = (uint32_t)current->get_id();
     uint32_t timestep = (uint32_t)(current->get_id() >> 32);
 
     // neighbour ids are calculated using xy_id offsets
-	uint32_t nid_m_w = xy_id - map_->width();
-	uint32_t nid_p_w = xy_id + map_->width();
+    uint32_t nid_m_w = xy_id - map_->width();
+    uint32_t nid_p_w = xy_id + map_->width();
 
-    // edge constraints for the current node 
-    warthog::mapf::cell_constraint* cur_cc = 
+    // edge constraints for the current node
+    warthog::mapf::cell_constraint* cur_cc =
         cons_->get_constraint(xy_id, timestep);
 
     // move NORTH
@@ -66,37 +66,37 @@ warthog::ll_expansion_policy::expand(warthog::search_node* current,
     if( map_->get_label(nid_m_w) && move_cost != warthog::INF32 )
     {
         add_neighbour( __generate(nid_m_w, timestep+1), move_cost );
-            
-	} 
+
+    }
 
     // move EAST
     move_cost = cur_cc ? cur_cc->e_[warthog::cbs::move::EAST] : 1;
     if( map_->get_label(xy_id + 1) && move_cost != warthog::INF32)
     {
         add_neighbour( __generate(xy_id+1, timestep+1), move_cost );
-	} 
+    }
 
     // move SOUTH
     move_cost = cur_cc ? cur_cc->e_[warthog::cbs::move::SOUTH] : 1;
     if( map_->get_label(nid_p_w) && move_cost != warthog::INF32 )
     {
         add_neighbour( __generate(nid_p_w, timestep+1), move_cost );
-	} 
+    }
 
     // move WEST
     move_cost = cur_cc ? cur_cc->e_[warthog::cbs::move::WEST] : 1;
     if( map_->get_label(xy_id - 1) && move_cost != warthog::INF32 )
     {
         add_neighbour( __generate(xy_id-1, timestep+1), move_cost );
-            
-	} 
+
+    }
 
     // move WAIT
     move_cost = cur_cc ? cur_cc->e_[warthog::cbs::move::WAIT] : 1;
     if( move_cost != warthog::INF32 )
     {
         add_neighbour( __generate(xy_id, timestep+1), move_cost );
-	} 
+    }
 }
 
 void
@@ -105,10 +105,10 @@ warthog::ll_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& 
     map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::ll_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
-{ 
+{
     warthog::sn_id_t max_id = map_->header_width() * map_->header_height();
     if(pi->start_ >= max_id) { return 0; }
     uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);

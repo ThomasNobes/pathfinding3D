@@ -20,10 +20,10 @@ help()
         << "=>  manual <== \n"
         << "This program creates a contraction hierarchy from an xy input graph \n"
         << "(a custom format, similar to that used at the 9th DIMACS challenge)\n";
-	std::cerr << "The following are valid program parameters:\n"
+    std::cerr << "The following are valid program parameters:\n"
     << "\t--input [xy graph file]\n"
-	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
-	<< "\t--verify (optional; verify lazy priorities before contraction.\n"
+    << "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
+    << "\t--verify (optional; verify lazy priorities before contraction.\n"
     << "\t          slow but can produce less shortcut edges)\n";
 }
 
@@ -68,19 +68,19 @@ contract_graph()
 int main(int argc, char** argv)
 {
 
-	// parse arguments
-	warthog::util::param valid_args[] =
-	{
-		{"verbose", no_argument, &verbose, 1},
-		{"verify", no_argument, &verify, 1},
-		{"input",  required_argument, &has_input, 1},
-		{0,  0, 0, 0}
-	};
-	cfg.parse_args(argc, argv, "abc:d:", valid_args);
+    // parse arguments
+    warthog::util::param valid_args[] =
+    {
+        {"verbose", no_argument, &verbose, 1},
+        {"verify", no_argument, &verify, 1},
+        {"input",  required_argument, &has_input, 1},
+        {0,  0, 0, 0}
+    };
+    cfg.parse_args(argc, argv, "abc:d:", valid_args);
 
     if(!has_input)
     {
-		help();
+        help();
         exit(0);
     }
 

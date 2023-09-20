@@ -2,11 +2,11 @@
 #define WARTHOG_JPST_GRIDMAP_H
 
 // jpst_gridmap.h
-// 
+//
 // Similar to warthog::jpst_gridmap but with some additional
-// and redundant warthog::gridmap data to facilitate 
-// Temporal Jump Point Search. 
-// 
+// and redundant warthog::gridmap data to facilitate
+// Temporal Jump Point Search.
+//
 // In specific terms, we store a warthog::gridmap object which
 // records whether a given xy has any temporal obstacles associated
 // with it. This data helps us quickly scan the grid, in the manner
@@ -35,13 +35,13 @@ class jpst_gridmap
 
         ~jpst_gridmap();
 
-        // add a temporal obstacle at location (@param x, @param y). 
+        // add a temporal obstacle at location (@param x, @param y).
         // after the call, the location is blocked for the duration of the
         // **OPEN** interval (@param start_time, @param end_time).
-        // 
+        //
         // NB: runs in time _linear_ to the number of intervals at (x, y)
         inline void
-        add_obstacle(uint32_t x, uint32_t y, cost_t start_time, cost_t end_time, 
+        add_obstacle(uint32_t x, uint32_t y, cost_t start_time, cost_t end_time,
                      warthog::cbs::move action = warthog::cbs::move::WAIT)
         {
             sipp_map_->add_obstacle(x, y, start_time, end_time, action);
@@ -54,7 +54,7 @@ class jpst_gridmap
 
 
         // remove all temporal obstacles at location (@param x, @param y)
-        // after the call this location has a single safe interval. 
+        // after the call this location has a single safe interval.
         // for traversable tile, this interval begins
         // at time 0 and finishes at time INF.
         // for obstacle tiles, this interval begins and ends at time
@@ -70,8 +70,8 @@ class jpst_gridmap
             t_gm_->set_label(gm_id, false);
         }
 
-        // return a reference to the (@param index)th safe interval 
-        // associated with the grid cell index @param node_id. 
+        // return a reference to the (@param index)th safe interval
+        // associated with the grid cell index @param node_id.
         warthog::sipp::safe_interval&
         get_safe_interval(uint32_t node_id, uint32_t index)
         {
@@ -80,18 +80,18 @@ class jpst_gridmap
 
         // return a reference to the list of safe intervals for the
         // grid cell with index @param node_id
-        std::vector<warthog::sipp::safe_interval>& 
+        std::vector<warthog::sipp::safe_interval>&
         get_all_intervals(uint32_t node_id)
         {
             return sipp_map_->get_all_intervals(node_id);
         }
 
-        warthog::sipp::safe_interval* 
+        warthog::sipp::safe_interval*
         find_first_reachable(uint32_t xy_id, warthog::cost_t current_time)
         {
             for(auto& si : intervals_.at(xy_id))
             {
-                if(si.e_time_ >= current_time) 
+                if(si.e_time_ >= current_time)
                 { return &si; }
             }
             return 0;
@@ -100,8 +100,8 @@ class jpst_gridmap
         size_t
         mem()
         {
-            size_t retval = 
-            sipp_map_->mem() + 
+            size_t retval =
+            sipp_map_->mem() +
             t_gm_->mem();
             retval += sizeof(this);
 
@@ -109,7 +109,7 @@ class jpst_gridmap
         }
 
         // track which xy locations are static obstacles
-        warthog::gridmap* gm_; 
+        warthog::gridmap* gm_;
 
         // track which xy locations have temporal obstacles
         warthog::gridmap* t_gm_;

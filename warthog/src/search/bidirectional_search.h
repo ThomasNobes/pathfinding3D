@@ -39,7 +39,7 @@ class bidirectional_search  : public warthog::search
         {
             fopen_ = new pqueue_min(512);
             bopen_ = new pqueue_min(512);
-            
+
             //dijkstra_ = false;
             //if(typeid(*heuristic_) == typeid(warthog::zero_heuristic))
             //{
@@ -68,12 +68,12 @@ class bidirectional_search  : public warthog::search
         {
             this->search(&pi, &sol, resume);
             if(best_cost_ != warthog::COST_MAX)
-            { 
+            {
                 sol.sum_of_edge_costs_ = best_cost_;
                 reconstruct_path(&pi, &sol);
             }
         }
-        
+
         virtual void
         get_pathcost(warthog::problem_instance& pi, warthog::solution& sol)
         {
@@ -89,9 +89,9 @@ class bidirectional_search  : public warthog::search
             if(best_cost_ != warthog::COST_MAX)
             { sol.sum_of_edge_costs_ = best_cost_; }
         }
-        
+
         // set a cost-cutoff to run a bounded-cost A* search.
-        // the search terminates when the target is found or the f-cost 
+        // the search terminates when the target is found or the f-cost
         // limit is reached.
         inline void
         set_cost_cutoff(warthog::cost_t cutoff) { cost_cutoff_ = cutoff; }
@@ -105,8 +105,8 @@ class bidirectional_search  : public warthog::search
         inline void
         set_max_expansions_cutoff(uint32_t cutoff) { exp_cutoff_ = cutoff; }
 
-        inline uint32_t 
-        get_max_expansions_cutoff() { return exp_cutoff_; } 
+        inline uint32_t
+        get_max_expansions_cutoff() { return exp_cutoff_; }
 
         inline void
         set_time_cutoff(uint64_t nanos)
@@ -115,7 +115,7 @@ class bidirectional_search  : public warthog::search
         }
 
         uint64_t
-        get_time_cutoff() 
+        get_time_cutoff()
         {
             return time_cutoff_nanos_;
         }
@@ -123,7 +123,7 @@ class bidirectional_search  : public warthog::search
         virtual size_t
         mem()
         {
-            return sizeof(*this) + 
+            return sizeof(*this) +
                 fopen_->mem() +
                 bopen_->mem() +
                 fexpander_->mem();
@@ -138,7 +138,7 @@ class bidirectional_search  : public warthog::search
         H* heuristic_;
 
         // early termination limits
-        warthog::cost_t cost_cutoff_; 
+        warthog::cost_t cost_cutoff_;
         uint32_t exp_cutoff_;
         uint64_t time_cutoff_nanos_;
 
@@ -164,7 +164,7 @@ class bidirectional_search  : public warthog::search
             while(current)
             {
                sol->path_.push_back(current->get_id());
-               current = current->get_parent() == warthog::NO_PARENT ? 0 : 
+               current = current->get_parent() == warthog::NO_PARENT ? 0 :
                    fexpander_->generate(current->get_parent());
             }
             std::reverse(sol->path_.begin(), sol->path_.end());
@@ -176,9 +176,9 @@ class bidirectional_search  : public warthog::search
                 {
                     int32_t x, y;
                     fexpander_->get_xy(state, x, y);
-                    std::cerr 
+                    std::cerr
                         << "(f) final path: (" << x << ", " << y << ")...";
-                    warthog::search_node* n = 
+                    warthog::search_node* n =
                         fexpander_->generate(state);
                     n->print(std::cerr);
                     std::cerr << std::endl;
@@ -194,13 +194,13 @@ class bidirectional_search  : public warthog::search
             }
 
             while(current)
-            {  
+            {
                #ifndef NDEBUG
                 if(pi->verbose_)
                 {
                     int32_t x, y;
                     bexpander_->get_xy(current->get_id(), x, y);
-                    std::cerr 
+                    std::cerr
                         << "(b) final path: (" << x << ", " << y << ")...";
                     current->print(std::cerr);
                     std::cerr << std::endl;
@@ -208,7 +208,7 @@ class bidirectional_search  : public warthog::search
                #endif
 
                sol->path_.push_back(current->get_id());
-               current = current->get_parent() == warthog::NO_PARENT ? 0 : 
+               current = current->get_parent() == warthog::NO_PARENT ? 0 :
                    bexpander_->generate(current->get_parent());
             }
         }
@@ -225,7 +225,7 @@ class bidirectional_search  : public warthog::search
             return fwd_min <= bwd_min;
         }
 
-        void 
+        void
         search(warthog::problem_instance* pi, warthog::solution* sol, bool resume)
         {
             warthog::timer mytimer;
@@ -252,10 +252,10 @@ class bidirectional_search  : public warthog::search
                !bexpander_->generate_target_node(pi) ||
                !fexpander_->generate_start_node(pi)  ||
                !fexpander_->generate_target_node(pi))
-            { return; } 
-            
+            { return; }
+
             // initialise the backward search
-            { 
+            {
                 bexpander_->generate_target_node(pi)->init(
                     bwd_instance_id, warthog::NO_PARENT, 0,
                     heuristic_->h(
@@ -269,15 +269,15 @@ class bidirectional_search  : public warthog::search
             // initialise or resume the forward search. this is useful if
             // the start node is the same across multiple instances.
             // but resuming only works if the heuristic function is admissible
-            // for the new target as well as the old. Only multi-target algorithms, 
-            // like Dijkstra Search, have this property. 
+            // for the new target as well as the old. Only multi-target algorithms,
+            // like Dijkstra Search, have this property.
             if(resume)
-            { 
-                warthog::search_node* fwd_start = 
+            {
+                warthog::search_node* fwd_start =
                     fexpander_->generate_start_node(pi);
-                warthog::search_node* fwd_target = 
+                warthog::search_node* fwd_target =
                     fexpander_->generate_target_node(pi);
-                if( fwd_target->get_search_number() == 
+                if( fwd_target->get_search_number() ==
                      fwd_start->get_search_number() )
                 {
                     best_cost_ = fwd_target->get_g();
@@ -292,44 +292,44 @@ class bidirectional_search  : public warthog::search
                 fexpander_->generate_start_node(pi)->init(
                     fwd_instance_id, warthog::NO_PARENT, 0,
                     heuristic_->h(
-                        fexpander_->generate_start_node(pi)->get_id(), 
+                        fexpander_->generate_start_node(pi)->get_id(),
                         fexpander_->generate_target_node(pi)->get_id()));
                 fopen_->clear();
                 fopen_->push(fexpander_->generate_start_node(pi));
             }
 
 
-            // main expansion loop 
+            // main expansion loop
             // (breaks when it can be proven the problem is not solvable)
             while(SEARCH_TRAITS::solvable(fopen_->size(), bopen_->size()))
             {
                 // get the current lower bound
-                warthog::cost_t best_bound = 
+                warthog::cost_t best_bound =
                     SEARCH_TRAITS::lowerbound(fopen_->peek(), bopen_->peek());
 
-                // check if we can terminate 
+                // check if we can terminate
                 if(best_bound >= best_cost_ ||
-                   best_bound > cost_cutoff_ || 
+                   best_bound > cost_cutoff_ ||
                    sol->met_.nodes_expanded_ > exp_cutoff_ ||
                    (time_cutoff_nanos_ > mytimer.elapsed_time_nano() &&
                        best_cost_ <= cost_cutoff_))
-                { 
-                    break; 
+                {
+                    break;
                 }
 
                 // keep expanding; most promising node in either direction
                 if(forward_next())
                 {
                     warthog::search_node* current = fopen_->pop();
-                    expand(current, fopen_, fexpander_, bexpander_, 
-                            pi, sol, pi->target_, v_, w_, 
+                    expand(current, fopen_, fexpander_, bexpander_,
+                            pi, sol, pi->target_, v_, w_,
                             fwd_instance_id, bwd_instance_id);
                 }
-                else 
+                else
                 {
                     warthog::search_node* current = bopen_->pop();
-                    expand(current, bopen_, bexpander_, fexpander_, 
-                            pi, sol, pi->start_, w_, v_, 
+                    expand(current, bopen_, bexpander_, fexpander_,
+                            pi, sol, pi->start_, w_, v_,
                             bwd_instance_id, fwd_instance_id);
                 }
             }
@@ -342,16 +342,16 @@ class bidirectional_search  : public warthog::search
                 best_cost_ = warthog::COST_MAX;
             }
 
-			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
+            sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
             sol->met_.nodes_surplus_ = fopen_->size() + bopen_->size();
             sol->met_.heap_ops_ = fopen_->get_heap_ops() + bopen_->get_heap_ops();
         }
 
         void
-        expand( warthog::search_node* current, 
-                warthog::pqueue_min* open, E* expander, E* reverse_expander, 
+        expand( warthog::search_node* current,
+                warthog::pqueue_min* open, E* expander, E* reverse_expander,
                 warthog::problem_instance* pi, warthog::solution* sol,
-                warthog::sn_id_t tmp_targetid, 
+                warthog::sn_id_t tmp_targetid,
                 warthog::search_node*& fwd_meet, warthog::search_node*& bwd_meet,
                 uint32_t fwd_instance_id, uint32_t bwd_instance_id)
         {
@@ -365,21 +365,21 @@ class bidirectional_search  : public warthog::search
             {
                 int32_t x, y;
                 expander->get_xy(current->get_id(), x, y);
-                std::cerr 
-                    << sol->met_.nodes_expanded_ 
-                    << ". expanding " 
+                std::cerr
+                    << sol->met_.nodes_expanded_
+                    << ". expanding "
                     << (pi->target_ == tmp_targetid ? "(f)" : "(b)")
                     << " ("<<x<<", "<<y<<")...";
                 current->print(std::cerr);
                 std::cerr << std::endl;
             }
             #endif
-            
+
             // generate all neighbours
             warthog::search_node* n = 0;
             warthog::cost_t cost_to_n = warthog::COST_MAX;
-            for(expander->first(n, cost_to_n); 
-                    n != 0; 
+            for(expander->first(n, cost_to_n);
+                    n != 0;
                     expander->next(n, cost_to_n))
             {
                 sol->met_.nodes_generated_++;
@@ -388,7 +388,7 @@ class bidirectional_search  : public warthog::search
                 if(n->get_search_number() != current->get_search_number())
                 {
                     // add new nodes to the fringe
-                    n->init(current->get_search_number(), current->get_id(), 
+                    n->init(current->get_search_number(), current->get_id(),
                             gval,
                             gval + heuristic_->h(n->get_id(), tmp_targetid));
                     open->push(n);
@@ -398,7 +398,7 @@ class bidirectional_search  : public warthog::search
                         int32_t x, y;
                         expander->get_xy(n->get_id(), x, y);
                         std::cerr << "  generating "
-                            << "(edgecost=" << cost_to_n<<") " 
+                            << "(edgecost=" << cost_to_n<<") "
                             << "("<<x<<", "<<y<<")...";
                         n->print(std::cerr);
                         std::cerr << std::endl;
@@ -449,9 +449,9 @@ class bidirectional_search  : public warthog::search
                     #endif
                     continue;
                 }
-               
+
                 // update the best solution if possible
-                warthog::search_node* rev_n = 
+                warthog::search_node* rev_n =
                     reverse_expander->generate(n->get_id());
                 if(rev_n->get_search_number() == bwd_instance_id)
                 {

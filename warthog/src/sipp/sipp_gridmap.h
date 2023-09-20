@@ -2,13 +2,13 @@
 #define WARTHOG_SIPP_GRIDMAP_H
 
 // domains/sipp_gridmap.h
-// 
+//
 // A time-expanded gridmap where the temporal dimension is represented
 // using "safe intervals" as described in the folllwing paper:
 //
-// [Phillips, M. and Likhachev, M., 2011, 
-// SIPP: Safe interval path planning for Dynamic Environments. 
-// In 2011 IEEE International Conference on Robotics and Automation 
+// [Phillips, M. and Likhachev, M., 2011,
+// SIPP: Safe interval path planning for Dynamic Environments.
+// In 2011 IEEE International Conference on Robotics and Automation
 // (pp. 5628-5635)]
 //
 // This implementation adds to SIPP support for moving obstacles.
@@ -44,7 +44,7 @@ struct safe_interval
 
     // the earliest time this interval has been reached
     // during the most recent search episode
-    cost_t reach_time_; 
+    cost_t reach_time_;
 
     // a safe interval is created when an obstacle disappears.
     // when the obstacle is due to some moving agent, we need
@@ -63,17 +63,17 @@ class sipp_gridmap
 
         ~sipp_gridmap();
 
-        // add a temporal obstacle at location (@param x, @param y). 
+        // add a temporal obstacle at location (@param x, @param y).
         // after the call, the location is blocked for the duration of the
         // **OPEN** interval (@param start_time, @param end_time).
-        // 
+        //
         // NB: runs in time _linear_ to the number of intervals at (x, y)
         void
-        add_obstacle(uint32_t x, uint32_t y, cost_t start_time, cost_t end_time, 
+        add_obstacle(uint32_t x, uint32_t y, cost_t start_time, cost_t end_time,
                      warthog::cbs::move action = warthog::cbs::move::WAIT);
 
         // remove all temporal obstacles at location (@param x, @param y)
-        // after the call this location has a single safe interval. 
+        // after the call this location has a single safe interval.
         // for traversable tile, this interval begins
         // at time 0 and finishes at time INF.
         // for obstacle tiles, this interval begins and ends at time
@@ -81,8 +81,8 @@ class sipp_gridmap
         void
         clear_obstacles(uint32_t x, uint32_t y);
 
-        // return a reference to the (@param index)th safe interval 
-        // associated with the grid cell index @param node_id. 
+        // return a reference to the (@param index)th safe interval
+        // associated with the grid cell index @param node_id.
         warthog::sipp::safe_interval&
         get_safe_interval(uint32_t node_id, uint32_t index)
         {
@@ -91,10 +91,10 @@ class sipp_gridmap
         }
 
         //inline warthog::sipp::safe_interval*
-        //step( uint32_t from_xy_id, uint32_t si_index, 
+        //step( uint32_t from_xy_id, uint32_t si_index,
         //      warthog::cost_t start_time, warthog::cbs::move action )
         //{
-        //    warthog::sipp::safe_interval* from_si = 
+        //    warthog::sipp::safe_interval* from_si =
         //        &(intervals_.at(from_xy_id).at(si_index));
         //    assert(start_time >= from_si.s_time_ && start_time < from_si.e_time_);
 
@@ -102,7 +102,7 @@ class sipp_gridmap
         //    warthog::cost_t action_cost = 1;
         //    warthog::cost_t arrive_time = start_time + action_cost;
 
-        //    // agent needs to be safe until it can finish moving 
+        //    // agent needs to be safe until it can finish moving
         //    // off the current location
         //    if((start_time + action_cost) > from_si.e_time_)
         //    { return 0; }
@@ -115,16 +115,16 @@ class sipp_gridmap
         //    // scan the safe intervals of the "to" location.
         //    // we want the first one that finishes __after__
         //    // the earliest possible arrival time of the agent.
-        //    warthog::sipp::safe_interval to_si = 
+        //    warthog::sipp::safe_interval to_si =
         //        find_interval(to_id, arrive_time);
 
-        //    // the move needs to succeed; i.e. the destination 
+        //    // the move needs to succeed; i.e. the destination
         //    // interval needs to overlap in time with the safe
         //    // interval the agent currently occupies.
         //    if(to_si == 0 || (to_si.s_time_ >= from_si.e_time_))
         //    { return 0; }
 
-        //    // avoid edge collisions with other agents (i.e. simultaneously 
+        //    // avoid edge collisions with other agents (i.e. simultaneously
         //    // a1 moves from there to here and a2 moves from here to there)
         //    if(  to_si->s_time_ == arrive_time &&
         //         to_si->action_ == ec_moves[action] )
@@ -136,7 +136,7 @@ class sipp_gridmap
 
 
         // return the index of the first safe interval at location @param node_id
-        // which has an end time later than @param timepoint. If this interval 
+        // which has an end time later than @param timepoint. If this interval
         // doesn't exist, return UINT32_MAX
         //warthog::sipp::safe_interval*
         //find_interval(uint32_t node_id, warthog::cost_t timepoint)
@@ -148,8 +148,8 @@ class sipp_gridmap
 
         //        if( //(timepoint >= si.s_time_ && timepoint < si.e_time) ||
         //            (si.s_time_ > timepoint) )
-        //        { 
-        //            return &si; 
+        //        {
+        //            return &si;
         //        }
         //    }
         //    return 0;
@@ -157,7 +157,7 @@ class sipp_gridmap
 
         // return a reference to the list of safe intervals for the
         // grid cell with index @param node_id
-        std::vector<warthog::sipp::safe_interval>& 
+        std::vector<warthog::sipp::safe_interval>&
         get_all_intervals(uint32_t node_id)
         { return intervals_.at(node_id); }
 
@@ -176,7 +176,7 @@ class sipp_gridmap
         }
 
 
-        warthog::gridmap* gm_; 
+        warthog::gridmap* gm_;
 
     private:
         std::vector<std::vector<warthog::sipp::safe_interval>> intervals_;

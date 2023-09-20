@@ -1,6 +1,6 @@
 #include "workload_manager.h"
 
-warthog::util::workload_manager::workload_manager(size_t num_elements) 
+warthog::util::workload_manager::workload_manager(size_t num_elements)
 {
     filter_sz_ = (num_elements >> warthog::LOG2_DBWORD_BITS)+1;
     filter_ = new warthog::dbword[filter_sz_];
@@ -22,7 +22,7 @@ warthog::util::workload_manager::set_all_flags(bool val)
     }
 }
 
-void 
+void
 warthog::util::workload_manager::set_flag(uint32_t node_id, bool val)
 {
     uint32_t index = node_id >> warthog::LOG2_DBWORD_BITS;
@@ -40,7 +40,7 @@ warthog::util::workload_manager::set_flag(uint32_t node_id, bool val)
 }
 
 bool
-warthog::util::workload_manager::get_flag(uint32_t id) 
+warthog::util::workload_manager::get_flag(uint32_t id)
 {
    assert((id / warthog::DBWORD_BITS) < filter_sz_);
    uint32_t word = id / warthog::DBWORD_BITS;

@@ -10,7 +10,7 @@
 // number of nodes in the search space does not grow exponentially
 // with the size of the problem instance.
 // For exponential domains, the memory allocator needs to be different
-// and we need a hashing container to track which nodes are on the 
+// and we need a hashing container to track which nodes are on the
 // current branch (i.e. to avoid cycles).
 //
 // @author: dharabor
@@ -36,59 +36,59 @@ namespace warthog
 // H is a heuristic function
 // E is an expansion policy
 // Q is data structure that determines the order of DFS successors
-template< class H, 
-          class E, 
+template< class H,
+          class E,
           class Q = warthog::pqueue_min >
 class greedy_depth_first_search : public warthog::search
 {
     typedef std::pair<warthog::search_node*, uint32_t> dfs_pair;
 
-	public:
-		greedy_depth_first_search(H* heuristic, E* expander, Q* queue)
+    public:
+        greedy_depth_first_search(H* heuristic, E* expander, Q* queue)
             : heuristic_(heuristic), expander_(expander), succ_queue_(queue)
-		{
+        {
             cost_cutoff_ = warthog::COST_MAX;
             exp_cutoff_ = UINT32_MAX;
             on_generate_fn_ = 0;
             on_expand_fn_ = 0;
             stack_.reserve(4096);
-		}
+        }
 
-		virtual ~greedy_depth_first_search() { }
+        virtual ~greedy_depth_first_search() { }
 
         virtual void
-		get_pathcost(
+        get_pathcost(
                 warthog::problem_instance& pi, warthog::solution& sol)
         {
 
             sol.reset();
 
-			warthog::search_node* target = search(&pi, &sol);
-			if(target)
-			{
+            warthog::search_node* target = search(&pi, &sol);
+            if(target)
+            {
                 sol.sum_of_edge_costs_ = target->get_g();
             }
         }
 
         virtual void
-		get_path(warthog::problem_instance& pi, warthog::solution& sol)
-		{
+        get_path(warthog::problem_instance& pi, warthog::solution& sol)
+        {
             sol.reset();
 
-			warthog::search_node* target = search(&pi, &sol);
-			if(target)
-			{
+            warthog::search_node* target = search(&pi, &sol);
+            if(target)
+            {
                 sol.sum_of_edge_costs_ = target->get_g();
 
-				// follow backpointers to extract the path
-				assert(expander_->is_target(target, &pi));
+                // follow backpointers to extract the path
+                assert(expander_->is_target(target, &pi));
                 warthog::search_node* current = target;
-				while(true)
+                while(true)
                 {
                     sol.path_.push_back(current->get_id());
                     if(current->get_parent() == warthog::SN_ID_MAX) break;
                     current = expander_->generate(current->get_parent());
-				}
+                }
                 std::reverse(sol.path_.begin(), sol.path_.end());
 
                 #ifndef NDEBUG
@@ -98,7 +98,7 @@ class greedy_depth_first_search : public warthog::search
                     {
                         int32_t x, y;
                         expander_->get_xy(state, x, y);
-                        std::cerr 
+                        std::cerr
                             << "final path: (" << x << ", " << y << ")...";
                         warthog::search_node* n = expander_->generate(state);
                         assert(n->get_search_number() == pi.instance_id_);
@@ -108,15 +108,15 @@ class greedy_depth_first_search : public warthog::search
                 }
                 #endif
             }
-		}
+        }
 
         // apply @param fn every time a node is generated (equiv, reached)
         void
-        apply_on_generate( 
-                std::function<void( 
-                    warthog::search_node* succ, 
-                    warthog::search_node* from, 
-                    warthog::cost_t edge_cost, 
+        apply_on_generate(
+                std::function<void(
+                    warthog::search_node* succ,
+                    warthog::search_node* from,
+                    warthog::cost_t edge_cost,
                     uint32_t edge_id)>& fn)
         {
             on_generate_fn_ = &fn;
@@ -129,7 +129,7 @@ class greedy_depth_first_search : public warthog::search
             on_expand_fn_ = &fn;
         }
 
-        // set a cost-cutoff to run a bounded-cost search.  the search 
+        // set a cost-cutoff to run a bounded-cost search.  the search
         // never expands a node whose f-value is more than the limit.
         inline void
         set_cost_cutoff(warthog::cost_t cutoff) { cost_cutoff_ = cutoff; }
@@ -143,30 +143,30 @@ class greedy_depth_first_search : public warthog::search
         inline void
         set_max_expansions_cutoff(uint32_t cutoff) { exp_cutoff_ = cutoff; }
 
-        inline uint32_t 
-        get_max_expansions_cutoff() { return exp_cutoff_; }  
+        inline uint32_t
+        get_max_expansions_cutoff() { return exp_cutoff_; }
 
-		virtual inline size_t
-		mem()
-		{
-			size_t bytes = 
-				sizeof(dfs_pair)*stack_.size() + 
-				expander_->mem() +
+        virtual inline size_t
+        mem()
+        {
+            size_t bytes =
+                sizeof(dfs_pair)*stack_.size() +
+                expander_->mem() +
                 heuristic_->mem() +
-				sizeof(*this);
-			return bytes;
-		}
+                sizeof(*this);
+            return bytes;
+        }
 
 
-	private:
-		H* heuristic_;
-		E* expander_;
-		Q* succ_queue_;
+    private:
+        H* heuristic_;
+        E* expander_;
+        Q* succ_queue_;
 
         std::vector<dfs_pair> stack_;
 
-        // search parameters 
-        warthog::cost_t cost_cutoff_; 
+        // search parameters
+        warthog::cost_t cost_cutoff_;
         uint32_t exp_cutoff_;
 
         // callback for when a node is expanded
@@ -174,32 +174,32 @@ class greedy_depth_first_search : public warthog::search
         //
         // callback for when a node is reached / generated
         std::function<void(
-                warthog::search_node*, 
-                warthog::search_node*, 
-                warthog::cost_t edge_cost, 
+                warthog::search_node*,
+                warthog::search_node*,
+                warthog::cost_t edge_cost,
                 uint32_t edge_id)>* on_generate_fn_;
 
-		// no copy ctor
-		greedy_depth_first_search(const greedy_depth_first_search& other) { } 
+        // no copy ctor
+        greedy_depth_first_search(const greedy_depth_first_search& other) { }
 
         // no assignment operator
-		greedy_depth_first_search& 
-		operator=(const greedy_depth_first_search& other) { return *this; }
+        greedy_depth_first_search&
+        operator=(const greedy_depth_first_search& other) { return *this; }
 
-		warthog::search_node*
-		search(warthog::problem_instance* pi, warthog::solution* sol)
-		{
-			warthog::timer mytimer;
-			mytimer.start();
-			stack_.clear();
+        warthog::search_node*
+        search(warthog::problem_instance* pi, warthog::solution* sol)
+        {
+            warthog::timer mytimer;
+            mytimer.start();
+            stack_.clear();
 
-			warthog::search_node* start;
-			warthog::search_node* target = 0;
+            warthog::search_node* start;
+            warthog::search_node* target = 0;
 
             // get the internal target id
             if(pi->target_ != warthog::SN_ID_MAX)
-            { 
-                warthog::search_node* target = 
+            {
+                warthog::search_node* target =
                     expander_->generate_target_node(pi);
                 if(!target) { return 0; } // invalid target location
                 pi->target_ = target->get_id();
@@ -212,31 +212,31 @@ class greedy_depth_first_search : public warthog::search
             if(!start) { return 0; } // invalid start location
             pi->start_ = start->get_id();
 
-			start->init(pi->instance_id_, warthog::SN_ID_MAX, 
+            start->init(pi->instance_id_, warthog::SN_ID_MAX,
                     0, heuristic_->h(pi->start_, pi->target_));
-			stack_.push_back(dfs_pair(start, 0));
+            stack_.push_back(dfs_pair(start, 0));
             sol->met_.heap_ops_++;
 
-            
-            if(on_generate_fn_) 
+
+            if(on_generate_fn_)
             { (*on_generate_fn_)(start, 0, 0, UINT32_MAX); }
 
 
 
-			#ifndef NDEBUG
-			if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}
-			#endif
+            #ifndef NDEBUG
+            if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}
+            #endif
 
             // begin expanding
-			while(stack_.size())
-			{
+            while(stack_.size())
+            {
                 // terminate if we've reached the limit for expanded nodes
                 if(sol->met_.nodes_expanded_ > exp_cutoff_) { break; }
 
                 dfs_pair& c_pair = stack_.back();
-				warthog::search_node* current = c_pair.first;
+                warthog::search_node* current = c_pair.first;
                 current->set_expanded(true);
-				sol->met_.nodes_expanded_++;
+                sol->met_.nodes_expanded_++;
 
                 if(on_expand_fn_) { (*on_expand_fn_)(current); }
 
@@ -246,26 +246,26 @@ class greedy_depth_first_search : public warthog::search
                     target = current;
                     break;
                 }
-                    
-				#ifndef NDEBUG
-				if(pi->verbose_)
-				{
-					int32_t x, y;
+
+                #ifndef NDEBUG
+                if(pi->verbose_)
+                {
+                    int32_t x, y;
                     expander_->get_xy(current->get_id(), x, y);
-					std::cerr 
+                    std::cerr
                         << sol->met_.nodes_expanded_
                         << ". expanding ("<<x<<", "<<y<<")...";
-					current->print(std::cerr);
-					std::cerr << std::endl;
-				}
-				#endif
+                    current->print(std::cerr);
+                    std::cerr << std::endl;
+                }
+                #endif
 
                 // we process successors in order, from first to last
                 // as they come out of the expansion policy
-				expander_->expand(current, pi);
+                expander_->expand(current, pi);
 
-				warthog::search_node* n = 0;
-				warthog::cost_t cost_to_n = 0;
+                warthog::search_node* n = 0;
+                warthog::cost_t cost_to_n = 0;
                 expander_->get_successor(c_pair.second++, n, cost_to_n);
 
                 // sort the successors by f-value
@@ -275,7 +275,7 @@ class greedy_depth_first_search : public warthog::search
 
                     // to avoid cycles we store some data that records whether
                     // or not the proposed successor appears on the current branch
-                    if( n->get_expanded() && 
+                    if( n->get_expanded() &&
                         n->get_search_number() == current->get_search_number() )
                     {
                         #ifndef NDEBUG
@@ -293,8 +293,8 @@ class greedy_depth_first_search : public warthog::search
                         gval, gval + heuristic_->h(n->get_id(),pi->target_));
 
                     // only generate successors below the f-value threshold
-                    if(n->get_f() > cost_cutoff_) 
-                    { 
+                    if(n->get_f() > cost_cutoff_)
+                    {
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
@@ -317,8 +317,8 @@ class greedy_depth_first_search : public warthog::search
                     {
                         int32_t nx, ny;
                         expander_->get_xy(n->get_id(), nx, ny);
-                        std::cerr 
-                            << " (edgecost=" 
+                        std::cerr
+                            << " (edgecost="
                             << cost_to_n<<") ("<< nx <<", "<< ny <<")...";
                         n->print(std::cerr);
                         std::cerr << std::endl;
@@ -347,23 +347,23 @@ class greedy_depth_first_search : public warthog::search
                 {
                     int32_t nx, ny;
                     expander_->get_xy(n->get_id(), nx, ny);
-                    std::cerr 
-                        << "  generating (edgecost=" 
+                    std::cerr
+                        << "  generating (edgecost="
                         << cost_to_n<<") ("<< nx <<", "<< ny <<")...";
                     n->print(std::cerr);
                     std::cerr << std::endl;
                 }
                 #endif
-			}
+            }
 
-			sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
+            sol->met_.time_elapsed_nano_ = mytimer.elapsed_time_nano();
 
             #ifndef NDEBUG
             if(pi->verbose_)
             {
-                if(target == 0) 
+                if(target == 0)
                 {
-                    std::cerr 
+                    std::cerr
                         << "search failed; no solution exists " << std::endl;
                 }
                 else
@@ -378,7 +378,7 @@ class greedy_depth_first_search : public warthog::search
             #endif
 
             return target;
-		}
+        }
 
 }; // greedy_depth_first_search
 

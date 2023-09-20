@@ -87,11 +87,11 @@ help()
 }
 
 void
-run_experiments( 
+run_experiments(
         auto& algo_fn,
         std::string alg_name,
-        warthog::search_parameters* par, 
-        warthog::dimacs_parser* parser, 
+        warthog::search_parameters* par,
+        warthog::dimacs_parser* parser,
         std::ostream& out)
 {
     std::cerr << "running experiments\n";
@@ -147,7 +147,7 @@ run_experiments(
 void
 run_cpdsearch(
         warthog::util::cfg* cfg,
-        warthog::dimacs_parser* parser, 
+        warthog::dimacs_parser* parser,
         std::string alg_name)
 {
     warthog::graph::xy_graph g;
@@ -219,7 +219,7 @@ run_cpdsearch(
         warthog::simple_graph_expansion_policy,
         warthog::pqueue_min,
         warthog::dummy_listener,
-        warthog::admissibility_criteria::w_admissible, 
+        warthog::admissibility_criteria::w_admissible,
         warthog::feasibility_criteria::until_cutoff,
         warthog::reopen_policy::no>
             alg(&h, &expander, &open);
@@ -257,8 +257,8 @@ run_cpdsearch(
 
     std::function<void(warthog::problem_instance*,
                          warthog::search_parameters*,
-                         warthog::solution* sol)> alg_fn = 
-        [&alg](auto *pi, auto *par, auto* sol) 
+                         warthog::solution* sol)> alg_fn =
+        [&alg](auto *pi, auto *par, auto* sol)
         {
             alg.get_path(pi, par, sol);
         };
@@ -268,7 +268,7 @@ run_cpdsearch(
 void
 run_astar(
         warthog::util::cfg* cfg,
-        warthog::dimacs_parser* parser, 
+        warthog::dimacs_parser* parser,
         std::string alg_name)
 {
     warthog::graph::xy_graph g;
@@ -302,7 +302,7 @@ run_astar(
         warthog::simple_graph_expansion_policy,
         warthog::pqueue_min,
         warthog::dummy_listener,
-        warthog::admissibility_criteria::w_admissible, 
+        warthog::admissibility_criteria::w_admissible,
         warthog::feasibility_criteria::until_cutoff,
         warthog::reopen_policy::no>
             alg(&h, &expander, &open);
@@ -340,8 +340,8 @@ run_astar(
 
     std::function<void(warthog::problem_instance*,
                          warthog::search_parameters*,
-                         warthog::solution* sol)> alg_fn = 
-        [&alg](auto *pi, auto *par, auto* sol) 
+                         warthog::solution* sol)> alg_fn =
+        [&alg](auto *pi, auto *par, auto* sol)
         {
             alg.get_path(pi, par, sol);
         };

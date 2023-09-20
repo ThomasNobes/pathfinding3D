@@ -247,7 +247,7 @@ class cpd_search : public warthog::search
     bool
     early_stop_(warthog::search_node* current,
                 warthog::search_node* incumbent,
-                warthog::problem_instance* pi, 
+                warthog::problem_instance* pi,
                 warthog::solution* sol,
                 warthog::timer* mytimer)
     {
@@ -323,7 +323,7 @@ class cpd_search : public warthog::search
     void
     generate_node_(warthog::search_node* current,
                    warthog::search_node* n,
-                   warthog::cost_t gval, 
+                   warthog::cost_t gval,
                    warthog::problem_instance* pi)
     {
         warthog::cost_t hval;
@@ -342,7 +342,7 @@ class cpd_search : public warthog::search
     }
 
     void
-    update_incumbent_(warthog::search_node* &incumbent, warthog::search_node* n, 
+    update_incumbent_(warthog::search_node* &incumbent, warthog::search_node* n,
             warthog::problem_instance* pi)
     {
         // if n_i is a goal node

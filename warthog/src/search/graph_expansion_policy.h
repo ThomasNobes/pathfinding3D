@@ -5,13 +5,13 @@
 
 // search/graph_expansion_policy.h
 //
-// an expansion policy for xy graphs. includes support for a node 
+// an expansion policy for xy graphs. includes support for a node
 // filtering mechanism (i.e. it can be configured to prune successor
 // nodes that do not match some specified criteria)
 //
 // @author: dharabor
 // @created: 2018-05-04
-// 
+//
 
 
 #include "dummy_filter.h"
@@ -24,7 +24,7 @@ namespace warthog
 {
 
 template <class FILTER = warthog::dummy_filter>
-class graph_expansion_policy 
+class graph_expansion_policy
 {
     public:
         graph_expansion_policy(
@@ -51,7 +51,7 @@ class graph_expansion_policy
             }
         }
 
-        ~graph_expansion_policy() 
+        ~graph_expansion_policy()
         {
             delete [] nodepool_;
         }
@@ -60,27 +60,27 @@ class graph_expansion_policy
         get_g()
         { return g_; }
 
-		void 
-		expand(warthog::search_node* current, warthog::problem_instance* pi)
+        void
+        expand(warthog::search_node* current, warthog::problem_instance* pi)
         {
             edge_index_ = 0;
             current_id_ = (uint32_t)current->get_id();
             current_graph_node_ = g_->get_node((uint32_t)current->get_id()) ;
         }
 
-		inline void
-		first(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        first(warthog::search_node*& ret, double& cost)
+        {
             edge_index_ = UINT32_MAX;
             next(ret, cost);
-		}
+        }
 
-		inline void
-		n(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        n(warthog::search_node*& ret, double& cost)
+        {
             if(edge_index_ < current_graph_node_->out_degree())
             {
-                warthog::graph::edge *e = 
+                warthog::graph::edge *e =
                     current_graph_node_->outgoing_begin() + edge_index_;
                 ret = (this->*fn_generate_successor)
                          (e->node_id_, edge_index_, *e);
@@ -91,17 +91,17 @@ class graph_expansion_policy
                 ret = 0;
                 cost = 0;
             }
-		}
+        }
 
-        // return the nth successor 
-        // NB: also adjust the current neighbour index such that the 
+        // return the nth successor
+        // NB: also adjust the current neighbour index such that the
         // subsequent call to ::next will return the nth+1 neighbour.
         inline void
         get_successor(uint32_t which, warthog::search_node*& ret, double& cost)
         {
             if(which < current_graph_node_->out_degree())
             {
-                warthog::graph::edge *e = 
+                warthog::graph::edge *e =
                     current_graph_node_->outgoing_begin() + which;
                 ret = (this->*fn_generate_successor)
                          (e->node_id_, edge_index_, *e);
@@ -114,18 +114,18 @@ class graph_expansion_policy
             }
         }
 
-		inline void
-		next(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        next(warthog::search_node*& ret, double& cost)
+        {
             assert(current_graph_node_);
             ret = 0;
             cost = warthog::INF32;
 
-            warthog::graph::edge_iter begin = 
+            warthog::graph::edge_iter begin =
                 current_graph_node_->outgoing_begin();
 
             for( ++edge_index_;
-                   edge_index_ < current_graph_node_->out_degree(); 
+                   edge_index_ < current_graph_node_->out_degree();
                    edge_index_++)
             {
                 warthog::graph::edge& e = *(begin+edge_index_);
@@ -138,9 +138,9 @@ class graph_expansion_policy
                     break;
                 }
             }
-		}
+        }
 
-        warthog::search_node* 
+        warthog::search_node*
         generate_start_node(warthog::problem_instance* pi)
         {
             uint32_t s_graph_id = g_->to_graph_id((uint32_t)pi->start_);
@@ -154,7 +154,7 @@ class graph_expansion_policy
             // convert from external id to internal id
             uint32_t t_graph_id = g_->to_graph_id((uint32_t)pi->target_);
             if(t_graph_id == warthog::INF32) { return 0; }
-            
+
             // also update the filter with the new target location
             if(filter_)
             { filter_->set_target((uint32_t)pi->target_); }
@@ -175,31 +175,25 @@ class graph_expansion_policy
             return n->get_id() == pi->target_;
         }
 
-        inline uint32_t 
-        get_num_successors() 
-        { 
+        inline uint32_t
+        get_num_successors()
+        {
             return
-                current_graph_node_ ?  current_graph_node_->out_degree() : 0; 
-        }
-
-        void
-        get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y)
-        {
-            g_->get_xy((uint32_t)node_id, x, y);
+                current_graph_node_ ?  current_graph_node_->out_degree() : 0;
         }
 
         size_t
-        get_node_pool_size() { return node_pool_size_; } 
+        get_node_pool_size() { return node_pool_size_; }
 
         size_t
-		mem() 
+        mem()
         {
-            return 
+            return
                 sizeof(warthog::search_node)*node_pool_size_ +
-                sizeof(this); 
+                sizeof(this);
         }
 
-	private:
+    private:
         FILTER* filter_;
         warthog::graph::xy_graph* g_;
 
@@ -210,7 +204,7 @@ class graph_expansion_policy
         warthog::search_node* nodepool_;
         size_t node_pool_size_;
 
-        typedef 
+        typedef
             warthog::search_node*
             (warthog::graph_expansion_policy<FILTER>::*generate_fn)
             (uint32_t current_id, uint32_t edge_idx, warthog::graph::edge& e);
@@ -219,8 +213,8 @@ class graph_expansion_policy
 
         inline warthog::search_node*
         fn_generate_with_filter(
-                uint32_t current_id, 
-                uint32_t edge_idx, 
+                uint32_t current_id,
+                uint32_t edge_idx,
                 warthog::graph::edge& e)
         {
             if(!filter_->filter(current_id_, edge_idx))
@@ -232,8 +226,8 @@ class graph_expansion_policy
 
         inline warthog::search_node*
         fn_generate_no_filter(
-                uint32_t current_id, 
-                uint32_t edge_idx, 
+                uint32_t current_id,
+                uint32_t edge_idx,
                 warthog::graph::edge& e)
         {
             return &nodepool_[e.node_id_];
@@ -241,7 +235,7 @@ class graph_expansion_policy
 
 };
 
-typedef 
+typedef
 warthog::graph_expansion_policy<> simple_graph_expansion_policy;
 
 }

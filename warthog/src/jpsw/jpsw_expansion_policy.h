@@ -54,7 +54,7 @@ class jpsw_expansion_policy : public expansion_policy
         void
         fill_jump_cache();
 
-        virtual void 
+        virtual void
         expand(warthog::search_node*, warthog::problem_instance*);
 
         virtual void

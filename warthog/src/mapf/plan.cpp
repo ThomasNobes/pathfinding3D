@@ -14,11 +14,11 @@ warthog::mapf::operator>>(std::istream& in, warthog::mapf::plan& theplan)
     {
         if(in.peek() == '\n' || in.peek() == ' ' || in.peek() == '\t')
         {
-            in.get(); 
-            continue; 
+            in.get();
+            continue;
         }
 
-        if(in.peek() == '#') 
+        if(in.peek() == '#')
         {
             in.getline(buf, 1024);
             continue;
@@ -26,7 +26,7 @@ warthog::mapf::operator>>(std::istream& in, warthog::mapf::plan& theplan)
 
         if(in.peek() == 'p')
         {
-            theplan.paths_.push_back(warthog::solution());    
+            theplan.paths_.push_back(warthog::solution());
             in.getline(buf, 1024);
             continue;
         }
