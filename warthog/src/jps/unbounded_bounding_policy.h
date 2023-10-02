@@ -40,33 +40,33 @@ class unbounded_bounding_policy
 		unbounded_bounding_policy() {}
 		~unbounded_bounding_policy() {}
 
-		void
+		inline void
 		expansion_update(uint32_t current_id, uint32_t goal_id,
 				warthog::jl_tracker& jlt) {}
 
-		bool
+		inline bool
 		check_overscan_S(uint32_t steps) { return false; }
 
-		bool
+		inline bool
 		check_overscan_S(uint32_t val1, uint32_t val2) { return false; }
 
-		bool
+		inline bool
 		check_overscan_2D(uint32_t steps) { return false; }
 
-		bool
+		inline bool
 		check_overscan_3D(uint32_t steps) { return false; }
 
-		void
+		inline void
 		update_allowed_steps(warthog::jps3D::direction d,
 			 warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
 
-		uint32_t&
+		inline uint32_t&
 		get_allowed_steps_S() { return allowed_steps_S_; }
 
-		uint32_t&
+		inline uint32_t&
 		get_allowed_steps_2D() { return allowed_steps_2D_; }
 
-		uint32_t&
+		inline uint32_t&
 		get_allowed_steps_3D() { return allowed_steps_3D_; }
 
 
