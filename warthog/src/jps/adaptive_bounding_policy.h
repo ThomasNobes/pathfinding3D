@@ -64,7 +64,7 @@ class adaptive_bounding_policy
 		bool
 		check_overscan_S(uint32_t steps)
 		{
-			return steps > allowed_steps_S_;
+			return steps > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
@@ -74,19 +74,19 @@ class adaptive_bounding_policy
 			// to calculate the number of steps taken.
 			// We do this here to avoid overhead for unbounded
 			// for straight jumps (unknown number of steps)
-			return val2 - val1 > allowed_steps_S_;
+			return val2 - val1 > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
 		check_overscan_2D(uint32_t steps)
 		{
-			return steps > allowed_steps_2D_;
+			return steps > allowed_steps_[warthog::dirtype::DIAG2D];
 		}
 
 		bool
 		check_overscan_3D(uint32_t steps)
 		{
-			return steps > allowed_steps_3D_;
+			return steps > allowed_steps_[warthog::dirtype::DIAG3D];
 		}
 
 		// updates the number of allowed steps in the current
@@ -96,7 +96,7 @@ class adaptive_bounding_policy
 		// there remain steps to be taken in that direction.
 		void
 		update_allowed_steps(warthog::jps3D::direction d,
-				warthog::jl_tracker jlt, uint32_t* allowed_steps)
+				warthog::jl_tracker jlt, warthog::dirtype dt)
 		{
 			// updates penalties for current direction
 			update_penalties(d, jlt);
@@ -160,7 +160,7 @@ class adaptive_bounding_policy
 			else
 			{
 				// otherwise we have enough steps to reach the jump limit
-				*allowed_steps = num_steps_min;
+				allowed_steps_[dt] = num_steps_min;
 				return;
 			}
 			// subtract the steps taken in the previous direction and continue
@@ -171,7 +171,7 @@ class adaptive_bounding_policy
 			}
 			else
 			{
-				*allowed_steps = num_steps_mid + num_steps_min;
+				allowed_steps_[dt] = num_steps_mid + num_steps_min;
 				return;
 			}
 			num_steps_max = (jlt.jumplimit - num_steps_min * pen_min - num_steps_mid * pen_mid) / pen_max;
@@ -180,17 +180,17 @@ class adaptive_bounding_policy
 				num_steps_mid = rem_mid;
 			}
 			// allowed steps is capped at the number of steps in recommended directions
-			*allowed_steps = num_steps_max + num_steps_mid + num_steps_min;
+			allowed_steps_[dt] = num_steps_max + num_steps_mid + num_steps_min;
 		}
 
 		uint32_t&
-		get_allowed_steps_S() { return allowed_steps_S_; }
+		get_allowed_steps_S() { return allowed_steps_[warthog::dirtype::STRAIGHT]; }
 
 		uint32_t&
-		get_allowed_steps_2D() { return allowed_steps_2D_; }
+		get_allowed_steps_2D() { return allowed_steps_[warthog::dirtype::DIAG2D]; }
 
 		uint32_t&
-		get_allowed_steps_3D() { return allowed_steps_3D_; }
+		get_allowed_steps_3D() { return allowed_steps_[warthog::dirtype::DIAG3D]; }
 
 		double
 		get_slack() { return slack_; }
@@ -669,9 +669,9 @@ class adaptive_bounding_policy
 		}
 
 	private:
-		uint32_t allowed_steps_S_;
-		uint32_t allowed_steps_2D_;
-		uint32_t allowed_steps_3D_;
+        // stores the allowed steps in each of the three direction types:
+        // 0 = straights, 1 = 2D diagonals, 2 = 3D diagonals
+        uint32_t allowed_steps_[3];
 
 		// below variables relevant to an adaptive scan limit
 		// from the JPS-3D SoCS paper.

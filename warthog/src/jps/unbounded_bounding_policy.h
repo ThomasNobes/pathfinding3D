@@ -31,7 +31,16 @@ struct jl_tracker
 	// we also track the remaining number of steps
 	// to be taken in each respective direction
 	uint32_t rem_steps[3] = {0, 0, 0};
+    // tracks the allowed steps in each of the three direction types
+    uint32_t allowed_steps[3] = {0, 0, 0};
 };
+
+typedef enum
+{
+    STRAIGHT = 0,
+    DIAG2D = 1,
+    DIAG3D = 2
+} dirtype;
 
 // adaptive scan limit from the JPS-3D SoCS paper
 class unbounded_bounding_policy
@@ -40,40 +49,25 @@ class unbounded_bounding_policy
 		unbounded_bounding_policy() {}
 		~unbounded_bounding_policy() {}
 
-		void
+		inline void
 		expansion_update(uint32_t current_id, uint32_t goal_id,
 				warthog::jl_tracker& jlt) {}
 
-		bool
+		inline bool
 		check_overscan_S(uint32_t steps) { return false; }
 
-		bool
+		inline bool
 		check_overscan_S(uint32_t val1, uint32_t val2) { return false; }
 
-		bool
+		inline bool
 		check_overscan_2D(uint32_t steps) { return false; }
 
-		bool
+		inline bool
 		check_overscan_3D(uint32_t steps) { return false; }
 
-		void
+		inline void
 		update_allowed_steps(warthog::jps3D::direction d,
-			 warthog::jl_tracker jlt, uint32_t* allowed_steps) {}
-
-		uint32_t&
-		get_allowed_steps_S() { return allowed_steps_S_; }
-
-		uint32_t&
-		get_allowed_steps_2D() { return allowed_steps_2D_; }
-
-		uint32_t&
-		get_allowed_steps_3D() { return allowed_steps_3D_; }
-
-
-	private:
-		uint32_t allowed_steps_S_;
-		uint32_t allowed_steps_2D_;
-		uint32_t allowed_steps_3D_;
+			 warthog::jl_tracker& jlt, warthog::dirtype dt) {}
 
 };
 
