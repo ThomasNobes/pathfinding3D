@@ -125,19 +125,19 @@ class online_jump_point_locator6c
 				{ next_id = warthog::INF32; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 				if(jp_e_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 				if(jp_w_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 				if(jp_n_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 				if(jp_s_id != warthog::INF32) { break; }
 			}
@@ -179,19 +179,19 @@ class online_jump_point_locator6c
 				{ next_id = warthog::INF32; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 				if(jp_e_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 				if(jp_w_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
 				if(jp_n_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
 				if(jp_s_id != warthog::INF32) { break; }
 			}
@@ -242,11 +242,11 @@ class online_jump_point_locator6c
 				if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 				if(jp_e_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 				if(jp_w_id != warthog::INF32) { break; }
 			}
@@ -297,11 +297,11 @@ class online_jump_point_locator6c
 				if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
 				if(jp_e_id != warthog::INF32) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
-					jlt, &bounding_policy_->get_allowed_steps_S());
+					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
 				if(jp_w_id != warthog::INF32) { break; }
 			}

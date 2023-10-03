@@ -44,7 +44,7 @@ class constant_bounding_policy
 		bool
 		check_overscan_S(uint32_t steps)
 		{
-			return steps > allowed_steps_S_;
+			return steps > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
@@ -54,19 +54,19 @@ class constant_bounding_policy
 			// to calculate the number of steps taken.
 			// We do this here to avoid overhead for unbounded
 			// for straight jumps (unknown number of steps)
-			return val2 - val1 > allowed_steps_S_;
+			return val2 - val1 > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
 		check_overscan_2D(uint32_t steps)
 		{
-			return steps > allowed_steps_2D_;
+			return steps > allowed_steps_[warthog::dirtype::DIAG2D];
 		}
 
 		bool
 		check_overscan_3D(uint32_t steps)
 		{
-			return steps > allowed_steps_3D_;
+			return steps > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		// updates the number of allowed steps in the current
@@ -74,19 +74,10 @@ class constant_bounding_policy
 		// for constant bounding, this equals the jumplimit.
 		void
 		update_allowed_steps(warthog::jps3D::direction d,
-				warthog::jl_tracker jlt, uint32_t* allowed_steps)
+				warthog::jl_tracker& jlt, warthog::dirtype dt)
 		{
-			*allowed_steps = jlt.jumplimit;
+			allowed_steps_[dt] = jlt.jumplimit;
 		}
-
-		uint32_t&
-		get_allowed_steps_S() { return allowed_steps_S_; }
-
-		uint32_t&
-		get_allowed_steps_2D() { return allowed_steps_2D_; }
-
-		uint32_t&
-		get_allowed_steps_3D() { return allowed_steps_3D_; }
 
 		double
 		get_bound() { return init_jump_limit_; }
@@ -94,9 +85,9 @@ class constant_bounding_policy
 	private:
 		uint32_t init_jump_limit_;
 
-		uint32_t allowed_steps_S_;
-		uint32_t allowed_steps_2D_;
-		uint32_t allowed_steps_3D_;
+        // stores the allowed steps in each of the three direction types:
+        // 0 = straights, 1 = 2D diagonals, 2 = 3D diagonals
+        uint32_t allowed_steps_[3];
 
 };
 
