@@ -47,6 +47,8 @@
 #include "adaptive_bounding_policy.h"
 #include "getopt.h"
 #include "time_constraints.h"
+#include "lns2.h"
+#include "basic_lns.h"
 
 #include <filesystem>
 #include <cmath>
@@ -1124,6 +1126,49 @@ run_gdfs(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
 	run_experiments(&alg, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout, [](std::vector<std::pair<std::string, double>>){});
 	std::cerr << "done. total memory: "<< alg.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_lns2(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    // runs LNS2 with rectilinear (6c) JPS low-level pathfinding
+	warthog::voxelmap map(mapname.c_str());
+	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+    warthog::mapf::lns lns(instance, time_limit, init_algo,
+            replan_algo, destory_strategy, neighbor_size, max_iterations,
+            init_lns, init_destory_strategy, sipp, screen, pipp_option);
+
+    // bool succ = lns.run();
+    // if (succ)
+    // {
+    //     lns.validateSolution();
+    //     if (vm.count("outputPaths"))
+    //         lns.writePathsToFile(vm["outputPaths"].as<string>());
+    // }
+    // if (vm.count("output"))
+    //     lns.writeResultToFile(vm["output"].as<string>());
+    // if (vm.count("stats"))
+    //     lns.writeIterStatsToFile(vm["stats"].as<string>());
+    // // lns.writePathsToFile("path.txt");
+
+	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
+	{
+	};
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout, extra_metrics);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
 int
