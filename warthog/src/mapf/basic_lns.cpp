@@ -1,10 +1,10 @@
 #include "basic_lns.h"
 
-warthog::mapf::basic_lns::basic_lns(const Instance& instance, double time_limit, int neighbor_size, int screen) :
+warthog::basic_lns::basic_lns(const Instance& instance, double time_limit, int neighbor_size, int screen) :
         instance(instance), time_limit(time_limit), neighbor_size(neighbor_size), screen(screen) {}
 
 void
-warthog::mapf::basic_lns::rouletteWheel()
+warthog::basic_lns::rouletteWheel()
 {
     double sum = 0;
     for (const auto& h : destroy_weights)

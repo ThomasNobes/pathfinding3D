@@ -23,20 +23,17 @@ namespace warthog
 namespace mapf
 {
 
-struct Agent
+struct agent
 {
+    agent(const Instance& instance, int id, bool sipp) : id(id)
+    {
+        path_planner = new SIPP(instance, id);
+    }
+    ~agent(){ delete path_planner; }
+
     int id;
     SingleAgentSolver* path_planner = nullptr; // start, goal, and heuristics are stored in the path planner
-    Path path;
-
-    Agent(const Instance& instance, int id, bool sipp) : id(id)
-    {
-        if(sipp)
-            path_planner = new SIPP(instance, id);
-        else
-            path_planner = new SpaceTimeAStar(instance, id);
-    }
-    ~Agent(){ delete path_planner; }
+    std::vector<uint32_t> path;
 
     int getNumOfDelays() const
     {
@@ -51,16 +48,19 @@ struct Instance
 
 struct IterationStats
 {
+    IterationStats(int num_of_agents, int sum_of_costs, double runtime, const std::string& algorithm,
+                   int sum_of_costs_lowerbound = 0, int num_of_colliding_pairs = 0) :
+            num_of_agents(num_of_agents), sum_of_costs(sum_of_costs), runtime(runtime), algorithm(algorithm),
+            sum_of_costs_lowerbound(sum_of_costs_lowerbound), num_of_colliding_pairs(num_of_colliding_pairs) {}
+
     int num_of_agents;
     int sum_of_costs;
     double runtime;
     std::string algorithm;
     int sum_of_costs_lowerbound;
     int num_of_colliding_pairs;
-    IterationStats(int num_of_agents, int sum_of_costs, double runtime, const std::string& algorithm,
-                   int sum_of_costs_lowerbound = 0, int num_of_colliding_pairs = 0) :
-            num_of_agents(num_of_agents), sum_of_costs(sum_of_costs), runtime(runtime), algorithm(algorithm),
-            sum_of_costs_lowerbound(sum_of_costs_lowerbound), num_of_colliding_pairs(num_of_colliding_pairs) {}
+};
+
 };
 
 class basic_lns
@@ -96,8 +96,6 @@ class basic_lns
         double start_time;
 
         void rouletteWheel();
-};
-
 };
 
 }

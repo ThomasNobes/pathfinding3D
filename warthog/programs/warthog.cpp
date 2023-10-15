@@ -1149,26 +1149,18 @@ run_lns2(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
             replan_algo, destory_strategy, neighbor_size, max_iterations,
             init_lns, init_destory_strategy, sipp, screen, pipp_option);
 
-    // bool succ = lns.run();
-    // if (succ)
-    // {
-    //     lns.validateSolution();
-    //     if (vm.count("outputPaths"))
-    //         lns.writePathsToFile(vm["outputPaths"].as<string>());
-    // }
-    // if (vm.count("output"))
-    //     lns.writeResultToFile(vm["output"].as<string>());
-    // if (vm.count("stats"))
-    //     lns.writeIterStatsToFile(vm["stats"].as<string>());
-    // // lns.writePathsToFile("path.txt");
-
-	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
-	{
-	};
-
-	run_experiments(&astar, alg_name, scenmgr,
-			verbose, checkopt, mapdims, solpath, std::cout, extra_metrics);
-	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+    bool succ = lns.run();
+    if (succ)
+    {
+        lns.validateSolution();
+        if (vm.count("outputPaths"))
+            lns.writePathsToFile(vm["outputPaths"].as<string>());
+    }
+    if (vm.count("output"))
+        lns.writeResultToFile(vm["output"].as<string>());
+    if (vm.count("stats"))
+        lns.writeIterStatsToFile(vm["stats"].as<string>());
+    // lns.writePathsToFile("path.txt");
 }
 
 int
@@ -1188,6 +1180,22 @@ main(int argc, char** argv)
 		{"verbose",  no_argument, &verbose, 1},
 		{"mapdims",  no_argument, &mapdims, 1},
 		{"sol",  no_argument, &solpath, 1},
+
+        // LNS arguments
+        { "timelimit", required_argument, 0, 1 },
+        { "init", required_argument, 0, 1 },
+        { "replan", required_argument, 0, 1 },
+        { "destroy", required_argument, 0, 1 },
+        { "neighbor", required_argument, 0, 1 },
+        { "maxiter", required_argument, 0, 1 },
+        { "initlns", required_argument, 0, 1 },
+        { "initdestroy", required_argument, 0, 1 },
+        { "sipp", no_argument, &sipp, 1 },
+        { "screen", no_argument, &screen, 1 },
+        { "pipp", required_argument, 0, 1 },
+        { "output", required_argument, 0, 1 },
+        { "outputPaths", required_argument, 0, 1 },
+        { "stats", required_argument, 0, 1 },
 		{0, 0, 0, 0}
 	};
 
