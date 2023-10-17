@@ -65,8 +65,6 @@ int verbose = 0;
 int solpath = 0;
 // add map dimensions to output
 int mapdims = 0;
-// swap priority queue for a heap-on-top queue
-int hotq = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -85,7 +83,7 @@ help()
 	<< "\t--scen [scen file] (required) \n"
 	<< "\t--map [map file] (optional; specify this to override map values in scen file) \n"
 	<< "\t--costs [costs file] (required if using a weighted terrain algorithm)\n"
-	<< "\t--hotq [hotq_weight] (optional; specify this to use a Heap-on-Top queue)\n"
+	<< "\t--pq [queue_type] (optional; specifies the OPEN list data structure)\n"
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
 	<< "\t--mapdims (optional; adds map dimensions to output)\n"
@@ -99,6 +97,9 @@ help()
 	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack],\n"
 	<< "\tdfs, gdfs\n\n"
 	<< ""
+    << "Currently recognised values for [queue_type]:\n"
+    << "\tpq (default), hotq [hotq_weight] (optional; defines the weight for cutoff from the top heap, f' <= w*f_min) \n\n"
+    << ""
 	<< "The following are valid parameters for GENERATING instances:\n"
 	<< "\t --gen [map file (required)]\n"
 	<< "Invoking the program this way generates at random 1000 valid problems for \n"
@@ -258,18 +259,20 @@ run_jps2(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
 }
 
+template<class ExpansionPolicy = warthog::jps_expansion_policy,
+        typename QueueType = warthog::pqueue_min,
+        class Heuristic = warthog::octile_heuristic,
+        class MapDomain = warthog::gridmap>
 void
 run_jps(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
 {
-	warthog::gridmap map(mapname.c_str());
-	warthog::jps_expansion_policy expander(&map);
-	warthog::octile_heuristic heuristic(map.width(), map.height());
-	warthog::pqueue_min open;
+	MapDomain map(mapname.c_str());
+	ExpansionPolicy expander(&map);
+	Heuristic heuristic(map.width(), map.height());
+	QueueType open; // TODO: but some queues will require arguments, while others dont..
 
-	warthog::flexible_astar<
-		warthog::octile_heuristic,
-	   	warthog::jps_expansion_policy,
-		warthog::pqueue_min>
+	warthog::flexible_astar<Heuristic,
+        ExpansionPolicy, QueueType>
 			astar(&heuristic, &expander, &open);
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -1137,7 +1140,8 @@ main(int argc, char** argv)
 		{"map",  required_argument, 0, 1},
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
-		{"hotq", required_argument, &hotq, 1},
+		{"pq", required_argument, 0, 1},
+		{"cmp", required_argument, 0, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -1160,6 +1164,8 @@ main(int argc, char** argv)
 	std::string gen = cfg.get_param_value("gen");
 	std::string mapfile = cfg.get_param_value("map");
 	std::string costfile = cfg.get_param_value("costs");
+    std::string queuetype = cfg.get_param_value("pq");
+    std::string cmp = cfg.get_param_value("cmp");
 
 	// specific algs may take additional arguments
 	std::vector<std::string> alg_vals;
@@ -1169,12 +1175,12 @@ main(int argc, char** argv)
 		alg_vals.push_back(val);
 	}
 
-	// heap-on-top queue takes additional arguments
-	std::vector<std::string> hotq_vals;
-	while(cfg.get_num_values("hotq") > 0)
+	// specific queues may take additional arguments
+	std::vector<std::string> pq_vals;
+	while(cfg.get_num_values("pq") > 0)
 	{
-		std::string val = cfg.get_param_value("hotq");
-		hotq_vals.push_back(val);
+		std::string val = cfg.get_param_value("pq");
+		pq_vals.push_back(val);
 	}
 
 	if(gen != "")
@@ -1245,7 +1251,47 @@ main(int argc, char** argv)
 
 	else if(alg == "jps")
 	{
-		run_jps(scenmgr, mapfile, alg);
+		if(queuetype == "" || queuetype == "pq")
+        {
+            if(cmp == "" || cmp ==  "min")
+            {
+                run_jps<warthog::jps_expansion_policy,
+                    warthog::pqueue_min,
+                    warthog::octile_heuristic,
+                    warthog::gridmap>
+                    (scenmgr, mapfile, alg);
+            }
+            else if(cmp == "max")
+            {
+                run_jps<warthog::jps_expansion_policy,
+                    warthog::pqueue_max,
+                    warthog::octile_heuristic,
+                    warthog::gridmap>
+                    (scenmgr, mapfile, alg);
+            }
+            else { std::cerr << "err; invalid comparator type: " << cmp << "\n"; }
+        }
+        else if(queuetype == "hotq")
+        {
+            if(cmp == "" || cmp ==  "min")
+            {
+                run_jps<warthog::jps_expansion_policy,
+                    warthog::hotqueue_min,
+                    warthog::octile_heuristic,
+                    warthog::gridmap>
+                    (scenmgr, mapfile, alg);
+            }
+            else if(cmp == "max")
+            {
+                run_jps<warthog::jps_expansion_policy,
+                    warthog::hotqueue_max,
+                    warthog::octile_heuristic,
+                    warthog::gridmap>
+                    (scenmgr, mapfile, alg);
+            }
+            else { std::cerr << "err; invalid comparator type: " << cmp << "\n"; }
+        }
+        else { std::cerr << "err; invalid queue type: " << queuetype << "\n"; }
 	}
 
 	else if(alg == "jps4c")
