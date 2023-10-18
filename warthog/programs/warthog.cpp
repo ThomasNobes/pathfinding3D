@@ -135,6 +135,33 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
 	return true;
 }
 
+bool
+select_search_direction(warthog::experiment* exp)
+{
+    // return direction of search we expect to be easier
+    // 0 for backward, 1 for forward
+    uint32_t start_len, goal_len;
+    uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
+            + exp->starty() * exp->mapwidth() + exp->startx();
+    uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+            + exp->goaly() * exp->mapwidth()+ exp->goalx();
+    while(startid != goalid)
+    {
+        start_len++;
+        goal_len++;
+        if(startid < goalid)
+        {
+            startid += exp->mapwidth() * exp->mapheight();
+        }
+        else
+        {
+            goalid += exp->mapwidth() * exp->mapheight();
+        }
+    }
+
+    return start_len > goal_len;
+}
+
 template<typename Callable = std::function<void(std::vector<std::pair<std::string, double>>)>>
 void
 run_experiments(warthog::search* algo, std::string alg_name,
@@ -160,6 +187,51 @@ run_experiments(warthog::search* algo, std::string alg_name,
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+		warthog::problem_instance pi(startid, goalid, verbose);
+		warthog::solution sol;
+
+		algo->get_path(pi, sol);
+
+		extra_metrics.clear();
+		get_metrics(extra_metrics);
+
+		out
+			<< i<<"\t"
+			<< alg_name << "\t"
+			<< sol.met_.nodes_expanded_ << "\t"
+			<< sol.met_.nodes_generated_ << "\t"
+			<< sol.met_.nodes_reopen_ << "\t"
+			<< sol.met_.nodes_surplus_ << "\t"
+			<< sol.met_.heap_ops_ << "\t"
+			<< sol.met_.time_elapsed_nano_ << "\t"
+			<< sol.sum_of_edge_costs_ << "\t"
+			<< (sol.path_.size()-1) << "\t"
+			<< scenmgr.last_file_loaded();
+		for (auto p : extra_metrics)
+		{
+			out << "\t" << p.second;
+		}
+		if(mapdims || solpath)
+		{
+			out
+				<< "\t" << exp->mapwidth()
+				<< "\t" << exp->mapheight()
+				<< "\t" << exp->mapdepth();
+		}
+		if(solpath) { sol.print_path(out); }
+		out << std::endl;
+
+		if(checkopt) { check_optimality(sol, exp); }
+	}
+
+    for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
+	{
+		warthog::experiment* exp = scenmgr.get_experiment(i);
+
+		uint32_t goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
+				+ exp->starty() * exp->mapwidth() + exp->startx();
+		uint32_t startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
