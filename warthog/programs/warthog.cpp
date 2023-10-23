@@ -196,6 +196,46 @@ run_experiments(warthog::search* algo, std::string alg_name,
 		out << std::endl;
 
 		if(checkopt) { check_optimality(sol, exp); }
+
+        goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
+				+ exp->starty() * exp->mapwidth() + exp->startx();
+		startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+		warthog::problem_instance pi2(startid, goalid, verbose);
+		warthog::solution sol2;
+
+		algo->get_path(pi2, sol2);
+
+		extra_metrics.clear();
+		get_metrics(extra_metrics);
+
+		out
+			<< i<<"\t"
+			<< alg_name << "\t"
+			<< sol2.met_.nodes_expanded_ << "\t"
+			<< sol2.met_.nodes_generated_ << "\t"
+			<< sol2.met_.nodes_reopen_ << "\t"
+			<< sol2.met_.nodes_surplus_ << "\t"
+			<< sol2.met_.heap_ops_ << "\t"
+			<< sol2.met_.time_elapsed_nano_ << "\t"
+			<< sol2.sum_of_edge_costs_ << "\t"
+			<< (sol2.path_.size()-1) << "\t"
+			<< scenmgr.last_file_loaded();
+		for (auto p : extra_metrics)
+		{
+			out << "\t" << p.second;
+		}
+		if(mapdims || solpath)
+		{
+			out
+				<< "\t" << exp->mapwidth()
+				<< "\t" << exp->mapheight()
+				<< "\t" << exp->mapdepth();
+		}
+		if(solpath) { sol2.print_path(out); }
+		out << std::endl;
+
+		if(checkopt) { check_optimality(sol2, exp); }
 	}
 }
 
