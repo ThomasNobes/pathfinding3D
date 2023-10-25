@@ -17,24 +17,24 @@ namespace warthog
 
 class zero_heuristic
 {
-	public:
-		zero_heuristic() {}
-		~zero_heuristic() {}
+    public:
+        zero_heuristic() {}
+        ~zero_heuristic() {}
 
-		inline double
-		h(unsigned int x, unsigned int y, unsigned int x2, unsigned int y2)
-		{
+        inline double
+        h(unsigned int x, unsigned int y, unsigned int x2, unsigned int y2)
+        {
             return 0;
-		}
+        }
 
-		inline double
-		h(warthog::sn_id_t id, warthog::sn_id_t id2)
-		{
+        inline double
+        h(warthog::sn_id_t id, warthog::sn_id_t id2)
+        {
             return 0;
-		}
+        }
 
         size_t
-        mem() { return sizeof(this); } 
+        mem() { return sizeof(this); }
 };
 
 }

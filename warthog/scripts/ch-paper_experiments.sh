@@ -100,7 +100,7 @@ filename="results_"$filename
 
 ./bin/roadhog --noheader --alg fchx no_paa --problem ./dimacs/inputs/USA-road-d/USA-road-d.COL.p2p --input ./dimacs/USA-road-d.COL.gr.ch ./dimacs/USA-road-d.COL.co ./dimacs/USA-road-d.COL.gr.ooc | tee -a $filename
 
-./bin/roadhog --noheader --alg fchx no_paa --problem ./dimacs/inputs/USA-road-d/USA-road-d.FLA.p2p --input ./dimacs/USA-road-d.FLA.gr.ch ./dimacs/USA-road-d.FLA.co ./dimacs/USA-road-d.FLA.gr.ooc | tee -a $filename 
+./bin/roadhog --noheader --alg fchx no_paa --problem ./dimacs/inputs/USA-road-d/USA-road-d.FLA.p2p --input ./dimacs/USA-road-d.FLA.gr.ch ./dimacs/USA-road-d.FLA.co ./dimacs/USA-road-d.FLA.gr.ooc | tee -a $filename
 
 ./bin/roadhog --noheader --alg fchx no_pba --problem ./dimacs/inputs/USA-road-d/USA-road-d.NY.p2p --input ./dimacs/USA-road-d.NY.gr.ch ./dimacs/USA-road-d.NY.co ./dimacs/USA-road-d.NY.gr.ooc | tee -a $filename
 
@@ -108,5 +108,5 @@ filename="results_"$filename
 
 ./bin/roadhog --noheader --alg fchx no_pba --problem ./dimacs/inputs/USA-road-d/USA-road-d.COL.p2p --input ./dimacs/USA-road-d.COL.gr.ch ./dimacs/USA-road-d.COL.co ./dimacs/USA-road-d.COL.gr.ooc | tee -a $filename
 
-./bin/roadhog --noheader --alg fchx no_pba --problem ./dimacs/inputs/USA-road-d/USA-road-d.FLA.p2p --input ./dimacs/USA-road-d.FLA.gr.ch ./dimacs/USA-road-d.FLA.co ./dimacs/USA-road-d.FLA.gr.ooc | tee -a $filename 
+./bin/roadhog --noheader --alg fchx no_pba --problem ./dimacs/inputs/USA-road-d/USA-road-d.FLA.p2p --input ./dimacs/USA-road-d.FLA.gr.ch ./dimacs/USA-road-d.FLA.co ./dimacs/USA-road-d.FLA.gr.ooc | tee -a $filename
 

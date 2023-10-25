@@ -16,7 +16,7 @@ warthog::temporal_jps_expansion_policy::temporal_jps_expansion_policy(
     assert(warthog::cbs::EAST == 2);
     assert(warthog::cbs::WEST == 3);
 
-    // incompatible moves that can lead to 
+    // incompatible moves that can lead to
     // edge collisions
     ec_moves_[warthog::cbs::NORTH] = warthog::cbs::SOUTH;
     ec_moves_[warthog::cbs::SOUTH] = warthog::cbs::NORTH;

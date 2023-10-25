@@ -23,12 +23,12 @@ class solution
     public:
 
         solution()
-        { 
-            reset (); 
-            path_.reserve(1024); 
+        {
+            reset ();
+            path_.reserve(1024);
         }
 
-        solution(const solution& other) :   
+        solution(const solution& other) :
             met_(other.met_), path_(other.path_)
         { }
 
@@ -58,10 +58,10 @@ class solution
         friend std::ostream& operator<<(
                 std::ostream& str, warthog::solution& sol);
 
-        // search performance metrics 
+        // search performance metrics
         warthog::search_metrics met_;
 
-        // the solution itself. we store the incumbent node 
+        // the solution itself. we store the incumbent node
         // which produced the solution and the concrete path,
         // from start to target
         warthog::search_node* s_node_;

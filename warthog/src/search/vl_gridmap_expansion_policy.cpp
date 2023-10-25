@@ -3,7 +3,7 @@
 #include "vl_gridmap_expansion_policy.h"
 
 warthog::vl_gridmap_expansion_policy::vl_gridmap_expansion_policy(
-		warthog::vl_gridmap* map, warthog::cost_table& costs) 
+        warthog::vl_gridmap* map, warthog::cost_table& costs)
     : expansion_policy(map->height() * map->width()), map_(map), costs_(costs)
 {
 }
@@ -12,9 +12,9 @@ warthog::vl_gridmap_expansion_policy::~vl_gridmap_expansion_policy()
 {
 }
 
-void 
+void
 warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
-		warthog::problem_instance* problem)
+        warthog::problem_instance* problem)
 {
     reset();
 
@@ -38,9 +38,9 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
     warthog::dbword* label_NW = label_N - 1;
     warthog::dbword* label_SE = label_S + 1;
     warthog::dbword* label_SW = label_S - 1;
-    
+
     // generate neighbours to the north
-    if(costs_[*label_N]) 
+    if(costs_[*label_N])
     {
         warthog::search_node* n = generate(id_N);
         double cost = (costs_[*label] + costs_[*label_N]) * 0.5;
@@ -49,23 +49,23 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
         if(costs_[*label_NE] && costs_[*label_E])
         {
             warthog::search_node* n =  generate(id_NE);
-            double cost = 
-                (costs_[*label] + costs_[*label_N] + costs_[*label_E] + costs_[*label_NE]) 
+            double cost =
+                (costs_[*label] + costs_[*label_N] + costs_[*label_E] + costs_[*label_NE])
                  * warthog::DBL_ROOT_TWO * 0.25;
             add_neighbour(n, cost);
         }
         if(costs_[*label_NW] && costs_[*label_W])
         {
             warthog::search_node* n =  generate(id_NW);
-            double cost = 
-                (costs_[*label] + costs_[*label_N] + costs_[*label_W] + costs_[*label_NW]) 
+            double cost =
+                (costs_[*label] + costs_[*label_N] + costs_[*label_W] + costs_[*label_NW])
                  * warthog::DBL_ROOT_TWO * 0.25;
             add_neighbour(n, cost);
         }
     }
 
     // neighburs to the south
-    if(costs_[*label_S]) 
+    if(costs_[*label_S])
     {
         warthog::search_node* n = generate(id_S);
         double cost = (costs_[*label] + costs_[*label_S]) * 0.5;
@@ -74,16 +74,16 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
         if(costs_[*label_SE] && costs_[*label_E])
         {
             warthog::search_node* n =  generate(id_SE);
-            double cost = 
-                (costs_[*label] + costs_[*label_S] + costs_[*label_E] + costs_[*label_SE]) 
+            double cost =
+                (costs_[*label] + costs_[*label_S] + costs_[*label_E] + costs_[*label_SE])
                  * warthog::DBL_ROOT_TWO * 0.25;
             add_neighbour(n, cost);
         }
         if(costs_[*label_SW] && costs_[*label_W])
         {
             warthog::search_node* n =  generate(id_SW);
-            double cost = 
-                (costs_[*label] + costs_[*label_S] + costs_[*label_W] + costs_[*label_SW]) 
+            double cost =
+                (costs_[*label] + costs_[*label_S] + costs_[*label_W] + costs_[*label_SW])
                  * warthog::DBL_ROOT_TWO * 0.25;
             add_neighbour(n, cost);
         }
@@ -93,15 +93,15 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
     if(costs_[*label_E])
     {
         warthog::search_node* n = generate(id_E);
-		double cost = (costs_[*label] + costs_[*label_E]) * 0.5;
+        double cost = (costs_[*label] + costs_[*label_E]) * 0.5;
         add_neighbour(n, cost);
     }
 
     // neighbour to the west
-    if(costs_[*label_W]) 
+    if(costs_[*label_W])
     {
         warthog::search_node* n = generate(id_W);
-		double cost = (costs_[*label] + costs_[*label_W]) * 0.5;
+        double cost = (costs_[*label] + costs_[*label_W]) * 0.5;
         add_neighbour(n, cost);
     }
 }
@@ -112,10 +112,10 @@ warthog::vl_gridmap_expansion_policy::get_xy(warthog::sn_id_t id, int32_t& x, in
     map_->to_unpadded_xy((uint32_t)id, (uint32_t&)x, (uint32_t&)y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::vl_gridmap_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
-{ 
+{
     uint32_t start = (uint32_t)pi->start_;
     uint32_t max_id = map_->header_width() * map_->header_height();
     if(start >= max_id) { return 0; }

@@ -44,7 +44,7 @@ admissible(
     return ub != warthog::COST_MAX;
 }
 
-// w_admissibility: 
+// w_admissibility:
 // the current upperbound is not more than w * lowerbound, with w a user
 // defined parameter (w=1 guarantees optimality).
 template<>
@@ -58,8 +58,8 @@ admissible<warthog::admissibility_criteria::w_admissible>(
     return ub <= (par->get_w_admissibility() * lb);
 }
 
-// eps_admissibility: 
-// the current upperbound is not more than eps(ilon) + lowerbound. 
+// eps_admissibility:
+// the current upperbound is not more than eps(ilon) + lowerbound.
 // Here eps is a user defined parameter (eps=0 guarantees optimality).
 template<>
 inline bool
@@ -79,9 +79,9 @@ enum feasibility_criteria
     until_cutoff
 };
 
-// test if the search is still feasible; i.e., if a solution could still 
-// exist. our default approach is to suppose a solution still exists if 
-// there are more nodes to expand. other criteria (e.g., termination due 
+// test if the search is still feasible; i.e., if a solution could still
+// exist. our default approach is to suppose a solution still exists if
+// there are more nodes to expand. other criteria (e.g., termination due
 // to reaching some limit) are handled via specialisation
 template<feasibility_criteria T>
 inline bool
@@ -99,7 +99,7 @@ feasible<feasibility_criteria::until_cutoff>(
         warthog::search_node* next,
         warthog::search_metrics* met, warthog::search_parameters* par)
 {
-        if(next == nullptr) 
+        if(next == nullptr)
         {
             return false;
         }
@@ -114,7 +114,7 @@ feasible<feasibility_criteria::until_cutoff>(
 
         if(met->nodes_expanded_ >= par->get_max_expansions_cutoff())
         {
-            info(par->verbose_, "expansions cutoff", met->nodes_expanded_, 
+            info(par->verbose_, "expansions cutoff", met->nodes_expanded_,
                     ">", par->get_max_expansions_cutoff());
             return false;
         }
@@ -136,20 +136,20 @@ enum reopen_policy
     no
 };
 
-// decide whether to renopen nodes already expanded (when their g-value 
+// decide whether to renopen nodes already expanded (when their g-value
 // can be improved). we handle the positive case via specialisation.
 template<reopen_policy RO>
 inline bool
-reopen() 
-{ 
-    return false; 
+reopen()
+{
+    return false;
 }
 
 template<>
-inline bool 
+inline bool
 reopen<reopen_policy::yes>()
-{ 
-    return true; 
+{
+    return true;
 }
 
 }

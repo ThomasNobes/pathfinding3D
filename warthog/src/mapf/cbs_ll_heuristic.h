@@ -3,15 +3,15 @@
 
 // mapf/cbs_ll_heuristic.h
 //
-// The low-level (i.e. single-agent) heuristic function used in 
-// Conflict-based Search. Pre-computes all distances, from every 
-// target node to every other node in the input graph. 
+// The low-level (i.e. single-agent) heuristic function used in
+// Conflict-based Search. Pre-computes all distances, from every
+// target node to every other node in the input graph.
 //
-// This implementation assumes the input graph is a 4-connected 
-// uniform-cost grid. 
+// This implementation assumes the input graph is a 4-connected
+// uniform-cost grid.
 //
-// For more details see: 
-// Sharon, Guni, et al. "Conflict-based search for optimal multi-agent pathfinding." 
+// For more details see:
+// Sharon, Guni, et al. "Conflict-based search for optimal multi-agent pathfinding."
 // Artificial Intelligence 219 (2015): 40-66.
 //
 // @author: dharabor
@@ -33,7 +33,7 @@ class cbs_ll_heuristic
 
         ~cbs_ll_heuristic();
 
-        // estimate the cost-to-go of a path that begins at 
+        // estimate the cost-to-go of a path that begins at
         // node @param p_from_id and finishes at node @param p_to_id
         // NB: Both parameters need to be PADDED IDENTIFIERS
         inline warthog::cost_t
@@ -44,16 +44,16 @@ class cbs_ll_heuristic
 
         // The current target specifies which set of g-values to
         // refer to when answering ::h queries
-        // 
-        // If the target hasn't been seen before, we run a Dijkstra grid 
+        //
+        // If the target hasn't been seen before, we run a Dijkstra grid
         // search (not time expanded!) using @param target_id as the  source
-        // 
+        //
         // We store g-values from @param target_id to every node in the grid.
         // These precomputed g-values are a lower-bound on the
         // distance from any location@time to each target.
         //
         // @param target_id: unpadded xy index specifying the current target
-        // 
+        //
         // NB: @param target_nodes must comprise UNPADDED IDENTIFIERS
         void
         set_current_target(warthog::sn_id_t target_id);
@@ -70,15 +70,15 @@ class cbs_ll_heuristic
             { this->ptr = ptr; }
 
             inline void
-            generate_node(warthog::search_node* parent, 
-                          warthog::search_node* child, 
+            generate_node(warthog::search_node* parent,
+                          warthog::search_node* child,
                           warthog::cost_t edge_cost,
-                          uint32_t edge_id) { } 
+                          uint32_t edge_id) { }
 
             inline void
-            expand_node(warthog::search_node* current) 
+            expand_node(warthog::search_node* current)
             {
-                ptr->h_[ptr->t_index_][(uint32_t)current->get_id()] = 
+                ptr->h_[ptr->t_index_][(uint32_t)current->get_id()] =
                     current->get_g();
             }
 
@@ -96,10 +96,10 @@ class cbs_ll_heuristic
         warthog::gridmap_expansion_policy* expander_;
         warthog::cbs_ll_heuristic::listener* listener_;
 
-        warthog::flexible_astar< 
-            warthog::zero_heuristic, 
+        warthog::flexible_astar<
+            warthog::zero_heuristic,
             warthog::gridmap_expansion_policy,
-            warthog::pqueue_min, 
+            warthog::pqueue_min,
             warthog::cbs_ll_heuristic::listener >* alg_;
 
         // things we need to store perfect heuristic values

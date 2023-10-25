@@ -35,21 +35,21 @@ namespace warthog
 // E is an expansion policy
 // Q is the open list
 // L is a "listener" which is used for callbacks
-// T is the search traits that specify the admissibility criteria 
-// required for a solution to be returned, and feasibility criteria 
+// T is the search traits that specify the admissibility criteria
+// required for a solution to be returned, and feasibility criteria
 // used determine if a search should continue or terminate.
 // (default: search for any solution, until OPEN is exhausted)
 template< class H,
           class E,
           class Q = warthog::pqueue_min,
-          class L = warthog::dummy_listener, 
-          typename warthog::admissibility_criteria AC 
+          class L = warthog::dummy_listener,
+          typename warthog::admissibility_criteria AC
                   = warthog::admissibility_criteria::any,
-          typename warthog::feasibility_criteria FC 
+          typename warthog::feasibility_criteria FC
                   = warthog::feasibility_criteria::until_exhaustion,
-          typename warthog::reopen_policy RP 
+          typename warthog::reopen_policy RP
                   = warthog::reopen_policy::no >
-class unidirectional_search 
+class unidirectional_search
 {
     public:
 
@@ -62,7 +62,7 @@ class unidirectional_search
 
         void
         get_pathcost(
-                warthog::problem_instance* pi, 
+                warthog::problem_instance* pi,
                 warthog::search_parameters* par,
                 warthog::solution* sol)
         {
@@ -71,14 +71,14 @@ class unidirectional_search
 
         void
         get_path(
-                warthog::problem_instance* pi, 
+                warthog::problem_instance* pi,
                 warthog::search_parameters* par,
                 warthog::solution* sol)
         {
 
-            // if successful the search returns an incumbent node. this can be 
-            // the target node or it can be another node from which the 
-            // heuristic knows a concrete path to the target. 
+            // if successful the search returns an incumbent node. this can be
+            // the target node or it can be another node from which the
+            // heuristic knows a concrete path to the target.
             search(pi, par, sol);
             if(!sol->s_node_) { return; }
 
@@ -165,7 +165,7 @@ class unidirectional_search
         void
         initialise_node_(
                    warthog::search_node* n,
-                   warthog::sn_id_t parent_id, 
+                   warthog::sn_id_t parent_id,
                    warthog::cost_t gval,
                    warthog::problem_instance* pi,
                    warthog::search_parameters* par,
@@ -174,20 +174,20 @@ class unidirectional_search
             warthog::heuristic_value hv(n->get_id(), pi->target_);
             heuristic_->h(&hv);
 
-            // NB: unlikely, but node cost  overflow could occur 
+            // NB: unlikely, but node cost  overflow could occur
             assert((warthog::COST_MAX - hv.lb_) > gval);
             assert(hv.ub_ == warthog::COST_MAX || ((warthog::COST_MAX - hv.ub_) > gval));
 
             n->init(pi->instance_id_,
-                    parent_id, 
-                    gval, 
+                    parent_id,
+                    gval,
                     gval + (hv.lb_ * par->get_w_admissibility()),
                     (gval * hv.feasible_) + hv.ub_);
 
             // update the incumbent solution
             bool is_target = n->get_id() == pi->target_;
             if((is_target || hv.feasible_) && gval < sol->sum_of_edge_costs_)
-            { 
+            {
                 sol->s_node_ = n;
                 sol->sum_of_edge_costs_ = gval;
             }
@@ -200,13 +200,13 @@ class unidirectional_search
             if(n->get_ub() < sol->met_.ub_)
             {
                 sol->met_.ub_ = n->get_ub();
-                debug(pi->verbose_, "NEW UB:", n_cost, "Incumbent Cost", 
+                debug(pi->verbose_, "NEW UB:", n_cost, "Incumbent Cost",
                         sol->sum_of_edge_costs_);
             }
         }
 
         void
-        search( warthog::problem_instance* pi, 
+        search( warthog::problem_instance* pi,
                 warthog::search_parameters* par,
                 warthog::solution* sol)
         {
@@ -219,7 +219,7 @@ class unidirectional_search
             if(pi->start_ == warthog::SN_ID_MAX) { return; }
 
             warthog::search_node* start = expander_->generate_start_node(pi);
-            if(!start) { return; } 
+            if(!start) { return; }
 
             initialise_node_(start, warthog::SN_ID_MAX, 0, pi, par, sol);
             open_->push(start);
@@ -233,12 +233,12 @@ class unidirectional_search
             // e.g., we exceeded a cutoff or prove that no solution exists
             while(warthog::feasible<FC>(
                         open_->peek(),
-                        &sol->met_, 
+                        &sol->met_,
                         par))
             {
                 // check if the incumbent solution is admissible
-                if(warthog::admissible<AC>( 
-                            open_->peek()->get_f(), sol->sum_of_edge_costs_, par)) 
+                if(warthog::admissible<AC>(
+                            open_->peek()->get_f(), sol->sum_of_edge_costs_, par))
                 { break; }
 
                 // incumbent is not not admissible. expand the most
@@ -261,7 +261,7 @@ class unidirectional_search
                     warthog::cost_t gval = current->get_g() + cost_to_n;
                     listener_->generate_node(current, n, gval, i);
 
-                    // Generate new search nodes, provided they're not 
+                    // Generate new search nodes, provided they're not
                     // dominated by the current upperbound
                     if(n->get_search_number() != current->get_search_number())
                     {
@@ -275,7 +275,7 @@ class unidirectional_search
                         }
                     }
 
-                    // relax and reopen, but only if the new lowerbound 
+                    // relax and reopen, but only if the new lowerbound
                     // for the node is less than the current upperbound
                     if (gval < n->get_g())
                     {
@@ -291,7 +291,7 @@ class unidirectional_search
                                 update_ub(current, sol, pi);
                                 continue;
                             }
-                            
+
                             if(warthog::reopen<RP>())
                             {
                                 open_->push(n);
@@ -299,7 +299,7 @@ class unidirectional_search
                                 update_ub(current, sol, pi);
                                 sol->met_.nodes_reopen_++;
                                 continue;
-                            } 
+                            }
                         }
                     }
                     trace(pi->verbose_, "Dominated;", *n);

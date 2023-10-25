@@ -6,7 +6,7 @@
 
 warthog::bch_bb_expansion_policy::bch_bb_expansion_policy(
         warthog::label::dfs_labelling* lab, bool backward)
-    : expansion_policy(lab->get_ch_data()->g_->get_num_nodes()), 
+    : expansion_policy(lab->get_ch_data()->g_->get_num_nodes()),
       lab_(lab), backward_(backward)
 {
     if(backward_)
@@ -39,11 +39,11 @@ warthog::bch_bb_expansion_policy::expand(warthog::search_node* current,
 
     uint32_t current_id = (uint32_t)current->get_id();
     warthog::graph::node* n = lab_->get_ch_data()->g_->get_node(current_id);
-   
+
     warthog::graph::edge_iter begin, end;
 
     // stall-on-demand
-    // Pruning technique that avoids generating/expanding 
+    // Pruning technique that avoids generating/expanding
     // nodes whose g-value can be improved by the search
     // coming from the opposite direction.
     begin = (this->*fn_rev_begin_iter_)(n);
@@ -77,8 +77,8 @@ warthog::bch_bb_expansion_policy::expand(warthog::search_node* current,
 size_t
 warthog::bch_bb_expansion_policy::mem()
 {
-    return 
-        expansion_policy::mem() + 
+    return
+        expansion_policy::mem() +
         sizeof(this);
 }
 
@@ -89,20 +89,20 @@ warthog::bch_bb_expansion_policy::get_xy(
     lab_->get_ch_data()->g_->get_xy((uint32_t)node_id, x, y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::bch_bb_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
 {
     // update the filter with the new target location
-    uint32_t t_graph_id = 
+    uint32_t t_graph_id =
         lab_->get_ch_data()->g_->to_graph_id((uint32_t)pi->target_);
-    if(t_graph_id != warthog::INF32) 
-    { 
+    if(t_graph_id != warthog::INF32)
+    {
         lab_->get_ch_data()->g_->get_xy(t_graph_id, tx_, ty_);
     }
 
     // generate the start node
-    uint32_t s_graph_id = 
+    uint32_t s_graph_id =
         lab_->get_ch_data()->g_->to_graph_id((uint32_t)pi->start_);
     if(s_graph_id == warthog::INF32) { return 0; }
     return generate(s_graph_id);
@@ -112,7 +112,7 @@ warthog::search_node*
 warthog::bch_bb_expansion_policy::generate_target_node(
         warthog::problem_instance* pi)
 {
-    uint32_t t_graph_id = 
+    uint32_t t_graph_id =
         lab_->get_ch_data()->g_->to_graph_id((uint32_t)pi->target_);
     if(t_graph_id == warthog::INF32) { return 0; }
 

@@ -20,12 +20,12 @@ warthog::cpd::compute_dfs_preorder(
     dfs_stack.reserve(g->get_num_nodes());
     while(dfs_stack.size())
     {
-        // current node in the dfs tree 
+        // current node in the dfs tree
         dfs_pair& dfs_node = dfs_stack.back();
 
         warthog::graph::node* n = g->get_node(dfs_node.first);
         if(dfs_labeling.at(dfs_node.first) == UINT32_MAX)
-        { 
+        {
             // first time we reach this node. assign it an id
             dfs_labeling.at(dfs_node.first) = preorder_id++;
         }
@@ -50,7 +50,7 @@ warthog::cpd::compute_dfs_preorder(
         }
     }
 
-    // unreachable nodes are added to the end of the 
+    // unreachable nodes are added to the end of the
     // column ordering
     uint32_t unreachable = 0;
     for(uint32_t i = 0; i < dfs_labeling.size(); i++)

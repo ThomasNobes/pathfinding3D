@@ -3,7 +3,7 @@
 
 // heap.h
 //
-// A generic, updateable min/max priority queue. 
+// A generic, updateable min/max priority queue.
 //
 // @author: dharabor
 // @created: 2016-05-18
@@ -25,62 +25,62 @@ template<class T>
 struct heap_node
 {
     public:
-        heap_node() : heap_index_(warthog::INF32) { } 
+        heap_node() : heap_index_(warthog::INF32) { }
         heap_node(T elt) : elt_(elt), heap_index_(warthog::INF32) { }
-        heap_node(const heap_node& other) 
+        heap_node(const heap_node& other)
         {
             elt_ = other.elt_;
             heap_index_ = other.heap_index_;
         }
 
-        inline T& 
+        inline T&
         get_element() { return elt_; }
 
-        inline uint32_t 
+        inline uint32_t
         get_index() { return heap_index_; }
 
         // don't mess with this
         void
         set_index(uint32_t index) { heap_index_ = index; }
-       
-    private:    
+
+    private:
         T elt_;
 
-        // tracking the position of elements in the heap 
+        // tracking the position of elements in the heap
         // array allows us to quickly locate and reposition
         // elements in case their priority needs updating
         uint32_t heap_index_;
 };
 
 template<typename T, typename Comparator = std::less<T>>
-class heap 
+class heap
 {
     typedef heap_node<T> heap_item;
 
-	public:
-		heap(unsigned int size, bool minqueue)
-            : maxsize_(size), minqueue_(minqueue), 
+    public:
+        heap(unsigned int size, bool minqueue)
+            : maxsize_(size), minqueue_(minqueue),
             queuesize_(0), elts_(0)
         {
             resize(size);
         }
 
-		~heap()
+        ~heap()
         {
             delete [] elts_;
         }
 
-		// removes all elements from the heap
-		void 
-		clear()
+        // removes all elements from the heap
+        void
+        clear()
         {
             queuesize_ = 0;
         }
 
 
-		// reprioritise the specified element (up or down)
-		void
-		decrease_key(heap_item* val)
+        // reprioritise the specified element (up or down)
+        void
+        decrease_key(heap_item* val)
         {
             assert(val->get_index() < queuesize_);
             if(minqueue_)
@@ -93,8 +93,8 @@ class heap
             }
         }
 
-		void 
-		increase_key(heap_item* val)
+        void
+        increase_key(heap_item* val)
         {
             assert(val->get_index() < queuesize_);
             if(minqueue_)
@@ -107,9 +107,9 @@ class heap
             }
         }
 
-		// add a new element to the heap
-		void 
-		push(heap_item* val)
+        // add a new element to the heap
+        void
+        push(heap_item* val)
         {
             if(contains(val))
             {
@@ -127,9 +127,9 @@ class heap
             heapify_up(index);
         }
 
-		// remove the top element from the heap
-		heap_item*
-		pop()
+        // remove the top element from the heap
+        heap_item*
+        pop()
         {
             if (queuesize_ == 0)
             {
@@ -148,44 +148,44 @@ class heap
             return ans;
         }
 
-		// @return true if the specified element is in 
+        // @return true if the specified element is in
         // the list. return false if it is not.
-		inline bool
-		contains(heap_item* n)
-		{
-			unsigned int index = n->get_index();
-			if(index < queuesize_ && &*n == &*elts_[index])
-			{
-				return true;
-			}
-			return false;
-		}
+        inline bool
+        contains(heap_item* n)
+        {
+            unsigned int index = n->get_index();
+            if(index < queuesize_ && &*n == &*elts_[index])
+            {
+                return true;
+            }
+            return false;
+        }
 
-		// retrieve the top element without removing it
-		inline heap_item*
-		peek()
-		{
-			if(queuesize_ > 0)
-			{
-				return this->elts_[0];
-			}
-			return 0;
-		}
+        // retrieve the top element without removing it
+        inline heap_item*
+        peek()
+        {
+            if(queuesize_ > 0)
+            {
+                return this->elts_[0];
+            }
+            return 0;
+        }
 
-		inline unsigned int
-		size()
-		{
-			return queuesize_;
-		}
+        inline unsigned int
+        size()
+        {
+            return queuesize_;
+        }
 
-		inline bool
-		is_minqueue() 
-		{ 
-			return minqueue_; 
-		} 
-		
-		void
-		print(std::ostream& out)
+        inline bool
+        is_minqueue()
+        {
+            return minqueue_;
+        }
+
+        void
+        print(std::ostream& out)
         {
             for(unsigned int i=0; i < queuesize_; i++)
             {
@@ -195,23 +195,23 @@ class heap
         }
 
 
-		unsigned int
-		mem()
-		{
-			return maxsize_*sizeof(heap_item*)
-				+ sizeof(*this);
-		}
+        unsigned int
+        mem()
+        {
+            return maxsize_*sizeof(heap_item*)
+                + sizeof(*this);
+        }
 
-	private:
-		unsigned int maxsize_;
-		bool minqueue_;
-		unsigned int queuesize_;
-		heap_item** elts_;
+    private:
+        unsigned int maxsize_;
+        bool minqueue_;
+        unsigned int queuesize_;
+        heap_item** elts_;
         Comparator cmp_;
 
-		// reorders the subheap containing elts_[index]
-		void 
-		heapify_up(unsigned int index)
+        // reorders the subheap containing elts_[index]
+        void
+        heapify_up(unsigned int index)
         {
             assert(index < queuesize_);
             while(index > 0)
@@ -228,10 +228,10 @@ class heap
                 }
             }
         }
-		
-		// reorders the subheap under elts_[index]
-		void 
-		heapify_down(unsigned int index)
+
+        // reorders the subheap under elts_[index]
+        void
+        heapify_down(unsigned int index)
         {
             unsigned int first_leaf_index = queuesize_ >> 1;
             while(index < first_leaf_index)
@@ -240,7 +240,7 @@ class heap
                 unsigned int child1 = (index<<1)+1;
                 unsigned int child2 = (index<<1)+2;
                 unsigned int which = child1;
-                
+
                 if(child2 < queuesize_ &&
                     cmp_(elts_[child2]->get_element(),
                     elts_[child1]->get_element()))
@@ -249,7 +249,7 @@ class heap
                 }
 
                 // swap child with parent if necessary
-                if(cmp_(elts_[which]->get_element(), 
+                if(cmp_(elts_[which]->get_element(),
                         elts_[index]->get_element()))
                 {
                     swap(index, which);
@@ -262,9 +262,9 @@ class heap
             }
         }
 
-		// allocates more memory so the heap can grow
-		void 
-		resize(unsigned int newsize)
+        // allocates more memory so the heap can grow
+        void
+        resize(unsigned int newsize)
         {
         //	std::cout << "heap::resize oldsize: "<<queuesize_<<" newsize " << newsize<<std::endl;
             if(newsize < queuesize_)
@@ -282,42 +282,42 @@ class heap
             elts_ = tmp;
             maxsize_ = newsize;
         }
-	
-		// returns true if:
-		//   minqueue is true and the priority of second < first
-		//   minqueue is false and the priority of second > first
-		inline bool 
-		rotate(heap_item* first, heap_item* second)
-		{
-			if(minqueue_)
-			{
-				if(cmp_(second->get_element(), first->get_element()))
-				{
-					return true;
-				}
-			}
-			else
-			{
-				if(cmp_(first->get_element(), second->get_element()))
-				{
-					return true;
-				}
-			}
-			return false;
-		}
 
-		// swap the positions of two nodes in the underlying array
-		inline void 
-		swap(unsigned int index1, unsigned int index2)
-		{
-			assert(index1 < queuesize_ && index2 < queuesize_);
+        // returns true if:
+        //   minqueue is true and the priority of second < first
+        //   minqueue is false and the priority of second > first
+        inline bool
+        rotate(heap_item* first, heap_item* second)
+        {
+            if(minqueue_)
+            {
+                if(cmp_(second->get_element(), first->get_element()))
+                {
+                    return true;
+                }
+            }
+            else
+            {
+                if(cmp_(first->get_element(), second->get_element()))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
 
-			heap_item* tmp = elts_[index1];
-			elts_[index1] = elts_[index2];
-			elts_[index1]->set_index(index1);
-			elts_[index2] = tmp;
-			tmp->set_index(index2);
-		}
+        // swap the positions of two nodes in the underlying array
+        inline void
+        swap(unsigned int index1, unsigned int index2)
+        {
+            assert(index1 < queuesize_ && index2 < queuesize_);
+
+            heap_item* tmp = elts_[index1];
+            elts_[index1] = elts_[index2];
+            elts_[index1]->set_index(index1);
+            elts_[index2] = tmp;
+            tmp->set_index(index2);
+        }
 };
 
 }

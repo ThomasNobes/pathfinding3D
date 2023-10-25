@@ -1,7 +1,7 @@
 #include "cpd_graph_expansion_policy.h"
 
 
-void 
+void
 warthog::cpd_graph_expansion_policy::expand(
         warthog::search_node* current, warthog::problem_instance* pi)
 {
@@ -16,7 +16,7 @@ warthog::cpd_graph_expansion_policy::expand(
     add_neighbour(generate(fm->node_id_), fm->wt_);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::cpd_graph_expansion_policy::generate_start_node(warthog::problem_instance* pi)
 {
     warthog::graph::xy_graph* g = oracle_->get_graph();
@@ -32,7 +32,7 @@ warthog::cpd_graph_expansion_policy::generate_target_node(warthog::problem_insta
     warthog::graph::xy_graph* g = oracle_->get_graph();
     uint32_t t_graph_id = g->to_graph_id((uint32_t)pi->target_);
     if(t_graph_id == warthog::INF32) { return 0; }
-    
+
     // generate the search node
     return generate(t_graph_id);
 }

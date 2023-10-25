@@ -20,12 +20,12 @@ namespace warthog
 namespace helpers
 {
 
-// convert a one-dimensional grid index into x/y coordinates 
+// convert a one-dimensional grid index into x/y coordinates
 inline void
 index_to_xy(uint32_t grid_id, uint32_t mapwidth, int32_t& x, int32_t& y)
-{	
-	y = (int32_t)(grid_id / mapwidth);
-	x = (int32_t)(grid_id  % mapwidth);
+{
+    y = (int32_t)(grid_id / mapwidth);
+    x = (int32_t)(grid_id  % mapwidth);
 }
 
 // convert from one address space to another
@@ -43,7 +43,7 @@ bool
 load_integer_labels(const char* filename, std::vector<uint32_t>& labels);
 
 bool
-load_integer_labels_dimacs(const char* filename, 
+load_integer_labels_dimacs(const char* filename,
         std::vector<uint32_t>& labels);
 
 // re-maps @param vec s.t. for each x and i
@@ -71,14 +71,14 @@ struct thread_params
 // @param fn_worker: the actual precompute function:
 //          - it takes as input a pointer whose actual type is
 //          warthog::label::thread_params
-//          - it returns a (possibly null) pointer to a result 
-// @param shared_data: 
-//         a pointer to data which will be shared among all worker 
+//          - it returns a (possibly null) pointer to a result
+// @param shared_data:
+//         a pointer to data which will be shared among all worker
 //         threads
 // @param task_total: the total number of tasks in the workload
 // @return: 0 (the function always succeeds)
 void*
-parallel_compute(void*(*fn_worker)(void*), void* shared_data, 
+parallel_compute(void*(*fn_worker)(void*), void* shared_data,
                  uint32_t task_total);
 }
 }

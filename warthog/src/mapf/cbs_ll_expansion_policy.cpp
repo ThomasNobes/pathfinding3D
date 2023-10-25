@@ -10,7 +10,7 @@
 using namespace warthog::cbs;
 
 warthog::cbs_ll_expansion_policy::cbs_ll_expansion_policy(
-		warthog::gridmap* map, warthog::cbs_ll_heuristic* h) 
+        warthog::gridmap* map, warthog::cbs_ll_heuristic* h)
     : map_(map), h_(h)
 {
     neis_ = new warthog::arraylist<neighbour_record>(32);
@@ -21,7 +21,7 @@ warthog::cbs_ll_expansion_policy::cbs_ll_expansion_policy(
     cons_ = new warthog::mapf::time_constraints<warthog::cbs::cbs_constraint>
                 (map_xy_sz_);
 
-    // preallocate memory for up to some number of timesteps 
+    // preallocate memory for up to some number of timesteps
     // in advance. for subsequent timesteps memory is allocated
     // dynamically
     time_map_ = new std::vector<warthog::mem::node_pool*>();
@@ -44,23 +44,23 @@ warthog::cbs_ll_expansion_policy::~cbs_ll_expansion_policy()
 }
 
 
-void 
+void
 warthog::cbs_ll_expansion_policy::expand(warthog::search_node* current,
-		warthog::problem_instance* problem)
+        warthog::problem_instance* problem)
 {
-	reset();
+    reset();
 
     // get the xy id of the current node and extract current timestep
-	uint32_t nodeid = (uint32_t)(current->get_id() & UINT32_MAX);
+    uint32_t nodeid = (uint32_t)(current->get_id() & UINT32_MAX);
     uint32_t timestep = (uint32_t)(current->get_id() >> 32);
 
-	// get adjacent grid tiles (bitpacked into one 32bit word)
-	uint32_t tiles = 0;
-	map_->get_neighbours(nodeid, (uint8_t*)&tiles);
+    // get adjacent grid tiles (bitpacked into one 32bit word)
+    uint32_t tiles = 0;
+    map_->get_neighbours(nodeid, (uint8_t*)&tiles);
 
     // neighbour ids are calculated using nodeid offsets
-	uint32_t nid_m_w = nodeid - map_->width();
-	uint32_t nid_p_w = nodeid + map_->width();
+    uint32_t nid_m_w = nodeid - map_->width();
+    uint32_t nid_p_w = nodeid + map_->width();
 
     // edge constraints for the current node
     cbs_constraint dummy;
@@ -71,38 +71,38 @@ warthog::cbs_ll_expansion_policy::expand(warthog::search_node* current,
     if( ((tiles & 514) == 514) && // NORTH is not an obstacle
         (!cur_cc || !(cur_cc->e_ & warthog::grid::NORTH)) &&  // no edge constraint
         (!succ_cc || !succ_cc->v_) )  // no vertex constraint
-	{  
-		add_neighbour(__generate(nid_m_w, timestep+1), 1);
-	} 
+    {
+        add_neighbour(__generate(nid_m_w, timestep+1), 1);
+    }
 
     succ_cc = cons_->get_constraint(nodeid + 1, timestep+1);
-	if( ((tiles & 1536) == 1536) && // E
+    if( ((tiles & 1536) == 1536) && // E
         (!cur_cc || !(cur_cc->e_ & warthog::grid::EAST)) &&
         (!succ_cc || !succ_cc->v_ ) )
-	{
-		add_neighbour(__generate(nodeid + 1, timestep+1), 1);
-	}
+    {
+        add_neighbour(__generate(nodeid + 1, timestep+1), 1);
+    }
 
     succ_cc = cons_->get_constraint(nid_p_w, timestep+1);
-	if( ((tiles & 131584) == 131584) && // S
-        (!cur_cc || !(cur_cc->e_ & warthog::grid::SOUTH)) && 
+    if( ((tiles & 131584) == 131584) && // S
+        (!cur_cc || !(cur_cc->e_ & warthog::grid::SOUTH)) &&
         (!succ_cc || !succ_cc->v_) )
-	{ 
+    {
 
-		add_neighbour(__generate(nid_p_w, timestep+1), 1);
-	}
+        add_neighbour(__generate(nid_p_w, timestep+1), 1);
+    }
 
     succ_cc = cons_->get_constraint(nodeid - 1, timestep+1);
-	if( ((tiles & 768) == 768) && // W
-        (!cur_cc || !(cur_cc->e_ & warthog::grid::WEST)) && 
+    if( ((tiles & 768) == 768) && // W
+        (!cur_cc || !(cur_cc->e_ & warthog::grid::WEST)) &&
         (!succ_cc || !succ_cc->v_) )
-	{ 
-		add_neighbour(__generate(nodeid - 1, timestep+1), 1);
-	}
+    {
+        add_neighbour(__generate(nodeid - 1, timestep+1), 1);
+    }
 
     // wait successor
     succ_cc = cons_->get_constraint(nodeid, timestep+1);
-    if( (!cur_cc || !(cur_cc->e_ & warthog::grid::WEST)) && 
+    if( (!cur_cc || !(cur_cc->e_ & warthog::grid::WEST)) &&
         (!succ_cc || !succ_cc->v_) )
     {
         add_neighbour(__generate(nodeid, timestep+1), 1);
@@ -115,10 +115,10 @@ warthog::cbs_ll_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32
     map_->to_unpadded_xy(nid & UINT32_MAX, (uint32_t&)x, (uint32_t&)y);
 }
 
-warthog::search_node* 
+warthog::search_node*
 warthog::cbs_ll_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
-{ 
+{
     warthog::sn_id_t max_id = map_->header_width() * map_->header_height();
     if(pi->start_ >= max_id) { return 0; }
     uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);

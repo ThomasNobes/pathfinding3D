@@ -4,7 +4,7 @@
 // expansion_policy.h
 //
 // An (abstract) expansion policy for searching explicit
-// domains. It is assumed the number of nodes in the 
+// domains. It is assumed the number of nodes in the
 // search space is known apriori and a description of each node can be
 // generated in constant time and independent of any other node.
 //
@@ -29,32 +29,32 @@ class expansion_policy
         virtual ~expansion_policy();
 
         size_t
-        get_nodes_pool_size() { return nodes_pool_size_; } 
-       
+        get_nodes_pool_size() { return nodes_pool_size_; }
+
         inline void
         reclaim()
         {
             //reset();
             //nodepool_->eclaim();
-        }        
+        }
 
-		inline void
-		reset()
-		{
-			current_ = 0;
+        inline void
+        reset()
+        {
+            current_ = 0;
             neis_->clear();
-		}
+        }
 
-		inline void
-		first(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        first(warthog::search_node*& ret, double& cost)
+        {
             current_ = 0;
             n(ret, cost);
-		}
+        }
 
-		inline void
-		n(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        n(warthog::search_node*& ret, double& cost)
+        {
             if(current_ < neis_->size())
             {
                 ret = (*neis_)[current_].node_;
@@ -65,10 +65,10 @@ class expansion_policy
                 ret = 0;
                 cost = 0;
             }
-		}
+        }
 
-        // return the nth successor 
-        // NB: also adjust the current neighbour index such that the 
+        // return the nth successor
+        // NB: also adjust the current neighbour index such that the
         // subsequent call to ::next will return the nth+1 neighbour.
         inline void
         get_successor(uint32_t which, warthog::search_node*& ret, double& cost)
@@ -85,64 +85,64 @@ class expansion_policy
             }
         }
 
-		inline void
-		next(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        next(warthog::search_node*& ret, double& cost)
+        {
             current_++;
             n(ret, cost);
-		}
+        }
 
-        inline size_t 
-        get_num_successors() { return neis_->size(); } 
+        inline size_t
+        get_num_successors() { return neis_->size(); }
 
-		virtual size_t
-		mem()
-		{
-			return sizeof(*this) + 
-            sizeof(neighbour_record) * neis_->capacity() + 
+        virtual size_t
+        mem()
+        {
+            return sizeof(*this) +
+            sizeof(neighbour_record) * neis_->capacity() +
             nodepool_->mem();
-		}
+        }
 
-        // the expand function is responsible for generating the 
+        // the expand function is responsible for generating the
         // successors of a search node. each generated successor
-        // should be added to the list of neighbours via 
+        // should be added to the list of neighbours via
         // ::add_neighbour
-		virtual void 
-		expand(warthog::search_node*, warthog::problem_instance*) = 0;
+        virtual void
+        expand(warthog::search_node*, warthog::problem_instance*) = 0;
 
         // this function creates a warthog::search_node object for
         // represent a given start state described by @param pi.
-        // the simplest concrete implementation is to call ::generate but 
+        // the simplest concrete implementation is to call ::generate but
         // this assumes the identifier specified by @param pi is the same
         // as the one used internally by the domain model the expansion
         // policy is wrapping (e.g. a grid or a graph)
         //
         // @param pi: an problem describing a concrete start state
-        // @return: a warthog::search_node object representing 
+        // @return: a warthog::search_node object representing
         // the start state. if the start state is invalid the
         // function returns 0
-        virtual warthog::search_node* 
+        virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi) = 0;
 
         // this function creates a warthog::search_node object for
         // represent a given target state described by @param pi.
-        // the simplest concrete implementation is to call ::generate but 
+        // the simplest concrete implementation is to call ::generate but
         // this assumes the identifier specified by @param pi is the same
         // as the one used internally by the domain model the expansion
         // policy is wrapping (e.g. a grid or a graph)
         //
         // @param pi: an problem describing a concrete target state
-        // @return: a warthog::search_node object representing 
+        // @return: a warthog::search_node object representing
         // the target state. if the target state is invalid the
         // function returns 0
         virtual warthog::search_node*
         generate_target_node(warthog::problem_instance* pi) = 0;
-      
+
         virtual void
         get_xy(sn_id_t node_id, int32_t& x, int32_t& y) = 0;
 
         // check if a given search node @param n corresponds to the
-        // target. we do this here to decouple the internal 
+        // target. we do this here to decouple the internal
         // representation of states from the search algorithm which
         // only knows about warthog::search_node objects.
         bool
@@ -151,22 +151,22 @@ class expansion_policy
             return n->get_id() == pi->target_;
         }
 
-        // get a search_node memory pointer associated with @param node_id. 
+        // get a search_node memory pointer associated with @param node_id.
         // (value is null if @param node_id is bigger than nodes_pool_size_)
-		inline warthog::search_node*
-		generate(warthog::sn_id_t node_id)
-		{
+        inline warthog::search_node*
+        generate(warthog::sn_id_t node_id)
+        {
             return nodepool_->generate(node_id);
-		}
+        }
 
         // get the search_node memory pointer associated with @param node_id
-        // value is null if this node has not been previously allocated 
+        // value is null if this node has not been previously allocated
         // or if node_id is bigger than nodes_pool_size_
         warthog::search_node*
         get_ptr(sn_id_t node_id, uint32_t search_number)
         {
             warthog::search_node* tmp = nodepool_->get_ptr(node_id);
-            if(tmp && tmp->get_search_number() == search_number) 
+            if(tmp && tmp->get_search_number() == search_number)
             {
                 return tmp;
             }
@@ -174,7 +174,7 @@ class expansion_policy
         }
 
     protected:
-        inline void 
+        inline void
         add_neighbour(warthog::search_node* nei, double cost)
         {
             neis_->push_back(neighbour_record(nei, cost));
@@ -182,7 +182,7 @@ class expansion_policy
         }
 
         // return the index associated with the successor ::n()
-        inline uint32_t 
+        inline uint32_t
         get_current_successor_index() { return current_; }
 
     private:

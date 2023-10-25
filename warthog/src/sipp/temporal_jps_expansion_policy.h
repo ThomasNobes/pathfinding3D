@@ -2,9 +2,9 @@
 #define WARTHOG_TEMPORAL_JPS_EXPANSION_POLICY_H
 
 // sipp/temporal_jps_expansion_policy.h
-// 
+//
 // An implementation of Temporal Jump Point Search (JPST):
-// an algorithm for time-expanded gridmaps which 
+// an algorithm for time-expanded gridmaps which
 // combines Jump Point Search (JPS) with Safe Interval Path Planning (SIPP)
 // In the time dimension, JPST proceeds like SIPP
 // In the xy dimensions, JPST proceeds like JPS
@@ -27,13 +27,13 @@ class temporal_jps_expansion_policy
 {
     public:
         temporal_jps_expansion_policy(warthog::jpst_gridmap* gm);
-        virtual ~temporal_jps_expansion_policy(); 
+        virtual ~temporal_jps_expansion_policy();
 
-        // get a search_node memory pointer associated with @param node_id. 
+        // get a search_node memory pointer associated with @param node_id.
         // (value is null if @param node_id is bigger than nodes_pool_size_)
-		inline warthog::search_node*
-		generate(warthog::sn_id_t node_id)
-		{
+        inline warthog::search_node*
+        generate(warthog::sn_id_t node_id)
+        {
             warthog::sn_id_t xy_id = node_id & UINT32_MAX;
             warthog::sn_id_t index = node_id >> 32;
 
@@ -42,30 +42,30 @@ class temporal_jps_expansion_policy
             warthog::search_node* node = pool_.at(index)->generate(xy_id);
             node->set_id(node_id);
             return node;
-		}
+        }
 
-        // the start node is the first safe interval for the 
+        // the start node is the first safe interval for the
         // associated grid location. We require this interval
-        // to start at time 0 
-        inline warthog::search_node* 
+        // to start at time 0
+        inline warthog::search_node*
         generate_start_node(warthog::problem_instance* pi)
         {
-            warthog::sipp::safe_interval start_si = 
+            warthog::sipp::safe_interval start_si =
                 jpst_gm_->get_safe_interval(
                     (uint32_t)pi->start_, 0);
             if(start_si.s_time_ != 0) { return 0; }
             return generate(pi->start_);
         }
 
-        // the target node in SIPP is an xy location which 
+        // the target node in SIPP is an xy location which
         // the agent must reach. This function can be adjusted.
-        // e.g. for some types of problems the target may be a 
-        // at a specific time index or part of a specific 
-        // safe interval. In MAPF the agent needs to wait 
-        // indefinitely once it reaches its target 
+        // e.g. for some types of problems the target may be a
+        // at a specific time index or part of a specific
+        // safe interval. In MAPF the agent needs to wait
+        // indefinitely once it reaches its target
         // location. This can only be satisfied if the safe
         // interval ends at time infinity.
-        // 
+        //
         // NB: See also the function ::is_target where we need to
         // detect whether a node being expanded is the target
         warthog::search_node*
@@ -82,9 +82,9 @@ class temporal_jps_expansion_policy
         }
 
         // returns true if @param n is the target node and false otherwise.
-        // Currently the function assumes the objective is to reach a 
-        // specific xy location as early as possible. 
-        // 
+        // Currently the function assumes the objective is to reach a
+        // specific xy location as early as possible.
+        //
         // NB: This function may need to be adjusted depending on the
         // problem at hand. In some settings the target can be time indexed.
         // In others, such as MAPF, the target must satisfy certain constraints.
@@ -98,10 +98,10 @@ class temporal_jps_expansion_policy
         }
 
 
-        // return the xy coordinates corresponding to the search node 
+        // return the xy coordinates corresponding to the search node
         // identifier @param node_id
         void
-        get_xy(sn_id_t node_id, int32_t& x, int32_t& y) 
+        get_xy(sn_id_t node_id, int32_t& x, int32_t& y)
         {
             uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
             y = (int32_t)(xy_id / jpst_gm_->gm_->header_width());
@@ -112,8 +112,8 @@ class temporal_jps_expansion_policy
         // with each xy location adjacent to that of @param current
         // Generated are all safe intervals which begin before the end (<=)
         // of the safe interval associated with @param current
-		inline void 
-		expand(warthog::search_node* c_node, warthog::problem_instance* problem)
+        inline void
+        expand(warthog::search_node* c_node, warthog::problem_instance* problem)
         {
             reset();
 
@@ -134,8 +134,8 @@ class temporal_jps_expansion_policy
             }
             else
             {
-                lastmove = 
-                    warthog::jps::from_direction_4c(c_xy_id_, 
+                lastmove =
+                    warthog::jps::from_direction_4c(c_xy_id_,
                                p_xy_id, map_width_);
             }
             succ_dirs = compute_successor_directions(lastmove);
@@ -173,23 +173,23 @@ class temporal_jps_expansion_policy
             }
         }
 
-		inline void
-		reset()
-		{
-			current_ = 0;
+        inline void
+        reset()
+        {
+            current_ = 0;
             neis_->clear();
-		}
+        }
 
-		inline void
-		first(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        first(warthog::search_node*& ret, double& cost)
+        {
             current_ = 0;
             n(ret, cost);
-		}
+        }
 
-		inline void
-		n(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        n(warthog::search_node*& ret, double& cost)
+        {
             if(current_ < neis_->size())
             {
                 ret = (*neis_)[current_].node_;
@@ -200,14 +200,14 @@ class temporal_jps_expansion_policy
                 ret = 0;
                 cost = 0;
             }
-		}
+        }
 
-		inline void
-		next(warthog::search_node*& ret, double& cost)
-		{
+        inline void
+        next(warthog::search_node*& ret, double& cost)
+        {
             current_++;
             n(ret, cost);
-		}
+        }
 
         size_t
         mem()
@@ -254,14 +254,14 @@ class temporal_jps_expansion_policy
         uint32_t c_gm_id_;
         warthog::sipp::safe_interval* c_si_;
 
-        uint32_t jumplimit_[4]; 
+        uint32_t jumplimit_[4];
 
         // convenience variables
         uint32_t map_width_;
         uint32_t gm_map_width_;
         warthog::problem_instance* problem_;
 
-        // we need to hash each sipp::safe_interval to a warthog::search_node 
+        // we need to hash each sipp::safe_interval to a warthog::search_node
         // and each warthog::search_node to a sipp::safe_interval
         // we use several pools of preallocated memory for this:
         // one pool for the set of sipp::safe_intervals which have index 0
@@ -279,26 +279,26 @@ class temporal_jps_expansion_policy
         // it can be a location reached through jumping. If the location is
         // reached through jumping, the code expects that all ``jumped over''
         // locations have a single safe interval: [0, INF)
-        inline void 
-        generate_successors( uint32_t succ_xy_id, warthog::cbs::move ec_direction, 
+        inline void
+        generate_successors( uint32_t succ_xy_id, warthog::cbs::move ec_direction,
                              warthog::cost_t action_cost )
         {
             warthog::cost_t firstmove_cost = 1;
             // iterate over adjacent safe intervals
-            std::vector<warthog::sipp::safe_interval>& neis 
+            std::vector<warthog::sipp::safe_interval>& neis
                 = jpst_gm_->get_all_intervals(succ_xy_id);
             for(uint32_t i = 0; i < neis.size(); i++)
             {
                 // we generate safe intervals for adjacent cells but:
-                // (i) only if the successor safe interval begins before 
-                // (i.e. <=) the end of the current safe interval and; 
+                // (i) only if the successor safe interval begins before
+                // (i.e. <=) the end of the current safe interval and;
                 // (ii) only if the current safe interval is safe for
                 // the duration of the action that moves the agent
-                // (iii) only the successor is safe at the time the 
+                // (iii) only the successor is safe at the time the
                 // agent finishes moving.
                 warthog::sipp::safe_interval* succ_si = &(neis.at(i));
 
-                if( succ_si->s_time_ <= c_si_->e_time_ && 
+                if( succ_si->s_time_ <= c_si_->e_time_ &&
                     c_node_->get_g() < succ_si->e_time_)
                 {
                     // if the adjacent safe interval begins at some time
@@ -306,7 +306,7 @@ class temporal_jps_expansion_policy
                     // safe interval and move away at the earliest time
                     if(succ_si->s_time_ >= (c_node_->get_g() + action_cost))
                     {
-                        // the wait+move action completes exactly as 
+                        // the wait+move action completes exactly as
                         // the successor interval begins
                         action_cost = succ_si->s_time_ - c_node_->get_g();
 
@@ -317,12 +317,12 @@ class temporal_jps_expansion_policy
                     }
 
                     // prune: not enough time to jump away from the current node
-                    if((c_node_->get_g() + firstmove_cost) > c_si_->e_time_) 
+                    if((c_node_->get_g() + firstmove_cost) > c_si_->e_time_)
                     { continue;  }
 
-                    // prune: not enough time remains (successor interval) 
+                    // prune: not enough time remains (successor interval)
                     // to execute the proposed action
-                    if((c_node_->get_g() + action_cost) >= succ_si->e_time_) 
+                    if((c_node_->get_g() + action_cost) >= succ_si->e_time_)
                     { continue;  }
 
                     // generate successor
@@ -347,16 +347,16 @@ class temporal_jps_expansion_policy
 
             // everything is forced if we have no direction
             // (special case for the start node)
-            if(pdir == warthog::jps::NONE) 
-            { 
-                retval |= warthog::jps::ALL; 
-                if(neis[0] & 2) 
+            if(pdir == warthog::jps::NONE)
+            {
+                retval |= warthog::jps::ALL;
+                if(neis[0] & 2)
                 {
                     jumplimit_[warthog::cbs::NORTH] = 1;
                     jumplimit_[warthog::cbs::EAST] = 1;
                     jumplimit_[warthog::cbs::WEST] = 1;
                 }
-                if(neis[2] & 2) 
+                if(neis[2] & 2)
                 {
                     jumplimit_[warthog::cbs::SOUTH] = 1;
                     jumplimit_[warthog::cbs::EAST] = 1;
@@ -367,10 +367,10 @@ class temporal_jps_expansion_policy
 
             // parent direction is forced if its tile has temporal obstacles.
             // jumping is limited to a single step in the forced direction.
-            warthog::cbs::move lastmove = __m2d(pdir); 
+            warthog::cbs::move lastmove = __m2d(pdir);
             uint32_t p_gm_id = c_gm_id_ + gm_id_offsets_[ec_moves_[lastmove]];
             if(jpst_gm_->t_gm_->get_label(p_gm_id))
-            { 
+            {
                 retval |= opposite_dir_[lastmove];
                 jumplimit_[ec_moves_[lastmove]] = 1;
             }
@@ -379,9 +379,9 @@ class temporal_jps_expansion_policy
             jpst_gm_->t_gm_->get_neighbours(c_gm_id_, neis);
             switch(pdir)
             {
-                // for vertical moves, we add forward and horizontal 
+                // for vertical moves, we add forward and horizontal
                 // directions as natural successors. there are no forced.
-                // when there are temporal obstacles in the vertical direction 
+                // when there are temporal obstacles in the vertical direction
                 // we limit jumping in each natural direction to a single step
                 case warthog::jps::NORTH:
                 {
@@ -416,20 +416,20 @@ class temporal_jps_expansion_policy
                 case warthog::jps::EAST:
                 {
                     if(neis[0] & 3)
-                    { 
+                    {
                         retval |= warthog::jps::NORTH;
                         if(neis[0] & 2)
-                        { 
+                        {
                             jumplimit_[lastmove] = 1;
                             jumplimit_[warthog::cbs::NORTH] = 1;
                         }
                     }
                     if(neis[2] & 3)
-                    { 
+                    {
                         retval |= warthog::jps::SOUTH;
                         if(neis[2] & 2)
-                        { 
-                            jumplimit_[lastmove] = 1; 
+                        {
+                            jumplimit_[lastmove] = 1;
                             jumplimit_[warthog::cbs::SOUTH] = 1;
                         }
                     }
@@ -438,20 +438,20 @@ class temporal_jps_expansion_policy
                 case warthog::jps::WEST:
                 {
                     if(neis[0] & 6)
-                    { 
+                    {
                         retval |= warthog::jps::NORTH;
                         if(neis[0] & 2)
-                        { 
-                            jumplimit_[lastmove] = 1; 
+                        {
+                            jumplimit_[lastmove] = 1;
                             jumplimit_[warthog::cbs::NORTH] = 1;
                         }
                     }
                     if(neis[2] & 6)
-                    { 
+                    {
                         retval |= warthog::jps::SOUTH;
                         if(neis[2] & 2)
-                        { 
-                            jumplimit_[lastmove] = 1; 
+                        {
+                            jumplimit_[lastmove] = 1;
                             jumplimit_[warthog::cbs::SOUTH] = 1;
                         }
                     }
@@ -473,26 +473,26 @@ class temporal_jps_expansion_policy
             //retval |= obs_n << warthog::cbs::NORTH;
             //retval |= obs_s << warthog::cbs::SOUTH;
 
-            //if(obs_s | obs_n) { emulate_sipp_ = true; } 
+            //if(obs_s | obs_n) { emulate_sipp_ = true; }
 
 
             //uint8_t tiles[3];
             //jpst_gm_->t_gm_->get_neighbours(c_gm_id_, tiles);
 
             //warthog::cost_t p_steptime = c_node_->get_g() - 1;
-            //bool pstep_n  = can_step(p_xy_id, p_gm_id, 
+            //bool pstep_n  = can_step(p_xy_id, p_gm_id,
             //                  p_steptime, warthog::cbs::NORTH);
-            //bool pstep_s  = can_step(p_xy_id, p_gm_id, 
+            //bool pstep_s  = can_step(p_xy_id, p_gm_id,
             //                  p_steptime, warthog::cbs::SOUTH);
 
             //if(pdir == warthog::jps::EAST)
             //{
-            //    // force locations above and below if they have 
+            //    // force locations above and below if they have
             //    // temporal obstacles
             //    retval |= ((tiles[0] & 2u) >> 1) << warthog::cbs::NORTH;
             //    retval |= ((tiles[2] & 2u) >> 1) << warthog::cbs::SOUTH;
 
-            //    // force locations above and below if temporal 
+            //    // force locations above and below if temporal
             //    // obstacles block the alternative canonical path
             //    // i.e. if the vertical move at the parent is blocked
             //    if( (tiles[0] & 3) == 1u && pstep_n)
@@ -503,12 +503,12 @@ class temporal_jps_expansion_policy
 
             //if(pdir == warthog::jps::WEST)
             //{
-            //    // force locations above and below if they have 
+            //    // force locations above and below if they have
             //    // temporal obstacles
             //    retval |= (tiles[0] & 2u) << warthog::cbs::NORTH;
             //    retval |= (tiles[2] & 2u) << warthog::cbs::SOUTH;
 
-            //    // force locations above and below if temporal 
+            //    // force locations above and below if temporal
             //    // obstacles block the alternative canonical path
             //    // i.e. if the vertical move at the parent is blocked
             //    if( (tiles[0] & 6) == 1 && pstep_n)
@@ -523,8 +523,8 @@ class temporal_jps_expansion_policy
          // can the agent step grid optimally in direction @param d1
          // from the location @param xy_id at the proposed @param time?
          // @return true if the agent can step, and false otherwise
-         bool 
-         can_step(uint32_t xy_id, uint32_t gm_id, 
+         bool
+         can_step(uint32_t xy_id, uint32_t gm_id,
                   warthog::cost_t time, warthog::cbs::move d1)
          {
             uint32_t d1_xy_id = xy_id + xy_id_offsets_[d1];
@@ -541,10 +541,10 @@ class temporal_jps_expansion_policy
             if(jpst_gm_->t_gm_->get_label(d1_gm_id))
             {
                 // can we move in direction d1 grid optimally?
-                warthog::sipp::safe_interval* d1_si = 
+                warthog::sipp::safe_interval* d1_si =
                     jpst_gm_->find_first_reachable(
                         d1_xy_id, can_step_d1_time);
-                can_step_d1 = d1_si && 
+                can_step_d1 = d1_si &&
                           ((d1_si->s_time_ < can_step_d1_time) ||
                           (d1_si->s_time_ == can_step_d1_time &&
                           d1_si->action_ != ec_moves_[d1]));
@@ -552,7 +552,7 @@ class temporal_jps_expansion_policy
             return can_step_d1;
          }
 
-        inline void 
+        inline void
         add_neighbour(warthog::search_node* nei, double cost)
         {
             neis_->push_back(neighbour_record(nei, cost));

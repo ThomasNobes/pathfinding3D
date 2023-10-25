@@ -3,7 +3,7 @@
 
 // jpsplus_expansion_policy.h
 //
-// JPS+ is Jump Point Search together with a preprocessed database 
+// JPS+ is Jump Point Search together with a preprocessed database
 // that stores all jump points for every node.
 //
 // Theoretical details:
@@ -27,34 +27,34 @@ namespace warthog
 
 class jpsplus_expansion_policy : public expansion_policy
 {
-	public:
-		jpsplus_expansion_policy(warthog::gridmap* map);
-		virtual ~jpsplus_expansion_policy();
+    public:
+        jpsplus_expansion_policy(warthog::gridmap* map);
+        virtual ~jpsplus_expansion_policy();
 
-		virtual void 
-		expand(warthog::search_node*, warthog::problem_instance*);
+        virtual void
+        expand(warthog::search_node*, warthog::problem_instance*);
 
-		virtual inline size_t
-		mem()
-		{
-			return 
+        virtual inline size_t
+        mem()
+        {
+            return
                 expansion_policy::mem() +
-                sizeof(*this) + 
+                sizeof(*this) +
                 map_->mem() + jpl_->mem();
-		}
+        }
 
         virtual void
         get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
 
-        virtual warthog::search_node* 
+        virtual warthog::search_node*
         generate_start_node(warthog::problem_instance* pi);
 
         virtual warthog::search_node*
         generate_target_node(warthog::problem_instance* pi);
 
-	private:
-		warthog::gridmap* map_;
-		offline_jump_point_locator* jpl_;
+    private:
+        warthog::gridmap* map_;
+        offline_jump_point_locator* jpl_;
 };
 
 }

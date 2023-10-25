@@ -6,7 +6,7 @@
 void
 help()
 {
-    std::cerr 
+    std::cerr
        << "Converts between the graph format used at the 9th DIMACS Implementation\n"
        << "Challenge and the graph format used by the METIS graph partitioning library.\n"
        << "Usage: ./dimacs2metis --input [dimacs .gr file] <optional params>\n"
@@ -17,23 +17,23 @@ help()
        << "the given node order\n";
 }
 
-int 
+int
 main(int argc, char** argv)
 {
-	// parse arguments
-	warthog::util::param valid_args[] = 
-	{
-		{"core",  required_argument, 0, 2},
-		{"input",  required_argument, 0, 2},
-		{0,  0, 0, 0}
-	};
+    // parse arguments
+    warthog::util::param valid_args[] =
+    {
+        {"core",  required_argument, 0, 2},
+        {"input",  required_argument, 0, 2},
+        {0,  0, 0, 0}
+    };
 
     warthog::util::cfg cfg;
-	cfg.parse_args(argc, argv, "-hc:", valid_args);
-    
+    cfg.parse_args(argc, argv, "-hc:", valid_args);
+
     if(argc < 2)
     {
-		help();
+        help();
         exit(0);
     }
 
@@ -49,7 +49,7 @@ main(int argc, char** argv)
         // input is a contraction hierarchy and we only want to convert the
         // top k% of nodes (aka. the "core")
         if(cfg.get_num_values("core") != 2)
-        {        
+        {
             help();
             return EINVAL;
         }

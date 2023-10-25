@@ -380,19 +380,19 @@ class xy_graph_base
                     warthog::cost_t hdist = h_euc.h(tx, ty, hx, hy);
                     if((*it).wt_ < hdist)
                     {
-                            
-                        if(!fix_if_not) 
-                        { 
-                            std::cerr 
-                                << "warn: edge (" << t_id << ", " 
-                                << h_id << ") has cost " << (*it).wt_ 
+
+                        if(!fix_if_not)
+                        {
+                            std::cerr
+                                << "warn: edge (" << t_id << ", "
+                                << h_id << ") has cost " << (*it).wt_
                                 << " which is < h_euc (" << hdist <<")"
                                 << std::endl;
-                            return false; 
+                            return false;
                         }
-                        std::cerr 
-                            << "warn: updated edge (" << t_id << ", " 
-                            << h_id << "); from cost " << (*it).wt_ 
+                        std::cerr
+                            << "warn: updated edge (" << t_id << ", "
+                            << h_id << "); from cost " << (*it).wt_
                             << " to h_euc (" << hdist <<")\n";
                         (*it).wt_ = static_cast<uint32_t>(ceil(hdist));
                     }
@@ -458,7 +458,7 @@ class xy_graph_base
             {
                 uint32_t from_id = e.first;
                 node* from = get_node(from_id);
-                edge_iter eit = from->find_edge(e.second.node_id_, 
+                edge_iter eit = from->find_edge(e.second.node_id_,
                         from->outgoing_begin(), from->outgoing_end());
 
                 if(eit != from->outgoing_end())

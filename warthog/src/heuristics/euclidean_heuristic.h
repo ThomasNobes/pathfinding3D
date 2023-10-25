@@ -34,7 +34,7 @@ class euclidean_heuristic
         h(warthog::heuristic_value* hv);
 
         size_t
-        mem(); 
+        mem();
 
     private:
             warthog::graph::xy_graph* g_;
