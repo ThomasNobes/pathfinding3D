@@ -63,6 +63,20 @@ class voxelmap
 			return to_padded_id(y * this->header_width() + x + z * header_width() * header_height());
 		}
 
+        inline uint32_t
+        to_unpadded_id(uint32_t padded_id)
+        {
+            uint32_t x, y, z;
+            z = padded_id / (padded_width_ * padded_height_);
+			int a = padded_id - (padded_width_ * padded_height_ * z);
+			z -= padded_planes_before_first_plane_;
+			// remove padding from padded index 'a' on first layer
+			a -= padded_rows_before_first_row_* padded_width_;
+			y = a / padded_width_;
+			x = a % padded_width_;
+            return y * this->header_width() + x + z * header_width() * header_height();
+        }
+
 		inline uint32_t
 		to_unpadded_id(uint32_t x, uint32_t y, uint32_t z)
 		{

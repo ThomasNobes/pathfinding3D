@@ -113,12 +113,10 @@ class anytime_astar : public warthog::search
                 {
                     for(auto& state : sol.path_)
                     {
-                        int32_t x, y;
-                        expander_->get_xy(state, x, y);
-                        std::cerr 
-                            << "final path: (" << x << ", " << y << ")...";
+                        std::cerr << "final path: ";
                         warthog::search_node* n = expander_->generate(state);
                         assert(n->get_search_number() == pi_.instance_id_);
+                        expander_->print_node(n, std::cerr);
                         n->print(std::cerr);
                         std::cerr << std::endl;
                     }

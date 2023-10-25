@@ -65,12 +65,6 @@ warthog::fch_expansion_policy::expand(
     }
 }
 
-void
-warthog::fch_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y)
-{
-    chd_->g_->get_xy((uint32_t)nid, x, y);
-}
-
 warthog::search_node* 
 warthog::fch_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

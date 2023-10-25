@@ -36,9 +36,3 @@ warthog::cpd_graph_expansion_policy::generate_target_node(warthog::problem_insta
     // generate the search node
     return generate(t_graph_id);
 }
-
-void
-warthog::cpd_graph_expansion_policy::get_xy(sn_id_t node_id, int32_t& x, int32_t& y)
-{
-    oracle_->get_graph()->get_xy((uint32_t)node_id, x, y);
-}
