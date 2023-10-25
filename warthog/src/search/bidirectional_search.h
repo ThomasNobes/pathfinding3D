@@ -174,12 +174,10 @@ class bidirectional_search  : public warthog::search
             {
                 for(auto& state : sol->path_)
                 {
-                    int32_t x, y;
-                    fexpander_->get_xy(state, x, y);
-                    std::cerr 
-                        << "(f) final path: (" << x << ", " << y << ")...";
+                    std::cerr << "(f) final path: ";
                     warthog::search_node* n = 
                         fexpander_->generate(state);
+                    fexpander_->print_node(n, std::cerr);
                     n->print(std::cerr);
                     std::cerr << std::endl;
                 }
@@ -198,10 +196,9 @@ class bidirectional_search  : public warthog::search
                #ifndef NDEBUG
                 if(pi->verbose_)
                 {
-                    int32_t x, y;
-                    bexpander_->get_xy(current->get_id(), x, y);
                     std::cerr 
-                        << "(b) final path: (" << x << ", " << y << ")...";
+                        << "(b) final path: ";
+                    bexpander_->print_node(current, std::cerr);
                     current->print(std::cerr);
                     std::cerr << std::endl;
                 }
@@ -363,13 +360,11 @@ class bidirectional_search  : public warthog::search
             #ifndef NDEBUG
             if(pi->verbose_)
             {
-                int32_t x, y;
-                expander->get_xy(current->get_id(), x, y);
                 std::cerr 
                     << sol->met_.nodes_expanded_ 
                     << ". expanding " 
-                    << (pi->target_ == tmp_targetid ? "(f)" : "(b)")
-                    << " ("<<x<<", "<<y<<")...";
+                    << (pi->target_ == tmp_targetid ? "(f) " : "(b) ");
+                expander->print_node(current, std::cerr);
                 current->print(std::cerr);
                 std::cerr << std::endl;
             }
@@ -395,11 +390,9 @@ class bidirectional_search  : public warthog::search
                     #ifndef NDEBUG
                     if(pi->verbose_)
                     {
-                        int32_t x, y;
-                        expander->get_xy(n->get_id(), x, y);
                         std::cerr << "  generating "
-                            << "(edgecost=" << cost_to_n<<") " 
-                            << "("<<x<<", "<<y<<")...";
+                            << "(edgecost=" << cost_to_n<<") ";
+                        expander->print_node(n, std::cerr);
                         n->print(std::cerr);
                         std::cerr << std::endl;
                     }
@@ -423,11 +416,9 @@ class bidirectional_search  : public warthog::search
                     #ifndef NDEBUG
                     if(pi->verbose_)
                     {
-                        int32_t x, y;
-                        expander->get_xy(n->get_id(), x, y);
                         std::cerr << "  updating "
-                            << "(edgecost="<< cost_to_n<<") "
-                            << "("<<x<<", "<<y<<")...";
+                            << "(edgecost="<< cost_to_n<<") ";
+                        expander->print_node(n, std::cerr);
                         n->print(std::cerr);
                         std::cerr << std::endl;
                     }
@@ -438,11 +429,9 @@ class bidirectional_search  : public warthog::search
                     #ifndef NDEBUG
                     if(pi->verbose_)
                     {
-                        int32_t x, y;
-                        expander->get_xy(n->get_id(), x, y);
                         std::cerr << "  dominated "
-                            << "(edgecost=" << cost_to_n<< ") "
-                            << "("<<x<<", "<<y<<")...";
+                            << "(edgecost=" << cost_to_n<< ") ";
+                        expander->print_node(n, std::cerr);
                         n->print(std::cerr);
                         std::cerr << std::endl;
                     }
@@ -464,8 +453,6 @@ class bidirectional_search  : public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t x, y;
-                            expander->get_xy(n->get_id(), x, y);
                             std::cerr <<"new best solution!  cost=" << best_cost_<<std::endl;
                         }
                         #endif

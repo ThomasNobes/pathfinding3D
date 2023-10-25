@@ -82,13 +82,6 @@ warthog::bch_bb_expansion_policy::mem()
         sizeof(this);
 }
 
-void
-warthog::bch_bb_expansion_policy::get_xy(
-        warthog::sn_id_t node_id, int32_t& x, int32_t& y)
-{
-    lab_->get_ch_data()->g_->get_xy((uint32_t)node_id, x, y);
-}
-
 warthog::search_node* 
 warthog::bch_bb_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

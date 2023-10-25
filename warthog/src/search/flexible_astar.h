@@ -83,7 +83,7 @@ class flexible_astar: public warthog::search
 				warthog::search_node* current = target;
 				while(true)
 				{
-					sol.path_.push_back(current->get_id());
+					sol.path_.push_back(expander_->get_state(current->get_id()));
 					if(current->get_parent() == warthog::SN_ID_MAX) break;
 					current = expander_->generate(current->get_parent());
 				}
@@ -98,6 +98,7 @@ class flexible_astar: public warthog::search
 							expander_->generate(state);
 						std::cerr << "final path: ";
 						expander_->print_node(n, std::cerr);
+                        n->print(std::cerr);
 						std::cerr << std::endl;
 						assert(n->get_search_number() == pi.instance_id_);
 					}
@@ -259,6 +260,7 @@ class flexible_astar: public warthog::search
 								<< "  generating (edgecost="
 								<< cost_to_n<<") ";
 							expander_->print_node(n, std::cerr);
+                            n->print(std::cerr);
 							std::cerr << std::endl;
 						}
 						#endif
@@ -289,6 +291,7 @@ class flexible_astar: public warthog::search
 								<< "  updating (edgecost="
 								<< cost_to_n<<") ";
 							expander_->print_node(n, std::cerr);
+                            n->print(std::cerr);
 							std::cerr << std::endl;
 						}
 						#endif
@@ -304,6 +307,7 @@ class flexible_astar: public warthog::search
 								<< "  dominated (edgecost="
 								<< cost_to_n<< ") ";
 							expander_->print_node(n, std::cerr);
+                            n->print(std::cerr);
 							std::cerr << std::endl;
 						}
 						#endif

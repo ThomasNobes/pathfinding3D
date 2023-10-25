@@ -147,12 +147,6 @@ warthog::voxelmap_expansion_policy::expand(warthog::search_node* current,
 
 }
 
-void
-warthog::voxelmap_expansion_policy::get_xyz(warthog::sn_id_t nid, int32_t& x, int32_t& y, int32_t& z)
-{
-	map_->to_unpadded_xyz((uint32_t)nid, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
-}
-
 warthog::search_node*
 warthog::voxelmap_expansion_policy::generate_start_node(
 		warthog::problem_instance* pi)
