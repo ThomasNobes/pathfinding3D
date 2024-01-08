@@ -89,6 +89,16 @@ warthog::bch_bb_expansion_policy::get_xy(
     lab_->get_ch_data()->g_->get_xy((uint32_t)node_id, x, y);
 }
 
+void
+warthog::bch_bb_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    int32_t x, y;
+    get_xy(n->get_id(), x, y);
+    out
+        << "(" << x << ", " << y << ")...";
+    n->print(out);
+}
+
 warthog::search_node* 
 warthog::bch_bb_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

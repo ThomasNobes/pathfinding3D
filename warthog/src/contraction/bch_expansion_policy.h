@@ -46,6 +46,16 @@ class bch_expansion_policy : public  expansion_policy
         {
             g_->get_xy((uint32_t)node_id, x, y);
         }
+        
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
         inline size_t
         get_num_nodes() { return g_->get_num_nodes(); }

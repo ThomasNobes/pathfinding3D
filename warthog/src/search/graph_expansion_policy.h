@@ -187,6 +187,16 @@ class graph_expansion_policy
         {
             g_->get_xy((uint32_t)node_id, x, y);
         }
+        
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
         size_t
         get_node_pool_size() { return node_pool_size_; } 
