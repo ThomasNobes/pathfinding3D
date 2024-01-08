@@ -24,7 +24,7 @@ class expansion_policy;
 class euclidean_heuristic;
 class gridmap;
 class gridmap_expansion_policy;
-class heuristic_value;
+struct heuristic_value;
 class search_node;
 class solution;
 class zero_heuristic;
