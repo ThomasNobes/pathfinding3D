@@ -55,8 +55,8 @@ class vl_gridmap_expansion_policy : public expansion_policy
                 sizeof(*this) + map_->mem();
 		}
 
-        virtual void
-        get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
+        uint32_t
+        get_state(warthog::sn_id_t node_id);
         
         void
         print_node(warthog::search_node* n, std::ostream& out);

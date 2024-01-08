@@ -122,6 +122,11 @@ class sipp_expansion_policy
             //return n->get_id() == pi->target_;
         }
 
+        uint32_t
+        get_state(warthog::sn_id_t node_id)
+        {
+            return sipp_map_->gm_->to_unpadded_id(node_id);
+        }
 
         // return the xy coordinates corresponding to the search node 
         // identifier @param node_id
@@ -136,10 +141,16 @@ class sipp_expansion_policy
         void
         print_node(warthog::search_node* n, std::ostream& out)
         {
+            uint32_t xy_id = (uint32_t)(n->get_id() & INT32_MAX);
+            uint32_t index = (uint32_t)(n->get_id() >> 32);
             int32_t x, y;
-            get_xy(n->get_id(), x, y);
+            y = (int32_t)(xy_id / sipp_map_->gm_->header_width());
+            x = (int32_t)(xy_id % sipp_map_->gm_->header_width());
+            warthog::sipp::safe_interval c_si = 
+                sipp_map_->get_safe_interval(xy_id, index);
             out
-                << "(" << x << ", " << y << ")...";
+                << "(" << x << ", " << y
+                << " [" << c_si.s_time_ << ", " << c_si.e_time_ << "))...";
             n->print(out);
         }
 

@@ -94,8 +94,12 @@ class flexible_astar: public warthog::search
                     {
                         warthog::search_node* n =
                             expander_->generate(state);
+                        std::cerr << "final path: ";
                         expander_->print_node(n, std::cerr);
                         std::cerr << std::endl;
+                        std::cout << n->get_search_number() << " "
+                            << pi.instance_id_ << std::endl;
+                        assert(n->get_search_number() == pi.instance_id_);
                     }
                 }
                 #endif
@@ -218,12 +222,10 @@ class flexible_astar: public warthog::search
 				#ifndef NDEBUG
 				if(pi->verbose_)
 				{
-					int32_t x, y;
-                    expander_->get_xy(current->get_id(), x, y);
 					std::cerr
                         << sol->met_.nodes_expanded_
-                        << ". expanding ("<<x<<", "<<y<<")...";
-					current->print(std::cerr);
+                        << ". expanding ";
+					expander_->print_node(current, std::cerr);
 					std::cerr << std::endl;
 				}
 				#endif
@@ -253,12 +255,10 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t nx, ny;
-                            expander_->get_xy(n->get_id(), nx, ny);
                             std::cerr
                                 << "  generating (edgecost="
-                                << cost_to_n<<") ("<< nx <<", "<< ny <<")...";
-                            n->print(std::cerr);
+                                << cost_to_n<<") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
@@ -285,12 +285,10 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t x, y;
-                            expander_->get_xy(n->get_id(), x, y);
                             std::cerr 
                                 << "  updating (edgecost="
-                                << cost_to_n<<") ("<<x<<", "<<y<<")...";
-                            n->print(std::cerr);
+                                << cost_to_n<<") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
@@ -302,12 +300,10 @@ class flexible_astar: public warthog::search
                         #ifndef NDEBUG
                         if(pi->verbose_)
                         {
-                            int32_t x, y;
-                            expander_->get_xy(n->get_id(), x, y);
                             std::cerr 
                                 << "  dominated (edgecost=" 
-                                << cost_to_n<< ") ("<<x<<", "<<y<<")...";
-                            n->print(std::cerr);
+                                << cost_to_n<< ") ";
+                            expander_->print_node(n, std::cerr);
                             std::cerr << std::endl;
                         }
                         #endif
@@ -329,10 +325,8 @@ class flexible_astar: public warthog::search
                 }
                 else
                 {
-                    int32_t x, y;
-                    expander_->get_xy(target->get_id(), x, y);
-                    std::cerr << "target found ("<<x<<", "<<y<<")...";
-                    target->print(std::cerr);
+                    std::cerr << "target found ";
+                    expander_->print_node(target, std::cerr);
                     std::cerr << std::endl;
                 }
             }

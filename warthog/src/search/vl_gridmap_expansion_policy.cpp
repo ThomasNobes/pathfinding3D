@@ -106,19 +106,18 @@ warthog::vl_gridmap_expansion_policy::expand(warthog::search_node* current,
     }
 }
 
-void
-warthog::vl_gridmap_expansion_policy::get_xy(warthog::sn_id_t id, int32_t& x, int32_t& y)
+uint32_t
+warthog::vl_gridmap_expansion_policy::get_state(warthog::sn_id_t node_id)
 {
-    map_->to_unpadded_xy((uint32_t)id, (uint32_t&)x, (uint32_t&)y);
+    return map_->to_unpadded_id(node_id);
 }
 
 void
 warthog::vl_gridmap_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
 {
-    int32_t x, y;
-    get_xy(n->get_id(), x, y);
-    out
-        << "(" << x << ", " << y << ")...";
+    uint32_t x, y;
+    map_->to_padded_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
     n->print(out);
 }
 
