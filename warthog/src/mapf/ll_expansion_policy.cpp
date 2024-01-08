@@ -105,6 +105,16 @@ warthog::ll_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& 
     map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
 }
 
+void
+warthog::ll_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    int32_t x, y;
+    get_xy(n->get_id(), x, y);
+    out
+        << "(" << x << ", " << y << ")...";
+    n->print(out);
+}
+
 warthog::search_node* 
 warthog::ll_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

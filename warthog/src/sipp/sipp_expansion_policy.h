@@ -132,6 +132,16 @@ class sipp_expansion_policy
             y = (int32_t)(xy_id / sipp_map_->gm_->header_width());
             x = (int32_t)(xy_id % sipp_map_->gm_->header_width());
         }
+        
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            int32_t x, y;
+            get_xy(n->get_id(), x, y);
+            out
+                << "(" << x << ", " << y << ")...";
+            n->print(out);
+        }
 
         // SIPP looks for successors among the set of safe intervals stored
         // with each xy location adjacent to that of @param current

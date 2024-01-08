@@ -112,6 +112,16 @@ warthog::vl_gridmap_expansion_policy::get_xy(warthog::sn_id_t id, int32_t& x, in
     map_->to_unpadded_xy((uint32_t)id, (uint32_t&)x, (uint32_t&)y);
 }
 
+void
+warthog::vl_gridmap_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    int32_t x, y;
+    get_xy(n->get_id(), x, y);
+    out
+        << "(" << x << ", " << y << ")...";
+    n->print(out);
+}
+
 warthog::search_node* 
 warthog::vl_gridmap_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

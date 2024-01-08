@@ -34,6 +34,9 @@ class jps4c_expansion_policy : public expansion_policy
 
         virtual void
         get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y);
+        
+        void
+        print_node(warthog::search_node* n, std::ostream& out);
 
         virtual warthog::search_node* 
         generate_start_node(warthog::problem_instance* pi);
