@@ -19,7 +19,7 @@ warthog = ./lib/libwarthog.a
 extra = ./lib/libwarthog-extra.a
 
 CFLAGS = -std=c++17 -pedantic -pthread -Wall -Werror -Wno-conversion \
-	-Wno-unused-result -Wno-unused-but-set-variable -fopenmp -fconcepts
+	-Wno-unused-result -Wno-unused-but-set-variable -fopenmp
 # PROFILE_CFLAGS = $(DEV_CFLAGS) -pg -DNDEBUG
 
 FLAVOURS = fast dev debug
@@ -27,10 +27,10 @@ PROGRAMS = $(WARTHOG_EXE:programs/%.cpp=bin/%)
 PROGRAMS += $(WARTHOG_TEST:.cpp=)
 
 ifeq ("$(findstring Darwin, "$(shell uname -s)")", "Darwin")
-  CC = g++
+  CXX = clang++
   CFLAGS += -DOS_MAC
 else
-  CC = g++
+  CXX = g++
   ifeq ("$(findstring Linux, "$(shell uname -s)")", "Linux")
     D_LIBS += -lrt
   endif
