@@ -113,14 +113,20 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
     return true;
 }
 
+template<typename Callable = std::function<void(std::vector<std::pair<std::string, double>>)>>
 void
 run_experiments(warthog::search* algo, std::string alg_name,
         warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
-        std::ostream& out)
+        std::ostream& out, Callable get_metrics = [](std::vector<std::pair<std::string, double>>){})
 {
+    std::vector<std::pair<std::string, double>> extra_metrics;
+    get_metrics(extra_metrics);
+
 	std::cout 
         << "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-        << "\tnanos\tpcost\tplen\tmap\n";
+        << "\tnanos\tpcost\tplen\tmap";
+    for(auto p : extra_metrics) { out << "\t" << p.first; }
+    out << "\n";
 	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
 	{
 		warthog::experiment* exp = scenmgr.get_experiment(i);
@@ -131,6 +137,9 @@ run_experiments(warthog::search* algo, std::string alg_name,
         warthog::solution sol;
 
         algo->get_path(pi, sol);
+        
+        extra_metrics.clear(); 
+        get_metrics(extra_metrics); 
 
 		out
             << i<<"\t" 
@@ -143,8 +152,9 @@ run_experiments(warthog::search* algo, std::string alg_name,
             << sol.met_.time_elapsed_nano_ << "\t"
             << sol.sum_of_edge_costs_ << "\t" 
             << (sol.path_.size()-1) << "\t" 
-            << scenmgr.last_file_loaded()
-            << std::endl;
+            << scenmgr.last_file_loaded();
+        for (auto p : extra_metrics) { out << "\t" << p.second; }
+        out << std::endl;
 
         if(checkopt) { check_optimality(sol, exp); }
 	}
