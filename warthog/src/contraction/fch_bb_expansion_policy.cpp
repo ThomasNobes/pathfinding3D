@@ -78,20 +78,18 @@ warthog::fch_bb_expansion_policy::expand(
     }
 }
 
-void
-warthog::fch_bb_expansion_policy::get_xy(
-        warthog::sn_id_t nid, int32_t& x, int32_t& y)
+uint32_t
+warthog::fch_bb_expansion_policy::get_state(warthog::sn_id_t node_id)
 {
-    chd_->g_->get_xy((uint32_t)nid, x, y);
+    return chd_->g_->to_external_id(node_id);
 }
 
 void
 warthog::fch_bb_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
 {
     int32_t x, y;
-    get_xy(n->get_id(), x, y);
-    out
-        << "(" << x << ", " << y << ")...";
+    chd_->g_->get_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
     n->print(out);
 }
 
@@ -117,7 +115,7 @@ warthog::fch_bb_expansion_policy::generate_target_node(
     t_level = get_level(t_graph_id);
     t_label = lab_->get_dfs_index(t_graph_id);
     
-    get_xy(t_graph_id, tx_, ty_);
+    chd_->g_->get_xy(t_graph_id, tx_, ty_);
 
     return generate(t_graph_id);
 }

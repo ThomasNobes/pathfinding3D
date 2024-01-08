@@ -37,18 +37,17 @@ warthog::cpd_graph_expansion_policy::generate_target_node(warthog::problem_insta
     return generate(t_graph_id);
 }
 
-void
-warthog::cpd_graph_expansion_policy::get_xy(sn_id_t node_id, int32_t& x, int32_t& y)
+uint32_t
+warthog::cpd_graph_expansion_policy::get_state(sn_id_t node_id)
 {
-    oracle_->get_graph()->get_xy((uint32_t)node_id, x, y);
+    return oracle_->get_graph()->to_external_id(node_id);
 }
 
 void
 warthog::cpd_graph_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
 {
     int32_t x, y;
-    get_xy(n->get_id(), x, y);
-    out
-        << "(" << x << ", " << y << ")...";
+    oracle_->get_graph()->get_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
     n->print(out);
 }

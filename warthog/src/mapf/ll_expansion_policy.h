@@ -78,8 +78,8 @@ class ll_expansion_policy
 		void 
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        void
-        get_xy(warthog::sn_id_t node_id, int32_t& x, int32_t& y);
+        uint32_t
+        get_state(warthog::sn_id_t node_id);
         
         void
         print_node(warthog::search_node* n, std::ostream& out);

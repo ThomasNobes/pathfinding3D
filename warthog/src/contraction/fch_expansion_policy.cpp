@@ -65,19 +65,18 @@ warthog::fch_expansion_policy::expand(
     }
 }
 
-void
-warthog::fch_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y)
+uint32_t
+warthog::fch_expansion_policy::get_state(warthog::sn_id_t node_id)
 {
-    chd_->g_->get_xy((uint32_t)nid, x, y);
+    return chd_->g_->to_external_id(node_id);
 }
 
 void
 warthog::fch_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
 {
     int32_t x, y;
-    get_xy(n->get_id(), x, y);
-    out
-        << "(" << x << ", " << y << ")...";
+    chd_->g_->get_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
     n->print(out);
 }
 
