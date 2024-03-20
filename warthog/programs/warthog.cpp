@@ -47,6 +47,7 @@
 #include "adaptive_bounding_policy.h"
 #include "getopt.h"
 #include "time_constraints.h"
+#include "pipe_routing_base.h"
 
 #include <filesystem>
 #include <cmath>
@@ -155,15 +156,40 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	if(mapdims || solpath){ out << "\tmapwidth\tmapheight\tmapdepth"; }
 	if(solpath) { out << "\tsolpath"; }
 	out << "\n";
+    
+    // create a vector of length number of experiments which stores the diameter of each experiment
+    std::vector<std::tuple<int, int>> diameters;
+    for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
+    {
+        warthog::experiment* exp = scenmgr.get_experiment(i);
+        int diameter = exp->distance();
+        diameters.push_back(std::make_tuple(diameter, i));
+    }
+    // sort to order instances by diameter
+    // std::sort(diameters.begin(), diameters.end());
 
-	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
+	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
+        // load instances by diameter instead
+        // int i = std::get<1>(diameters[j]);
+        int i = j;
+        
 		warthog::experiment* exp = scenmgr.get_experiment(i);
 
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+                
+        // // flip instance in order to search from higher Z-val to lower Z-val
+        // if(exp->startz() > exp->goalz())
+        // {
+        //     startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+        //         + exp->goaly() * exp->mapwidth() + exp->goalx();
+        //     goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
+        //         + exp->starty() * exp->mapwidth() + exp->startx();
+        // }
+
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
 
@@ -319,6 +345,132 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 	run_experiments(&astar, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
+        std::vector<std::string> pr_vals, std::string alg_name)
+{
+    // search with 6-connected JPS
+	warthog::voxelmap map(mapname.c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+            
+    // run_experiments(warthog::search* algo, std::string alg_name,
+	// 	warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
+	// 	bool mapdims, bool solpath, std::ostream& out,
+	// 	Callable get_metrics = [](std::vector<std::pair<std::string, double>>){})
+
+	std::cout
+		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
+		<< "\tnanos\tpcost\tplen\tmap";
+	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
+    std::cout << "\tpfill";
+	if(solpath) { std::cout << "\tsolpath"; }
+	std::cout << "\n";
+
+    std::string suppname = pr_vals[1];
+    std::string flexanal_outfile = pr_vals[2];
+    warthog::voxelmap supp_map(suppname.c_str());
+    warthog::piperouting pr(&expander, &supp_map);
+    
+    // create a vector of length number of experiments which stores the diameter of each experiment
+    std::vector<std::tuple<double, int>> diameters;
+    for(int i=0; i < scenmgr.num_experiments(); i++)
+    {
+        warthog::experiment* exp = scenmgr.get_experiment(i);
+        double diameter = exp->distance();
+        diameters.push_back(std::make_tuple(diameter, i));
+    }
+    // sort to order instances by diameter
+    // std::sort(diameters.begin(), diameters.end());
+    pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
+    pr.set_external_pipe_diameters(diameters);
+    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625));
+    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29*std::pow(10,6)));
+
+	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
+	{
+        // load instances by diameter instead
+        // int i = std::get<1>(diameters[j]);
+        int i = j;
+        
+		warthog::experiment* exp = scenmgr.get_experiment(i);
+
+		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
+				+ exp->starty() * exp->mapwidth() + exp->startx();
+		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+                
+        // // flip instance in order to search from higher Z-val to lower Z-val
+        // if(exp->startz() > exp->goalz())
+        // {
+        //     startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+        //         + exp->goaly() * exp->mapwidth() + exp->goalx();
+        //     goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
+        //         + exp->starty() * exp->mapwidth() + exp->startx();
+        // }
+
+		warthog::problem_instance pi(startid, goalid, verbose);
+		warthog::solution sol;
+
+		astar.get_path(pi, sol);
+
+		std::cout
+			<< i<<"\t"
+			<< alg_name << "\t"
+			<< sol.met_.nodes_expanded_ << "\t"
+			<< sol.met_.nodes_generated_ << "\t"
+			<< sol.met_.nodes_reopen_ << "\t"
+			<< sol.met_.nodes_surplus_ << "\t"
+			<< sol.met_.heap_ops_ << "\t"
+			<< sol.met_.time_elapsed_nano_ << "\t"
+			<< sol.sum_of_edge_costs_ << "\t"
+			<< (sol.path_.size()-1) << "\t"
+			<< scenmgr.last_file_loaded();
+		if(mapdims || solpath)
+		{
+			std::cout
+				<< "\t" << exp->mapwidth()
+				<< "\t" << exp->mapheight()
+				<< "\t" << exp->mapdepth();
+		}
+        std::cout << "\t" << piperoute;
+		if(solpath) { sol.print_path(std::cout); }
+		std::cout << std::endl;
+
+		if(checkopt) { check_optimality(sol, exp); }
+
+		if(piperoute) { astar.fill(sol.path_); }
+        
+        // post-processing for pipe routing feasibility & metrics
+        if(sol.path_.size() > 0)
+        {
+            std::vector<uint32_t> filled_path = expander.fill_path(sol.path_);
+            pr.add_path(filled_path);
+        }
+        else
+        {
+            pr.add_path(sol.path_);
+        }
+	}
+    std::vector<std::vector<uint32_t>> bends;
+    for(int k=0; k < pr.get_paths().size(); k++)
+    {
+        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
+    }
+    pr.set_paths(bends);
+    int num_failed_segs = pr.flexibility_check();
+    pr.get_flex_anal_metrics(std::cout);
+    pr.write_metrics(flexanal_outfile);
 }
 
 void
@@ -1143,7 +1295,7 @@ main(int argc, char** argv)
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
-		{"piperoute", no_argument, &piperoute, 1},
+		{"pr", required_argument, &piperoute, 0},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -1182,6 +1334,15 @@ main(int argc, char** argv)
 		std::string val = cfg.get_param_value("hotq");
 		hotq_vals.push_back(val);
 	}
+    
+    // piperouting takes additional arguments
+    std::vector<std::string> pr_vals;
+    while(cfg.get_num_values("pr") > 0)
+    {
+        std::string val = cfg.get_param_value("pr");
+        pr_vals.push_back(val);
+    }
+    piperoute = std::stoi(pr_vals[0]);
 
 	if(gen != "")
 	{
@@ -1361,6 +1522,12 @@ main(int argc, char** argv)
 	{
 		run_gdfs(scenmgr, mapfile, alg);
 	}
+
+    else if(alg == "pr")
+    {
+        run_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+    }
+
 	else
 	{
 		std::cerr << "err; invalid search algorithm: " << alg << "\n";
