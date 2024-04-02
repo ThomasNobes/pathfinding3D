@@ -177,6 +177,29 @@ warthog::scenario_manager::load_scenario(const char* filelocation)
 		    load_gppc_scenario(infile);
         }
 	}
+    else if(strstr(buf, "version PR"))
+    {
+        int oldpos = infile.tellg();  // stores the line position
+        char buf2[1024];
+        infile.getline(buf2, 1024);
+        char *tmp = strstr(buf2, ".3dmap");
+        if (tmp)
+        {
+            // SPL PipeRouting (PR) format voxel scenarios
+            // includes additional info---pipe diameter and touch points
+            char ch = '/';
+            std::string maplocation = 
+                str_filelocation.substr(0, str_filelocation.rfind(ch)+1)
+                + (std::string)buf2;
+            load_pr_voxel_scenario(infile, maplocation);
+        }
+        else
+        {
+            infile.seekg(oldpos); // return to previous line
+            // GPPC format scenarios
+		    load_gppc_scenario(infile);
+        }
+    }
 	else
 	{
 		std::cerr << "err; scenario_manager::load_scenario "
@@ -324,6 +347,85 @@ warthog::scenario_manager::load_spl_voxel_scenario(std::ifstream& infile, std::s
 			precision = dist.size() - (dist.find(".")+1);
 		}
 		experiments_.back()->set_precision(precision);
+	}
+
+    // sanity check
+    if(experiments_.size() == 0) { return; }
+
+    warthog::voxelmap vm(experiments_.at(0)->map().c_str());
+    for(uint32_t i = 0; i < experiments_.size(); i++)
+    {
+        if(experiments_.at(i)->map() != experiments_.at(0)->map())
+        {
+            std::cerr << "err; scenario file contains instances for multiple different maps\n";
+            exit(EINVAL);
+        }
+        if(vm.header_width() != experiments_.at(i)->mapwidth())
+        {
+            std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
+            exit(EINVAL);
+        }
+        if(vm.header_height() != experiments_.at(i)->mapheight())
+        {
+            std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
+            exit(EINVAL);
+        }
+        if(vm.header_depth() != experiments_.at(i)->mapdepth())
+        {
+            std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
+            exit(EINVAL);
+        }
+        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
+        {
+            std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
+            exit(EINVAL);
+        }
+        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
+        {
+            std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
+            exit(EINVAL);
+        }
+    }
+}
+
+void 
+warthog::scenario_manager::load_pr_voxel_scenario(std::ifstream& infile, std::string map)
+{
+    // differs from .3dscen format in that it includes pipe diameter and touch points
+    std::cout << "map: " << map << "\n";
+    // obtain the map size
+    unsigned int sizeX, sizeY, sizeZ;
+    std::ifstream mapfile;
+    mapfile.open(map,std::ios::in);
+	if(!mapfile.good())
+	{
+		std::cerr << "err; scenario_manager::load_scenario "
+		<< "Invalid map file: "<< map << std::endl;
+		mapfile.close();
+		exit(1);
+	}
+
+    unsigned int sx, sy, sz, gx, gy, gz, diam, stx, sty, stz, etx, ety, etz;
+	std::string dist = "1.00000"; // hardcoded for 5 decimal places (we do not know optimal sol)
+
+    std::string type;
+    mapfile >> type >> sizeX >> sizeY >> sizeZ;
+    mapfile.close();
+
+	while(infile>>sx>>sy>>sz>>gx>>gy>>gz>>diam>>stx>>sty>>stz>>etx>>ety>>etz)
+	{
+		experiments_.push_back(
+				new experiment(sx,sy,sz,gx,gy,gz,sizeX,sizeY,sizeZ,(double)diam,map));
+        pr_experiments_.push_back(
+                new experiment(stx,sty,stz,etx,ety,etz,sizeX,sizeY,sizeZ,(double)diam,map));
+
+		int precision = 0;
+		if(dist.find(".") != std::string::npos)
+		{
+			precision = dist.size() - (dist.find(".")+1);
+		}
+		experiments_.back()->set_precision(precision);
+		pr_experiments_.back()->set_precision(precision);
 	}
 
     // sanity check

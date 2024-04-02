@@ -68,6 +68,10 @@ class piperouting
                 uint32_t& num_unsupported_bends,
                 std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids);
 
+        // used for adding the touch points to the start and end of pipe path
+        std::vector<warthog::sn_id_t>
+        add_touch_points(std::vector<warthog::sn_id_t> path, uint32_t start, uint32_t end);
+
         // checks that all segments along the path are do not exceed thermal flexibility constraints
         bool
         flexibility_check();
@@ -141,7 +145,7 @@ class piperouting
         get_cost_by_supports(std::vector<int32_t> supports);
         
         // computes the direction of travel; from a node n1 to a node n2.
-        inline warthog::jps3D::direction
+        warthog::jps3D::direction
         compute_direction(uint32_t n1_id, uint32_t n2_id);
         
         void
@@ -160,6 +164,49 @@ class piperouting
         add_path(std::vector<uint32_t> path)
         {
             paths_.push_back(path);
+        }
+        
+        // creates a path from start to end (EXCLUDES end node)
+        // assumes that start and end are seperated only in one axis
+        std::vector<warthog::sn_id_t>
+        nozzle_path(uint32_t start, uint32_t end)
+        {
+            std::vector<warthog::sn_id_t> path = {0, 0};
+            // check direction from start to end node
+            warthog::jps3D::direction dir = compute_direction(start, end);
+            // find the node one step before the end node (i.e., subtract one step in )
+            uint32_t before_end = 0;
+            if(dir == warthog::jps3D::direction::NORTH)
+            {
+                before_end = end - support_map_->width();
+            }
+            else if(dir == warthog::jps3D::direction::SOUTH)
+            {
+                before_end = end + support_map_->width();
+            }
+            else if(dir == warthog::jps3D::direction::EAST)
+            {
+                before_end = end - 1;
+            }
+            else if(dir == warthog::jps3D::direction::WEST)
+            {
+                before_end = end + 1;
+            }
+            else if(dir == warthog::jps3D::direction::UP)
+            {
+                before_end = end - support_map_->width() * support_map_->height();
+            }
+            else if(dir == warthog::jps3D::direction::DOWN)
+            {
+                before_end = end + support_map_->width() * support_map_->height();
+            }
+            else
+            {
+                std::cerr << "Invalid direction for nozzle path" << std::endl;
+                return path;
+            }
+            path = {(warthog::sn_id_t)start, (warthog::sn_id_t)before_end};
+            return path;
         }
         
         void

@@ -29,6 +29,15 @@ warthog::piperouting::feasibility_check(
         flexibility_check();
 }
 
+// used for adding touch points to the solution
+std::vector<warthog::sn_id_t>
+warthog::piperouting::add_touch_points(std::vector<warthog::sn_id_t> path, uint32_t start_touch, uint32_t end_touch)
+{
+    path.insert(path.begin(), (warthog::sn_id_t)start_touch);
+    path.push_back((warthog::sn_id_t)end_touch);
+    return path;
+}
+
 // converts a full path to a list of bend nodes
 std::vector<uint32_t>
 warthog::piperouting::path_to_bends(std::vector<uint32_t> path)
@@ -470,7 +479,7 @@ warthog::piperouting::get_cost_by_supports(std::vector<int32_t> supports)
 }
 
 // computes the direction of travel; from a node n1 to a node n2.
-inline warthog::jps3D::direction
+warthog::jps3D::direction
 warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
 {
     if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }

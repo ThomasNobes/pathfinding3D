@@ -371,9 +371,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-		<< "\tnanos\tpcost\tplen\tmap";
+		<< "\tnanos\tpcost\tplen\tpfill\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
-    std::cout << "\tpfill";
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
 
@@ -397,6 +396,35 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625));
     pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29*std::pow(10,6)));
 
+    // used for adding initial nozzle segments as obstacles.
+    // this avoids earlier paths routing through what is a required nozzle for a later pipe
+    for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
+	{
+        int i = j;
+        
+		warthog::experiment* exp = scenmgr.get_experiment(i);
+        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
+
+		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
+				+ exp->starty() * exp->mapwidth() + exp->startx();
+		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+        
+        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
+        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
+
+        if(piperoute)
+        {
+            // fills in the path from start and target to their corresponding touch points
+            std::vector<warthog::sn_id_t> touch_to_start_path = pr.nozzle_path(start_touchid, startid);
+            std::vector<warthog::sn_id_t> touch_to_goal_path = pr.nozzle_path(goal_touchid, goalid);
+            astar.fill(touch_to_start_path);
+            astar.fill(touch_to_goal_path);
+        }
+    }
+
 	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         // load instances by diameter instead
@@ -404,11 +432,17 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         int i = j;
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
+        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
 
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+        
+        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
+        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
                 
         // // flip instance in order to search from higher Z-val to lower Z-val
         // if(exp->startz() > exp->goalz())
@@ -435,6 +469,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 			<< sol.met_.time_elapsed_nano_ << "\t"
 			<< sol.sum_of_edge_costs_ << "\t"
 			<< (sol.path_.size()-1) << "\t"
+            << piperoute << "\t"
 			<< scenmgr.last_file_loaded();
 		if(mapdims || solpath)
 		{
@@ -443,24 +478,32 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 				<< "\t" << exp->mapheight()
 				<< "\t" << exp->mapdepth();
 		}
-        std::cout << "\t" << piperoute;
-		if(solpath) { sol.print_path(std::cout); }
-		std::cout << std::endl;
+		if(solpath && !piperoute) { sol.print_path(std::cout); }
 
-		if(checkopt) { check_optimality(sol, exp); }
-
-		if(piperoute) { astar.fill(sol.path_); }
-        
         // post-processing for pipe routing feasibility & metrics
         if(sol.path_.size() > 0)
         {
-            std::vector<uint32_t> filled_path = expander.fill_path(sol.path_);
+            // adds touch points to the path ahead of flexibility analysis
+            std::vector<warthog::sn_id_t> path_with_touches = pr.add_touch_points(sol.path_, start_touchid, goal_touchid);
+            std::vector<uint32_t> filled_path = expander.fill_path(path_with_touches);
             pr.add_path(filled_path);
+            if(solpath && piperoute)
+            {
+                std::cout << "\tpath=";
+                for(auto &state : path_with_touches) { std::cout << state << " "; }
+            }
         }
         else
         {
             pr.add_path(sol.path_);
         }
+
+        // terminate metric line
+        std::cout << std::endl;
+
+		if(checkopt) { check_optimality(sol, exp); }
+
+		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
 	}
     std::vector<std::vector<uint32_t>> bends;
     for(int k=0; k < pr.get_paths().size(); k++)

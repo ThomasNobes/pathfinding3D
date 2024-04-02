@@ -51,6 +51,16 @@ class scenario_manager
 			return 0;
 		}
 
+        inline warthog::experiment* 
+		get_pr_experiment(unsigned int which) 
+		{ 
+			if(which < pr_experiments_.size())
+			{
+				return pr_experiments_[which]; 
+		   	}
+			return 0;
+		}
+
 		inline void 
 		add_experiment(warthog::experiment* newexp) 
 		{ 
@@ -84,8 +94,10 @@ class scenario_manager
 		void load_gppc_scenario(std::ifstream& infile);
         void load_movingai_voxel_scenario(std::ifstream& infile, std::string map);
         void load_spl_voxel_scenario(std::ifstream& infile, std::string map);
+        void load_pr_voxel_scenario(std::ifstream& infile, std::string map);
 
-		std::vector<warthog::experiment*> experiments_;		
+		std::vector<warthog::experiment*> experiments_;
+        std::vector<warthog::experiment*> pr_experiments_;
 		std::string sfile_;
 };
 
