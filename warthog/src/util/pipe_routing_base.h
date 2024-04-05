@@ -33,8 +33,8 @@ struct flexanal
     // metrics
     double max_stress;
     std::vector<double> axis_max_deflection;
-    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double>> segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
-    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double>> failed_segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
+    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double, double>> segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
+    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double, double>> failed_segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
 };
 
 class piperouting
@@ -237,7 +237,7 @@ class piperouting
             std::vector<double> diams;
             for(auto& d : diameters)
             {
-                diams.push_back((double)std::get<0>(d));
+                diams.push_back(std::get<0>(d));
             }
             external_pipe_diameters_ = diams;
         }
@@ -264,7 +264,17 @@ class piperouting
             {
                 os << axis << " ";
             }
-            os << "\nFailed Segments (" << flex_anal_metrics_.failed_segments.size() << "): " << std::endl;
+            std::cout << std::endl;
+            
+            std::vector<int> f_i = {};
+            for(auto& segment : flex_anal_metrics_.failed_segments)
+            {
+                f_i.push_back(std::get<1>(segment));
+            }
+            std::sort(f_i.begin(), f_i.end());
+            int num_failed_instances = std::unique(f_i.begin(), f_i.end()) - f_i.begin();
+            os << "Failed Instances: " << num_failed_instances << "\n";
+            os << "Failed Segments (" << flex_anal_metrics_.failed_segments.size() << "):\n";
             for(auto& segment : flex_anal_metrics_.failed_segments)
             {
                 int32_t sx, sy, sz, ex, ey, ez;
@@ -278,7 +288,8 @@ class piperouting
                         << ex << ", " << ey << ", " << ez << ")"
                         << ". aS_E: " << std::get<5>(segment)
                         << ", S_A: " << std::get<6>(segment)
-                        << ", Stress Ratio: " << std::get<7>(segment)
+                        << ", deltaUB: " << std::get<7>(segment)
+                        << ", Stress Ratio: " << std::get<8>(segment)
                         << "\n";
             }
         }
@@ -289,7 +300,7 @@ class piperouting
             std::ofstream outfile;
             outfile.open(out);
             outfile
-                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\tS_A\taS_E\tstress_ratio\n";
+                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
             for(auto& segment : flex_anal_metrics_.segments)
             {
                 outfile << std::get<1>(segment) << "\t"             // pipe_id
@@ -300,9 +311,10 @@ class piperouting
                         << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
                         << std::get<0>(segment).axis << "\t"        // axis (direction)
                         << std::get<0>(segment).diameter << "\t"    // diameter
-                        << std::get<5>(segment) << "\t"             // allowable stress S_A
-                        << std::get<6>(segment) << "\t"             // actual stress aS_E
-                        << std::get<7>(segment) << "\n";            // stress ratio
+                        << std::get<5>(segment) << "\t"             // actual stress aS_E
+                        << std::get<6>(segment) << "\t"             // allowable stress S_A
+                        << std::get<7>(segment) << "\t"             // delta Upper Bound
+                        << std::get<8>(segment) << "\n";            // stress ratio
             }
             outfile.close();
         }

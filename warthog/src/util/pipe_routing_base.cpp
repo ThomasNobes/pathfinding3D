@@ -82,10 +82,6 @@ warthog::piperouting::flexibility_check()
         // std::cout << "Checking path " << inst << " of size " << paths_[inst].size()-1 << std::endl;
         if(paths_[inst].size() == 0) { continue; }
         // fills segments with the corresponding segments along a path in the x, y, z directions
-        if(inst == 43 or inst == 44 or inst == 45)
-        {
-            std::cout << "Checking path " << inst << " of size " << paths_[inst].size()-1 << std::endl;
-        }
         std::vector<warthog::pipe_segment> segments = get_segment_lengths(paths_[inst], external_pipe_diameters_[inst]);
         int num_segments = segments.size();
 
@@ -93,11 +89,8 @@ warthog::piperouting::flexibility_check()
         std::vector<double> cubed_sum_of_segment_lengths(3, 0.0);
         for (int i = 0; i < num_segments; i++)
         {
-            cubed_sum_of_segment_lengths[segments[i].axis] += pow(segments[i].length, 3);
+            cubed_sum_of_segment_lengths[segments[i].axis] += pow(segments[i].length, 3.0);
         }
-
-        // calculates the constant term tau = 48S_A/ED
-        uint32_t tau = 48 * allowable_stress_[inst] / modulus_of_elasticity_[inst] / external_pipe_diameters_[inst];
 
         // std::cout << "cubed_sum_of_segment_lengths = " << cubed_sum_of_segment_lengths[0] << ", " << cubed_sum_of_segment_lengths[1] << ", " << cubed_sum_of_segment_lengths[2] << std::endl;
         uint32_t start_nozzle = paths_[inst][0];
@@ -127,17 +120,17 @@ warthog::piperouting::flexibility_check()
             delta_xyz[seg].resize(3);
             for(int axis=0; axis < 3; axis++)
             {
-                if(axis == segments[seg].axis)   // skip this coord (Length must be nonzero)
+                if(axis == segments[seg].axis && segments[seg].length != 0)   // skip this coord (Length must be nonzero)
                 {
                     continue;
                 }
-                delta_xyz[seg][axis] = pow(segments[seg].length, 3) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(axis + 1) % 3] + cubed_sum_of_segment_lengths[(axis + 2) % 3]);
+                delta_xyz[seg][axis] = pow(segments[seg].length, 3.0) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(segments[seg].axis + 1) % 3] + cubed_sum_of_segment_lengths[(segments[seg].axis + 2) % 3]);
                 if(delta_xyz[seg][axis] > delta_max[seg])
                 {
                     delta_max[seg] = delta_xyz[seg][axis];
                 }
             }
-            deltaUB[seg] = 48 * pow(segments[seg].length, 2) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / (external_pipe_diameters_[inst] * dMmPer10Cm_ / dMmPerIn_); // note that we want to convert diameter to inches
+            deltaUB[seg] = 48.0 * pow(segments[seg].length, 2.0) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / (dMmPer10Cm_ * (1.0/dMmPerIn_) * (external_pipe_diameters_[inst])); // note that we want to convert diameter to inches
             if(delta_max[seg]/deltaUB[seg] > max_stress)
             {
                 max_stress = delta_max[seg]/deltaUB[seg];
@@ -149,11 +142,11 @@ warthog::piperouting::flexibility_check()
                 num_fails++;
                 flex_anal_metrics_.failed_segments.push_back(std::tuple(segments[seg],
                         inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
-                        allowable_stress_[inst], delta_max[seg]/deltaUB[seg]));
+                        allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
             }
             flex_anal_metrics_.segments.push_back(std::tuple(segments[seg],
                         inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
-                        allowable_stress_[inst], delta_max[seg]/deltaUB[seg]));
+                        allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
         }
         // std::cout << "max_stress = " << max_stress << std::endl;
         flex_anal_metrics_.max_stress = max_stress;
@@ -200,7 +193,7 @@ warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double dia
             exit(0);
         }
         segment.voxlength = segment.length;
-        segment.length = segment.length * dMmPer10Cm_ / dMmPerFt_;
+        segment.length = dMmPer10Cm_ * (1.0/dMmPerFt_) * segment.length;
         segments[i] = segment;
     }
     return segments;

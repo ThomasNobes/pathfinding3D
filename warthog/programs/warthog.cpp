@@ -393,8 +393,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     // std::sort(diameters.begin(), diameters.end());
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
     pr.set_external_pipe_diameters(diameters);
-    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625));
-    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29*std::pow(10,6)));
+    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
+    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
 
     // used for adding initial nozzle segments as obstacles.
     // this avoids earlier paths routing through what is a required nozzle for a later pipe
