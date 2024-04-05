@@ -255,7 +255,7 @@ class piperouting
         }
 
         void
-        get_flex_anal_metrics(std::ostream& os)
+        print_flex_anal_metrics(std::ostream& os)
         {
             os << "Flexibility Analysis Metrics: " << std::endl;
             os << "Max Stress: " << flex_anal_metrics_.max_stress << std::endl;

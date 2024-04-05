@@ -512,7 +512,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     }
     pr.set_paths(bends);
     int num_failed_segs = pr.flexibility_check();
-    pr.get_flex_anal_metrics(std::cout);
+    if(verbose){pr.print_flex_anal_metrics(std::cout); }
     pr.write_metrics(flexanal_outfile);
 }
 
