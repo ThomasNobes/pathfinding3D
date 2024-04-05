@@ -78,13 +78,6 @@ warthog::fch_bb_expansion_policy::expand(
     }
 }
 
-void
-warthog::fch_bb_expansion_policy::get_xy(
-        warthog::sn_id_t nid, int32_t& x, int32_t& y)
-{
-    chd_->g_->get_xy((uint32_t)nid, x, y);
-}
-
 warthog::search_node* 
 warthog::fch_bb_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
@@ -107,7 +100,7 @@ warthog::fch_bb_expansion_policy::generate_target_node(
     t_level = get_level(t_graph_id);
     t_label = lab_->get_dfs_index(t_graph_id);
     
-    get_xy(t_graph_id, tx_, ty_);
+    chd_->g_->get_xy(t_graph_id, tx_, ty_);
 
     return generate(t_graph_id);
 }

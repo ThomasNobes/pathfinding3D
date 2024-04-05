@@ -101,24 +101,19 @@ class jps26c_expansion_policy : public expansion_policy
 			}
 		}
 
-		void
-		get_xy(sn_id_t node_id, int32_t& x, int32_t& y) { }
-
-		void
-		get_xyz(warthog::sn_id_t node_id, int32_t& x, int32_t& y, int32_t& z)
-		{
-			map_->to_unpadded_xyz((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
-		}
+        uint32_t
+        get_state(warthog::sn_id_t nid)
+        {
+            return map_->to_unpadded_id((uint32_t)nid);
+        }
 
 		void
 		print_node(warthog::search_node* n, std::ostream& out)
 		{
 			int32_t x, y, z;
-			get_xyz(n->get_id(), x, y, z);
-			out
-				<< "(" << x << ", " << y << ", " << z << ")...";
-			n->print(out);
-		}
+            map_->to_unpadded_xyz((uint32_t)n->get_id(), (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
+            out << "(" << x << ", " << y << ", " << z << ")...";
+        }
 
 		warthog::search_node*
 		generate_start_node(warthog::problem_instance* pi)

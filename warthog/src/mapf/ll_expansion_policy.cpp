@@ -99,12 +99,6 @@ warthog::ll_expansion_policy::expand(warthog::search_node* current,
 	} 
 }
 
-void
-warthog::ll_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y)
-{
-    map_->to_unpadded_xy((uint32_t)nid, (uint32_t&)x, (uint32_t&)y);
-}
-
 warthog::search_node* 
 warthog::ll_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)
