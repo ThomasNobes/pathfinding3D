@@ -51,3 +51,4 @@ warthog/compile_commands.json
 */.cache
 **/__pycache__/
 warthog/build
+!.clang-format
