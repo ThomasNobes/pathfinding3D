@@ -363,7 +363,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
-            
+
     // run_experiments(warthog::search* algo, std::string alg_name,
 	// 	warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
 	// 	bool mapdims, bool solpath, std::ostream& out,
@@ -381,139 +381,114 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     warthog::voxelmap supp_map(suppname.c_str());
     warthog::piperouting pr(&expander, &supp_map);
     
+    // reads solution paths from .pipes file (loaded from a JSON solution file from PPL Model run)
+    std::vector<std::vector<double>> pipe_data = pr.read_pipe_file("../../data/benchmark_gen/pipe_routing/json_files/MZN_pipe_segments.pipes");
+
     // create a vector of length number of experiments which stores the diameter of each experiment
     std::vector<std::tuple<double, int>> diameters;
-    for(int i=0; i < scenmgr.num_experiments(); i++)
+    for(int i=0; i < pipe_data.size(); i++)
     {
-        warthog::experiment* exp = scenmgr.get_experiment(i);
-        double diameter = exp->distance();
+        double diameter = pipe_data[i][2];
+        // double diameter = pipe_data[i][2] / 100;
         diameters.push_back(std::make_tuple(diameter, i));
     }
+
     // sort to order instances by diameter
     // std::sort(diameters.begin(), diameters.end());
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
     pr.set_external_pipe_diameters(diameters);
-    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625));
-    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29*std::pow(10,6)));
+    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
+    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
 
-    // used for adding initial nozzle segments as obstacles.
-    // this avoids earlier paths routing through what is a required nozzle for a later pipe
-    for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
-	{
-        int i = j;
-        
-		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
-
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
-				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-        
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
-
-        if(piperoute)
-        {
-            // fills in the path from start and target to their corresponding touch points
-            std::vector<warthog::sn_id_t> touch_to_start_path = pr.nozzle_path(start_touchid, startid);
-            std::vector<warthog::sn_id_t> touch_to_goal_path = pr.nozzle_path(goal_touchid, goalid);
-            astar.fill(touch_to_start_path);
-            astar.fill(touch_to_goal_path);
-        }
-    }
-
-	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
-	{
-        // load instances by diameter instead
-        // int i = std::get<1>(diameters[j]);
-        int i = j;
-        
-		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
-
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
-				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-        
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
-                
-        // // flip instance in order to search from higher Z-val to lower Z-val
-        // if(exp->startz() > exp->goalz())
-        // {
-        //     startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->goaly() * exp->mapwidth() + exp->goalx();
-        //     goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->starty() * exp->mapwidth() + exp->startx();
-        // }
-
-		warthog::problem_instance pi(startid, goalid, verbose);
-		warthog::solution sol;
-
-		astar.get_path(pi, sol);
-
-		std::cout
-			<< i<<"\t"
-			<< alg_name << "\t"
-			<< sol.met_.nodes_expanded_ << "\t"
-			<< sol.met_.nodes_generated_ << "\t"
-			<< sol.met_.nodes_reopen_ << "\t"
-			<< sol.met_.nodes_surplus_ << "\t"
-			<< sol.met_.heap_ops_ << "\t"
-			<< sol.met_.time_elapsed_nano_ << "\t"
-			<< sol.sum_of_edge_costs_ << "\t"
-			<< (sol.path_.size()-1) << "\t"
-            << piperoute << "\t"
-			<< scenmgr.last_file_loaded();
-		if(mapdims || solpath)
-		{
-			std::cout
-				<< "\t" << exp->mapwidth()
-				<< "\t" << exp->mapheight()
-				<< "\t" << exp->mapdepth();
-		}
-		if(solpath && !piperoute) { sol.print_path(std::cout); }
-
-        // post-processing for pipe routing feasibility & metrics
-        if(sol.path_.size() > 0)
-        {
-            // adds touch points to the path ahead of flexibility analysis
-            std::vector<warthog::sn_id_t> path_with_touches = pr.add_touch_points(sol.path_, start_touchid, goal_touchid);
-            std::vector<uint32_t> filled_path = expander.fill_path(path_with_touches);
-            pr.add_path(filled_path);
-            if(solpath && piperoute)
-            {
-                std::cout << "\tpath=";
-                for(auto &state : path_with_touches) { std::cout << state << " "; }
-            }
-        }
-        else
-        {
-            pr.add_path(sol.path_);
-        }
-
-        // terminate metric line
-        std::cout << std::endl;
-
-		if(checkopt) { check_optimality(sol, exp); }
-
-		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
-	}
-    std::vector<std::vector<uint32_t>> bends;
-    for(int k=0; k < pr.get_paths().size(); k++)
+    std::vector<std::vector<std::tuple<int, double>>> overstressed;
+    std::vector<std::vector<std::vector<uint32_t>>> bends;
+    for(int k=0; k < pipe_data.size(); k++)
     {
-        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
+        bends.push_back(pr.get_bends_path_from_pipe(pipe_data[k]));
+        overstressed.push_back(pr.get_stress_from_pipe(pipe_data[k]));
     }
-    pr.set_paths(bends);
+    std::cout << "Overstessed pipes:" << std::endl;
+    int num_os = 0;
+    for(int k=0; k < overstressed.size(); k++)
+    {
+        if(overstressed[k].size() > 0)
+        {
+            std::cout << "Pipe " << k << ": ";
+        }
+        for(int j=0; j < overstressed[k].size(); j++)
+        {
+            std::cout << "(" << std::get<0>(overstressed[k][j])
+                      << "," << std::get<1>(overstressed[k][j]) << ") ";
+            num_os++;
+        }
+        if(overstressed[k].size() > 0)
+        {
+            std::cout << std::endl;
+        }
+    }
+    std::cout << std::endl;
+    std::cout << "There are " << num_os << " overstressed pipes." << std::endl;
+    
+    pr.set_paths_xyz(bends);
     int num_failed_segs = pr.flexibility_check();
     pr.get_flex_anal_metrics(std::cout);
     pr.write_metrics(flexanal_outfile);
+    
+    
+    // outfile << std::get<1>(segment) << "\t"             // pipe_id
+    //                     << std::get<2>(segment) << "\t"             // seg_id
+    //                     << 0 << "\t"             // start node_id
+    //                     << 0 << "\t"             // end node_id
+    //                     << std::get<0>(segment).length << "\t"      // segment length
+    //                     << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
+    //                     << std::get<0>(segment).axis << "\t"        // axis (direction)
+    //                     << std::get<0>(segment).diameter << "\t"    // diameter
+    //                     << std::get<5>(segment) << "\t"             // allowable stress S_A
+    //                     << std::get<6>(segment) << "\t"             // actual stress aS_E
+    //                     << std::get<7>(segment) << "\n";            // stress ratio
+                        
+    std::cout <<std::endl;
+    // prints my pr overstressed pipes alongside overstressed from input
+    std::cout << "My overstressed pipes:" << std::endl;
+    warthog::flexanal fa_metrics = pr.access_flex_anal_metrics();
+    for(auto& segment : fa_metrics.failed_segments)
+    {
+        int32_t sx, sy, sz, ex, ey, ez;
+        sx = std::get<3>(segment)[0]; sy = std::get<3>(segment)[1]; sz = std::get<3>(segment)[2];
+        ex = std::get<4>(segment)[0]; ey = std::get<4>(segment)[1]; ez = std::get<4>(segment)[2];
+        // os << "Inst " << std::get<1>(segment)
+        //         << ", Segment " << std::get<2>(segment)
+        //         << ": " << " ("
+        //         << sx << ", " << sy << ", " << sz << ")" 
+        //         << " --> " << "("
+        //         << ex << ", " << ey << ", " << ez << ")"
+        //         << ". aS_E: " << std::get<5>(segment)
+        //         << ", S_A: " << std::get<6>(segment)
+        //         << ", Stress Ratio: " << std::get<7>(segment)
+        //         << "\n";
+        std::cout << std::fixed;
+        std::cout << "Inst " << std::get<1>(segment)
+                << ", Seg " << std::get<2>(segment)
+                // << ": " << " ("
+                // << sx << ", " << sy << ", " << sz << ")" 
+                // << "-->" << "("
+                // << ex << ", " << ey << ", " << ez << ")"
+                << ", aS_E: " << (int)std::get<5>(segment)
+                << ", sUB: " << (int)std::get<7>(segment)
+                << ", StressRatio: " << std::get<8>(segment);
+        for(int k=0; k < overstressed.size(); k++)
+        {
+            for(int j=0; j < overstressed[k].size(); j++)
+            {
+                if(k == std::get<1>(segment)      // if same instance
+                    && std::get<0>(overstressed[k][j]) == std::get<2>(segment)) // if same segment
+                {
+                    std::cout << ", inp stress: " << std::get<1>(overstressed[k][j]);
+                }
+            }
+        }
+        std::cout << std::endl;
+    }
 }
 
 void

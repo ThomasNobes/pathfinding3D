@@ -77,36 +77,22 @@ warthog::piperouting::flexibility_check()
     int num_fails = 0;
     flex_anal_metrics_.clear();                 // reset all flexibility metrics
 
-    for (int inst = 0; inst < paths_.size(); inst++)
+    for (int inst = 0; inst < paths_xyz_.size(); inst++)
     {
-        // std::cout << "Checking path " << inst << " of size " << paths_[inst].size()-1 << std::endl;
-        if(paths_[inst].size() == 0) { continue; }
+        if(paths_xyz_[inst].size() == 0) { continue; }
         // fills segments with the corresponding segments along a path in the x, y, z directions
-        if(inst == 43 or inst == 44 or inst == 45)
-        {
-            std::cout << "Checking path " << inst << " of size " << paths_[inst].size()-1 << std::endl;
-        }
-        std::vector<warthog::pipe_segment> segments = get_segment_lengths(paths_[inst], external_pipe_diameters_[inst]);
+        std::vector<warthog::pipe_segment> segments = get_segment_lengths(paths_xyz_[inst], external_pipe_diameters_[inst]);
         int num_segments = segments.size();
 
         // calculates the sum of the lengths of the segments in each direction (x, y, z = 0, 1, 2)
         std::vector<double> cubed_sum_of_segment_lengths(3, 0.0);
         for (int i = 0; i < num_segments; i++)
         {
-            cubed_sum_of_segment_lengths[segments[i].axis] += pow(segments[i].length, 3);
+            cubed_sum_of_segment_lengths[segments[i].axis] += pow(segments[i].length, 3.0);
         }
 
-        // calculates the constant term tau = 48S_A/ED
-        uint32_t tau = 48 * allowable_stress_[inst] / modulus_of_elasticity_[inst] / external_pipe_diameters_[inst];
-
-        // std::cout << "cubed_sum_of_segment_lengths = " << cubed_sum_of_segment_lengths[0] << ", " << cubed_sum_of_segment_lengths[1] << ", " << cubed_sum_of_segment_lengths[2] << std::endl;
-        uint32_t start_nozzle = paths_[inst][0];
-        uint32_t end_nozzle = paths_[inst][paths_[inst].size()-1];
-        uint32_t sx, sy, sz, ex, ey, ez;
-        support_map_->to_padded_xyz(start_nozzle, sx, sy, sz);
-        support_map_->to_padded_xyz(end_nozzle, ex, ey, ez);
-        std::vector<uint32_t> path_start = {sx, sy, sz};
-        std::vector<uint32_t> path_end = {ex, ey, ez};
+        std::vector<uint32_t> path_start = paths_xyz_[inst].front();    // start nozzle
+        std::vector<uint32_t> path_end = paths_xyz_[inst].back();       // end nozzle
 
         thermal_expansion.resize(3);
         for(int axis=0; axis < 3; axis++)
@@ -123,39 +109,38 @@ warthog::piperouting::flexibility_check()
 
         for(int seg=0; seg < num_segments; seg++)
         {
-            // std::cout << "segment " << seg << " of length " << segments[seg].length << std::endl;
             delta_xyz[seg].resize(3);
-            for(int axis=0; axis < 3; axis++)
+            for(int axis=3; axis--;)
             {
-                if(axis == segments[seg].axis)   // skip this coord (Length must be nonzero)
+                if(axis == segments[seg].axis && segments[seg].length != 0)   // skip this coord (Length must be nonzero)
+                // if(axis == segments[seg].axis)   // skip this coord (Length must be nonzero)
                 {
                     continue;
                 }
-                delta_xyz[seg][axis] = pow(segments[seg].length, 3) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(axis + 1) % 3] + cubed_sum_of_segment_lengths[(axis + 2) % 3]);
+                delta_xyz[seg][axis] = pow(segments[seg].length, 3.0) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(segments[seg].axis + 1) % 3] + cubed_sum_of_segment_lengths[(segments[seg].axis + 2) % 3]);
                 if(delta_xyz[seg][axis] > delta_max[seg])
                 {
                     delta_max[seg] = delta_xyz[seg][axis];
                 }
             }
-            deltaUB[seg] = 48 * pow(segments[seg].length, 2) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / (external_pipe_diameters_[inst] * dMmPer10Cm_ / dMmPerIn_); // note that we want to convert diameter to inches
+            // deltaUB[seg] = 48 * pow(segments[seg].length, 2) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / (external_pipe_diameters_[inst] * dMmPer10Cm_ / dMmPerIn_); // note that we want to convert diameter to inches
+            deltaUB[seg] = 48.0 * pow(segments[seg].length, 2.0) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / ((1.0/dMmPerIn_) * external_pipe_diameters_[inst]); // assume that the diameters were read from .pipes in mm
             if(delta_max[seg]/deltaUB[seg] > max_stress)
             {
                 max_stress = delta_max[seg]/deltaUB[seg];
             }
-            // std::cout << "delta_max = " << delta_max[seg] << ", deltaUB = " << deltaUB[seg] << ", stress ratio = " << delta_max[seg]/deltaUB[seg] << std::endl;
             aS_E[seg] = allowable_stress_[inst] * delta_max[seg] / deltaUB[seg];
             if(delta_max[seg]/deltaUB[seg] > 1)
             {
                 num_fails++;
                 flex_anal_metrics_.failed_segments.push_back(std::tuple(segments[seg],
                         inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
-                        allowable_stress_[inst], delta_max[seg]/deltaUB[seg]));
+                        allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
             }
             flex_anal_metrics_.segments.push_back(std::tuple(segments[seg],
                         inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
-                        allowable_stress_[inst], delta_max[seg]/deltaUB[seg]));
+                        allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
         }
-        // std::cout << "max_stress = " << max_stress << std::endl;
         flex_anal_metrics_.max_stress = max_stress;
     }
     return num_fails == 0;
@@ -163,21 +148,21 @@ warthog::piperouting::flexibility_check()
 
 // collects segment lengths from each segment along a path, stores them separately in the x, y, z directions
 std::vector<warthog::pipe_segment>
-warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double diameter)
+warthog::piperouting::get_segment_lengths(std::vector<std::vector<uint32_t>> path, double diameter)
 {
     std::vector<warthog::pipe_segment> segments;
     segments.resize(path.size()-1);
     for (int i = 0; i < path.size()-1; i++)
     {
-        warthog::jps3D::direction dir = compute_direction(path[i], path[i+1]);
+        warthog::jps3D::direction dir = compute_direction_xyz(path[i], path[i+1]);
         warthog::pipe_segment segment;
         segment.start = path[i];
         segment.end = path[i+1];
         segment.diameter = diameter;
 
         uint32_t x1, y1, z1, x2, y2, z2;
-        support_map_->to_padded_xyz(segment.start, x1, y1, z1);
-        support_map_->to_padded_xyz(segment.end, x2, y2, z2);
+        x1 = segment.start[0]; y1 = segment.start[1]; z1 = segment.start[2];
+        x2 = segment.end[0]; y2 = segment.end[1]; z2 = segment.end[2];
 
         if(dir == warthog::jps3D::direction::EAST || dir == warthog::jps3D::direction::WEST)
         {   
@@ -200,7 +185,7 @@ warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double dia
             exit(0);
         }
         segment.voxlength = segment.length;
-        segment.length = segment.length * dMmPer10Cm_ / dMmPerFt_;
+        segment.length = (1.0/dMmPerFt_) * segment.length;
         segments[i] = segment;
     }
     return segments;
@@ -478,6 +463,7 @@ warthog::piperouting::get_cost_by_supports(std::vector<int32_t> supports)
     return std::accumulate(supports.begin(), supports.end(), 0);
 }
 
+
 // computes the direction of travel; from a node n1 to a node n2.
 warthog::jps3D::direction
 warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
@@ -487,6 +473,51 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
     int32_t x, y, z, x2, y2, z2;
     warthog::helpers::index_to_xyz(n1_id, support_map_->width(), support_map_->height(), x, y, z);
     warthog::helpers::index_to_xyz(n2_id, support_map_->width(), support_map_->height(), x2, y2, z2);
+    warthog::jps3D::direction dir = warthog::jps3D::NONE;
+
+    if(z2 == z)
+    {
+        if(y2 == y)
+        {
+            if(x2 > x)
+            {
+                dir = warthog::jps3D::EAST;
+            }
+            else
+            {
+                dir = warthog::jps3D::WEST;
+            }
+        }
+        else if(y2 < y)
+        {
+            dir = warthog::jps3D::NORTH;
+        }
+        else // y2 > y
+        {
+            dir = warthog::jps3D::SOUTH;
+        }
+    }
+    else if(z2 < z)
+    {
+        dir = warthog::jps3D::DOWN;
+    }
+    else // z2 > z
+    {
+        dir = warthog::jps3D::UP;
+    }
+    assert(dir != warthog::jps3D::NONE);
+    return dir;
+}
+
+// computes the direction of travel; from a node n1 to a node n2.
+warthog::jps3D::direction
+warthog::piperouting::compute_direction_xyz(std::vector<uint32_t> n1_id, std::vector<uint32_t> n2_id)
+{
+    // if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
+
+    int32_t x, y, z, x2, y2, z2;
+    x = n1_id[0]; y = n1_id[1]; z = n1_id[2];
+    x2 = n2_id[0]; y2 = n2_id[1]; z2 = n2_id[2];
     warthog::jps3D::direction dir = warthog::jps3D::NONE;
 
     if(z2 == z)

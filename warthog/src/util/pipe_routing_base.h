@@ -13,8 +13,8 @@ namespace warthog
     
 struct pipe_segment
 {
-    uint32_t start;
-    uint32_t end;
+    std::vector<uint32_t> start;
+    std::vector<uint32_t> end;
     double length;
     double voxlength;
     double diameter;
@@ -33,8 +33,8 @@ struct flexanal
     // metrics
     double max_stress;
     std::vector<double> axis_max_deflection;
-    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double>> segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
-    std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double>> failed_segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
+    std::vector<std::tuple<warthog::pipe_segment, int, int, std::vector<uint32_t>, std::vector<uint32_t>, double, double, double, double>> segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
+    std::vector<std::tuple<warthog::pipe_segment, int, int, std::vector<uint32_t>, std::vector<uint32_t>, double, double, double, double>> failed_segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
 };
 
 class piperouting
@@ -78,7 +78,7 @@ class piperouting
 
         // collects segment lengths from each segment along a path, stores them separately in the x, y, z directions
         std::vector<warthog::pipe_segment>
-        get_segment_lengths(std::vector<uint32_t> path, double diameter);
+        get_segment_lengths(std::vector<std::vector<uint32_t>> path, double diameter);
 
         // calculates the thermal stress in one direction in respect to the two others
         bool
@@ -147,7 +147,11 @@ class piperouting
         // computes the direction of travel; from a node n1 to a node n2.
         warthog::jps3D::direction
         compute_direction(uint32_t n1_id, uint32_t n2_id);
-        
+
+        // computes the direction of travel; from a node n1 to a node n2.
+        warthog::jps3D::direction
+        compute_direction_xyz(std::vector<uint32_t> n1_id, std::vector<uint32_t> n2_id);
+
         void
         add_path(std::vector<warthog::sn_id_t> path)
         {
@@ -209,10 +213,120 @@ class piperouting
             return path;
         }
         
+        // read a .pipe file
+        std::vector<std::vector<double>>
+        read_pipe_file(std::string filename)
+        {
+            std::vector<std::vector<double>> pipes;
+            std::ifstream infile;
+            infile.open(filename);
+            if(infile.is_open())
+            {
+                std::string header;
+                std::getline(infile, header);
+                int num_pipes = std::stoi(header);
+                // std::cout << "Reading " << num_pipes << " pipes from " << filename << std::endl;
+                
+                // read as many pipes as the header indicates
+                for(int i = 0; i < num_pipes; i++)
+                {
+                    std::string line;
+                    std::getline(infile, line);
+                    std::vector<double> pipe;
+                    std::istringstream iss(line);
+                    std::string pipe_id_str;
+                    iss >> pipe_id_str; // need to remove P[129]
+                    // std::cout << "Pipe ID: " << pipe_id_str.substr(1) << std::endl;
+                    double pipe_id = (double)std::stoi(pipe_id_str.substr(1));
+                    pipe.push_back(pipe_id);
+                    double val;
+                    while(iss >> val)
+                    {
+                        pipe.push_back(val);
+                    }
+                    
+                    // read as many segments as the pipe indicates
+                    int num_segs = pipe[1];
+                    for(int j = 0; j < num_segs; j++)
+                    {
+                        std::getline(infile, line);
+                        std::istringstream iss(line);
+                        std::string seg_id_str;
+                        iss >> seg_id_str;  // need to remove Pipe_P129_Segm_[0001]_
+                        // std::cout << "Segment ID: " << seg_id_str.substr(15,4) << std::endl;
+                        double seg_id = (double)std::stoi(seg_id_str.substr(15, 4));
+                        pipe.push_back(seg_id);
+                        while(iss >> val)
+                        {
+                            pipe.push_back(val);
+                        }
+                    }
+                    // print(pipe)
+                    // for(auto& p : pipe)
+                    // {
+                    //     std::cout << p << " ";
+                    // }
+                    // std::cout << std::endl;
+                    pipes.push_back(pipe);
+                }
+            }
+            else
+            {
+                std::cerr << "Error: could not open file " << filename << std::endl;
+            }
+            infile.close();
+            return pipes;
+        }
+
+        std::vector<std::vector<uint32_t>>
+        get_bends_path_from_pipe(std::vector<double> pipe)
+        {
+            std::vector<std::vector<uint32_t>> path;
+            int num_segs = pipe[1];
+            for(int i = 0; i < num_segs; i++)
+            {
+                int seg_ind = 3 + i * 8;
+                uint32_t bend_id = pipe[seg_ind];
+                uint32_t bend_sx = pipe[seg_ind + 1];
+                uint32_t bend_sy = pipe[seg_ind + 2];
+                uint32_t bend_sz = pipe[seg_ind + 3];
+                path.push_back({bend_sz, bend_sy, bend_sx});
+            }
+            int seg_ind = 3 + (num_segs-1) * 8;
+            uint32_t bend_ex = pipe[seg_ind + 4];
+            uint32_t bend_ey = pipe[seg_ind + 5];
+            uint32_t bend_ez = pipe[seg_ind + 6];
+            path.push_back({bend_ez, bend_ey, bend_ex});
+            return path;
+        }
+
+        std::vector<std::tuple<int, double>>
+        get_stress_from_pipe(std::vector<double> pipe)
+        {
+            std::vector<std::tuple<int, double>> overstressed;
+            int num_segs = pipe[1];
+            for(int i = 0; i < num_segs; i++)
+            {
+                int seg_ind = 3 + i * 8;
+                double stress = pipe[seg_ind + 7];
+                if (stress >= 1.0)
+                {
+                    overstressed.push_back(std::tuple(i, stress));
+                }
+            }
+            return overstressed;
+        }
+        
         void
         set_paths(std::vector<std::vector<uint32_t>> paths)
         {
             paths_ = paths;
+        }
+
+        void
+        set_paths_xyz(std::vector<std::vector<std::vector<uint32_t>>> paths)
+        {
+            paths_xyz_ = paths;
         }
         
         // converts a full path to a list of bend nodes
@@ -237,7 +351,7 @@ class piperouting
             std::vector<double> diams;
             for(auto& d : diameters)
             {
-                diams.push_back((double)std::get<0>(d));
+                diams.push_back(std::get<0>(d));
             }
             external_pipe_diameters_ = diams;
         }
@@ -264,23 +378,40 @@ class piperouting
             {
                 os << axis << " ";
             }
-            os << "\nFailed Segments (" << flex_anal_metrics_.failed_segments.size() << "): " << std::endl;
+
+            std::vector<int> f_i = {};
+            for(auto& segment : flex_anal_metrics_.failed_segments)
+            {
+                f_i.push_back(std::get<1>(segment));
+            }
+            std::sort(f_i.begin(), f_i.end());
+            int num_failed_instances = std::unique(f_i.begin(), f_i.end()) - f_i.begin();
+
+            os << "\nFailed Instances: " << num_failed_instances << "\n";
+            os << "Failed Segments (" << flex_anal_metrics_.failed_segments.size() << "): " << std::endl;
             for(auto& segment : flex_anal_metrics_.failed_segments)
             {
                 int32_t sx, sy, sz, ex, ey, ez;
-                expander_->get_xyz(std::get<3>(segment), sx, sy, sz);
-                expander_->get_xyz(std::get<4>(segment), ex, ey, ez);
+                sx = std::get<3>(segment)[0]; sy = std::get<3>(segment)[1]; sz = std::get<3>(segment)[2];
+                ex = std::get<4>(segment)[0]; ey = std::get<4>(segment)[1]; ez = std::get<4>(segment)[2];
                 os << "Inst " << std::get<1>(segment)
                         << ", Segment " << std::get<2>(segment)
-                        << ": " << std::get<3>(segment) << " ("
+                        << ": " << " ("
                         << sx << ", " << sy << ", " << sz << ")" 
-                        << " --> " << std::get<3>(segment) << " ("
+                        << " --> " << "("
                         << ex << ", " << ey << ", " << ez << ")"
                         << ". aS_E: " << std::get<5>(segment)
                         << ", S_A: " << std::get<6>(segment)
-                        << ", Stress Ratio: " << std::get<7>(segment)
+                        << ", sUB: " << std::get<7>(segment)
+                        << ", Stress Ratio: " << std::get<8>(segment)
                         << "\n";
             }
+        }
+
+        warthog::flexanal
+        access_flex_anal_metrics()
+        {
+            return flex_anal_metrics_;
         }
 
         void
@@ -289,20 +420,22 @@ class piperouting
             std::ofstream outfile;
             outfile.open(out);
             outfile
-                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\tS_A\taS_E\tstress_ratio\n";
+                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tsUB\tdeltaMax\tstress_ratio\n";
             for(auto& segment : flex_anal_metrics_.segments)
             {
                 outfile << std::get<1>(segment) << "\t"             // pipe_id
                         << std::get<2>(segment) << "\t"             // seg_id
-                        << std::get<3>(segment) << "\t"             // start node_id
-                        << std::get<4>(segment) << "\t"             // end node_id
+                        << 0 << "\t"             // start node_id
+                        << 0 << "\t"             // end node_id
                         << std::get<0>(segment).length << "\t"      // segment length
                         << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
                         << std::get<0>(segment).axis << "\t"        // axis (direction)
                         << std::get<0>(segment).diameter << "\t"    // diameter
-                        << std::get<5>(segment) << "\t"             // allowable stress S_A
-                        << std::get<6>(segment) << "\t"             // actual stress aS_E
-                        << std::get<7>(segment) << "\n";            // stress ratio
+                        << std::get<5>(segment) << "\t"             // actual stress aS_E
+                        << std::get<6>(segment) << "\t"             // allowable stress S_A
+                        << std::get<7>(segment) << "\t"             // stress Upper Bound
+                        << std::get<7>(segment) * std::get<8>(segment) << "\t"             // maximum deflection (deltaMax)
+                        << std::get<8>(segment) << "\n";            // stress ratio
             }
             outfile.close();
         }
@@ -314,6 +447,7 @@ class piperouting
         
         
         std::vector<std::vector<uint32_t>> paths_;           // solution paths for each pipe (each path is a vector of jumpnode ids - bends)
+        std::vector<std::vector<std::vector<uint32_t>>> paths_xyz_;           // solution paths for each pipe (each path is a vector of {x,y,z} - bends)
         std::vector<std::vector<uint32_t>> alternatives_;    // alternative paths for each pipe that satisfy constraints
         
         int32_t min_height_cutoff_;                          // min height allowed for pipes to be near the ground
