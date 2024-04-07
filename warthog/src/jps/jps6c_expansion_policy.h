@@ -156,7 +156,8 @@ class jps6c_expansion_policy : public expansion_policy
 			// set the label of each node to 0 (blocked)
 			for(uint32_t i = 0; i < filled.size(); i++)
 			{
-				map_->set_label(filled[i], 0);
+                // node ids from sol.path_ must be converted to padded id
+				map_->set_label(map_->to_padded_id(filled[i]), 0);
 			}
 		}
 
@@ -168,14 +169,14 @@ class jps6c_expansion_policy : public expansion_policy
             {
                 // convert current and next node_ids to x, y, z coords
                 int32_t x1, y1, z1, x2, y2, z2;
-                get_xyz(node_ids[i], x1, y1, z1);
-                get_xyz(node_ids[i+1], x2, y2, z2);
+                map_->to_unpadded_xyz_uid(node_ids[i], (uint32_t&)x1, (uint32_t&)y1, (uint32_t&)z1);
+                map_->to_unpadded_xyz_uid(node_ids[i+1], (uint32_t&)x2, (uint32_t&)y2, (uint32_t&)z2);
                 // fill in the path between the two nodes
                 std::vector<std::array<int32_t, 3>> filled = fill_local(x1, y1, z1, x2, y2, z2);
                 // // convert and add each coordinate to the full path as a node_id
                 for(auto& node : filled)
                 {
-                    full_path.push_back(map_->to_padded_id(node[0], node[1], node[2]));
+                    full_path.push_back(map_->to_unpadded_id(node[0], node[1], node[2]));
                 }
             }
             return full_path;

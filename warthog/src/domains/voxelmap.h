@@ -86,23 +86,34 @@ class voxelmap
 		inline void
 		to_unpadded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
-			z = padded_id / (padded_width_ * padded_height_);
-			int a = padded_id - (padded_width_ * padded_height_ * z);
-			z -= padded_planes_before_first_plane_;
+			z = (int32_t)(padded_id / (padded_width_ * padded_height_));
+			int32_t a = (int32_t)(padded_id - (padded_width_ * padded_height_ * z));
+			z -= (int32_t)(padded_planes_before_first_plane_);
 			// remove padding from padded index 'a' on first layer
-			a -= padded_rows_before_first_row_* padded_width_;
-			y = a / padded_width_;
-			x = a % padded_width_;
+			a -= (int32_t)(padded_rows_before_first_row_* padded_width_);
+			y = (int32_t)(a / padded_width_);
+			x = (int32_t)(a % padded_width_);
 		}
 
 		inline void
 		to_padded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
-			z = padded_id / (padded_width_ * padded_height_);
-			int a = padded_id - (padded_width_ * padded_height_ * z);
-			y = a / padded_width_;
-			x = a % padded_width_;
+			z = (int32_t)(padded_id / (padded_width_ * padded_height_));
+			int32_t a = (int32_t)(padded_id - (padded_width_ * padded_height_ * z));
+			y = (int32_t)(a / padded_width_);
+			x = (int32_t)(a % padded_width_);
 		}
+
+        // same as to_unpadded_xyz but takes an unpadded id as the input
+        inline void
+        to_unpadded_xyz_uid(uint32_t unpadded_id, uint32_t& x, uint32_t& y, uint32_t& z)
+        {
+            z = (int32_t)(unpadded_id / (header_.width_ * header_.height_));
+            int32_t a = (int32_t)(unpadded_id - (header_.width_ * header_.height_ * z));
+            y = (int32_t)(a / header_.width_);
+            x = (int32_t)(a % header_.width_);
+        }
+        
 
 		// fetches a contiguous set of tiles from three adjacent rows. each row is
 		// 32 tiles long. the middle row begins with tile padded_id. the other tiles

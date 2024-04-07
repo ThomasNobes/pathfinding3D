@@ -1,7 +1,7 @@
 #include "pipe_routing_base.h"
 
-warthog::piperouting::piperouting(warthog::expansion_policy* expander, warthog::voxelmap* support_map)
-        : expander_(expander), support_map_(support_map) { }
+warthog::piperouting::piperouting(warthog::voxelmap* support_map)
+        : support_map_(support_map) { }
 
 // overall feasibility check: ensures all constraints are met
 bool
@@ -42,25 +42,28 @@ warthog::piperouting::add_touch_points(std::vector<warthog::sn_id_t> path, uint3
 std::vector<uint32_t>
 warthog::piperouting::path_to_bends(std::vector<uint32_t> path)
 {
-    if(path.size() == 0) { return {}; }
+    if(path.size() == 0) { return {}; } // ignore paths without solutions
     std::vector<uint32_t> bends = {};
-    bends.push_back(path[0]); // add the start nozzle location
+    bends.push_back(path.front()); // add the start nozzle location
     // loop through the path and add a bend when the direction changes
     int i = 0; int j = 1;
+    warthog::jps3D::direction curr_dir = compute_direction(path[i], path[j]);
+    warthog::jps3D::direction next_dir;
+    // compute the direction of travel from node i to node j
     while(i < path.size() && j < path.size()-1)
     {
-        // compute the direction of travel from node i to node j
-        warthog::jps3D::direction dir = compute_direction(path[i], path[j]);
         // if the direction changes, add a bend
-        if(dir != compute_direction(path[j], path[j+1]))
+        next_dir = compute_direction(path[j], path[j+1]);
+        if(curr_dir != next_dir)
         {
             bends.push_back(path[j]);
+            curr_dir = next_dir;
             i = j;
         }
         j++;
-    }   
+    }
     // add the end nozzle location
-    bends.push_back(path[path.size()-1]);
+    bends.push_back(path.back());
     return bends;
 }
 
@@ -79,8 +82,7 @@ warthog::piperouting::flexibility_check()
 
     for (int inst = 0; inst < paths_.size(); inst++)
     {
-        // std::cout << "Checking path " << inst << " of size " << paths_[inst].size()-1 << std::endl;
-        if(paths_[inst].size() == 0) { continue; }
+        if(paths_[inst].size() == 0) { continue; } // ignore paths without solutions
         // fills segments with the corresponding segments along a path in the x, y, z directions
         std::vector<warthog::pipe_segment> segments = get_segment_lengths(paths_[inst], external_pipe_diameters_[inst]);
         int num_segments = segments.size();
@@ -96,8 +98,8 @@ warthog::piperouting::flexibility_check()
         uint32_t start_nozzle = paths_[inst][0];
         uint32_t end_nozzle = paths_[inst][paths_[inst].size()-1];
         uint32_t sx, sy, sz, ex, ey, ez;
-        support_map_->to_padded_xyz(start_nozzle, sx, sy, sz);
-        support_map_->to_padded_xyz(end_nozzle, ex, ey, ez);
+        support_map_->to_unpadded_xyz_uid(start_nozzle, sx, sy, sz);
+        support_map_->to_unpadded_xyz_uid(end_nozzle, ex, ey, ez);
         std::vector<uint32_t> path_start = {sx, sy, sz};
         std::vector<uint32_t> path_end = {ex, ey, ez};
 
@@ -169,8 +171,8 @@ warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double dia
         segment.diameter = diameter;
 
         uint32_t x1, y1, z1, x2, y2, z2;
-        support_map_->to_padded_xyz(segment.start, x1, y1, z1);
-        support_map_->to_padded_xyz(segment.end, x2, y2, z2);
+        support_map_->to_unpadded_xyz_uid(segment.start, x1, y1, z1);
+        support_map_->to_unpadded_xyz_uid(segment.end, x2, y2, z2);
 
         if(dir == warthog::jps3D::direction::EAST || dir == warthog::jps3D::direction::WEST)
         {   
@@ -236,7 +238,7 @@ warthog::piperouting::supported_bends_check(uint32_t& num_unsupported_bends,
         for(int j = 0; j < paths_[inst].size(); j++)
         {
             // verify the bend is supported by a module or support structure (or close to the ground)
-            if(!support_map_->get_label(paths_[inst][j]))
+            if(!support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
             {
                 flag = false;
                 num_unsupported_bends++;
@@ -275,7 +277,7 @@ warthog::piperouting::min_height_check()
         for(int j = 0; j < paths_[inst].size(); j++)
         {
             int32_t x, y, z;
-            expander_->get_xyz(paths_[inst][j], x, y, z);
+            support_map_->to_unpadded_xyz_uid(paths_[inst][j], (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
             if(z < min_height_cutoff_)
             {
                 return false;
@@ -369,8 +371,8 @@ int32_t
 warthog::piperouting::get_seg_length(int32_t nid1, int32_t nid2)
 {
     int32_t x1, y1, z1, x2, y2, z2;
-    expander_->get_xyz(nid1, x1, y1, z1);
-    expander_->get_xyz(nid2, x2, y2, z2);
+    support_map_->to_unpadded_xyz_uid(nid1, (uint32_t&)x1, (uint32_t&)y1, (uint32_t&)z1);
+    support_map_->to_unpadded_xyz_uid(nid2, (uint32_t&)x2, (uint32_t&)y2, (uint32_t&)z2);
     return std::ceil(abs(x1-x2) + abs(y1-y2) + abs(z1-z2));
 }
 
@@ -404,9 +406,9 @@ warthog::piperouting::bend_type
 warthog::piperouting::get_bend_type(int32_t nid1, int32_t nid2, int32_t nid3)
 {
     int32_t x1, y1, z1, x2, y2, z2, x3, y3, z3;
-    expander_->get_xyz(nid1, x1, y1, z1);
-    expander_->get_xyz(nid2, x2, y2, z2);
-    expander_->get_xyz(nid3, x3, y3, z3);
+    support_map_->to_unpadded_xyz_uid(nid1, (uint32_t&)x1, (uint32_t&)y1, (uint32_t&)z1);
+    support_map_->to_unpadded_xyz_uid(nid2, (uint32_t&)x2, (uint32_t&)y2, (uint32_t&)z2);
+    support_map_->to_unpadded_xyz_uid(nid3, (uint32_t&)x3, (uint32_t&)y3, (uint32_t&)z3);
     if(x1 == x2 && x2 == x3)
     {
         return warthog::piperouting::bend_type::STRAIGHT;
@@ -477,10 +479,9 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
 {
     if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
 
-    int32_t x, y, z, x2, y2, z2;
-    warthog::helpers::index_to_xyz(n1_id, support_map_->width(), support_map_->height(), x, y, z);
-    warthog::helpers::index_to_xyz(n2_id, support_map_->width(), support_map_->height(), x2, y2, z2);
-    warthog::jps3D::direction dir = warthog::jps3D::NONE;
+    uint32_t x, y, z, x2, y2, z2;
+    support_map_->to_unpadded_xyz_uid(n1_id, x, y, z);
+    support_map_->to_unpadded_xyz_uid(n2_id, x2, y2, z2);
 
     if(z2 == z)
     {
@@ -488,30 +489,32 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
         {
             if(x2 > x)
             {
-                dir = warthog::jps3D::EAST;
+                return warthog::jps3D::EAST;
             }
-            else
+            else if(x2 < x)
             {
-                dir = warthog::jps3D::WEST;
+                return warthog::jps3D::WEST;
             }
+            else { assert(("Invalid direction from n1_id to n2_id", false)); }
         }
         else if(y2 < y)
         {
-            dir = warthog::jps3D::NORTH;
+            return warthog::jps3D::NORTH;
         }
-        else // y2 > y
+        else if(y2 > y)
         {
-            dir = warthog::jps3D::SOUTH;
+            return warthog::jps3D::SOUTH;
         }
+        else { assert(("Invalid direction from n1_id to n2_id", false)); }
     }
     else if(z2 < z)
     {
-        dir = warthog::jps3D::DOWN;
+        return warthog::jps3D::DOWN;
     }
-    else // z2 > z
+    else if(z2 > z)
     {
-        dir = warthog::jps3D::UP;
+        return warthog::jps3D::UP;
     }
-    assert(dir != warthog::jps3D::NONE);
-    return dir;
+    assert(("Invalid direction from n1_id to n2_id", false));
+    return warthog::jps3D::NONE;
 }

@@ -379,7 +379,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     std::string suppname = pr_vals[1];
     std::string flexanal_outfile = pr_vals[2];
     warthog::voxelmap supp_map(suppname.c_str());
-    warthog::piperouting pr(&expander, &supp_map);
+    warthog::piperouting pr(&supp_map);
     
     // create a vector of length number of experiments which stores the diameter of each experiment
     std::vector<std::tuple<double, int>> diameters;

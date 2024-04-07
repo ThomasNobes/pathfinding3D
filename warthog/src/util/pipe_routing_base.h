@@ -40,7 +40,7 @@ struct flexanal
 class piperouting
 {
     public:
-        piperouting(warthog::expansion_policy* expander, warthog::voxelmap* support_map);
+        piperouting(warthog::voxelmap* support_map);
         ~piperouting() {};
 
         enum bend_type
@@ -178,11 +178,11 @@ class piperouting
             uint32_t before_end = 0;
             if(dir == warthog::jps3D::direction::NORTH)
             {
-                before_end = end - support_map_->width();
+                before_end = end + support_map_->header_width();
             }
             else if(dir == warthog::jps3D::direction::SOUTH)
             {
-                before_end = end + support_map_->width();
+                before_end = end - support_map_->header_width();
             }
             else if(dir == warthog::jps3D::direction::EAST)
             {
@@ -194,11 +194,11 @@ class piperouting
             }
             else if(dir == warthog::jps3D::direction::UP)
             {
-                before_end = end - support_map_->width() * support_map_->height();
+                before_end = end - support_map_->header_width() * support_map_->header_height();
             }
             else if(dir == warthog::jps3D::direction::DOWN)
             {
-                before_end = end + support_map_->width() * support_map_->height();
+                before_end = end + support_map_->header_width() * support_map_->header_height();
             }
             else
             {
@@ -278,8 +278,8 @@ class piperouting
             for(auto& segment : flex_anal_metrics_.failed_segments)
             {
                 int32_t sx, sy, sz, ex, ey, ez;
-                expander_->get_xyz(std::get<3>(segment), sx, sy, sz);
-                expander_->get_xyz(std::get<4>(segment), ex, ey, ez);
+                support_map_->to_unpadded_xyz(std::get<3>(segment), (uint32_t&)sx, (uint32_t&)sy, (uint32_t&)sz);
+                support_map_->to_unpadded_xyz(std::get<4>(segment), (uint32_t&)ex, (uint32_t&)ey, (uint32_t&)ez);
                 os << "Inst " << std::get<1>(segment)
                         << ", Segment " << std::get<2>(segment)
                         << ": " << std::get<3>(segment) << " ("
@@ -320,7 +320,6 @@ class piperouting
         }
 
     private:
-        warthog::expansion_policy* expander_;
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)
         warthog::voxelmap* free_support_map_;                // map of free support zones (for bends)
         
