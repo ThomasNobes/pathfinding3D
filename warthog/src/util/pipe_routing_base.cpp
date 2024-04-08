@@ -132,7 +132,7 @@ warthog::piperouting::flexibility_check()
                     delta_max[seg] = delta_xyz[seg][axis];
                 }
             }
-            deltaUB[seg] = 48.0 * pow(segments[seg].length, 2.0) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / (dMmPer10Cm_ * (1.0/dMmPerIn_) * (external_pipe_diameters_[inst])); // note that we want to convert diameter to inches
+            deltaUB[seg] = 48.0 * pow(segments[seg].length, 2.0) * allowable_stress_[inst] / modulus_of_elasticity_[inst] / ((1.0/dMmPerIn_) * (external_pipe_diameters_[inst])); // note that we want to convert diameter to inches
             if(delta_max[seg]/deltaUB[seg] > max_stress)
             {
                 max_stress = delta_max[seg]/deltaUB[seg];

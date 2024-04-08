@@ -405,7 +405,8 @@ warthog::scenario_manager::load_pr_voxel_scenario(std::ifstream& infile, std::st
 		exit(1);
 	}
 
-    unsigned int sx, sy, sz, gx, gy, gz, diam, stx, sty, stz, etx, ety, etz;
+    unsigned int sx, sy, sz, gx, gy, gz, stx, sty, stz, etx, ety, etz;
+    double diam;
 	std::string dist = "1.00000"; // hardcoded for 5 decimal places (we do not know optimal sol)
 
     std::string type;
