@@ -51,13 +51,21 @@ warthog::jpsplus_expansion_policy::expand(
 	}
 }
 
-void
-warthog::jpsplus_expansion_policy::get_xy(
-        warthog::sn_id_t node_id, int32_t& x, int32_t& y)
+uint32_t
+warthog::jpsplus_expansion_policy::get_state(warthog::sn_id_t node_id)
 {
-    map_->to_unpadded_xy((uint32_t)node_id, (uint32_t&)x, (uint32_t&)y);
+    return map_->to_unpadded_id(node_id);
 }
 
+void
+warthog::jpsplus_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    uint32_t x, y;
+    map_->to_unpadded_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
+    n->print(out);
+}
+        
 warthog::search_node* 
 warthog::jpsplus_expansion_policy::generate_start_node(
         warthog::problem_instance* pi)

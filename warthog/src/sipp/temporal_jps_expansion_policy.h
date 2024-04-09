@@ -97,6 +97,11 @@ class temporal_jps_expansion_policy
             return (n->get_id() & UINT32_MAX) == (pi->target_ & UINT32_MAX);
         }
 
+        uint32_t
+        get_state(sn_id_t node_id)
+        {
+            return jpst_gm_->gm_->to_unpadded_id((uint32_t)node_id);
+        }
 
         // return the xy coordinates corresponding to the search node 
         // identifier @param node_id
@@ -106,6 +111,21 @@ class temporal_jps_expansion_policy
             uint32_t xy_id = (uint32_t)(node_id & UINT32_MAX);
             y = (int32_t)(xy_id / jpst_gm_->gm_->header_width());
             x = (int32_t)(xy_id % jpst_gm_->gm_->header_width());
+        }
+
+        void
+        print_node(warthog::search_node* n, std::ostream& out)
+        {
+            uint32_t xy_id = (uint32_t)(n->get_id() & UINT32_MAX);
+            uint32_t index = (uint32_t)(n->get_id() >> 32);
+            warthog::sipp::safe_interval si = jpst_gm_->get_safe_interval(xy_id, index);
+            int32_t x, y;
+            y = (int32_t)(xy_id / jpst_gm_->gm_->header_width());
+            x = (int32_t)(xy_id % jpst_gm_->gm_->header_width());
+			out
+				<< "(" << x << ", " << y
+                << "[ " << si.s_time_ << ", " << si.e_time_ << "))...";
+			n->print(out);
         }
 
         // SIPP looks for successors among the set of safe intervals stored

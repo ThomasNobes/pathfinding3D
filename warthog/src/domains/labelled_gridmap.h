@@ -75,6 +75,21 @@ class labelled_gridmap
 		{
 			return to_padded_id(y * this->header_width() + x);
 		}
+        
+        inline uint32_t
+        to_unpadded_id(uint32_t padded_id)
+        {
+            uint32_t x, y;
+            to_unpadded_xy(padded_id, x, y);
+            return y * header_.width_ + x;
+        }
+
+        inline void
+        to_padded_xy(uint32_t padded_id, uint32_t& x, uint32_t& y)
+        {
+            y = padded_id / padded_width_;
+            x = padded_id % padded_width_;
+        }
 
 		inline void
 		to_unpadded_xy(uint32_t padded_id, uint32_t& x, uint32_t& y)
