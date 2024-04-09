@@ -82,11 +82,19 @@ warthog::bch_bb_expansion_policy::mem()
         sizeof(this);
 }
 
-void
-warthog::bch_bb_expansion_policy::get_xy(
-        warthog::sn_id_t node_id, int32_t& x, int32_t& y)
+uint32_t
+warthog::bch_bb_expansion_policy::get_state(warthog::sn_id_t node_id)
 {
-    lab_->get_ch_data()->g_->get_xy((uint32_t)node_id, x, y);
+    return lab_->get_ch_data()->g_->to_external_id(node_id);
+}
+
+void
+warthog::bch_bb_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    int32_t x, y;
+    lab_->get_ch_data()->g_->get_xy(n->get_id(), x, y);
+    out << "(" << x << ", " << y << ")...";
+    n->print(out);
 }
 
 warthog::search_node* 

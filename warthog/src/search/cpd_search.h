@@ -96,15 +96,13 @@ class cpd_search : public warthog::search
             {
                 for(auto& node_id : sol.path_)
                 {
-                    int32_t x, y;
-                    expander_->get_xy(node_id, x, y);
                     std::cerr
-                            << "final path: (" << x << ", " << y << ")...";
+                            << "final path: ";
                     warthog::search_node* n =
                             expander_->generate(node_id);
-                    assert(n->get_search_number() == pi.instance_id_);
-                    n->print(std::cerr);
+                    expander_->print_node(n, std::cerr);
                     std::cerr << std::endl;
+                    assert(n->get_search_number() == pi.instance_id_);
                 }
             }
         }

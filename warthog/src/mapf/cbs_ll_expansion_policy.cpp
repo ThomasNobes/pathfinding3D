@@ -109,10 +109,25 @@ warthog::cbs_ll_expansion_policy::expand(warthog::search_node* current,
     }
 }
 
+uint32_t
+warthog::cbs_ll_expansion_policy::get_state(warthog::sn_id_t node_id)
+{
+    return map_->to_unpadded_id(node_id);
+}
+
 void
 warthog::cbs_ll_expansion_policy::get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y)
 {
     map_->to_unpadded_xy(nid & UINT32_MAX, (uint32_t&)x, (uint32_t&)y);
+}
+
+void
+warthog::cbs_ll_expansion_policy::print_node(warthog::search_node* n, std::ostream& out)
+{
+    uint32_t x, y;
+    map_->to_unpadded_xy((uint32_t)n->get_id() & UINT32_MAX, (uint32_t&)x, (uint32_t&)y);
+    out << "(" << x << ", " << y << ")...";
+    n->print(out);
 }
 
 warthog::search_node* 

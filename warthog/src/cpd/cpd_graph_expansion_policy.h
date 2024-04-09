@@ -39,8 +39,11 @@ class cpd_graph_expansion_policy  : public expansion_policy
         virtual warthog::search_node*
         generate_target_node(warthog::problem_instance* pi);
       
-        virtual void
-        get_xy(sn_id_t node_id, int32_t& x, int32_t& y);
+        uint32_t
+        get_state(sn_id_t node_id);
+        
+        void
+        print_node(warthog::search_node* n, std::ostream& out);
 
     private:
         warthog::cpd::graph_oracle* oracle_;
