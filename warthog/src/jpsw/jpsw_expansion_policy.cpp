@@ -588,7 +588,7 @@ warthog::jpsw_expansion_policy::reach(
             prospect(nb.se, g + diagonal_cost(nb.h), false, pi);
         }
     }
-    else if (pi->instance_id_ == node->get_search_number() && g == node->get_g())
+    else if (pi->instance_id_ == node->get_search_number() && g == extra.prospective_g_)
     {
         // when there are multiple canonical optimal paths to a node, its successors are the
         // intersection of the canonical successor sets in each direction.
