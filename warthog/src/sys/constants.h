@@ -32,6 +32,7 @@ namespace warthog
 	static const double DBL_ONE = 1.0f;
 	static const double DBL_TWO = 2.0f;
 	static const double DBL_ROOT_TWO = 1.414213562f;
+    static const double DBL_ROOT_THREE = 1.732050808f;
 	static const double DBL_ONE_OVER_TWO = 0.5;
 	static const double DBL_ONE_OVER_ROOT_TWO = 1.0/DBL_ROOT_TWO;//0.707106781f;
 	static const double DBL_ROOT_TWO_OVER_FOUR = DBL_ROOT_TWO*0.25;
