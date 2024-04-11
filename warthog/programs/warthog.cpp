@@ -363,11 +363,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
-            
-    // run_experiments(warthog::search* algo, std::string alg_name,
-	// 	warthog::scenario_manager& scenmgr, bool verbose, bool checkopt,
-	// 	bool mapdims, bool solpath, std::ostream& out,
-	// 	Callable get_metrics = [](std::vector<std::pair<std::string, double>>){})
 
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
@@ -444,14 +439,22 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
                 
-        // // flip instance in order to search from higher Z-val to lower Z-val
-        // if(exp->startz() > exp->goalz())
-        // {
-        //     startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->goaly() * exp->mapwidth() + exp->goalx();
-        //     goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->starty() * exp->mapwidth() + exp->startx();
-        // }
+        // flip instance in order to search from higher Z-val to lower Z-val
+        if(exp->goalz() > exp->startz())
+        {
+            startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+                + exp->goaly() * exp->mapwidth() + exp->goalx();
+            goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
+                + exp->starty() * exp->mapwidth() + exp->startx();
+
+            start_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->goaly() * pr_exp->mapwidth() + pr_exp->goalx();
+            goal_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
+                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
+        }
+        
+        // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
+        // then instead swap the order based on which smaller diff between dx, dy
 
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
@@ -514,6 +517,39 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     int num_failed_segs = pr.flexibility_check();
     if(verbose){pr.print_flex_anal_metrics(std::cout); }
     pr.write_metrics(flexanal_outfile);
+    
+    // uint32_t num_supported_bends = 0;
+    // uint32_t num_unsupported_bends = 0;
+    // std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
+    // bool path_is_supported = pr.supported_bends_check(num_supported_bends, num_unsupported_bends,
+    //                                 supported_bend_ids, unsupported_bend_ids);
+    
+    // int32_t pr_sol_cost = pr.get_solution_cost();
+
+    
+    // std::cout << "path is supported: " << path_is_supported << std::endl;
+    // std::vector<uint32_t> tmp;
+    // for(auto &bend : unsupported_bend_ids)
+    // {
+    //     tmp.push_back(std::get<0>(bend));
+    // }
+    // std::sort(tmp.begin(), tmp.end());
+    // int uniqueCount = std::unique(tmp.begin(), tmp.end()) - tmp.begin();
+    // std::cout << "num unique instances unsupported:" << uniqueCount << std::endl;
+    // std::cout << "num supported: " << num_supported_bends << std::endl;
+    // std::cout << "num unsupported: " << num_unsupported_bends << std::endl;
+    // std::cout << "supported bend ids: ";
+    // for(auto &bend : supported_bend_ids)
+    // {
+    //     std::cout << std::get<0>(bend) << " ";
+    // }
+    // std::cout << std::endl;
+    // std::cout << "unsupported bend ids: ";
+    // for(auto &bend : unsupported_bend_ids)
+    // {
+    //     std::cout << std::get<0>(bend) << " ";
+    // }
+    // std::cout << std::endl;
 }
 
 void

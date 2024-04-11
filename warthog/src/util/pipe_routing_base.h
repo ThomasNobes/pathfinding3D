@@ -65,7 +65,9 @@ class piperouting
                 std::vector<std::vector<int32_t>> modules_sep_dist,
                 std::vector<int32_t> supports,
                 std::vector<int32_t> obstacles,
+                uint32_t& num_supported_bends,
                 uint32_t& num_unsupported_bends,
+                std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
                 std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids);
 
         // used for adding the touch points to the start and end of pipe path
@@ -94,7 +96,9 @@ class piperouting
         
         // checks that all nodes along a path do not exceed the maximum seperation distance from modules or support structures
         bool
-        supported_bends_check(uint32_t& num_unsupported_bends, std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids);
+        supported_bends_check(uint32_t& num_supported_bends, uint32_t& num_unsupported_bends,
+                std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
+                std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids);
 
         // TODO: implementation will need to change if the modules are described by bounding boxes: then need to check between bounds
         bool
@@ -124,7 +128,7 @@ class piperouting
         //      2) Summ over: the cost of each bend (angle) multiplied by the number of that type of bends across all paths
         //      3) Summ over: the cost of each support region multiplied by the number of supports
         int32_t
-        get_solution_cost(std::vector<int32_t> supports);
+        get_solution_cost();
 
         int32_t
         get_cost_by_length();
@@ -142,7 +146,7 @@ class piperouting
         get_support_type(uint32_t nid);
 
         int32_t
-        get_cost_by_supports(std::vector<int32_t> supports);
+        get_cost_by_supports();
         
         // computes the direction of travel; from a node n1 to a node n2.
         warthog::jps3D::direction
@@ -334,14 +338,14 @@ class piperouting
         static constexpr double dMmPerIn_ = dMmPerFt_ / dInPerFt_;
         static constexpr double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
                 
-        std::vector<double> unit_thermal_expansion_;       // thermal expansion of each pipe material (assume same ordering by pipe ID as paths_)
         std::vector<double> costs_by_length;               // pipe segment length
         std::vector<double> costs_by_bend;                 // bend angle (type)
         std::vector<double> costs_by_support;              // support zone (free/SZ/unsupported)
         
-        std::vector<double> modulus_of_elasticity_;                    // modulus of elasticity
-        std::vector<double> external_pipe_diameters_;                   // external pipe diameter
-        std::vector<double> allowable_stress_;                         // allowable stress
+        std::vector<double> unit_thermal_expansion_;       // thermal expansion of each pipe material
+        std::vector<double> modulus_of_elasticity_;        // modulus of elasticity
+        std::vector<double> external_pipe_diameters_;      // external pipe diameter
+        std::vector<double> allowable_stress_;             // allowable stress
         
         // statistic tracking
         warthog::flexanal flex_anal_metrics_;

@@ -10,15 +10,18 @@ warthog::piperouting::feasibility_check(
         std::vector<std::vector<int32_t>> modules_sep_dist,
         std::vector<int32_t> supports,
         std::vector<int32_t> obstacles,
+        uint32_t& num_supported_bends,
         uint32_t& num_unsupported_bends,
+        std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
         std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids)
 {
     return
         // Do we exceed minimum safety distances?
         min_separation_check(modules) &&
         // Are all bends supported?
-        supported_bends_check(num_unsupported_bends,
-                unsupported_bend_ids) &&
+        supported_bends_check(
+                num_supported_bends, num_unsupported_bends,
+                supported_bend_ids, unsupported_bend_ids) &&
         // Do we exceed min height?
         min_height_check() &&
         // Do we avoid collisions?
@@ -201,21 +204,6 @@ warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double dia
     return segments;
 }
 
-// calculates the thermal stress in one direction in respect to the two others
-bool
-warthog::piperouting::flexibility_constraint_check(int axis,
-        warthog::pipe_segment segment, 
-        uint32_t start_nozzle, uint32_t end_nozzle,
-        float thermal_expansion, uint32_t tau,
-        std::vector<uint32_t> cubed_sum_of_segment_lengths)
-{
-    uint32_t current_deflection = pow(segment.length, 3) * thermal_expansion / (cubed_sum_of_segment_lengths[(axis + 1) % 3] + cubed_sum_of_segment_lengths[(axis + 2) % 3]);
-    bool overstressed = current_deflection > tau;
-    // if(overstressed) { flex_anal_metrics_.failed_segments.push_back(std::tuple(0,0, segment.start, segment.end,0,0,0)); } // TODO: replace 0 with segment ID (not currently accessible here)
-    std::cout << "seg length = " << segment.length << ", current_stress = " << current_deflection << " / " << (int32_t)cubed_sum_of_segment_lengths[(axis + 1) % 3] + (int32_t)cubed_sum_of_segment_lengths[(axis + 2) % 3] << ", overstressed = " << overstressed << std::endl;
-    return !overstressed;
-}
-
 // checks that all nodes along a path are not inside the module safety seperation distance
 bool
 warthog::piperouting::min_separation_check(
@@ -227,10 +215,12 @@ warthog::piperouting::min_separation_check(
 
 // checks that all nodes along a path do not exceed the maximum seperation distance from modules or support structures
 bool
-warthog::piperouting::supported_bends_check(uint32_t& num_unsupported_bends,
+warthog::piperouting::supported_bends_check(
+        uint32_t& num_supported_bends, uint32_t& num_unsupported_bends,
+        std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
         std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids)
 {
-    bool flag = true;
+    bool supported = true;
     // for each pipe in the solution
     for(int inst = 0; inst < paths_.size(); inst++)
     {
@@ -240,13 +230,18 @@ warthog::piperouting::supported_bends_check(uint32_t& num_unsupported_bends,
             // verify the bend is supported by a module or support structure (or close to the ground)
             if(!support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
             {
-                flag = false;
+                supported = false;
                 num_unsupported_bends++;
+                unsupported_bend_ids.push_back({inst, j});
+            }
+            else
+            {
+                num_supported_bends++;
                 unsupported_bend_ids.push_back({inst, j});
             }
         }
     }
-    return flag;
+    return supported;
 }
 
 // TODO: implementation will need to change if the modules are described by bounding boxes: then need to check between bounds
@@ -344,11 +339,11 @@ warthog::piperouting::valid_path(std::vector<uint32_t> path)
 //      2) Summ over: the cost of each bend (angle) multiplied by the number of that type of bends across all paths
 //      3) Summ over: the cost of each support region multiplied by the number of supports
 int32_t
-warthog::piperouting::get_solution_cost(std::vector<int32_t> supports)
+warthog::piperouting::get_solution_cost()
 {
     return get_cost_by_length() +
             get_cost_by_bends() +
-            get_cost_by_supports(supports);
+            get_cost_by_supports();
 }
 
 int32_t
@@ -468,9 +463,15 @@ warthog::piperouting::get_bend_type(int32_t nid1, int32_t nid2, int32_t nid3)
 }
 
 int32_t
-warthog::piperouting::get_cost_by_supports(std::vector<int32_t> supports)
+warthog::piperouting::get_cost_by_supports()
 {
-    return std::accumulate(supports.begin(), supports.end(), 0);
+    uint32_t num_supported_bends = 0;
+    uint32_t num_unsupported_bends = 0;
+    std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
+    bool path_is_supported = supported_bends_check(num_supported_bends, num_unsupported_bends,
+                                    supported_bend_ids, unsupported_bend_ids);
+    return num_supported_bends * costs_by_support[warthog::piperouting::support_type::SUPP] +
+            num_unsupported_bends * costs_by_support[warthog::piperouting::support_type::UNSUPP];
 }
 
 // computes the direction of travel; from a node n1 to a node n2.
