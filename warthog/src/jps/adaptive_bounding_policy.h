@@ -16,6 +16,7 @@
 // @created: 10/04/2022
 
 #include "jps3D.h"
+#include "manhattan3D_heuristic.h"
 #include "voxel_heuristic.h"
 #include "unbounded_bounding_policy.h"
 
@@ -27,10 +28,11 @@ namespace warthog
 {
 
 // adaptive scan limit from the JPS-3D SoCS paper
+template< class H>
 class adaptive_bounding_policy
 {
 	public:
-		adaptive_bounding_policy(warthog::voxel_heuristic* heuristic, double slack)
+		adaptive_bounding_policy(H* heuristic, double slack)
 		{
 			heuristic_ = heuristic;
 			slack_ = slack;
@@ -675,7 +677,7 @@ class adaptive_bounding_policy
 
 		// below variables relevant to an adaptive scan limit
 		// from the JPS-3D SoCS paper.
-		warthog::voxel_heuristic* heuristic_;
+		H* heuristic_;
 		double slack_;
 
 		double penalty1_;
