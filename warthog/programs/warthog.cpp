@@ -15,6 +15,7 @@
 #include "cost_table.h"
 #include "depth_first_search.h"
 #include "flexible_astar.h"
+#include "flexible_astar_bends.h"
 #include "four_connected_jps_locator.h"
 #include "greedy_depth_first_search.h"
 #include "gridmap.h"
