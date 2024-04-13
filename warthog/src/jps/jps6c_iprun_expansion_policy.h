@@ -96,16 +96,13 @@ class jps6c_iprun_expansion_policy : public expansion_policy
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 				if(succ_dirs & d)
 				{
-					warthog::cost_t jumpcost;
-					uint32_t succ_id;
-
 					jumptimer.start();
 					jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
 					jumptime_ += jumptimer.elapsed_time_nano();
 					nodes_scanned_ += nodes_scanned;
 				}
 			}
-            
+
             for(uint32_t i = 0; i < jp_ids_.size(); i++)
 			{
 				uint32_t jp_id = jp_ids_.at(i);
