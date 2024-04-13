@@ -1514,7 +1514,7 @@ main(int argc, char** argv)
         std::string val = cfg.get_param_value("pr");
         pr_vals.push_back(val);
     }
-    piperoute = std::stoi(pr_vals[0]);
+    if(pr_vals.size() > 0) { piperoute = std::stoi(pr_vals[0]); }
 
 	if(gen != "")
 	{
