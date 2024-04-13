@@ -153,6 +153,74 @@ class jps6c_iprun_expansion_policy : public expansion_policy
 		double
 		get_jumptime() { return jumptime_; }
 
+        void
+		fill(std::vector<warthog::sn_id_t> node_ids)
+		{
+            if(node_ids.size() == 0) { return; }
+            // solution path is defined in terms of jumpnodes,
+            // we must fill-in this path for missing node_ids
+            std::vector<uint32_t> filled = fill_path(node_ids);
+			// set the label of each node to 0 (blocked)
+			for(uint32_t i = 0; i < filled.size(); i++)
+			{
+                // node ids from sol.path_ must be converted to padded id
+				map_->set_label(map_->to_padded_id(filled[i]), 0);
+			}
+		}
+
+        std::vector<uint32_t>
+        fill_path(std::vector<warthog::sn_id_t> node_ids)
+        {
+            std::vector<uint32_t> full_path = {(uint32_t)node_ids[0]};
+            for(uint32_t i = 0; i < node_ids.size()-1; i++)
+            {
+                // convert current and next node_ids to x, y, z coords
+                int32_t x1, y1, z1, x2, y2, z2;
+                map_->to_unpadded_xyz_uid(node_ids[i], (uint32_t&)x1, (uint32_t&)y1, (uint32_t&)z1);
+                map_->to_unpadded_xyz_uid(node_ids[i+1], (uint32_t&)x2, (uint32_t&)y2, (uint32_t&)z2);
+                // fill in the path between the two nodes
+                std::vector<std::array<int32_t, 3>> filled = fill_local(x1, y1, z1, x2, y2, z2);
+                // // convert and add each coordinate to the full path as a node_id
+                for(auto& node : filled)
+                {
+                    full_path.push_back(map_->to_unpadded_id(node[0], node[1], node[2]));
+                }
+            }
+            return full_path;
+        }
+
+        std::vector<std::array<int32_t, 3>>
+        fill_local(int32_t x, int32_t y, int32_t z,
+                int32_t x2, int32_t y2, int32_t z2)
+        {
+            // intermediate jump node pruning means that 
+            // the path may have assumed bends at int jump points.
+            // i.e., we must fill the higher priority moves first.
+            // NB: we assume a move ordering Z > Y > X
+            std::vector<std::array<int32_t, 3>> filled;
+            uint32_t steps = std::max(std::abs(x2-x), std::max(std::abs(y2-y), std::abs(z2-z)));
+            for(uint32_t i = 0; i < steps; i++)
+            {
+                // must take Z steps first
+                if(z > z2) { z--; }
+                else if(z < z2) { z++; }
+                else
+                {
+                    // take Y steps next
+                    if(y > y2) { y--; }
+                    else if(y < y2) { y++; }
+                    else
+                    {
+                        // take X steps last
+                        if(x > x2) { x--; }
+                        else if(x < x2) { x++; }
+                    }
+                }
+                filled.push_back({x, y, z});
+            }
+            return filled;
+        }
+
 		void
 		reset_search_metrics()
 		{
