@@ -1,5 +1,5 @@
-#ifndef WARTHOG_online_jump_point_locator6cIPRUN_H
-#define WARTHOG_online_jump_point_locator6cIPRUN_H
+#ifndef WARTHOG_ONLINE_JUMP_POINT_LOCATOR6C_IPRUN_H
+#define WARTHOG_ONLINE_JUMP_POINT_LOCATOR6C_IPRUN_H
 
 // online_jump_point_locator6c_iprun.h
 //
