@@ -279,7 +279,7 @@ class unidirectional_search
                     {
                         if((gval + n->get_f() - n->get_g()) < sol->sum_of_edge_costs_)
                         {
-                            n->relax(gval, current->get_id());
+                            n->relax(gval, current->get_id(), current->get_misc());
                             listener_->relax_node(n);
 
                             if(open_->contains(n))

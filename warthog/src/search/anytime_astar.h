@@ -434,7 +434,7 @@ class anytime_astar : public warthog::search
                         }
 
                         // actually relax the g-value
-                        n->relax(gval, current->get_id());
+                        n->relax(gval, current->get_id(), current->get_misc());
                         if(open_->contains(n))
                         {
                             open_->decrease_key(n);

@@ -22,7 +22,7 @@ class search_node
 		search_node(warthog::sn_id_t id = warthog::SN_ID_MAX) :
             id_(id), parent_id_(warthog::SN_ID_MAX),
             g_(warthog::COST_MAX), f_(warthog::COST_MAX), ub_(warthog::COST_MAX),
-            status_(0), priority_(warthog::INF32), search_number_(UINT32_MAX)
+            status_(0), priority_(warthog::INF32), search_number_(UINT32_MAX), misc_(0)
 		{
 			refcount_++;
 		}
@@ -35,7 +35,8 @@ class search_node
              warthog::sn_id_t parent_id,
              warthog::cost_t g,
              warthog::cost_t f,
-             warthog::cost_t ub=warthog::COST_MAX)
+             warthog::cost_t ub=warthog::COST_MAX,
+             double misc=0.0)
 		{
             parent_id_= parent_id;
             f_ = f;
@@ -43,6 +44,7 @@ class search_node
             ub_ = ub;
 			search_number_ = search_number;
             status_ = false;
+            misc_ = misc;
 		}
 
 		inline uint32_t
@@ -101,14 +103,21 @@ class search_node
 		inline void
 		set_ub(warthog::cost_t ub) { ub_ = ub; }
 
+        inline double
+        get_misc() const { return misc_; }
+
+        inline void
+        set_misc(double misc) { this->misc_ = misc; }
+
 		inline void
-		relax(warthog::cost_t g, warthog::sn_id_t parent_id)
+		relax(warthog::cost_t g, warthog::sn_id_t parent_id, double misc)
 		{
 			assert(g < g_);
 			f_ = (f_ - g_) + g;
 			g_ = g;
 			if (ub_ < warthog::COST_MAX) { ub_ = (ub_ - g_) + g; }
 			parent_id_ = parent_id;
+            misc_ = misc;
 		}
 
 		inline bool
@@ -207,7 +216,8 @@ class search_node
             out << parent_id_;
             out << " g: "<<g_ <<" f: "<<this->get_f() << " ub: " << ub_
                 << " expanded: " << get_expanded() << " "
-                << " search_number_: " << search_number_;
+                << " search_number_: " << search_number_
+                << " misc: " << misc_;
 		}
 
 		uint32_t
@@ -233,6 +243,8 @@ class search_node
 
 		uint32_t search_number_;
         static uint32_t refcount_;
+
+        double misc_; // room for user-defined data
 };
 
 struct cmp_less_search_node

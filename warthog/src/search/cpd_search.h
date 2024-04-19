@@ -469,7 +469,7 @@ class cpd_search : public warthog::search
                 {
                     listener_->relax_node(n);
 
-                    n->relax(gval, current->get_id());
+                    n->relax(gval, current->get_id(), current->get_misc());
                     update_k_(n->get_id(), current->get_id());
                 }
                 // Neither a new node nor an improving path to it

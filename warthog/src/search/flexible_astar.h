@@ -251,7 +251,8 @@ class flexible_astar: public warthog::search
 						// add new nodes to the fringe
 						n->init(current->get_search_number(), current->get_id(),
 							gval,
-							gval + heuristic_->h(n->get_id(),pi->target_));
+							gval + heuristic_->h(n->get_id(),pi->target_)
+                                + expander_->calc_sol_cost(n, current));
 
 						open_->push(n);
 
@@ -272,7 +273,7 @@ class flexible_astar: public warthog::search
 					else if(gval < n->get_g())
 					{
 						// relax already generated nodes
-						n->relax(gval, current->get_id());
+						n->relax(gval, current->get_id(), current->get_misc());
 						if(n->get_expanded())
 						{
 							// reopen

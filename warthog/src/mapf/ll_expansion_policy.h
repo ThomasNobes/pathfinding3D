@@ -142,6 +142,10 @@ class ll_expansion_policy
             }
         }
 
+        // additional cost function for adding to search node f-val
+        inline warthog::cost_t
+        calc_sol_cost(warthog::search_node* n, warthog::search_node* parent) { return 0; }
+
         void
         reset_search_metrics() {}
 

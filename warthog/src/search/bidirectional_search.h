@@ -401,7 +401,7 @@ class bidirectional_search  : public warthog::search
                 else if(gval < n->get_g())
                 {
                     // relax previously generated nodes
-                    n->relax(gval, current->get_id());
+                    n->relax(gval, current->get_id(), current->get_misc());
                     if(n->get_expanded())
                     {
                         n->set_expanded(false);

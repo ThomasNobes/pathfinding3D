@@ -196,6 +196,10 @@ class graph_expansion_policy
             out << "(" << x << ", " << y << ")...";
         }
 
+        // additional cost function for adding to search node f-val
+        inline warthog::cost_t
+        calc_sol_cost(warthog::search_node* n, warthog::search_node* parent) { return 0; }
+
         size_t
         get_node_pool_size() { return node_pool_size_; }
 

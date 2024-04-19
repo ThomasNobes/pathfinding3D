@@ -176,7 +176,7 @@ warthog::nbcache::calculate_successors(uint64_t source)
             }
             else if (gval < n->get_g())
             {
-                n->relax(gval, current->get_id());
+                n->relax(gval, current->get_id(), current->get_misc());
                 pqueue_.decrease_key(n);
             }
             else if (gval == n->get_g())

@@ -184,6 +184,10 @@ class expansion_policy
 			return 0;
 		}
 
+        // additional cost function for adding to search node f-val
+        inline warthog::cost_t
+        calc_sol_cost(warthog::search_node* n, warthog::search_node* parent) { return 0; }
+
 	protected:
 		inline void
 		add_neighbour(warthog::search_node* nei, double cost)
