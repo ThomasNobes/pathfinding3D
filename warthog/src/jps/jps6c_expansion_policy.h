@@ -140,6 +140,28 @@ class jps6c_expansion_policy : public expansion_policy
 			return generate(padded_id);
 		}
 
+        inline warthog::cost_t
+        calc_sol_cost(warthog::search_node* n, warthog::search_node* parent)
+        {
+            // calculate direction from parent to n and from gradparent to parent
+            warthog::jps3D::direction prev_dir = compute_direction(parent->get_parent(), parent->get_id());
+            warthog::jps3D::direction curr_dir = compute_direction(parent->get_id(), n->get_id());
+            // if the path has bent, increment num bends in search node
+            bool bend = check_bend(prev_dir, curr_dir);
+            n->set_misc(parent->get_misc() + bend);
+            return n->get_misc(); // misc here tracks num of bends
+        }
+
+        inline bool
+        check_bend(warthog::jps3D::direction prev_d,
+            warthog::jps3D::direction curr_d)
+        {
+            // no bends if the parent was the start node or if dir has not changed
+            if(prev_d == curr_d || prev_d == warthog::jps3D::NONE){ return 0; }
+            // if the direction has changed, there is a bend
+            return 1;
+        }
+
 		uint32_t
 		get_nodes_scanned() { return nodes_scanned_; }
 
