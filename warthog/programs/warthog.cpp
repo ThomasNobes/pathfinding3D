@@ -415,8 +415,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         if(piperoute)
         {
             // fills in the path from start and target to their corresponding touch points
-            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid});
-            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid});
+            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false);
+            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
         }
     }
 
@@ -440,8 +440,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
 
         // need to free the start/goal locations (were obstacles for higher priority pipes)
-        expander.free({(warthog::sn_id_t)startid});
-        expander.free({(warthog::sn_id_t)goalid});
+        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
+        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
                 
         // flip instance in order to search from higher Z-val to lower Z-val
         if(exp->goalz() > exp->startz())

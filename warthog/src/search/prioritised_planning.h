@@ -74,7 +74,7 @@ class prioritised_planning: public warthog::search
 		}
 
 		void
-		fill(std::vector<warthog::sn_id_t> node_ids) { expander_->fill(node_ids); }
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false) { expander_->fill(node_ids); }
 
 		virtual inline size_t
 		mem()

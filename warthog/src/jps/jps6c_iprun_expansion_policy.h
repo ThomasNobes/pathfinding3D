@@ -154,7 +154,7 @@ class jps6c_iprun_expansion_policy : public expansion_policy
 		get_jumptime() { return jumptime_; }
 
         void
-		fill(std::vector<warthog::sn_id_t> node_ids)
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false)
 		{
             if(node_ids.size() == 0) { return; }
             // solution path is defined in terms of jumpnodes,

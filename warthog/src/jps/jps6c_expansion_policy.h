@@ -146,23 +146,8 @@ class jps6c_expansion_policy : public expansion_policy
 		double
 		get_jumptime() { return jumptime_; }
 
-		void
-        free(std::vector<warthog::sn_id_t> node_ids)
-        {
-            if(node_ids.size() == 0) { return; }
-            // solution path is defined in terms of jumpnodes,
-            // we must fill-in this path for missing node_ids
-            std::vector<uint32_t> filled = fill_path(node_ids);
-			// set the label of each node to 1 (free)
-			for(uint32_t i = 0; i < filled.size(); i++)
-			{
-                // node ids from sol.path_ must be converted to padded id
-				map_->set_label(map_->to_padded_id(filled[i]), 1);
-			}
-        }
-
         void
-		fill(std::vector<warthog::sn_id_t> node_ids)
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false)
 		{
             if(node_ids.size() == 0) { return; }
             // solution path is defined in terms of jumpnodes,
@@ -172,7 +157,7 @@ class jps6c_expansion_policy : public expansion_policy
 			for(uint32_t i = 0; i < filled.size(); i++)
 			{
                 // node ids from sol.path_ must be converted to padded id
-				map_->set_label(map_->to_padded_id(filled[i]), 0);
+				map_->set_label(map_->to_padded_id(filled[i]), free);
 			}
 		}
 
