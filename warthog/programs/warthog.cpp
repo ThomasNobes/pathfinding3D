@@ -368,7 +368,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-		<< "\tnanos\tpcost\tplen\tpfill\tmap";
+		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
@@ -486,6 +486,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 			<< sol.sum_of_edge_costs_ << "\t"
 			<< (sol.path_.size()-1) << "\t"
             << piperoute << "\t"
+            << std::get<0>(diameters[j]) << "\t"
 			<< scenmgr.last_file_loaded();
 		if(mapdims || solpath)
 		{
