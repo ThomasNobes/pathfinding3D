@@ -383,7 +383,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     for(int i=0; i < scenmgr.num_experiments(); i++)
     {
         warthog::experiment* exp = scenmgr.get_experiment(i);
-        double diameter = exp->distance();
+        double diameter = exp->distance(); // diameter is stored in the distance variable
         diameters.push_back(std::make_tuple(diameter, i));
     }
     // sort to order instances by diameter
@@ -428,6 +428,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
+        warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
 
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
@@ -442,6 +443,14 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         // need to free the start/goal locations (were obstacles for higher priority pipes)
         expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
         expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
+
+        bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
+        if(in_skirt)
+        {
+            // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
+            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
+                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
+        }
                 
         // flip instance in order to search from higher Z-val to lower Z-val
         if(exp->goalz() > exp->startz())
@@ -511,6 +520,13 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		if(checkopt) { check_optimality(sol, exp); }
 
 		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
+        
+        if(in_skirt)
+        {
+            // need to re-fill skirts as obstacles for future pipes
+            expander.set_wall_voxels(false, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
+                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
+        }
 	}
     std::vector<std::vector<uint32_t>> bends;
     for(int k=0; k < pr.get_paths().size(); k++)

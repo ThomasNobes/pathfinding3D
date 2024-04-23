@@ -61,6 +61,16 @@ class scenario_manager
 			return 0;
 		}
 
+        inline warthog::experiment* 
+		get_skirt_bounding_box(unsigned int which) 
+		{ 
+			if(which < skirt_bounding_boxes_.size())
+			{
+				return skirt_bounding_boxes_[which]; 
+		   	}
+			return 0;
+		}
+
 		inline void 
 		add_experiment(warthog::experiment* newexp) 
 		{ 
@@ -98,6 +108,7 @@ class scenario_manager
 
 		std::vector<warthog::experiment*> experiments_;
         std::vector<warthog::experiment*> pr_experiments_;
+        std::vector<warthog::experiment*> skirt_bounding_boxes_;
 		std::string sfile_;
 };
 

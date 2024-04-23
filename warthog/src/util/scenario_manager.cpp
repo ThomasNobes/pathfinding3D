@@ -405,20 +405,28 @@ warthog::scenario_manager::load_pr_voxel_scenario(std::ifstream& infile, std::st
 		exit(1);
 	}
 
-    unsigned int sx, sy, sz, gx, gy, gz, stx, sty, stz, etx, ety, etz;
+    unsigned int sx, sy, sz, gx, gy, gz, stx, sty, stz, etx, ety, etz, bx, by, bz, bx2, by2, bz2;
     double diam;
+    bool in_skirt;
 	std::string dist = "1.00000"; // hardcoded for 5 decimal places (we do not know optimal sol)
 
     std::string type;
     mapfile >> type >> sizeX >> sizeY >> sizeZ;
     mapfile.close();
 
-	while(infile>>sx>>sy>>sz>>gx>>gy>>gz>>diam>>stx>>sty>>stz>>etx>>ety>>etz)
+	while(infile>>sx>>sy>>sz>>gx>>gy>>gz>>diam>>stx>>sty>>stz>>etx>>ety>>etz>>in_skirt)
 	{
+        bx = by = bz = bx2 = by2 = bz2 = 0;
+        if(in_skirt)
+        {
+            infile>>bx>>by>>bz>>bx2>>by2>>bz2;
+        }
 		experiments_.push_back(
 				new experiment(sx,sy,sz,gx,gy,gz,sizeX,sizeY,sizeZ,(double)diam,map));
         pr_experiments_.push_back(
                 new experiment(stx,sty,stz,etx,ety,etz,sizeX,sizeY,sizeZ,(double)diam,map));
+        skirt_bounding_boxes_.push_back(
+                new experiment(bx,by,bz,bx2,by2,bz2,sizeX,sizeY,sizeZ,(double)in_skirt,map));
 
 		int precision = 0;
 		if(dist.find(".") != std::string::npos)
