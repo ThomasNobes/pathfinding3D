@@ -114,6 +114,90 @@ warthog::scenario_manager::generate_single_experiment(warthog::gridmap* map)
 	return newexp;
 }
 
+
+void 
+warthog::scenario_manager::load_search_output(const char* filelocation)
+{
+	std::ifstream infile;
+	infile.open(filelocation,std::ios::in);
+
+	if(!infile.good())
+	{
+		std::cerr << "err; scenario_manager::load_search_output "
+		<< "Invalid search output file: "<<filelocation << std::endl;
+		infile.close();
+		exit(1);
+	}
+
+	sfile_ = filelocation;
+    std::string str_filelocation = filelocation;
+
+    char buf[1024];
+    infile.getline(buf, 1024);
+    if(strstr(buf, "id\t")) // light check
+	{
+        // read tsv file into data
+        std::vector<std::pair<std::string, std::vector<std::string>>> data = read_csv(str_filelocation, '\t');
+        
+        std::string id, diam, spath;
+        std::vector<int> ids;
+        std::vector<double> diams;
+        std::vector<std::vector<uint32_t>> spaths;
+        // loop through each key in the data and check it matches the corresponding variable
+        for(unsigned int i = 0; i < data.size(); i++)
+        {
+            if(data.at(i).first == "id")
+            {
+                for(unsigned int j = 0; j < data.at(i).second.size(); j++)
+                {
+                    ids.push_back(std::stoi(data.at(i).second.at(j)));
+                }
+            }
+            if(data.at(i).first == "diam")
+            {
+                for(unsigned int j = 0; j < data.at(i).second.size(); j++)
+                {
+                    diams.push_back(std::stod(data.at(i).second.at(j)));
+                }
+            }
+            if(data.at(i).first == "solpath")
+            {
+                for(unsigned int j = 0; j < data.at(i).second.size(); j++)
+                {
+                    std::vector<uint32_t> spath;
+                    std::string str = data.at(i).second.at(j);
+                    std::string delimiter = " "; // NB: node ids separated by spaces in solpath
+                    size_t pos = 0;
+                    std::string token;
+                    while ((pos = str.find(delimiter)) != std::string::npos) {
+                        token = str.substr(0, pos);
+                        // need to remove "path=" from first token
+                        if (token.find("path=") != std::string::npos)
+                        {
+                            token.erase(0, 5);
+                        }
+                        spath.push_back(std::stoi(token));
+                        str.erase(0, pos + delimiter.length());
+                    }
+                    spaths.push_back(spath);
+                }
+            }
+        }
+        search_output_ = search_output();
+        search_output_.ids = ids;
+        search_output_.diams = diams;
+        search_output_.spaths = spaths;
+	}
+	else
+	{
+		std::cerr << "err; scenario_manager::load_search_output "
+			<< " search output file file not in warthog(tsv) format\n";
+		infile.close();
+		exit(1);
+	}
+	infile.close();
+}
+
 void 
 warthog::scenario_manager::load_scenario(const char* filelocation)
 {

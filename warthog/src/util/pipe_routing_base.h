@@ -322,6 +322,28 @@ class piperouting
             }
             outfile.close();
         }
+        
+        void
+        write_metrics(std::ostream& out)
+        {
+            out
+                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
+            for(auto& segment : flex_anal_metrics_.segments)
+            {
+                out << std::get<1>(segment) << "\t"             // pipe_id
+                        << std::get<2>(segment) << "\t"             // seg_id
+                        << std::get<3>(segment) << "\t"             // start node_id
+                        << std::get<4>(segment) << "\t"             // end node_id
+                        << std::get<0>(segment).length << "\t"      // segment length
+                        << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
+                        << std::get<0>(segment).axis << "\t"        // axis (direction)
+                        << std::get<0>(segment).diameter << "\t"    // diameter
+                        << std::get<5>(segment) << "\t"             // actual stress aS_E
+                        << std::get<6>(segment) << "\t"             // allowable stress S_A
+                        << std::get<7>(segment) << "\t"             // delta Upper Bound
+                        << std::get<8>(segment) << "\n";            // stress ratio
+            }
+        }
 
     private:
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)

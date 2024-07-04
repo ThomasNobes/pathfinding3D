@@ -1,0 +1,178 @@
+// pipe_constraints.cpp
+//
+// Used for running post-processing feasibility checks
+// on existing solutions for pipes routing problems.
+//
+// @author: tnobes
+// @created: 04/07/2024
+//
+
+#include "cfg.h"
+#include "flexible_astar.h"
+#include "voxelmap.h"
+#include "voxelmap_expansion_policy.h"
+#include "jps6c_expansion_policy.h"
+#include "jps26c_expansion_policy.h"
+#include "manhattan3D_heuristic.h"
+#include "voxel_heuristic.h"
+#include "scenario_manager.h"
+#include "timer.h"
+#include "getopt.h"
+#include "pipe_routing_base.h"
+
+#include <filesystem>
+#include <cmath>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <sstream>
+#include <unordered_map>
+#include <memory>
+
+// display program help on startup
+int print_help = 0;
+// add all constraints to checks
+int all_constraints = 0;
+// add thermal flexibility check
+int flex_analysis = 0;
+//  halts execution if FA failed (similar to check_optimal)
+int check_fa = 0;
+// add supported bends check
+int supp_bends = 0;
+// add segment lengths check
+int seg_lengths = 0;
+// add safety distance check
+int safety_dist = 0;
+// add nozzle lengths and directions check
+int nozzle_lengths = 0;
+
+void
+help()
+{
+	std::cerr
+	<< "The following are valid parameters for RUNNING feasibility checks:\n"
+	<< "\t--sol [solution_file] (required; provide search output - MUST include solution paths)\n"
+	<< "\t--supp_map [map_file] (required; provide path to a .3dmap)\n"
+	<< "\t--all optional; enables all feasibility checks) \n"
+    << "\t--fa optional; enables flexibility analysis\n"
+	<< "\n";
+}
+
+void
+check_thermal_flexibility(warthog::scenario_manager& scenmgr, std::string suppname)
+{
+    // initialise pipe routing utils & solutions
+    warthog::voxelmap supp_map(suppname.c_str());
+    warthog::piperouting pr(&supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::search_output so = scenmgr.get_search_output();
+    pr.set_paths(so.spaths);
+    
+    // initialise flex analaysis constants
+    std::vector<std::tuple<double, int>> diameters;
+    for(int k=0; k < so.diams.size(); k++)
+    {
+        diameters.push_back(std::make_tuple(so.diams[k], k));
+    }
+    pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
+    pr.set_external_pipe_diameters(diameters);
+    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
+    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
+
+    // flex analysis describes paths in terms of bends
+    std::vector<std::vector<uint32_t>> bends;
+    for(int k=0; k < pr.get_paths().size(); k++)
+    {
+        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
+    }
+    pr.set_paths(bends);
+    
+    // perform flexibility analysis
+    int num_failed_segs = pr.flexibility_check();
+    
+    // halt execution if we demand pipes to be flexible
+    if(check_fa && num_failed_segs > 0)
+    {
+        std::cout << "FA: " << num_failed_segs << " segments failed\n";
+    }
+    
+    // write fa metrics for each pipe
+    pr.write_metrics(std::cout);
+    
+}
+
+int
+main(int argc, char** argv)
+{
+	// parse arguments
+	warthog::util::param valid_args[] =
+	{
+		{"sol",  required_argument, 0, 0},
+		{"supp_map",  required_argument, 0, 0},
+		{"all",  no_argument, &all_constraints, 1},
+        {"fa",  no_argument, &flex_analysis, 1},
+        {"sb",  no_argument, &supp_bends, 1},
+        {"sl",  no_argument, &seg_lengths, 1},
+        {"sd",  no_argument, &safety_dist, 1},
+        {"nl",  no_argument, &nozzle_lengths, 1},
+		{"help", no_argument, &print_help, 1},
+		{0, 0, 0, 0}
+	};
+
+	warthog::util::cfg cfg;
+	cfg.parse_args(argc, argv, "a:b:c:def", valid_args);
+
+	if(argc == 1 || print_help)
+	{
+		help();
+		exit(0);
+	}
+
+	std::string solfile = cfg.get_param_value("sol");
+	if(solfile == "")
+	{
+		help();
+		exit(0);
+	}
+	std::string supp_map = cfg.get_param_value("supp_map");
+    if(supp_map == "")
+	{
+		help();
+		exit(0);
+	}
+
+	// load up the instances
+	warthog::scenario_manager scenmgr;
+	scenmgr.load_search_output(solfile.c_str());
+    
+    if(all_constraints)
+    {
+        flex_analysis = true;
+        supp_bends = true;
+        seg_lengths = true;
+        safety_dist = true;
+        nozzle_lengths = true;
+    }
+    if(flex_analysis)
+    {
+        check_thermal_flexibility(scenmgr, supp_map);
+    }
+    // if(supp_bends)
+    // {
+    //     check_supported_bends(scenmgr);
+    // }
+    // if(seg_lengths)
+    // {
+    //     check_segment_lengths(scenmgr);
+    // }
+    // if(safety_dist)
+    // {
+    //     check_safety_distance(scenmgr);
+    // }
+    // if(nozzle_lengths)
+    // {
+    //     check_nozzle_lengths_and_directions(scenmgr);
+    // }
+    
+}
+
+

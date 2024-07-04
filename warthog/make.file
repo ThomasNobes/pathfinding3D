@@ -2,7 +2,7 @@
 #
 ##@ Targets
 
-main: bin/warthog bin/roadhog bin/mapf ## Default compilation
+main: bin/warthog bin/roadhog bin/mapf bin/pipe_constraints ## Default compilation
 
 extras: bin/ch bin/fifo bin/make_cpd ## Extras executables
 

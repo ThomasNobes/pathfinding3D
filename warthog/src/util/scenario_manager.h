@@ -34,6 +34,13 @@
 
 namespace warthog
 {
+    
+struct search_output
+{
+    std::vector<int> ids;
+    std::vector<double> diams;
+    std::vector<std::vector<uint32_t>> spaths;
+};
 
 class scenario_manager 
 {
@@ -60,6 +67,12 @@ class scenario_manager
 		   	}
 			return 0;
 		}
+        
+        inline warthog::search_output
+		get_search_output() 
+		{ 
+			return search_output_;
+		}
 
         inline warthog::experiment* 
 		get_skirt_bounding_box(unsigned int which) 
@@ -82,7 +95,7 @@ class scenario_manager
 		{ 
 			return (uint32_t)experiments_.size(); 
 		}
-
+        
 		inline size_t 
 		mem()
 		{
@@ -96,6 +109,7 @@ class scenario_manager
 		void generate_experiments(warthog::gridmap*, int num);
 		void load_scenario(const char* filelocation);
 		void write_scenario(std::ostream& out);
+		void load_search_output(const char* filelocation);
 		void sort(); // organise by increasing solution length
 
 
@@ -110,6 +124,60 @@ class scenario_manager
         std::vector<warthog::experiment*> pr_experiments_;
         std::vector<warthog::experiment*> skirt_bounding_boxes_;
 		std::string sfile_;
+        warthog::search_output search_output_;
+        
+    public:
+        
+        std::vector<std::pair<std::string, std::vector<std::string>>>
+        read_csv(std::string filename, char delimiter='\t')
+        {
+            // Reads a CSV file into a vector of <string, vector<string>> pairs where
+            // each pair represents <column name, column values>
+
+            // Create a vector of <string, string vector> pairs to store the result
+            std::vector<std::pair<std::string, std::vector<std::string>>> result;
+
+            // Create an input filestream
+            std::ifstream myFile(filename);
+            if(!myFile.is_open()) throw std::runtime_error("Could not open file");
+
+            std::string line, colname;
+            std::string val;
+
+            // Read the column names
+            if(myFile.good())
+            {
+                // Extract the first line in the file
+                std::getline(myFile, line);
+                std::stringstream ss(line);
+
+                // Extract each column name and add to result
+                while(std::getline(ss, colname, delimiter)){
+                    result.push_back({colname, std::vector<std::string> {}});
+                }
+            }
+
+            // Read data, line by line
+            while(std::getline(myFile, line))
+            {
+                std::stringstream ss(line);
+                int colIdx = 0;
+                
+                while(std::getline(ss, val, delimiter)){
+                    // Add the current integer to the 'colIdx' column's values vector
+                    result.at(colIdx).second.push_back(val);
+                    
+                    // If the next token is a comma, ignore it and move on
+                    if(ss.peek() == delimiter) ss.ignore();
+                    
+                    colIdx++;
+                }
+            }
+            myFile.close();
+
+            return result;
+        }
+
 };
 
 }
