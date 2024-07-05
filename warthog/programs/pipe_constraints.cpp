@@ -75,17 +75,20 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     }
     pr.set_paths(bends);
     
+    // initialise important constants
+    std::vector<std::tuple<double, int>> diameters;
+    for(int k=0; k < so.diams.size(); k++)
+    {
+        diameters.push_back(std::make_tuple(so.diams[k], k));
+    }
+    pr.set_external_pipe_diameters(diameters);
+    pr.set_min_segment_lengths(diameters);
+    
     // flexibility analysis
     if(flex_analysis)
     {
         // initialise flex analaysis constants
-        std::vector<std::tuple<double, int>> diameters;
-        for(int k=0; k < so.diams.size(); k++)
-        {
-            diameters.push_back(std::make_tuple(so.diams[k], k));
-        }
         pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
-        pr.set_external_pipe_diameters(diameters);
         pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
         pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
         
@@ -105,14 +108,26 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     // supported bends check
     if(supp_bends)
     {
-        // perform supported bends check
         int supp_feas = pr.supported_bends_check();
-        
-        // write supported bend metrics for each pipe
         pr.write_supp_bend_metrics(std::cout);
     }
     
+    // minimum and maximum segment lengths check
+    if(seg_lengths)
+    {
+        int seg_feas = pr.segment_length_check();
+        pr.write_seg_len_metrics(std::cout);
+    }
     
+    // if(safety_dist)
+    // {
+    //     check_safety_distance();
+    // }
+    
+    // if(nozzle_lengths)
+    // {
+    //     check_nozzle_lengths_and_directions();
+    // }    
 }
 
 int
@@ -168,27 +183,6 @@ main(int argc, char** argv)
         nozzle_lengths = true;
     }
     feasibility_checks(scenmgr, supp_map);
-    // if(flex_analysis)
-    // {
-    //     check_thermal_flexibility(scenmgr, supp_map);
-    // }
-    // if(supp_bends)
-    // {
-    //     check_supported_bends(scenmgr);
-    // }
-    // if(seg_lengths)
-    // {
-    //     check_segment_lengths(scenmgr);
-    // }
-    // if(safety_dist)
-    // {
-    //     check_safety_distance(scenmgr);
-    // }
-    // if(nozzle_lengths)
-    // {
-    //     check_nozzle_lengths_and_directions(scenmgr);
-    // }
-    
 }
 
 

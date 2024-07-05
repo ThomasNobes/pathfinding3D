@@ -237,6 +237,35 @@ warthog::piperouting::supported_bends_check()
     return supported;
 }
 
+// checks that all segment lengths along a path are within min/max allowed lengths
+bool
+warthog::piperouting::segment_length_check()
+{
+    bool valid = true;
+    // for each pipe in the solution
+    for(int inst = 0; inst < paths_.size(); inst++)
+    {
+        // for each bend (jump point) along the path
+        for(int j = 0; j < paths_[inst].size(); j++)
+        {
+            // verify the segment length is within the min/max allowed lengths
+            uint32_t segment_length = get_seg_length(paths_[inst][j], paths_[inst][j+1]);
+            if(segment_length < min_segment_lengths_[inst])
+                    // || get_seg_length(paths_[inst][j], paths_[inst][j+1]) > max_segment_lengths_[inst]
+            {
+                valid = false;
+                seg_len_metrics_.min_seg_lens.push_back(std::tuple(inst, j, min_segment_lengths_[inst], segment_length, false));
+            }
+            else
+            {
+                // <pipe_id, seg_id, allowed_min_seg_length, seg_length, is_valid>
+                seg_len_metrics_.min_seg_lens.push_back(std::tuple(inst, j, min_segment_lengths_[inst],  segment_length, true));
+            }
+        }
+    }
+    return valid;
+}
+
 // TODO: implementation will need to change if the modules are described by bounding boxes: then need to check between bounds
 bool
 warthog::piperouting::module_overlap_check(std::vector<std::vector<int32_t>> modules)
@@ -355,7 +384,7 @@ warthog::piperouting::get_cost_by_length()
     return cost;
 }
 
-int32_t
+uint32_t
 warthog::piperouting::get_seg_length(int32_t nid1, int32_t nid2)
 {
     int32_t x1, y1, z1, x2, y2, z2;

@@ -47,6 +47,19 @@ struct support
     std::vector<std::tuple<uint32_t, uint32_t, uint32_t, bool>> bends; // <pipe_id, bend_id, node_id, is_supported>
 };
 
+struct seglen
+{
+    void
+    clear()
+    {
+        min_seg_lens.clear();
+        max_seg_lens.clear();
+    }
+    std::vector<std::tuple<uint32_t, uint32_t, uint32_t, uint32_t, bool>> min_seg_lens; // <pipe_id, seg_id, allowed_min_seg_length, seg_length, is_valid>
+    std::vector<std::tuple<uint32_t, uint32_t, uint32_t, uint32_t, bool>> max_seg_lens; // <pipe_id, seg_id, allowed_max_seg_length, seg_length, is_valid>
+};
+
+
 class piperouting
 {
     public:
@@ -107,6 +120,10 @@ class piperouting
         // checks that all nodes along a path do not exceed the maximum seperation distance from modules or support structures
         bool
         supported_bends_check();
+        
+        // checks that all segment lengths along a path are within min/max allowed lengths
+        bool
+        segment_length_check();
 
         // TODO: implementation will need to change if the modules are described by bounding boxes: then need to check between bounds
         bool
@@ -141,7 +158,7 @@ class piperouting
         int32_t
         get_cost_by_length();
 
-        int32_t
+        uint32_t
         get_seg_length(int32_t nid1, int32_t nid2);
 
         int32_t
@@ -252,6 +269,19 @@ class piperouting
                 diams.push_back(std::get<0>(d));
             }
             external_pipe_diameters_ = diams;
+        }
+        
+        void
+        set_min_segment_lengths(std::vector<std::tuple<double, int>> diameters)
+        {
+            std::vector<int> lengths;
+            for(auto& d : diameters)
+            {
+                // min segment length is 2 * diameter
+                // convert to voxel units
+                lengths.push_back(std::ceil((2 * std::get<0>(d)) / dMmPer10Cm_));
+            }
+            min_segment_lengths_ = lengths; 
         }
 
         void
@@ -366,6 +396,21 @@ class piperouting
                     << std::get<3>(bend) << "\n";           // is_supported: bool
             }
         }
+        
+        void
+        write_seg_len_metrics(std::ostream& out)
+        {
+            out
+                << "id\tseg_id\tmin_seglen\tseglen\tvalid\n";
+            for(auto& seg : seg_len_metrics_.min_seg_lens)
+            {
+                out << std::get<0>(seg) << "\t"            // pipe_id: 
+                    << std::get<1>(seg) << "\t"            // seg_id
+                    << std::get<2>(seg) << "\t"            // allowed minimum segment length
+                    << std::get<3>(seg) << "\t"            // segment length
+                    << std::get<4>(seg) << "\n";           // is_valid: bool
+            }
+        }
 
     private:
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)
@@ -391,9 +436,13 @@ class piperouting
         std::vector<double> external_pipe_diameters_;      // external pipe diameter
         std::vector<double> allowable_stress_;             // allowable stress
         
+        std::vector<int> min_segment_lengths_;             // minimum allowed segment lengths for each pipe (2 * diameter)
+        std::vector<int> max_segment_lengths_;             // maximum allowed segment lengths for each pipe (6 meters)
+        
         // statistic tracking
         warthog::flexanal flex_anal_metrics_;
         warthog::support supp_bend_metrics_;
+        warthog::seglen seg_len_metrics_;
 };
 
 }
