@@ -37,6 +37,16 @@ struct flexanal
     std::vector<std::tuple<warthog::pipe_segment, int, int, uint32_t, uint32_t, double, double, double, double>> failed_segments; // <pipe_id, segment_id, start_node, end_node, aS_E, S_A, stress_ratio>
 };
 
+struct support
+{
+    void
+    clear()
+    {
+        bends.clear();
+    }
+    std::vector<std::tuple<uint32_t, uint32_t, uint32_t, bool>> bends; // <pipe_id, bend_id, node_id, is_supported>
+};
+
 class piperouting
 {
     public:
@@ -96,9 +106,7 @@ class piperouting
         
         // checks that all nodes along a path do not exceed the maximum seperation distance from modules or support structures
         bool
-        supported_bends_check(uint32_t& num_supported_bends, uint32_t& num_unsupported_bends,
-                std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
-                std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids);
+        supported_bends_check();
 
         // TODO: implementation will need to change if the modules are described by bounding boxes: then need to check between bounds
         bool
@@ -299,7 +307,7 @@ class piperouting
         }
 
         void
-        write_metrics(std::string out)
+        write_fa_metrics(std::string out)
         {
             std::ofstream outfile;
             outfile.open(out);
@@ -324,7 +332,7 @@ class piperouting
         }
         
         void
-        write_metrics(std::ostream& out)
+        write_fa_metrics(std::ostream& out)
         {
             out
                 << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
@@ -342,6 +350,20 @@ class piperouting
                         << std::get<6>(segment) << "\t"             // allowable stress S_A
                         << std::get<7>(segment) << "\t"             // delta Upper Bound
                         << std::get<8>(segment) << "\n";            // stress ratio
+            }
+        }
+        
+        void
+        write_supp_bend_metrics(std::ostream& out)
+        {
+            out
+                << "id\tbend_id\tsupported\n";
+            for(auto& bend : supp_bend_metrics_.bends)
+            {
+                out << std::get<0>(bend) << "\t"            // pipe_id: 
+                    << std::get<1>(bend) << "\t"            // bend_id
+                    << std::get<2>(bend) << "\t"            // node_id (of bend)
+                    << std::get<3>(bend) << "\n";           // is_supported: bool
             }
         }
 
@@ -371,6 +393,7 @@ class piperouting
         
         // statistic tracking
         warthog::flexanal flex_anal_metrics_;
+        warthog::support supp_bend_metrics_;
 };
 
 }

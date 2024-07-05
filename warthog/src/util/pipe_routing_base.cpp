@@ -19,9 +19,7 @@ warthog::piperouting::feasibility_check(
         // Do we exceed minimum safety distances?
         min_separation_check(modules) &&
         // Are all bends supported?
-        supported_bends_check(
-                num_supported_bends, num_unsupported_bends,
-                supported_bend_ids, unsupported_bend_ids) &&
+        supported_bends_check() &&
         // Do we exceed min height?
         min_height_check() &&
         // Do we avoid collisions?
@@ -215,10 +213,7 @@ warthog::piperouting::min_separation_check(
 
 // checks that all nodes along a path do not exceed the maximum seperation distance from modules or support structures
 bool
-warthog::piperouting::supported_bends_check(
-        uint32_t& num_supported_bends, uint32_t& num_unsupported_bends,
-        std::vector<std::tuple<uint32_t, uint32_t>>& supported_bend_ids,
-        std::vector<std::tuple<uint32_t, uint32_t>>& unsupported_bend_ids)
+warthog::piperouting::supported_bends_check()
 {
     bool supported = true;
     // for each pipe in the solution
@@ -228,16 +223,14 @@ warthog::piperouting::supported_bends_check(
         for(int j = 0; j < paths_[inst].size(); j++)
         {
             // verify the bend is supported by a module or support structure (or close to the ground)
-            if(!support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
+            if(support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
             {
                 supported = false;
-                num_unsupported_bends++;
-                unsupported_bend_ids.push_back({inst, j});
+                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, paths_[inst][j], false));
             }
             else
             {
-                num_supported_bends++;
-                unsupported_bend_ids.push_back({inst, j});
+                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, paths_[inst][j], true));
             }
         }
     }
@@ -468,8 +461,7 @@ warthog::piperouting::get_cost_by_supports()
     uint32_t num_supported_bends = 0;
     uint32_t num_unsupported_bends = 0;
     std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
-    bool path_is_supported = supported_bends_check(num_supported_bends, num_unsupported_bends,
-                                    supported_bend_ids, unsupported_bend_ids);
+    bool path_is_supported = supported_bends_check();
     return num_supported_bends * costs_by_support[warthog::piperouting::support_type::SUPP] +
             num_unsupported_bends * costs_by_support[warthog::piperouting::support_type::UNSUPP];
 }

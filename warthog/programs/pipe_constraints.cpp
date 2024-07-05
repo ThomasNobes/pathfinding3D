@@ -59,7 +59,7 @@ help()
 }
 
 void
-check_thermal_flexibility(warthog::scenario_manager& scenmgr, std::string suppname)
+feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
 {
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
@@ -67,18 +67,7 @@ check_thermal_flexibility(warthog::scenario_manager& scenmgr, std::string suppna
     warthog::search_output so = scenmgr.get_search_output();
     pr.set_paths(so.spaths);
     
-    // initialise flex analaysis constants
-    std::vector<std::tuple<double, int>> diameters;
-    for(int k=0; k < so.diams.size(); k++)
-    {
-        diameters.push_back(std::make_tuple(so.diams[k], k));
-    }
-    pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
-    pr.set_external_pipe_diameters(diameters);
-    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
-    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
-
-    // flex analysis describes paths in terms of bends
+    // convert paths from node_ids to bends
     std::vector<std::vector<uint32_t>> bends;
     for(int k=0; k < pr.get_paths().size(); k++)
     {
@@ -86,17 +75,43 @@ check_thermal_flexibility(warthog::scenario_manager& scenmgr, std::string suppna
     }
     pr.set_paths(bends);
     
-    // perform flexibility analysis
-    int num_failed_segs = pr.flexibility_check();
-    
-    // halt execution if we demand pipes to be flexible
-    if(check_fa && num_failed_segs > 0)
+    // flexibility analysis
+    if(flex_analysis)
     {
-        std::cout << "FA: " << num_failed_segs << " segments failed\n";
+        // initialise flex analaysis constants
+        std::vector<std::tuple<double, int>> diameters;
+        for(int k=0; k < so.diams.size(); k++)
+        {
+            diameters.push_back(std::make_tuple(so.diams[k], k));
+        }
+        pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
+        pr.set_external_pipe_diameters(diameters);
+        pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
+        pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
+        
+        // perform flexibility analysis
+        int num_failed_segs = pr.flexibility_check();
+        
+        // halt execution if we demand pipes to be flexible
+        if(check_fa && num_failed_segs > 0)
+        {
+            std::cout << "FA: " << num_failed_segs << " segments failed\n";
+        }
+        
+        // write fa metrics for each pipe
+        pr.write_fa_metrics(std::cout);
     }
     
-    // write fa metrics for each pipe
-    pr.write_metrics(std::cout);
+    // supported bends check
+    if(supp_bends)
+    {
+        // perform supported bends check
+        int supp_feas = pr.supported_bends_check();
+        
+        // write supported bend metrics for each pipe
+        pr.write_supp_bend_metrics(std::cout);
+    }
+    
     
 }
 
@@ -152,10 +167,11 @@ main(int argc, char** argv)
         safety_dist = true;
         nozzle_lengths = true;
     }
-    if(flex_analysis)
-    {
-        check_thermal_flexibility(scenmgr, supp_map);
-    }
+    feasibility_checks(scenmgr, supp_map);
+    // if(flex_analysis)
+    // {
+    //     check_thermal_flexibility(scenmgr, supp_map);
+    // }
     // if(supp_bends)
     // {
     //     check_supported_bends(scenmgr);
