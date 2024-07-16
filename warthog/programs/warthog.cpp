@@ -27,6 +27,7 @@
 #include "jps4c_expansion_policy.h"
 #include "jpsplus_expansion_policy.h"
 #include "jps6c_expansion_policy.h"
+#include "jps6c_iprun_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
 #include "jps26c_iprun_expansion_policy.h"
 #include "jps26c_cc_expansion_policy.h"
@@ -94,6 +95,7 @@ help()
 	<< "Currently recognised values for [alg]:\n"
 	<< "\tcbs_ll, cbs_ll_w, dijkstra, astar, astar_wgm, astar4c, sipp, sssp\n"
 	<< "\tjps, jps2, jpsw, jps+, jps2+, jps4c, jps6c\n"
+    << "\tjps6c_iprun, jps6c_iprun_csl [bound], jps26c_iprun_asl [slack]\n"
 	<< "\tjps26c, jps26c_iprun, jps26c_cc\n"
 	<< "\tjps26c_csl [bound], jps26c_iprun_csl [bound],"
 	<< "\tjps26c_asl [slack], jps26c_iprun_asl [slack],\n"
@@ -308,6 +310,89 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 	warthog::flexible_astar<
 		warthog::manhattan3D_heuristic,
 		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps6c_iprun(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+    // runs JPS6c w/ intermediate jumpnode pruning
+	warthog::voxelmap map(mapname.c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_iprun_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_iprun_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps6c_iprun_csl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::vector<std::string> alg_vals)
+{
+    // runs JPS6c w/ intermediate jumpnode pruning and a constant bounding policy
+    if(alg_vals[0] == "")
+	{
+		std::cerr
+			<< "err; constant bounding policy requires specification of an integer bound\n"
+			<< "usage: --alg jps6c_iprun_csl [bound]\n";
+		exit(0);
+	}
+	uint32_t bound = std::stoul(alg_vals[0].c_str());
+
+	warthog::voxelmap map(mapname.c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::constant_bounding_policy jumplimit(bound);
+	warthog::jps6c_iprun_expansion_policy<warthog::constant_bounding_policy> expander(&map, &jumplimit);
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_iprun_expansion_policy<warthog::constant_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps6c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name, std::vector<std::string> alg_vals)
+{
+    // runs JPS6c w/ intermediate jumpnode pruning and an adaptive scanning limit
+    if(alg_vals[0] == "")
+	{
+		std::cerr
+			<< "err; adaptive bounding policy requires specification of a slack parameter\n"
+			<< "usage: --alg jps6c_iprun_asl [slack]\n";
+		exit(0);
+	}
+	double slack = std::stod(alg_vals[0].c_str());
+
+	warthog::voxelmap map(mapname.c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+    warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
+	warthog::jps6c_iprun_expansion_policy<
+        warthog::adaptive_bounding_policy<warthog::manhattan3D_heuristic>> expander(&map, &jumplimit);
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_iprun_expansion_policy<
+            warthog::adaptive_bounding_policy<warthog::manhattan3D_heuristic>>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -622,12 +707,14 @@ run_jps26c_asl(warthog::scenario_manager& scenmgr, std::string mapname, std::str
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps26c_expansion_policy<
+        warthog::adaptive_bounding_policy<warthog::voxel_heuristic>> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy>,
+		warthog::jps26c_expansion_policy<
+            warthog::adaptive_bounding_policy<warthog::voxel_heuristic>>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -662,12 +749,14 @@ run_jps26c_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps26c_expansion_policy<
+        warthog::adaptive_bounding_policy<warthog::voxel_heuristic>> expander(&map, &jumplimit);
 	warthog::hotqueue_min open(hotq_weight);
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_expansion_policy<warthog::adaptive_bounding_policy>,
+		warthog::jps26c_expansion_policy<
+            warthog::adaptive_bounding_policy<warthog::voxel_heuristic>>,
 		warthog::hotqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -701,12 +790,14 @@ run_jps26c_iprun_asl(warthog::scenario_manager& scenmgr, std::string mapname, st
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps26c_iprun_expansion_policy<
+        warthog::adaptive_bounding_policy<warthog::voxel_heuristic>> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy>,
+		warthog::jps26c_iprun_expansion_policy<
+            warthog::adaptive_bounding_policy<warthog::voxel_heuristic>>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -742,12 +833,14 @@ run_jps26c_iprun_asl_hotq(warthog::scenario_manager& scenmgr, std::string mapnam
 	warthog::voxelmap map(mapname.c_str());
 	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::adaptive_bounding_policy jumplimit(&heuristic, slack);
-	warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps26c_iprun_expansion_policy<
+        warthog::adaptive_bounding_policy<warthog::voxel_heuristic>> expander(&map, &jumplimit);
 	warthog::hotqueue_min open(hotq_weight);
 
 	warthog::flexible_astar<
 		warthog::voxel_heuristic,
-		warthog::jps26c_iprun_expansion_policy<warthog::adaptive_bounding_policy>,
+		warthog::jps26c_iprun_expansion_policy<
+            warthog::adaptive_bounding_policy<warthog::voxel_heuristic>>,
 		warthog::hotqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -1257,6 +1350,18 @@ main(int argc, char** argv)
 	{
 		run_jps6c(scenmgr, mapfile, alg);
 	}
+    else if(alg == "jps6c_iprun")
+    {
+        run_jps6c_iprun(scenmgr, mapfile, alg);
+    }
+    else if(alg == "jps6c_iprun_csl")
+    {
+        run_jps6c_iprun_csl(scenmgr, mapfile, alg, alg_vals);
+    }
+    else if(alg == "jps6c_iprun_asl")
+    {
+        run_jps6c_iprun_asl(scenmgr, mapfile, alg, alg_vals);
+    }
 
 	else if(alg == "jps26c")
 	{
