@@ -251,7 +251,6 @@ warthog::piperouting::segment_length_check()
             // verify the segment length is within the min/max allowed lengths
             uint32_t segment_length = get_seg_length(paths_[inst][j], paths_[inst][j+1]);
             if(segment_length < min_segment_lengths_[inst])
-                    // || get_seg_length(paths_[inst][j], paths_[inst][j+1]) > max_segment_lengths_[inst]
             {
                 valid = false;
                 seg_len_metrics_.min_seg_lens.push_back(std::tuple(inst, j, min_segment_lengths_[inst], segment_length, false));
@@ -260,6 +259,17 @@ warthog::piperouting::segment_length_check()
             {
                 // <pipe_id, seg_id, allowed_min_seg_length, seg_length, is_valid>
                 seg_len_metrics_.min_seg_lens.push_back(std::tuple(inst, j, min_segment_lengths_[inst],  segment_length, true));
+            }
+            // repeat procedure for max segment lengths
+            if(segment_length > max_segment_lengths_[inst])
+            {
+                valid = false;
+                seg_len_metrics_.max_seg_lens.push_back(std::tuple(inst, j, max_segment_lengths_[inst], segment_length, false));
+            }
+            else
+            {
+                // <pipe_id, seg_id, allowed_max_seg_length, seg_length, is_valid>
+                seg_len_metrics_.max_seg_lens.push_back(std::tuple(inst, j, max_segment_lengths_[inst],  segment_length, true));
             }
         }
     }

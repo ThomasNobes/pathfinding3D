@@ -83,6 +83,7 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     }
     pr.set_external_pipe_diameters(diameters);
     pr.set_min_segment_lengths(diameters);
+    pr.set_max_segment_lengths(diameters.size());
     
     // flexibility analysis
     if(flex_analysis)

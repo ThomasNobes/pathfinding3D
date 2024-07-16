@@ -283,6 +283,19 @@ class piperouting
             }
             min_segment_lengths_ = lengths; 
         }
+        
+        void
+        set_max_segment_lengths(int num_pipes)
+        {
+            std::vector<int> lengths;
+            for(int i = 0; i < num_pipes; i++)
+            {
+                // max segment length is 6 meters
+                // convert to voxel units
+                lengths.push_back(std::ceil(6000 / dMmPer10Cm_));
+            }
+            max_segment_lengths_ = lengths;
+        }
 
         void
         set_allowable_stress(std::vector<double> stress)
@@ -401,14 +414,17 @@ class piperouting
         write_seg_len_metrics(std::ostream& out)
         {
             out
-                << "id\tseg_id\tmin_seglen\tseglen\tvalid\n";
-            for(auto& seg : seg_len_metrics_.min_seg_lens)
+                << "id\tseg_id\tmin_seglen\tmax_seglen\tseglen\tvalid\n";
+            for(int i = 0; i < seg_len_metrics_.min_seg_lens.size(); i++)
             {
-                out << std::get<0>(seg) << "\t"            // pipe_id: 
-                    << std::get<1>(seg) << "\t"            // seg_id
-                    << std::get<2>(seg) << "\t"            // allowed minimum segment length
-                    << std::get<3>(seg) << "\t"            // segment length
-                    << std::get<4>(seg) << "\n";           // is_valid: bool
+                auto& seg_min = seg_len_metrics_.min_seg_lens[i];
+                auto& seg_max = seg_len_metrics_.max_seg_lens[i];
+                out << std::get<0>(seg_min) << "\t"            // pipe_id: 
+                    << std::get<1>(seg_min) << "\t"            // seg_id
+                    << std::get<2>(seg_min) << "\t"            // allowed minimum segment length
+                    << std::get<2>(seg_max) << "\t"            // allowed maximum segment length
+                    << std::get<3>(seg_min) << "\t"            // segment length
+                    << std::get<4>(seg_min) << "\n";           // is_valid: bool
             }
         }
 
