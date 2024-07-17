@@ -355,11 +355,15 @@ void
 run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         std::vector<std::string> pr_vals, std::string alg_name)
 {
+    
+    std::string suppname = pr_vals[1];
+    
     // search with 6-connected JPS
 	warthog::voxelmap map(mapname.c_str());
+    warthog::voxelmap supp_map(suppname.c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
 	warthog::pqueue_min open;
 
 	warthog::pr_astar<
@@ -367,6 +371,9 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
+    
+    std::string flexanal_outfile = pr_vals[2];
+    warthog::piperouting pr(&supp_map);
 
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
@@ -375,10 +382,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
 
-    std::string suppname = pr_vals[1];
-    std::string flexanal_outfile = pr_vals[2];
-    warthog::voxelmap supp_map(suppname.c_str());
-    warthog::piperouting pr(&supp_map);
     
     // create a vector of length number of experiments which stores the diameter of each experiment
     std::vector<std::tuple<double, int>> diameters;

@@ -41,10 +41,11 @@ template< class B = warthog::unbounded_bounding_policy >
 class jps6c_pr_expansion_policy : public expansion_policy
 {
 	public:
-		jps6c_pr_expansion_policy(warthog::voxelmap* map, B* bounding_policy)
+		jps6c_pr_expansion_policy(warthog::voxelmap* map, warthog::voxelmap* supp_map, B* bounding_policy)
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
 			map_ = map;
+			supp_map_ = supp_map;
 			jpl_ = new warthog::online_jump_point_locator6c<B>(map, bounding_policy);
 			bounding_policy_ = bounding_policy;
 			reset();
@@ -89,19 +90,24 @@ class jps6c_pr_expansion_policy : public expansion_policy
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 				if(succ_dirs & d)
 				{
-					warthog::cost_t jumpcost;
-					uint32_t succ_id;
+					// prune bends that are not supported 
+                    // i.e. we continue scans in the same direction as the parent, or at a supported bend
+                    if(dir_c == d || supp_map_->get_label(current_id))
+                    {
+                        warthog::cost_t jumpcost;
+                        uint32_t succ_id;
 
-					jumptimer.start();
-					jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
-					jumptime_ += jumptimer.elapsed_time_nano();
-					nodes_scanned_ += nodes_scanned;
+                        jumptimer.start();
+                        jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
+                        jumptime_ += jumptimer.elapsed_time_nano();
+                        nodes_scanned_ += nodes_scanned;
 
-					if(succ_id != warthog::INF32)
-					{
-						warthog::search_node* jp_succ = this->generate(succ_id);
-						add_neighbour(jp_succ, jumpcost);
-					}
+                        if(succ_id != warthog::INF32)
+                        {
+                            warthog::search_node* jp_succ = this->generate(succ_id);
+                            add_neighbour(jp_succ, jumpcost);
+                        }
+                    }
 				}
 			}
 		}
@@ -270,6 +276,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
 
 	private:
 		warthog::voxelmap* map_;
+		warthog::voxelmap* supp_map_;
 		warthog::online_jump_point_locator6c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
