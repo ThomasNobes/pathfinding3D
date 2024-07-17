@@ -33,6 +33,7 @@
 #include "search_node.h"
 #include "solution.h"
 #include "timer.h"
+#include "jps3D.h"
 
 #include <functional>
 #include <iostream>
@@ -140,7 +141,7 @@ class flexible_astar_bends: public warthog::search
 		set_listener(L* listener) { listener_ = listener; }
 
 		void
-		fill(std::vector<warthog::sn_id_t> node_ids) { expander_->fill(node_ids); }
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false) { expander_->fill(node_ids); }
 
 		virtual inline size_t
 		mem()
@@ -229,8 +230,19 @@ class flexible_astar_bends: public warthog::search
 				// goal test
 				if(expander_->is_target(current, pi))
 				{
+                    #ifndef NDEBUG
+                    if(pi->verbose_)
+                    {
+                        std::cerr
+                            << "target found ";
+                        expander_->print_node(current, std::cerr);
+                        current->print(std::cerr);
+                        std::cerr << std::endl;
+                    }
+                    #endif
 					target = current;
-					break;
+                    set_cost_cutoff(current->get_f());
+					continue; // continue search with optimal path as UB
 				}
 
 				#ifndef NDEBUG
@@ -240,6 +252,7 @@ class flexible_astar_bends: public warthog::search
 						<< sol->met_.nodes_expanded_
 						<< ". expanding ";
 					expander_->print_node(current, std::cerr);
+                    current->print(std::cerr);
 					std::cerr << std::endl;
 				}
 				#endif
@@ -260,7 +273,11 @@ class flexible_astar_bends: public warthog::search
 					if(n->get_search_number() != current->get_search_number())
 					{
 						// add new nodes to the fringe
-						n->init(current->get_search_number(), current->get_id(),
+                        warthog::jps3D::direction dir = warthog::jps3D::from_direction_6c_iprun( // finds parent direction
+                                n->get_id(), current->get_id(), expander_->get_mapwidth(), expander_->get_mapheight());
+                        std::tuple<warthog::sn_id_t, int> parent_id_and_dir(current->get_id(), warthog::jps3D::dir_to_ind_6c(dir));
+						n->init(current->get_search_number(),
+                            parent_id_and_dir,
 							gval,
 							gval + heuristic_->h(n->get_id(),pi->target_));
 
@@ -283,7 +300,10 @@ class flexible_astar_bends: public warthog::search
 					else if(gval < n->get_g())
 					{
 						// relax already generated nodes
-						n->relax(gval, current->get_id());
+                        warthog::jps3D::direction dir = warthog::jps3D::from_direction_6c_iprun( // finds parent direction
+                                n->get_id(), current->get_id(), expander_->get_mapwidth(), expander_->get_mapheight());
+                        std::tuple<warthog::sn_id_t, int> parent_id_and_dir(current->get_id(), warthog::jps3D::dir_to_ind_6c(dir));
+						n->relax(gval, parent_id_and_dir);
 						if(n->get_expanded())
 						{
 							// reopen
@@ -311,6 +331,25 @@ class flexible_astar_bends: public warthog::search
 
 						listener_->relax_node(n);
 					}
+                    else if(gval == n->get_g())
+                    {
+                        // equivalent length path records new parent direction
+                        warthog::jps3D::direction dir = warthog::jps3D::from_direction_6c_iprun( // finds parent direction
+                                n->get_id(), current->get_id(), expander_->get_mapwidth(), expander_->get_mapheight());
+                        int dir_ind = warthog::jps3D::dir_to_ind_6c(dir);
+                        n->add_parent(current->get_id(), dir_ind);
+                        #ifndef NDEBUG
+						if(pi->verbose_)
+						{
+							std::cerr
+								<< "  equivalent (edgecost="
+								<< cost_to_n<< ") ";
+							expander_->print_node(n, std::cerr);
+                            n->print(std::cerr);
+							std::cerr << std::endl;
+						}
+						#endif
+                    }
 					else
 					{
 						#ifndef NDEBUG
@@ -345,6 +384,7 @@ class flexible_astar_bends: public warthog::search
 				{
 					std::cerr << "target found ";
 					expander_->print_node(target, std::cerr);
+                    target->print(std::cerr);
 					std::cerr << std::endl;
 				}
 			}

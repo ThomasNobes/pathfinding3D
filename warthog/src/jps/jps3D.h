@@ -62,6 +62,117 @@ typedef enum
 	ALL = 67108864,             // 00000100 00000000 00000000 00000000
 } direction;
 
+// compute the direction of the last move on the canonical
+// path from node @param n1_id to node @param n2_id.
+//
+// @return one of warthog::jps::direction::{N, S, E, W, U, D}
+inline warthog::jps3D::direction
+from_direction_6c(uint32_t n1_id, uint32_t n2_id, uint32_t map_width, uint32_t map_height)
+{
+    if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
+
+    int32_t x, y, z, x2, y2, z2;
+    warthog::helpers::index_to_xyz(n1_id, map_width, map_height, x, y, z);
+    warthog::helpers::index_to_xyz(n2_id, map_width, map_height, x2, y2, z2);
+    warthog::jps3D::direction dir = warthog::jps3D::NONE;
+
+    if(z2 == z)
+    {
+        if(y2 == y)
+        {
+            if(x2 > x)
+            {
+                dir = warthog::jps3D::EAST;
+            }
+            else
+            {
+                dir = warthog::jps3D::WEST;
+            }
+        }
+        else if(y2 < y)
+        {
+            dir = warthog::jps3D::NORTH;
+        }
+        else // y2 > y
+        {
+            dir = warthog::jps3D::SOUTH;
+        }
+    }
+    else if(z2 < z)
+    {
+        dir = warthog::jps3D::DOWN;
+    }
+    else // z2 > z
+    {
+        dir = warthog::jps3D::UP;
+    }
+    assert(dir != warthog::jps3D::NONE);
+    return dir;
+}
+
+// compute the direction of the last move on the canonical
+// path from node @param n1_id to node @param n2_id.
+//
+// @return one of warthog::jps::direction::{N, S, E, W, U, D}
+inline warthog::jps3D::direction
+from_direction_6c_iprun(uint32_t n1_id, uint32_t n2_id, uint32_t map_width, uint32_t map_height)
+{
+    if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
+
+    int32_t x, y, z, x2, y2, z2;
+    warthog::helpers::index_to_xyz(n1_id, map_width, map_height, x, y, z);
+    warthog::helpers::index_to_xyz(n2_id, map_width, map_height, x2, y2, z2);
+    warthog::jps3D::direction dir = warthog::jps3D::NONE;
+
+    // NB: assumes the move priority ordering Z > Y > X
+    // subsequently, the lower priority direction component must have been taken last
+    if(x2 > x)
+    {
+        dir = warthog::jps3D::EAST;
+    }
+    else if(x2 < x)
+    {
+        dir = warthog::jps3D::WEST;
+    }
+    else
+    {
+        if(y2 < y)
+        {
+            dir = warthog::jps3D::NORTH;
+        }
+        else if(y2 > y)
+        {
+            dir = warthog::jps3D::SOUTH;
+        }
+        else
+        {
+            if(z2 < z)
+            {
+                dir = warthog::jps3D::DOWN;
+            }
+            else // z2 > z
+            {
+                dir = warthog::jps3D::UP;
+            }
+        }
+    }
+    assert(dir != warthog::jps3D::NONE);
+    return dir;
+}
+
+// computes the direction index for each direction
+inline int
+dir_to_ind_6c(warthog::jps3D::direction d)
+{
+    if(d == warthog::jps3D::NORTH) { return 0; }
+    else if(d == warthog::jps3D::SOUTH) { return 1; }
+    else if(d == warthog::jps3D::EAST) { return 2; }
+    else if(d == warthog::jps3D::WEST) { return 3; }
+    else if(d == warthog::jps3D::UP) { return 4; }
+    else if(d == warthog::jps3D::DOWN) { return 5; }
+    else { return -1; }
+}
+
 // Computes the set of "forced" directions in which to search for jump points
 // from a given location (x, y, z).
 // A neighbour is forced if it cannot be proven that there is at least one

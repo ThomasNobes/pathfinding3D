@@ -10,6 +10,7 @@
 #include "constants.h"
 #include "cpool.h"
 #include "jps.h"
+#include "jps3D.h"
 
 #include <iostream>
 
@@ -25,6 +26,9 @@ class search_node
             status_(0), priority_(warthog::INF32), search_number_(UINT32_MAX)
 		{
 			refcount_++;
+            parent_ids_.clear();
+            num_parent_dirs_ = 0;
+            parent_ids_.resize(7, warthog::SN_ID_MAX); // 7 hardcoded for rectilinear 3D... TODO: add to instantiator based on alg & expander
 		}
 
 		~search_node()
@@ -38,6 +42,27 @@ class search_node
              warthog::cost_t ub=warthog::COST_MAX)
 		{
             parent_id_= parent_id;
+            f_ = f;
+            g_ = g;
+            ub_ = ub;
+			search_number_ = search_number;
+            status_ = false;
+		}
+
+        // overload for storing parent ids from each
+        // direction that reached the current node
+        inline void
+		init(uint32_t search_number,
+             std::tuple<warthog::sn_id_t, int> parent_id_and_dir,
+             warthog::cost_t g,
+             warthog::cost_t f,
+             warthog::cost_t ub=warthog::COST_MAX)
+		{
+            warthog::sn_id_t parent_id = std::get<0>(parent_id_and_dir);
+            int dir_ind = std::get<1>(parent_id_and_dir);
+            parent_id_= parent_id;
+            parent_ids_[dir_ind] = parent_id;
+            num_parent_dirs_++;
             f_ = f;
             g_ = g;
             ub_ = ub;
@@ -73,8 +98,23 @@ class search_node
 		get_parent() const 
         { return parent_id_; }
 
+        inline std::vector<warthog::sn_id_t>
+        get_parents() const
+        { return parent_ids_; }
+
 		inline void
 		set_parent(warthog::sn_id_t parent_id) { parent_id_ = parent_id; }
+
+        inline void
+        set_parents(warthog::sn_id_t parent_id, int dir_ind)
+        {
+            parent_ids_[dir_ind] = parent_id;
+            num_parent_dirs_++;
+        }
+
+        inline int
+        get_num_parent_dirs()
+        { return num_parent_dirs_; }
 
 		inline uint32_t
 		get_priority() const 
@@ -108,8 +148,30 @@ class search_node
 			f_ = (f_ - g_) + g;
 			g_ = g;
 			if (ub_ < warthog::COST_MAX) { ub_ = (ub_ - g_) + g; }
-			parent_id_ = parent_id;
+			parent_id_ = parent_id;            
 		}
+
+        inline void
+		relax(warthog::cost_t g, std::tuple<warthog::sn_id_t, int> parent_id_and_dir)
+		{
+			assert(g < g_);
+			f_ = (f_ - g_) + g;
+			g_ = g;
+			if (ub_ < warthog::COST_MAX) { ub_ = (ub_ - g_) + g; }
+			parent_ids_.clear();
+            parent_ids_.resize(7, warthog::SN_ID_MAX);
+            num_parent_dirs_ = 0;
+            parent_id_ = std::get<0>(parent_id_and_dir);
+            parent_ids_[std::get<1>(parent_id_and_dir)] = parent_id_;
+            num_parent_dirs_++;           
+		}
+
+        inline void
+        add_parent(warthog::sn_id_t parent_id, int dir_ind)
+        {
+            parent_ids_[dir_ind] = parent_id;
+            num_parent_dirs_++;
+        }
 
 		inline bool
 		operator<(const warthog::search_node& other) const
@@ -222,6 +284,8 @@ class search_node
 	private:
 		warthog::sn_id_t id_;
         warthog::sn_id_t parent_id_;
+        std::vector<warthog::sn_id_t> parent_ids_;
+        int num_parent_dirs_;
 
         warthog::cost_t g_;
         warthog::cost_t f_;

@@ -77,48 +77,56 @@ class jps6c_bends_expansion_policy : public expansion_policy
 			warthog::timer jumptimer;
 			uint32_t nodes_scanned = 0;
 
-			// compute the direction of travel used to reach the current node.
 			uint32_t goal_id = (uint32_t)problem->target_;
 			uint32_t current_id = (uint32_t)current->get_id();
-			uint32_t parent_id = (uint32_t)current->get_parent();
-			warthog::jps3D::direction dir_c =
-				this->compute_direction(parent_id, current_id);
-			assert( dir_c == warthog::jps3D::NONE  ||
-					dir_c == warthog::jps3D::NORTH || dir_c == warthog::jps3D::SOUTH ||
-					dir_c == warthog::jps3D::EAST  || dir_c == warthog::jps3D::WEST ||
-					dir_c == warthog::jps3D::UP    || dir_c == warthog::jps3D::DOWN);
-
-			// get the tiles around the current node c
+            
+            // get the tiles around the current node c
 			boost::multiprecision::uint128_t c_tiles = 0;
 			map_->get_neighbours(current_id, (uint8_t*)&c_tiles);
 
-			// updates jumplimit for current expansion
-			warthog::jl_tracker jlt;
-			bounding_policy_->expansion_update(current_id, goal_id, jlt);
+            // need to expand the current node in the direction of each parent
+            int num_parents = current->get_num_parent_dirs();
+            int num_dirs = 6; // number of 6-connected directions
+            for(int i = 0; i <= num_dirs; i++) 
+            {
+                if(num_parents > 0 && i == num_dirs) { continue; } // skip last iteration (only necessary for start node)
+                uint32_t parent_id = (uint32_t)current->get_parents()[i];
+                if(num_parents > 0 && parent_id == warthog::GRID_ID_MAX) { continue; } // skip if no parent from curr direction
 
-			// look for jump points in the direction of each natural
-			// and forced neighbour
-			uint32_t succ_dirs = warthog::jps3D::compute_successors_6c(dir_c, c_tiles);
-			for(uint32_t i = 0; i < 26; i++)
-			{
-				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
-				if(succ_dirs & d)
-				{
-					jumptimer.start();
-					jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
-					jumptime_ += jumptimer.elapsed_time_nano();
-					nodes_scanned_ += nodes_scanned;
-				}
-			}
+                warthog::jps3D::direction dir_c =
+                    this->compute_direction(parent_id, current_id);
+                assert( dir_c == warthog::jps3D::NONE  ||
+                        dir_c == warthog::jps3D::NORTH || dir_c == warthog::jps3D::SOUTH ||
+                        dir_c == warthog::jps3D::EAST  || dir_c == warthog::jps3D::WEST ||
+                        dir_c == warthog::jps3D::UP    || dir_c == warthog::jps3D::DOWN);
 
-            for(uint32_t i = 0; i < jp_ids_.size(); i++)
-			{
-				uint32_t jp_id = jp_ids_.at(i);
-				warthog::cost_t jp_cost = jp_costs_.at(i);
+                // updates jumplimit for current expansion
+                warthog::jl_tracker jlt;
+                bounding_policy_->expansion_update(current_id, goal_id, jlt);
 
-				warthog::search_node* mynode = generate(jp_id);
-				add_neighbour(mynode, jp_cost);
-			}
+                // look for jump points in the direction of each natural
+                // and forced neighbour
+                uint32_t succ_dirs = warthog::jps3D::compute_successors_6c(dir_c, c_tiles);
+                for(uint32_t i = 0; i < 26; i++)
+                {
+                    warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
+                    if(succ_dirs & d)
+                    {
+                        jumptimer.start();
+                        jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
+                        jumptime_ += jumptimer.elapsed_time_nano();
+                        nodes_scanned_ += nodes_scanned;
+                    }
+                }
+            }
+            for(int j = 0; j < jp_ids_.size(); j++)
+            {
+                uint32_t jp_id = jp_ids_.at(j);
+                warthog::cost_t jp_cost = jp_costs_.at(j);
+
+                warthog::search_node* mynode = generate(jp_id);
+                add_neighbour(mynode, jp_cost);
+            }
 		}
 
         uint32_t
@@ -161,8 +169,62 @@ class jps6c_bends_expansion_policy : public expansion_policy
 		double
 		get_jumptime() { return jumptime_; }
 
+        
+        // takes the bounding box of an obstacle (x, y, z, x2, y2, z2)
+        // and returns the voxels corresponding to its walls
         void
-		fill(std::vector<warthog::sn_id_t> node_ids)
+        set_wall_voxels(bool free,
+                uint32_t x, uint32_t y, uint32_t z,
+                uint32_t x2, uint32_t y2, uint32_t z2)
+        {
+            uint32_t width, height, depth;
+            width  = x2 - x;
+            height = y2 - y;
+            depth  = z2 - z;
+
+            // fills in the wall voxels
+            fill_in_wall(free, x, y, z, x+width, y+height, z);                // bottom face
+            fill_in_wall(free, x, y, z, x+width, y, z+depth);                 // front face
+            fill_in_wall(free, x, y, z, x, y+height, z+depth);                // left face
+            fill_in_wall(free, x, y+height, z, x+width, y+height, z+depth);   // back face
+            fill_in_wall(free, x+width, y, z, x+width, y+height, z+depth);    // right face
+            fill_in_wall(free, x, y, z+depth, x+width, y+height, z+depth);    // top face
+        }
+
+        void
+        fill_in_wall(bool free,
+                uint32_t x1, uint32_t y1, uint32_t z1,
+                uint32_t x2, uint32_t y2, uint32_t z2)
+        {
+            // swap coords so that the first is less than the second
+            if(x1 > x2) { std::swap(x1, x2); }
+            if(y1 > y2) { std::swap(y1, y2); }
+            if(z1 > z2) { std::swap(z1, z2); }
+            // determine which axis the wall is perpendicular to
+            int axis = -1;
+            if(x2 == x1)      { axis = 0; }
+            else if(y2 == y1) { axis = 1; }
+            else if(z2 == z1) { axis = 2; }
+            assert((void("Invalid wall definition: one axis must be perpendicular"), axis != -1));
+            // assume that boxes are bounded by map dimensions
+            uint32_t x = x1, y = y1, z = z1;
+            std::array<uint32_t, 3> coords = {x, y, z};
+            std::array<uint32_t, 3> coords2 = {x2, y2, z2};
+            // loop through the two axes on the wall & fill respective voxels
+            while(coords[(axis + 1) % 3] <= coords2[(axis + 1) % 3])
+            {
+                while(coords[(axis + 2) % 3] <= coords2[(axis + 2) % 3])
+                {
+                    map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
+                    coords[(axis + 2) % 3]++;   // increment coord
+                }
+                coords[(axis + 2) % 3] = z1;    // reset for next line
+                coords[(axis + 1) % 3]++;       // increment coord
+            }
+        }
+
+        void
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false)
 		{
             if(node_ids.size() == 0) { return; }
             // solution path is defined in terms of jumpnodes,
@@ -172,7 +234,7 @@ class jps6c_bends_expansion_policy : public expansion_policy
 			for(uint32_t i = 0; i < filled.size(); i++)
 			{
                 // node ids from sol.path_ must be converted to padded id
-				map_->set_label(map_->to_padded_id(filled[i]), 0);
+				map_->set_label(map_->to_padded_id(filled[i]), free);
 			}
 		}
 
@@ -228,6 +290,18 @@ class jps6c_bends_expansion_policy : public expansion_policy
             }
             return filled;
         }
+
+        uint32_t
+        get_mapwidth()
+        { return map_->width();}
+
+        uint32_t
+        get_mapheight()
+        { return map_->height();}
+
+        uint32_t
+        get_mapdepth()
+        { return map_->depth();}
 
 		void
 		reset_search_metrics()

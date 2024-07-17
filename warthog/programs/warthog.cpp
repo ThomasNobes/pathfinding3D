@@ -29,6 +29,7 @@
 #include "jpsplus_expansion_policy.h"
 #include "jps6c_expansion_policy.h"
 #include "jps6c_iprun_expansion_policy.h"
+#include "jps6c_bends_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
 #include "jps26c_iprun_expansion_policy.h"
 #include "jps26c_cc_expansion_policy.h"
@@ -354,16 +355,42 @@ void
 run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         std::vector<std::string> pr_vals, std::string alg_name)
 {
-    // search with 6-connected JPS
+    // // search with 6-connected JPS
+	// warthog::voxelmap map(mapname.c_str());
+	// warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	// warthog::unbounded_bounding_policy jumplimit;
+	// warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	// warthog::pqueue_min open;
+
+	// warthog::flexible_astar<
+	// 	warthog::manhattan3D_heuristic,
+	// 	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+	// 	warthog::pqueue_min>
+	// 		astar(&heuristic, &expander, &open);
+    
+    // runs JPS6c w/ intermediate jumpnode pruning
+	// warthog::voxelmap map(mapname.c_str());
+	// warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	// warthog::unbounded_bounding_policy jumplimit;
+	// warthog::jps6c_iprun_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	// warthog::pqueue_min open;
+
+	// warthog::flexible_astar_bends<
+	// 	warthog::manhattan3D_heuristic,
+	// 	warthog::jps6c_iprun_expansion_policy<warthog::unbounded_bounding_policy>,
+	// 	warthog::pqueue_min>
+	// 		astar(&heuristic, &expander, &open);
+
+    // runs JPS6c w/ intermediate jumpnode pruning & bends
 	warthog::voxelmap map(mapname.c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps6c_bends_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
-	warthog::flexible_astar<
+	warthog::flexible_astar_bends<
 		warthog::manhattan3D_heuristic,
-		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::jps6c_bends_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -401,17 +428,14 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         int i = j;
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
 
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
         
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
+        uint32_t start_touchid = startid;
+        uint32_t goal_touchid = goalid;
 
         if(piperoute)
         {
@@ -428,30 +452,18 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         int i = j;
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
-        warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
 
 		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
         
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
+        uint32_t start_touchid = startid;
+        uint32_t goal_touchid = goalid;
 
         // need to free the start/goal locations (were obstacles for higher priority pipes)
         expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
         expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
-
-        bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
-        if(in_skirt)
-        {
-            // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
-            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
-                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
                 
         // flip instance in order to search from higher Z-val to lower Z-val
         if(exp->goalz() > exp->startz())
@@ -461,10 +473,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
                 + exp->starty() * exp->mapwidth() + exp->startx();
 
-            start_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth() + pr_exp->goalx();
-            goal_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
+            start_touchid = goalid;
+            goal_touchid = startid;
         }
         
         // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
@@ -522,13 +532,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		if(checkopt) { check_optimality(sol, exp); }
 
 		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
-        
-        if(in_skirt)
-        {
-            // need to re-fill skirts as obstacles for future pipes
-            expander.set_wall_voxels(false, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
-                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
+
 	}
     std::vector<std::vector<uint32_t>> bends;
     for(int k=0; k < pr.get_paths().size(); k++)
@@ -537,41 +541,12 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     }
     pr.set_paths(bends);
     int num_failed_segs = pr.flexibility_check();
+    if(num_failed_segs > 0)
+    {
+        std::cout << "flexibility check failed: " << num_failed_segs << " segments" << std::endl;
+    }
     if(verbose){pr.print_flex_anal_metrics(std::cout); }
     pr.write_metrics(flexanal_outfile);
-    
-    // uint32_t num_supported_bends = 0;
-    // uint32_t num_unsupported_bends = 0;
-    // std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
-    // bool path_is_supported = pr.supported_bends_check(num_supported_bends, num_unsupported_bends,
-    //                                 supported_bend_ids, unsupported_bend_ids);
-    
-    // int32_t pr_sol_cost = pr.get_solution_cost();
-
-    
-    // std::cout << "path is supported: " << path_is_supported << std::endl;
-    // std::vector<uint32_t> tmp;
-    // for(auto &bend : unsupported_bend_ids)
-    // {
-    //     tmp.push_back(std::get<0>(bend));
-    // }
-    // std::sort(tmp.begin(), tmp.end());
-    // int uniqueCount = std::unique(tmp.begin(), tmp.end()) - tmp.begin();
-    // std::cout << "num unique instances unsupported:" << uniqueCount << std::endl;
-    // std::cout << "num supported: " << num_supported_bends << std::endl;
-    // std::cout << "num unsupported: " << num_unsupported_bends << std::endl;
-    // std::cout << "supported bend ids: ";
-    // for(auto &bend : supported_bend_ids)
-    // {
-    //     std::cout << std::get<0>(bend) << " ";
-    // }
-    // std::cout << std::endl;
-    // std::cout << "unsupported bend ids: ";
-    // for(auto &bend : unsupported_bend_ids)
-    // {
-    //     std::cout << std::get<0>(bend) << " ";
-    // }
-    // std::cout << std::endl;
 }
 
 void
