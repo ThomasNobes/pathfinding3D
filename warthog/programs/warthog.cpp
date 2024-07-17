@@ -15,6 +15,7 @@
 #include "cost_table.h"
 #include "depth_first_search.h"
 #include "flexible_astar.h"
+#include "pr_astar.h"
 #include "four_connected_jps_locator.h"
 #include "greedy_depth_first_search.h"
 #include "gridmap.h"
@@ -27,6 +28,7 @@
 #include "jps4c_expansion_policy.h"
 #include "jpsplus_expansion_policy.h"
 #include "jps6c_expansion_policy.h"
+#include "jps6c_pr_expansion_policy.h"
 #include "jps6c_iprun_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
 #include "jps26c_iprun_expansion_policy.h"
@@ -357,12 +359,12 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	warthog::voxelmap map(mapname.c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
 	warthog::pqueue_min open;
 
-	warthog::flexible_astar<
+	warthog::pr_astar<
 		warthog::manhattan3D_heuristic,
-		warthog::jps6c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
