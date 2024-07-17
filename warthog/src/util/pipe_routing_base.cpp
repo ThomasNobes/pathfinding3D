@@ -501,6 +501,7 @@ warthog::piperouting::get_cost_by_supports()
     uint32_t num_unsupported_bends = 0;
     std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
     bool path_is_supported = supported_bends_check();
+    assert(path_is_supported);
     return num_supported_bends * costs_by_support[warthog::piperouting::support_type::SUPP] +
             num_unsupported_bends * costs_by_support[warthog::piperouting::support_type::UNSUPP];
 }
@@ -527,7 +528,7 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
             {
                 return warthog::jps3D::WEST;
             }
-            else { assert(("Invalid direction from n1_id to n2_id", false)); }
+            else { assert((void("Invalid direction from n1_id to n2_id"), false)); }
         }
         else if(y2 < y)
         {
@@ -537,7 +538,7 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
         {
             return warthog::jps3D::SOUTH;
         }
-        else { assert(("Invalid direction from n1_id to n2_id", false)); }
+        else { assert((void("Invalid direction from n1_id to n2_id"), false)); }
     }
     else if(z2 < z)
     {
@@ -547,6 +548,6 @@ warthog::piperouting::compute_direction(uint32_t n1_id, uint32_t n2_id)
     {
         return warthog::jps3D::UP;
     }
-    assert(("Invalid direction from n1_id to n2_id", false));
+    assert((void("Invalid direction from n1_id to n2_id"), false));
     return warthog::jps3D::NONE;
 }

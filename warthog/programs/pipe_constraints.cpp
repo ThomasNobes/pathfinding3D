@@ -111,6 +111,10 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     {
         int supp_feas = pr.supported_bends_check();
         pr.write_supp_bend_metrics(std::cout);
+        if(!supp_feas)
+        {
+            std::cout << "Supported bends check failed\n";
+        }
     }
     
     // minimum and maximum segment lengths check
@@ -118,6 +122,10 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     {
         int seg_feas = pr.segment_length_check();
         pr.write_seg_len_metrics(std::cout);
+        if(!seg_feas)
+        {
+            std::cout << "Segment length check failed\n";
+        }
     }
     
     // if(safety_dist)

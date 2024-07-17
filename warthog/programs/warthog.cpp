@@ -538,6 +538,10 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     int num_failed_segs = pr.flexibility_check();
     if(verbose){pr.print_flex_anal_metrics(std::cout); }
     pr.write_fa_metrics(flexanal_outfile);
+    if(num_failed_segs > 0)
+    {
+        std::cerr << "flexibility analysis failed: " << num_failed_segs << " segments\n";
+    }
     
     // uint32_t num_supported_bends = 0;
     // uint32_t num_unsupported_bends = 0;
