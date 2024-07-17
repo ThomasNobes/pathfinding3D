@@ -80,6 +80,7 @@ class flexible_astar_bends: public warthog::search
 		{
 			sol.reset();
 			expander_->reset_search_metrics();
+            std::vector<warthog::sn_id_t> path;
 
 			warthog::search_node* target = search(&pi, &sol);
 			if(target)
@@ -92,15 +93,17 @@ class flexible_astar_bends: public warthog::search
 				while(true)
 				{
 					sol.path_.push_back(expander_->get_state(current->get_id()));
+					path.push_back(current->get_id());
 					if(current->get_parent() == warthog::SN_ID_MAX) break;
 					current = expander_->generate(current->get_parent());
 				}
 				std::reverse(sol.path_.begin(), sol.path_.end());
+				std::reverse(path.begin(), path.end());
 
 				#ifndef NDEBUG
 				if(pi.verbose_)
 				{
-					for(auto& state : sol.path_)
+					for(auto& state : path)
 					{
 						warthog::search_node* n =
 							expander_->generate(state);
