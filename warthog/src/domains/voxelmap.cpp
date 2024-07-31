@@ -37,28 +37,12 @@ warthog::voxelmap::voxelmap(const char* filename)
 
 warthog::voxelmap::voxelmap(const warthog::voxelmap& other)
 {
-    this->header_ = other.header_;
-    this->padded_rows_before_first_row_ = other.padded_rows_before_first_row_;
-    this->padded_rows_after_last_row_ = other.padded_rows_after_last_row_;
-    this->padded_planes_before_first_plane_ = other.padded_planes_before_first_plane_;
-    this->padded_planes_after_last_plane_ = other.padded_planes_after_last_plane_;
-    this->padded_width_ = other.padded_width_;
-    this->padded_height_ = other.padded_height_;
-    this->padded_depth_ = other.padded_depth_;
-    this->padding_per_row_ = other.padding_per_row_;
-    this->dbwidth_ = other.dbwidth_;
-    this->dbwidth64_ = other.dbwidth64_;
-    this->dbheight_ = other.dbheight_;
-    this->dbdepth_ = other.dbdepth_;
-    this->db_size_ = other.db_size_;
-    this->max_id_ = other.max_id_;
-    this->num_obstacles_ = other.num_obstacles_;
-
-    this->db_ = new warthog::dbword[db_size_];
+    init_db();
     for(unsigned int i=0; i < db_size_; i++)
     {
         db_[i] = other.db_[i];
     }
+    this->num_obstacles_ = other.num_obstacles_;
 }
 
 void
