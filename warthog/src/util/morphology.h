@@ -36,10 +36,7 @@ class Matrix
             data_ = data;
         }
 
-        ~Matrix()
-        {
-            delete[] data_;
-        }
+        ~Matrix() {}
 
         double
         get(int x, int y, int z) const
