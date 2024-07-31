@@ -20,6 +20,7 @@
 
 #include "constants.h"
 #include "vm_parser.h"
+#include "morphology.h"
 
 #include <climits>
 #include "stdint.h"
@@ -34,6 +35,15 @@ class voxelmap
 		voxelmap(uint32_t width, uint32_t height, uint32_t depth);
 		voxelmap(const char* filename);
 		~voxelmap();
+        
+        // cloning a map
+        voxelmap* clone() const { return new voxelmap(*this); }
+
+        void
+        dilate3D(int radius)
+        {
+            warthog::morphology::dilate3D(db_, this->width(), this->height(), this->depth(), radius);
+        }
 
 		// here we convert from the coordinate space of
 		// the original grid to the coordinate space of db_.
@@ -426,7 +436,7 @@ class voxelmap
 		uint32_t max_id_;
 		uint32_t num_obstacles_ = 0;
 
-		voxelmap(const warthog::voxelmap& other) {}
+		voxelmap(const warthog::voxelmap& other);
 		voxelmap& operator=(const warthog::voxelmap& other) { return *this; }
 		void init_db();
 };

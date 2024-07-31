@@ -427,11 +427,21 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         }
     }
 
+    double curr_diam = std::get<1>(diameters[0]);
 	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         // load instances by diameter instead
-        // int i = std::get<1>(diameters[j]);
-        int i = j;
+        int i = std::get<1>(diameters[j]);
+        double next_diam = std::get<0>(diameters[j]);
+        if(curr_diam != next_diam)
+        {
+            // restore map to original state (before other dilations - but still includes pipe paths)
+            expander.restore_map();
+            // dilate map according to the current diameter
+            map.dilate3D(curr_diam);
+        }
+        // load instances in scenario order
+        // int i = j;
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
