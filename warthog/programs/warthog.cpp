@@ -377,7 +377,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tmap";
+		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
@@ -396,7 +396,9 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
     pr.set_external_pipe_diameters(diameters);
     pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
-    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
+    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));    
+    pr.set_min_segment_lengths(diameters);
+    pr.set_max_segment_lengths(diameters.size());
 
     // used for adding initial nozzle segments as obstacles.
     // this avoids earlier paths routing through what is a required nozzle for a later pipe
@@ -477,6 +479,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
 
+        expander.set_min_seglen(pr.get_min_segment_lengths()[i]);
 		astar.get_path(pi, sol);
 
 		std::cout
@@ -492,6 +495,9 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 			<< (sol.path_.size()-1) << "\t"
             << piperoute << "\t"
             << std::get<0>(diameters[j]) << "\t"
+            << expander.get_nodes_scanned() << "\t"
+            << expander.get_nodes_pruned_supp() << "\t"
+            << expander.get_nodes_pruned_seglen() << "\t"
 			<< scenmgr.last_file_loaded();
 		if(mapdims || solpath)
 		{

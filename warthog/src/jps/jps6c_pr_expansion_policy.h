@@ -91,26 +91,60 @@ class jps6c_pr_expansion_policy : public expansion_policy
 				if(succ_dirs & d)
 				{
 					// prune bends that are not supported 
-                    // i.e. we continue scans in the same direction as the parent, or at a supported bend
-                    if(dir_c == d || supp_map_->get_label(current_id))
+                    // i.e. we allow bends within supported regions (straight scans means no bend yet)
+                    if(dir_c == d || !supp_map_->get_label(current_id))
                     {
-                        warthog::cost_t jumpcost;
-                        uint32_t succ_id;
-
-                        jumptimer.start();
-                        jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
-                        jumptime_ += jumptimer.elapsed_time_nano();
-                        nodes_scanned_ += nodes_scanned;
-
-                        if(succ_id != warthog::INF32)
+                        // prune bends that are too short
+                        // i.e. bend violates min segment length
+                        uint32_t seglen = get_current_seglen(current);
+                        if(parent_id == warthog::GRID_ID_MAX || dir_c == d || seglen >= min_seglen_)
                         {
-                            warthog::search_node* jp_succ = this->generate(succ_id);
-                            add_neighbour(jp_succ, jumpcost);
+                            warthog::cost_t jumpcost;
+                            uint32_t succ_id;
+
+                            jumptimer.start();
+                            jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
+                            jumptime_ += jumptimer.elapsed_time_nano();
+                            nodes_scanned_ += nodes_scanned;
+
+                            if(succ_id != warthog::INF32)
+                            {
+                                warthog::search_node* jp_succ = this->generate(succ_id);
+                                add_neighbour(jp_succ, jumpcost);
+                            }
                         }
+                        else {
+                            // std::cout << "failed for seglen: " << seglen << ", parentID: " << parent_id << "\n";
+                            nodes_pruned_seglen_++;
+                            }
                     }
+                    else { nodes_pruned_supp_++; }
 				}
 			}
 		}
+
+        uint32_t
+        get_current_seglen(warthog::search_node* current)
+        {
+            uint32_t curr_g = (uint32_t)current->get_g();
+            uint32_t seglen = curr_g;
+            warthog::jps3D::direction prev_dir =
+				    this->compute_direction((uint32_t)current->get_parent(), (uint32_t)current->get_id());
+            // continue searching for segment start until we reach the start node
+            while(current->get_parent() != warthog::SN_ID_MAX)
+            {
+                warthog::search_node* parent = generate(current->get_parent());
+                warthog::jps3D::direction curr_dir =
+				    this->compute_direction(parent->get_id(), current->get_id());
+                // if curr_dir is NONE we are at the start node (segment ends here)
+                if(curr_dir == warthog::jps3D::NONE) { seglen = curr_g - parent->get_g(); break; }
+                // segment starts at the last bend (i.e., direction has changed)
+                if(prev_dir != curr_dir) { seglen = curr_g - current->get_g(); break; }
+                prev_dir = curr_dir;
+                current = parent;
+            }
+            return seglen;
+        }
 
         uint32_t
         get_state(warthog::sn_id_t nid)
@@ -148,6 +182,15 @@ class jps6c_pr_expansion_policy : public expansion_policy
 
 		uint32_t
 		get_nodes_scanned() { return nodes_scanned_; }
+
+		uint32_t
+		get_nodes_pruned_supp() { return nodes_pruned_supp_; }
+
+		uint32_t
+		get_nodes_pruned_seglen() { return nodes_pruned_seglen_; }
+
+        void
+        set_min_seglen(uint32_t min_seglen) { min_seglen_ = min_seglen; }
 
 		double
 		get_jumptime() { return jumptime_; }
@@ -264,6 +307,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
 		reset_search_metrics()
 		{
 			nodes_scanned_ = 0;
+			nodes_pruned_supp_ = 0;
 			jumptime_ = 0;
 		}
 
@@ -280,7 +324,12 @@ class jps6c_pr_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator6c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
+		uint32_t nodes_pruned_supp_;
+		uint32_t nodes_pruned_seglen_;
 		B* bounding_policy_;
+        
+        // minimum segment length for a bend
+        uint32_t min_seglen_ = 0;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.

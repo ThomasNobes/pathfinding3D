@@ -271,15 +271,21 @@ class piperouting
             external_pipe_diameters_ = diams;
         }
         
+        std::vector<uint32_t>
+        get_min_segment_lengths()
+        {
+            return min_segment_lengths_;
+        }
+
         void
         set_min_segment_lengths(std::vector<std::tuple<double, int>> diameters)
         {
-            std::vector<int> lengths;
+            std::vector<uint32_t> lengths;
             for(auto& d : diameters)
             {
                 // min segment length is 2 * diameter
                 // convert to voxel units
-                lengths.push_back(std::ceil((2 * std::get<0>(d)) / dMmPer10Cm_));
+                lengths.push_back((uint32_t)std::ceil((2 * std::get<0>(d)) / dMmPer10Cm_));
             }
             min_segment_lengths_ = lengths; 
         }
@@ -287,12 +293,12 @@ class piperouting
         void
         set_max_segment_lengths(int num_pipes)
         {
-            std::vector<int> lengths;
+            std::vector<uint32_t> lengths;
             for(int i = 0; i < num_pipes; i++)
             {
                 // max segment length is 6 meters
                 // convert to voxel units
-                lengths.push_back(std::ceil(6000 / dMmPer10Cm_));
+                lengths.push_back((uint32_t)std::ceil(6000 / dMmPer10Cm_));
             }
             max_segment_lengths_ = lengths;
         }
@@ -452,8 +458,8 @@ class piperouting
         std::vector<double> external_pipe_diameters_;      // external pipe diameter
         std::vector<double> allowable_stress_;             // allowable stress
         
-        std::vector<int> min_segment_lengths_;             // minimum allowed segment lengths for each pipe (2 * diameter)
-        std::vector<int> max_segment_lengths_;             // maximum allowed segment lengths for each pipe (6 meters)
+        std::vector<uint32_t> min_segment_lengths_;             // minimum allowed segment lengths for each pipe (2 * diameter)
+        std::vector<uint32_t> max_segment_lengths_;             // maximum allowed segment lengths for each pipe (6 meters)
         
         // statistic tracking
         warthog::flexanal flex_anal_metrics_;
