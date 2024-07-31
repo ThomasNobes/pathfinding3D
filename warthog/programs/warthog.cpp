@@ -15,7 +15,6 @@
 #include "cost_table.h"
 #include "depth_first_search.h"
 #include "flexible_astar.h"
-#include "pr_astar.h"
 #include "four_connected_jps_locator.h"
 #include "greedy_depth_first_search.h"
 #include "gridmap.h"
@@ -28,7 +27,6 @@
 #include "jps4c_expansion_policy.h"
 #include "jpsplus_expansion_policy.h"
 #include "jps6c_expansion_policy.h"
-#include "jps6c_pr_expansion_policy.h"
 #include "jps6c_iprun_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
 #include "jps26c_iprun_expansion_policy.h"
@@ -71,8 +69,6 @@ int solpath = 0;
 int mapdims = 0;
 // swap priority queue for a heap-on-top queue
 int hotq = 0;
-// run as a Pipe-Routing (PR) problem (previous paths are blocked)
-int piperoute = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -92,7 +88,6 @@ help()
 	<< "\t--map [map file] (optional; specify this to override map values in scen file) \n"
 	<< "\t--costs [costs file] (required if using a weighted terrain algorithm)\n"
 	<< "\t--hotq [hotq_weight] (optional; specify this to use a Heap-on-Top queue)\n"
-	<< "\t--piperoute (optional; runs as a Pipe-Routing problem where previous paths are filled-in)\n"
 	<< "\t--checkopt (optional; compare solution costs against values in the scen file)\n"
 	<< "\t--verbose (optional; prints debugging info when compiled with debug symbols)\n"
 	<< "\t--mapdims (optional; adds map dimensions to output)\n"
@@ -160,23 +155,9 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	if(mapdims || solpath){ out << "\tmapwidth\tmapheight\tmapdepth"; }
 	if(solpath) { out << "\tsolpath"; }
 	out << "\n";
-    
-    // create a vector of length number of experiments which stores the diameter of each experiment
-    std::vector<std::tuple<int, int>> diameters;
-    for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
-    {
-        warthog::experiment* exp = scenmgr.get_experiment(i);
-        int diameter = exp->distance();
-        diameters.push_back(std::make_tuple(diameter, i));
-    }
-    // sort to order instances by diameter
-    // std::sort(diameters.begin(), diameters.end());
 
-	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
+	for(unsigned int i=0; i < scenmgr.num_experiments(); i++)
 	{
-        // load instances by diameter instead
-        // int i = std::get<1>(diameters[j]);
-        int i = j;
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
 
@@ -184,15 +165,6 @@ run_experiments(warthog::search* algo, std::string alg_name,
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-                
-        // // flip instance in order to search from higher Z-val to lower Z-val
-        // if(exp->startz() > exp->goalz())
-        // {
-        //     startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->goaly() * exp->mapwidth() + exp->goalx();
-        //     goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
-        //         + exp->starty() * exp->mapwidth() + exp->startx();
-        // }
 
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
@@ -230,7 +202,6 @@ run_experiments(warthog::search* algo, std::string alg_name,
 
 		if(checkopt) { check_optimality(sol, exp); }
 
-		if(piperoute) { algo->fill(sol.path_); }
 	}
 }
 
@@ -349,253 +320,6 @@ run_jps6c(warthog::scenario_manager& scenmgr, std::string mapname, std::string a
 	run_experiments(&astar, alg_name, scenmgr,
 			verbose, checkopt, mapdims, solpath, std::cout);
 	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
-}
-
-void
-run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
-        std::vector<std::string> pr_vals, std::string alg_name)
-{
-    
-    std::string suppname = pr_vals[1];
-    
-    // search with 6-connected JPS
-	warthog::voxelmap map(mapname.c_str());
-    warthog::voxelmap supp_map(suppname.c_str());
-	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
-	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
-	warthog::pqueue_min open;
-
-	warthog::pr_astar<
-		warthog::manhattan3D_heuristic,
-		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
-		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open);
-    
-    std::string flexanal_outfile = pr_vals[2];
-    warthog::piperouting pr(&supp_map);
-
-	std::cout
-		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
-	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
-	if(solpath) { std::cout << "\tsolpath"; }
-	std::cout << "\n";
-
-    
-    // create a vector of length number of experiments which stores the diameter of each experiment
-    std::vector<std::tuple<double, int>> diameters;
-    for(int i=0; i < scenmgr.num_experiments(); i++)
-    {
-        warthog::experiment* exp = scenmgr.get_experiment(i);
-        double diameter = exp->distance(); // diameter is stored in the distance variable
-        diameters.push_back(std::make_tuple(diameter, i));
-    }
-    // sort to order instances by diameter
-    // std::sort(diameters.begin(), diameters.end());
-    pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
-    pr.set_external_pipe_diameters(diameters);
-    pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
-    pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));    
-    pr.set_min_segment_lengths(diameters);
-    pr.set_max_segment_lengths(diameters.size());
-
-    // used for adding initial nozzle segments as obstacles.
-    // this avoids earlier paths routing through what is a required nozzle for a later pipe
-    for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
-	{
-        int i = j;
-        
-		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
-
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
-				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-        
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
-
-        if(piperoute)
-        {
-            // fills in the path from start and target to their corresponding touch points
-            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false);
-            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
-        }
-    }
-
-    double curr_diam = std::get<1>(diameters[0]);
-	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
-	{
-        // load instances by diameter instead
-        int i = std::get<1>(diameters[j]);
-        double next_diam = std::get<0>(diameters[j]);
-        if(curr_diam != next_diam)
-        {
-            // restore map to original state (before other dilations - but still includes pipe paths)
-            expander.restore_map();
-            // dilate map according to the current diameter
-            map.dilate3D(curr_diam);
-        }
-        // load instances in scenario order
-        // int i = j;
-        
-		warthog::experiment* exp = scenmgr.get_experiment(i);
-        warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
-        warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
-
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
-				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-        
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
-
-        // need to free the start/goal locations (were obstacles for higher priority pipes)
-        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
-        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
-
-        bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
-        if(in_skirt)
-        {
-            // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
-            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
-                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
-                
-        // flip instance in order to search from higher Z-val to lower Z-val
-        if(exp->goalz() > exp->startz())
-        {
-            startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-                + exp->goaly() * exp->mapwidth() + exp->goalx();
-            goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
-                + exp->starty() * exp->mapwidth() + exp->startx();
-
-            start_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth() + pr_exp->goalx();
-            goal_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        }
-        
-        // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
-        // then instead swap the order based on which smaller diff between dx, dy
-
-		warthog::problem_instance pi(startid, goalid, verbose);
-		warthog::solution sol;
-
-        expander.set_min_seglen(pr.get_min_segment_lengths()[i]);
-		astar.get_path(pi, sol);
-
-		std::cout
-			<< i<<"\t"
-			<< alg_name << "\t"
-			<< sol.met_.nodes_expanded_ << "\t"
-			<< sol.met_.nodes_generated_ << "\t"
-			<< sol.met_.nodes_reopen_ << "\t"
-			<< sol.met_.nodes_surplus_ << "\t"
-			<< sol.met_.heap_ops_ << "\t"
-			<< sol.met_.time_elapsed_nano_ << "\t"
-			<< sol.sum_of_edge_costs_ << "\t"
-			<< (sol.path_.size()-1) << "\t"
-            << piperoute << "\t"
-            << std::get<0>(diameters[j]) << "\t"
-            << expander.get_nodes_scanned() << "\t"
-            << expander.get_nodes_pruned_supp() << "\t"
-            << expander.get_nodes_pruned_seglen() << "\t"
-			<< scenmgr.last_file_loaded();
-		if(mapdims || solpath)
-		{
-			std::cout
-				<< "\t" << exp->mapwidth()
-				<< "\t" << exp->mapheight()
-				<< "\t" << exp->mapdepth();
-		}
-		if(solpath && !piperoute) { sol.print_path(std::cout); }
-
-        // post-processing for pipe routing feasibility & metrics
-        if(sol.path_.size() > 0)
-        {
-            // adds touch points to the path ahead of flexibility analysis
-            std::vector<warthog::sn_id_t> path_with_touches = pr.add_touch_points(sol.path_, start_touchid, goal_touchid);
-            std::vector<uint32_t> filled_path = expander.fill_path(path_with_touches);
-            pr.add_path(filled_path);
-            if(solpath && piperoute)
-            {
-                std::cout << "\tpath=";
-                for(auto &state : path_with_touches) { std::cout << state << " "; }
-            }
-        }
-        else
-        {
-            pr.add_path(sol.path_);
-        }
-
-        // terminate metric line
-        std::cout << std::endl;
-
-		if(checkopt) { check_optimality(sol, exp); }
-
-		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
-        
-        if(in_skirt)
-        {
-            // need to re-fill skirts as obstacles for future pipes
-            expander.set_wall_voxels(false, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
-                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
-	}
-    std::vector<std::vector<uint32_t>> bends;
-    for(int k=0; k < pr.get_paths().size(); k++)
-    {
-        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
-    }
-    pr.set_paths(bends);
-    int num_failed_segs = pr.flexibility_check();
-    if(verbose){pr.print_flex_anal_metrics(std::cout); }
-    pr.write_fa_metrics(flexanal_outfile);
-    if(num_failed_segs > 0)
-    {
-        std::cerr << "flexibility analysis failed: " << num_failed_segs << " segments\n";
-    }
-    
-    // uint32_t num_supported_bends = 0;
-    // uint32_t num_unsupported_bends = 0;
-    // std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
-    // bool path_is_supported = pr.supported_bends_check(num_supported_bends, num_unsupported_bends,
-    //                                 supported_bend_ids, unsupported_bend_ids);
-    
-    // int32_t pr_sol_cost = pr.get_solution_cost();
-
-    
-    // std::cout << "path is supported: " << path_is_supported << std::endl;
-    // std::vector<uint32_t> tmp;
-    // for(auto &bend : unsupported_bend_ids)
-    // {
-    //     tmp.push_back(std::get<0>(bend));
-    // }
-    // std::sort(tmp.begin(), tmp.end());
-    // int uniqueCount = std::unique(tmp.begin(), tmp.end()) - tmp.begin();
-    // std::cout << "num unique instances unsupported:" << uniqueCount << std::endl;
-    // std::cout << "num supported: " << num_supported_bends << std::endl;
-    // std::cout << "num unsupported: " << num_unsupported_bends << std::endl;
-    // std::cout << "supported bend ids: ";
-    // for(auto &bend : supported_bend_ids)
-    // {
-    //     std::cout << std::get<0>(bend) << " ";
-    // }
-    // std::cout << std::endl;
-    // std::cout << "unsupported bend ids: ";
-    // for(auto &bend : unsupported_bend_ids)
-    // {
-    //     std::cout << std::get<0>(bend) << " ";
-    // }
-    // std::cout << std::endl;
 }
 
 void
@@ -1511,7 +1235,6 @@ main(int argc, char** argv)
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
-		{"pr", required_argument, &piperoute, 0},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -1550,15 +1273,6 @@ main(int argc, char** argv)
 		std::string val = cfg.get_param_value("hotq");
 		hotq_vals.push_back(val);
 	}
-    
-    // piperouting takes additional arguments
-    std::vector<std::string> pr_vals;
-    while(cfg.get_num_values("pr") > 0)
-    {
-        std::string val = cfg.get_param_value("pr");
-        pr_vals.push_back(val);
-    }
-    if(pr_vals.size() > 0) { piperoute = std::stoi(pr_vals[0]); }
 
 	if(gen != "")
 	{
@@ -1750,11 +1464,6 @@ main(int argc, char** argv)
 	{
 		run_gdfs(scenmgr, mapfile, alg);
 	}
-
-    else if(alg == "pr")
-    {
-        run_pipe_routing(scenmgr, mapfile, pr_vals, alg);
-    }
 
 	else
 	{
