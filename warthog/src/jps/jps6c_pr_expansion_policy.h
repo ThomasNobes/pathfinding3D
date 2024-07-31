@@ -312,6 +312,12 @@ class jps6c_pr_expansion_policy : public expansion_policy
             return filled;
         }
 
+        void
+        dilate3D(double diameter)
+        {
+            map_->dilate3D(diameter);
+        }
+
 		void
 		reset_search_metrics()
 		{

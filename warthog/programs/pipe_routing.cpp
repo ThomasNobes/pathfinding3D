@@ -186,7 +186,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             // restore map to original state (before other dilations - but still includes pipe paths)
             expander.restore_map();
             // dilate map according to the current diameter
-            map.dilate3D(curr_diam);
+            expander.dilate3D(curr_diam);
         }
         // load instances in scenario order
         // int i = j;
