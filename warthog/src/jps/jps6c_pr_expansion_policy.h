@@ -44,8 +44,8 @@ class jps6c_pr_expansion_policy : public expansion_policy
 		jps6c_pr_expansion_policy(warthog::voxelmap* map, warthog::voxelmap* supp_map, B* bounding_policy)
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
-			map_ = map;
-            base_map_ = map_->clone();
+            base_map_ = map;
+			map_ = base_map_->clone();
 			supp_map_ = supp_map;
 			jpl_ = new warthog::online_jump_point_locator6c<B>(map, bounding_policy);
 			bounding_policy_ = bounding_policy;
