@@ -45,7 +45,6 @@ class jps6c_expansion_policy : public expansion_policy
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
 			map_ = map;
-            base_map_ = map_->clone();
 			jpl_ = new warthog::online_jump_point_locator6c<B>(map, bounding_policy);
 			bounding_policy_ = bounding_policy;
 			reset();
@@ -55,12 +54,6 @@ class jps6c_expansion_policy : public expansion_policy
 		{
 			delete jpl_;
 		}
-
-        void
-        restore_map()
-        {
-            map_ = base_map_->clone();
-        }
 
 		void
 		expand(warthog::search_node* current, warthog::problem_instance* problem)
@@ -199,7 +192,6 @@ class jps6c_expansion_policy : public expansion_policy
                 while(coords[(axis + 2) % 3] <= coords2[(axis + 2) % 3])
                 {
                     map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
-                    base_map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
                     coords[(axis + 2) % 3]++;   // increment coord
                 }
                 coords[(axis + 2) % 3] = z1;    // reset for next line
@@ -219,7 +211,6 @@ class jps6c_expansion_policy : public expansion_policy
 			{
                 // node ids from sol.path_ must be converted to padded id
 				map_->set_label(map_->to_padded_id(filled[i]), free);
-				base_map_->set_label(map_->to_padded_id(filled[i]), free);
 			}
 		}
 
@@ -274,12 +265,11 @@ class jps6c_expansion_policy : public expansion_policy
 		mem()
 		{
 			return expansion_policy::mem() +
-				sizeof(*this) + map_->mem() + base_map_->mem() + jpl_->mem();
+				sizeof(*this) + map_->mem() + jpl_->mem();
 		}
 
 	private:
 		warthog::voxelmap* map_;
-		warthog::voxelmap* base_map_;
 		warthog::online_jump_point_locator6c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
