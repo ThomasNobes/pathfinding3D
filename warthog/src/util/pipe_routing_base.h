@@ -443,11 +443,6 @@ class piperouting
         std::vector<std::vector<uint32_t>> alternatives_;    // alternative paths for each pipe that satisfy constraints
         
         int32_t min_height_cutoff_;                          // min height allowed for pipes to be near the ground
-        
-        static constexpr double dMmPerFt_ = 304.8;           // conversion factor from mm to ft
-        static constexpr double dInPerFt_ = 12.0;            // conversion factor from in to ft
-        static constexpr double dMmPerIn_ = dMmPerFt_ / dInPerFt_;
-        static constexpr double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
                 
         std::vector<double> costs_by_length;               // pipe segment length
         std::vector<double> costs_by_bend;                 // bend angle (type)
@@ -465,6 +460,12 @@ class piperouting
         warthog::flexanal flex_anal_metrics_;
         warthog::support supp_bend_metrics_;
         warthog::seglen seg_len_metrics_;
+        
+    public:
+        static constexpr double dMmPerFt_ = 304.8;           // conversion factor from mm to ft
+        static constexpr double dInPerFt_ = 12.0;            // conversion factor from in to ft
+        static constexpr double dMmPerIn_ = dMmPerFt_ / dInPerFt_;
+        static constexpr double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
 };
 
 }
