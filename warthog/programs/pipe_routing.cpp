@@ -137,8 +137,9 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         double diameter = exp->distance(); // diameter is stored in the distance variable
         diameters.push_back(std::make_tuple(diameter, i));
     }
-    // sort to order instances by diameter
-    // std::sort(diameters.begin(), diameters.end());
+    // order instances by diameter
+    std::sort(diameters.begin(), diameters.end());
+
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
     pr.set_external_pipe_diameters(diameters);
     pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
@@ -150,7 +151,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     // this avoids earlier paths routing through what is a required nozzle for a later pipe
     for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
-        int i = j;
+        int i = std::get<1>(diameters[j]);
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
@@ -176,7 +177,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     double curr_diam = std::get<1>(diameters[0]);
 	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
-        // load instances by diameter instead
+        // load instances by diameter
         int i = std::get<1>(diameters[j]);
         double next_diam = std::get<0>(diameters[j]);
         if(curr_diam != next_diam)
