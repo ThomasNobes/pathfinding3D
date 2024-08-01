@@ -219,17 +219,14 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         // flip instance in order to search from higher Z-val to lower Z-val
         if(exp->goalz() > exp->startz())
         {
-            startid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-                + exp->goaly() * exp->mapwidth() + exp->goalx();
-            goalid = exp->startz() * exp->mapwidth() * exp->mapheight()
-                + exp->starty() * exp->mapwidth() + exp->startx();
+            uint32_t tmpid = startid;
+            startid = goalid;
+            goalid = tmpid;
 
-            start_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth() + pr_exp->goalx();
-            goal_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
+            tmpid = start_touchid;
+            start_touchid = goal_touchid;
+            goal_touchid = tmpid;
         }
-        
         // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
         // then instead swap the order based on which smaller diff between dx, dy
 
