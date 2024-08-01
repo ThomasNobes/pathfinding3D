@@ -179,14 +179,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	{
         // load instances by diameter
         int i = std::get<1>(diameters[j]);
-        double next_diam = std::get<0>(diameters[j]);
-        if(curr_diam != next_diam)
-        {
-            // restore map to original state (before other dilations - but still includes pipe paths)
-            expander.restore_map();
-            // dilate map according to the current diameter
-            expander.dilate3D(curr_diam);
-        }
         // load instances in scenario order
         // int i = j;
         
@@ -228,6 +220,15 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
             expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
+        }
+
+        double next_diam = std::get<0>(diameters[j]);
+        if(curr_diam != next_diam)
+        {
+            // restore map to original state (before other dilations - but still includes pipe paths)
+            expander.restore_map();
+            // dilate map according to the current diameter
+            expander.dilate3D(curr_diam);
         }
 
 		warthog::problem_instance pi(startid, goalid, verbose);
