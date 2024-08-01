@@ -313,9 +313,9 @@ class jps6c_pr_expansion_policy : public expansion_policy
         }
 
         void
-        dilate3D(double diameter)
+        dilate3D(int dilation_radius)
         {
-            map_->dilate3D(diameter);
+            map_->dilate3D(dilation_radius);
         }
 
 		void

@@ -40,9 +40,9 @@ class voxelmap
         voxelmap* clone() const { return new voxelmap(*this); }
 
         void
-        dilate3D(int radius)
+        dilate3D(int dilation_radius)
         {
-            warthog::morphology::dilate3D(db_, this->width(), this->height(), this->depth(), radius);
+            warthog::morphology::dilate3D(db_, this->width(), this->height(), this->depth(), dilation_radius);
         }
 
 		// here we convert from the coordinate space of
