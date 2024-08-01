@@ -121,6 +121,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     // initiliase pipe routing framework
     warthog::piperouting pr(&supp_map);
 
+    // initialise output formatting header
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
 		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
@@ -129,7 +130,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	std::cout << "\n";
 
     
-    // create a vector of length number of experiments which stores the diameter of each experiment
+    // reads and stores the diameter of each experiment
     std::vector<std::tuple<double, int>> diameters;
     for(int i=0; i < scenmgr.num_experiments(); i++)
     {
@@ -140,6 +141,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     // order instances by diameter
     std::sort(diameters.begin(), diameters.end());
 
+    // set a series of pipe_routing constraint constants
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
     pr.set_external_pipe_diameters(diameters);
     pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
@@ -222,10 +224,11 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
 
+        // dilate the map by the current pipe's radius (we search a feasible path for pipe center)
         double next_diam = std::get<0>(diameters[j]);
         if(curr_diam != next_diam)
         {
-            // restore map to original state (before other dilations - but still includes pipe paths)
+            // restore map to original state
             expander.restore_map();
             // dilate map according to the current diameter
             expander.dilate3D(curr_diam);
