@@ -111,13 +111,14 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
 	warthog::pqueue_min open;
 
+    // initiliase search framework
 	warthog::pr_astar<
 		warthog::manhattan3D_heuristic,
 		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
     
-    std::string flexanal_outfile = pr_vals[2];
+    // initiliase pipe routing framework
     warthog::piperouting pr(&supp_map);
 
 	std::cout
@@ -295,19 +296,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
 	}
-    std::vector<std::vector<uint32_t>> bends;
-    for(int k=0; k < pr.get_paths().size(); k++)
-    {
-        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
-    }
-    pr.set_paths(bends);
-    int num_failed_segs = pr.flexibility_check();
-    if(verbose){pr.print_flex_anal_metrics(std::cout); }
-    pr.write_fa_metrics(flexanal_outfile);
-    if(num_failed_segs > 0)
-    {
-        std::cerr << "flexibility analysis failed: " << num_failed_segs << " segments\n";
-    }
 }
 
 int
