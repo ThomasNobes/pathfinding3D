@@ -100,6 +100,38 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
 }
 
 void
+flip_instances(warthog::piperouting pr, warthog::experiment* exp, warthog::experiment* pr_exp,
+        uint32_t& startid, uint32_t& goalid, uint32_t& start_touchid, uint32_t& goal_touchid)
+{
+    // height of ground support region (3 meters) -> 3000mm = 30 x 10cm(voxel)
+    uint32_t voxel_dist_from_ground = 3000 / pr.dMmPer10Cm_;
+    
+    // flip instance in order to search from higher Z-val to lower Z-val
+    if(exp->goalz() > exp->startz())
+    {
+        // if one nozzle is outside of the ground-supported region (3 meters)
+        if(std::max(exp->startz(), exp->goalz()) > voxel_dist_from_ground)
+        {
+            uint32_t tmpid = startid;
+            startid = goalid;
+            goalid = tmpid;
+
+            tmpid = start_touchid;
+            start_touchid = goal_touchid;
+            goal_touchid = tmpid;
+        }
+        // if both nozzles are below the ground-supported region (3 meters) 
+        // then instead swap the order based on which smaller diff between dx, dy
+        else
+        {
+            // TODO: is there a preferred direction in the x/y axis? 
+            // perhaps preference the start/goal inside a skirt.
+        }
+    }
+}
+
+
+void
 run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         std::vector<std::string> pr_vals, std::string alg_name)
 {
@@ -198,19 +230,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
 
-        // flip instance in order to search from higher Z-val to lower Z-val
-        if(exp->goalz() > exp->startz())
-        {
-            uint32_t tmpid = startid;
-            startid = goalid;
-            goalid = tmpid;
-
-            tmpid = start_touchid;
-            start_touchid = goal_touchid;
-            goal_touchid = tmpid;
-        }
-        // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
-        // then instead swap the order based on which smaller diff between dx, dy
+        // change direction of search for better pipe-favourable behaviour
+        flip_instances(pr, exp, pr_exp, startid, goalid, start_touchid, goal_touchid);
 
         // need to free the start/goal locations (were obstacles for higher priority pipes)
         expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
