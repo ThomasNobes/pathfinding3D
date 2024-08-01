@@ -204,18 +204,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
 
-        // need to free the start/goal locations (were obstacles for higher priority pipes)
-        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
-        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
-
-        bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
-        if(in_skirt)
-        {
-            // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
-            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
-                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
-                
         // flip instance in order to search from higher Z-val to lower Z-val
         if(exp->goalz() > exp->startz())
         {
@@ -229,6 +217,18 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         }
         // TODO: perhaps if the Z-distances are below the zupported region (3 meters) 
         // then instead swap the order based on which smaller diff between dx, dy
+
+        // need to free the start/goal locations (were obstacles for higher priority pipes)
+        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
+        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
+
+        bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
+        if(in_skirt)
+        {
+            // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
+            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
+                skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
+        }
 
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
