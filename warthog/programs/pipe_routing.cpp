@@ -103,12 +103,9 @@ void
 run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         std::vector<std::string> pr_vals, std::string alg_name)
 {
-    
-    std::string suppname = pr_vals[1];
-    
     // search with 6-connected JPS
 	warthog::voxelmap map(mapname.c_str());
-    warthog::voxelmap supp_map(suppname.c_str());
+    warthog::voxelmap supp_map(pr_vals[1].c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
 	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
