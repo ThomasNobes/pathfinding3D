@@ -237,6 +237,46 @@ class piperouting
             path = {(warthog::sn_id_t)start, (warthog::sn_id_t)before_end};
             return path;
         }
+
+        void
+        shift_nozzle(uint32_t& id, warthog::jps3D::direction dir, int dilation_radius)
+        {
+            switch(dir)
+            {
+                case warthog::jps3D::direction::NORTH:
+                    id -= dilation_radius * support_map_->width();
+                    break;
+                case warthog::jps3D::direction::SOUTH:
+                    id += dilation_radius * support_map_->width();
+                    break;
+                case warthog::jps3D::direction::EAST:
+                    id += dilation_radius;
+                    break;
+                case warthog::jps3D::direction::WEST:
+                    id -= dilation_radius;
+                    break;
+                case warthog::jps3D::direction::UP:
+                    id += dilation_radius * support_map_->width() * support_map_->height();
+                    break;
+                case warthog::jps3D::direction::DOWN:
+                    id -= dilation_radius * support_map_->width() * support_map_->height();
+                    break;
+                default:
+                    std::cerr << "Invalid direction for nozzle path" << std::endl;
+                    break;
+            }
+        }
+
+        void
+        shift_nozzles(uint32_t& startid, uint32_t& goalid, uint32_t start_touchid, uint32_t goal_touchid, int dilation_radius)
+        {
+            // calculate the direction from touch point to node
+            warthog::jps3D::direction start_dir = compute_direction(start_touchid, startid);
+            warthog::jps3D::direction goal_dir = compute_direction(goal_touchid, goalid);
+            // shift the start and goal nodes by dilation radius
+            shift_nozzle(startid, start_dir, dilation_radius);
+            shift_nozzle(goalid, goal_dir, dilation_radius);
+        }
         
         void
         set_paths(std::vector<std::vector<uint32_t>> paths)
