@@ -43,6 +43,8 @@ int mapdims = 0;
 int hotq = 0;
 // run as a Pipe-Routing (PR) problem (previous paths are blocked)
 int piperoute = 0;
+// run Pipe-Routing with obstacle dilation (by pipe radius)
+int dilation = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -158,6 +160,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
 		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
+    if(dilation && piperoute) { std::cout << "\trestore_nanos\tdilation_nanos"; }
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
 
@@ -239,6 +242,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
         expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
 
+        // remove skirt voxels from obstacles for current instance (if we start inside a skirt)
         bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
         if(in_skirt)
         {
@@ -246,15 +250,46 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
+        
+        // remove current pipe's nozzle segments from obstacles before dilation
+        if(piperoute)
+        {
+            // fills in the path from start and target to their corresponding touch points
+            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, true); // true = free
+            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, true);
+        }
 
         // dilate the map by the current pipe's radius (we search a feasible path for pipe center)
-        double next_diam = std::get<0>(diameters[j]);
-        if(curr_diam != next_diam)
+        double restore_time, dilation_time;
+        if(dilation && piperoute)
         {
-            // restore map to original state
-            expander.restore_map();
-            // dilate map according to the current diameter
-            expander.dilate3D(curr_diam);
+            double next_diam = std::get<0>(diameters[j]);
+            int dilation_radius = std::ceil(next_diam / 2.0 / pr.dMmPer10Cm_);
+            if(curr_diam != next_diam)
+            {   
+                // restore map to original state
+                warthog::timer dilation_timer;
+                dilation_timer.start();
+                expander.restore_map();
+                restore_time = dilation_timer.elapsed_time_nano();
+                // dilate map according to the current diameter
+                dilation_timer.reset();
+                dilation_timer.start();
+                expander.dilate3D(dilation_radius);
+                dilation_time = dilation_timer.elapsed_time_nano();
+                curr_diam = next_diam;
+            }
+            
+            // shift current nozzles to be outside of dilated obstacles
+            pr.shift_nozzles(startid, goalid, start_touchid, goal_touchid, dilation_radius);
+        }
+
+        // add back the current pipe's nozzle segments as obstacles
+        if(piperoute)
+        {
+            // fills in the path from start and target to their corresponding touch points
+            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false); // false = filled
+            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
         }
 
 		warthog::problem_instance pi(startid, goalid, verbose);
@@ -287,6 +322,12 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 				<< "\t" << exp->mapheight()
 				<< "\t" << exp->mapdepth();
 		}
+        if(dilation && piperoute)
+        {
+            std::cout
+                << "\t" << restore_time
+                << "\t" << dilation_time;
+        }
 		if(solpath && !piperoute) { sol.print_path(std::cout); }
 
         // post-processing for pipe routing feasibility & metrics
@@ -334,6 +375,7 @@ main(int argc, char** argv)
 		{"map",  required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
 		{"pr", required_argument, &piperoute, 0},
+		{"dilate", no_argument, &dilation, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
