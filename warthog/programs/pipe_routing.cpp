@@ -220,7 +220,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         int i = std::get<1>(diameters[j]);
         // load instances in scenario order
         // int i = j;
-        
+
 		warthog::experiment* exp = scenmgr.get_experiment(i);
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
         warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
@@ -229,7 +229,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-        
+
         uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
@@ -237,10 +237,6 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
         // change direction of search for better pipe-favourable behaviour
         flip_instances(pr, exp, pr_exp, startid, goalid, start_touchid, goal_touchid);
-
-        // need to free the start/goal locations (were obstacles for higher priority pipes)
-        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
-        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
 
         // remove skirt voxels from obstacles for current instance (if we start inside a skirt)
         bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
@@ -250,7 +246,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
-        
+
         // remove current pipe's nozzle segments from obstacles before dilation
         if(piperoute)
         {
@@ -279,7 +275,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
                 dilation_time = dilation_timer.elapsed_time_nano();
                 curr_diam = next_diam;
             }
-            
+
             // shift current nozzles to be outside of dilated obstacles
             pr.shift_nozzles(startid, goalid, start_touchid, goal_touchid, dilation_radius);
         }
@@ -291,6 +287,10 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
             astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false); // false = filled
             astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
         }
+
+        // need to free the start/goal locations (were obstacles for higher priority pipes)
+        expander.fill({(warthog::sn_id_t)startid}, true); // free = true,
+        expander.fill({(warthog::sn_id_t)goalid}, true);  // filled = false
 
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
