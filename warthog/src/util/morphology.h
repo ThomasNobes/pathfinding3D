@@ -27,45 +27,82 @@ class Matrix
                 : width_(width), height_(height), depth_(depth)
         {
             data_ = new warthog::dbword[width * height * depth];
-            if(fill) { std::fill(data_, data_ + width * height * depth, 1); }
+            max_id_ = width * height * depth - 1;
+            if(fill) { std::fill(data_, data_ + width * height * depth, true); }
         }
         
         Matrix(warthog::dbword* data, int width, int height, int depth)
                 : width_(width), height_(height), depth_(depth)
         {
             data_ = data;
+            max_id_ = width * height * depth - 1;
         }
 
         ~Matrix() {}
 
-        double
-        get(int x, int y, int z) const
+        inline void
+        free()
         {
-            return data_[x + y * width_ + z * width_ * height_];
+            delete[] data_;
         }
 
-        void
-        set(int x, int y, int z, double value)
+        inline warthog::dbword
+        get_label(int x, int y, int z)
         {
-            data_[x + y * width_ + z * width_ * height_] = value;
+            return this->get_label(x + y * width_ + z * width_ * height_);
         }
+
+        inline warthog::dbword
+		get_label(uint32_t padded_id)
+		{
+			// now we can fetch the label
+			warthog::dbword bitmask = 1;
+			bitmask <<= (padded_id & warthog::DBWORD_BITS_MASK);
+			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
+			if(dbindex > max_id_) { return 0; }
+			return (data_[dbindex] & bitmask) != 0;
+		}
+
+        inline void
+        set_label(int x, int y, int z, bool label)
+        {
+            this->set_label(x + y * width_ + z * width_ * height_, label);
+        }
+
+        inline void
+		set_label(uint32_t padded_id, bool label)
+		{
+			warthog::dbword bitmask =
+				(1 << (padded_id & warthog::DBWORD_BITS_MASK));
+			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
+			if(dbindex > max_id_) { return; }
+
+			if(label)
+			{
+				data_[dbindex] |= bitmask;
+			}
+			else
+			{
+				data_[dbindex] &= ~bitmask;
+			}
+		}
 
         Matrix
-        block(int x, int y, int z, int width, int height, int depth) const
+        block(int x, int y, int z, int width, int height, int depth)
         {
-            Matrix block(width, height, depth);
+            Matrix mblock(width, height, depth);
             for(int i = 0; i < width; ++i) 
             {
                 for(int j = 0; j < height; ++j) 
                 {
                     for(int k = 0; k < depth; ++k) 
                     {
-                        bool val = get(x + i, y + j, z + k);
-                        if(val) { block.set(i, j, k, val); }
+                        bool val = get_label(x + i, y + j, z + k);
+                        if(val) { mblock.set_label(i, j, k, val); }
                     }
                 }
             }
-            return block;
+            return mblock;
         }
 
         int width() const { return width_; }
@@ -79,15 +116,16 @@ class Matrix
         int width_;
         int height_;
         int depth_;
+        uint32_t max_id_;
 };
 
 // NB: we assume binary cwise product (if any element is non-zero, return true)
 bool
-cwiseProduct(const Matrix &input, const Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth);
+cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth);
 
 
 warthog::dbword*
-Convolution3D(const Matrix &input, const Matrix &kernel, const int padding);
+Convolution3D(Matrix &input, Matrix &kernel, const int padding);
 
 warthog::dbword*
 dilate3D(warthog::dbword* input, uint32_t width, uint32_t height, uint32_t depth, int diameter);
