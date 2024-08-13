@@ -37,11 +37,12 @@ warthog::voxelmap::voxelmap(const char* filename)
 
 warthog::voxelmap::voxelmap(const warthog::voxelmap& other)
 {
+    this->header_.type_ = other.header_.type_;
+    this->header_.width_ = other.header_.width_;
+    this->header_.height_ = other.header_.height_;
+    this->header_.depth_ = other.header_.depth_;
     init_db();
-    for(unsigned int i=0; i < db_size_; i++)
-    {
-        db_[i] = other.db_[i];
-    }
+    std::memcpy(db_, other.db_, (size_t)db_size_);
     this->num_obstacles_ = other.num_obstacles_;
 }
 
