@@ -172,6 +172,8 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
     }
     // order instances by diameter
     std::sort(diameters.begin(), diameters.end());
+    // reverse order to search from largest to smallest diameter
+    std::reverse(diameters.begin(), diameters.end());
 
     // set a series of pipe_routing constraint constants
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
