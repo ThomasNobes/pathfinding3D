@@ -160,7 +160,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
 		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
-    if(dilation && piperoute) { std::cout << "\trestore_nanos\tdilation_nanos"; }
+    if(dilation) { std::cout << "\trestore_nanos\tdilation_nanos"; }
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
 
@@ -248,16 +248,15 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
         }
 
         // remove current pipe's nozzle segments from obstacles before dilation
-        if(piperoute)
+        if(dilation)
         {
-            // fills in the path from start and target to their corresponding touch points
             astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, true); // true = free
             astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, true);
         }
 
         // dilate the map by the current pipe's radius (we search a feasible path for pipe center)
         double restore_time, dilation_time;
-        if(dilation && piperoute)
+        if(dilation )
         {
             double next_diam = std::get<0>(diameters[j]);
             int dilation_radius = std::ceil(next_diam / 2.0 / pr.dMmPer10Cm_);
@@ -322,7 +321,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 				<< "\t" << exp->mapheight()
 				<< "\t" << exp->mapdepth();
 		}
-        if(dilation && piperoute)
+        if(dilation)
         {
             std::cout
                 << "\t" << restore_time
@@ -353,7 +352,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
 		if(checkopt) { check_optimality(sol, exp); }
 
-		if(piperoute) { astar.fill(sol.path_); } // fill-in path as an obstacle for future pipes
+		if(piperoute) { astar.fill(sol.path_, false); } // fill-in path as an obstacle for future pipes
         
         if(in_skirt)
         {
