@@ -9,14 +9,14 @@ warthog::morphology::cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy,
         {
             for(int k = 0; k < depth; ++k) 
             {
-                if(input.get_label(sx + i, sy + j, sz + k) && kernel.get_label(i, j, k)) // for binary we use && instead of *
+                if(!input.get_label(i, j, k) && !kernel.get_label(i, j, k))
                 {
-                    return true; // any non-zero element means we want to fill this cell
+                    return false; // any obstacle (zero = non-traversable) element means we want to lock this cell
                 }
             }
         }
     }
-    return false;
+    return true;
 }
 
 warthog::dbword*
@@ -32,7 +32,7 @@ warthog::morphology::Convolution3D(Matrix &input, Matrix &kernel, const int padd
     const int height = input.height() - kernel_height + 2*padding + 1;
     const int depth = input.depth() - kernel_depth + 2*padding + 1;
 
-    Matrix result = Matrix(width, height, depth);
+    Matrix result = Matrix(width, height, depth); // everything is traversable by default
 
     // used to avoid having to copy all of the input data
     // when padding would be applied
@@ -72,7 +72,7 @@ warthog::morphology::Convolution3D(Matrix &input, Matrix &kernel, const int padd
                     Matrix input_kernel = kernel.block(kernel_i, kernel_j, kernel_k, size_i, size_j, size_k);
                     Matrix input_tile = input.block(input_i, input_j, input_k, size_i, size_j, size_k);
                     bool val = warthog::morphology::cwiseProduct(input_tile, input_kernel, input_i, input_j, input_k, size_i, size_j, size_k);
-                    if(val) { result.set_label(i, j, k, val); }
+                    if(!val) { result.set_label(i, j, k, val); }
                     input_kernel.free(); // NB: avoid memory explosion along strides
                     input_tile.free();
                 }

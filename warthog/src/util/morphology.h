@@ -115,7 +115,7 @@ class Matrix
                     for(int k = 0; k < depth; ++k) 
                     {
                         bool val = get_label(x + i, y + j, z + k);
-                        if(val) { mblock.set_label(i, j, k, val); }
+                        if(!val) { mblock.set_label(i, j, k, val); }
                     }
                 }
             }
@@ -136,7 +136,7 @@ class Matrix
         uint32_t max_id_;
 };
 
-// NB: we assume binary cwise product (if any element is non-zero, return true)
+// NB: we assume binary cwise product
 bool
 cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth);
 
