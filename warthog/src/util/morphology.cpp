@@ -87,7 +87,7 @@ warthog::morphology::Convolution3D(Matrix &input, Matrix &kernel, const int padd
 warthog::dbword*
 warthog::morphology::dilate3D(warthog::dbword* input, uint32_t width, uint32_t height, uint32_t depth, int size)
 {
-    Matrix kernel(size, size, size, true);
+    Matrix kernel(1+2*size, 1+2*size, 1+2*size, false);
     Matrix input_matrix(input, width, height, depth);
     return warthog::morphology::Convolution3D(input_matrix, kernel, kernel.width() - 2);
 }
