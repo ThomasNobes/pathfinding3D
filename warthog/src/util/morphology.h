@@ -140,12 +140,13 @@ class Matrix
 bool
 cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth);
 
+warthog::dbword*
+Convolution3D(Matrix &input, Matrix &kernel, const int padding,
+            int padding_per_row, int padded_rows_before_first_row, int padded_planes_before_first_plane);
 
 warthog::dbword*
-Convolution3D(Matrix &input, Matrix &kernel, const int padding);
-
-warthog::dbword*
-dilate3D(warthog::dbword* input, uint32_t width, uint32_t height, uint32_t depth, int diameter);
+dilate3D(warthog::dbword* input, uint32_t width, uint32_t height, uint32_t depth, int diameter,
+            int padding_per_row, int padded_rows_before_first_row, int padded_planes_before_first_plane);
 
 }
 
