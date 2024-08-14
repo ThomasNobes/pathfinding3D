@@ -255,11 +255,14 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
                 expander.restore_map();
                 restore_time = dilation_timer.elapsed_time_nano();
                 // dilate map according to the current diameter
-                dilation_timer.reset();
-                dilation_timer.start();
-                expander.dilate3D(dilation_radius);
-                dilation_time = dilation_timer.elapsed_time_nano();
-                curr_diam = next_diam;
+                if(dilation_radius > 0)
+                {
+                    dilation_timer.reset();
+                    dilation_timer.start();
+                    expander.dilate3D(dilation_radius);
+                    dilation_time = dilation_timer.elapsed_time_nano();
+                    curr_diam = next_diam;
+                }
             }
 
             // shift current nozzles to be outside of dilated obstacles
