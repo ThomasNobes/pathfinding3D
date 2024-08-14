@@ -23,12 +23,29 @@ namespace morphology
 class Matrix
 {
     public:
-        Matrix(int width, int height, int depth, bool fill=false)
+        Matrix(int width, int height, int depth, bool free=true)
                 : width_(width), height_(height), depth_(depth)
         {
-            data_ = new warthog::dbword[width * height * depth];
-            max_id_ = width * height * depth - 1;
-            if(fill) { std::fill(data_, data_ + width * height * depth, true); }
+            int size = width * height * depth;
+            data_ = new warthog::dbword[size];
+            // initialise data_
+            if(free)
+            {
+                for(unsigned int i=0; i < size; i++)
+                {
+                    // default: everything is traversable
+                    data_[i] = 255; // max byte value (all 1)
+                }
+            }
+            else
+            {
+                for(unsigned int i=0; i < size; i++)
+                {
+                    // nothing is traversable (obstacles)
+                    data_[i] = 0;
+                }
+            }
+            max_id_ = size - 1;
         }
         
         Matrix(warthog::dbword* data, int width, int height, int depth)
