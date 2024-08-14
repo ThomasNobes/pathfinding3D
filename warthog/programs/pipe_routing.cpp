@@ -144,8 +144,9 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
     // initialise output formatting header
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
-		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tpruned_supp\tpruned_seglen\tmap";
+		<< "\tnanos\tpcost\tplen\tpfill\tdiam\tscanned\tmap";
 	if(mapdims || solpath){ std::cout << "\tmapwidth\tmapheight\tmapdepth"; }
+    if(constraint_pruning) { std::cout << "\tpruned_supp\tpruned_seglen"; }
     if(dilation) { std::cout << "\trestore_nanos\tdilation_nanos"; }
 	if(solpath) { std::cout << "\tsolpath"; }
 	std::cout << "\n";
@@ -297,8 +298,6 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
             << piperoute << "\t"
             << std::get<0>(diameters[j]) << "\t"
             << expander.get_nodes_scanned() << "\t"
-            << expander.get_nodes_pruned_supp() << "\t"
-            << expander.get_nodes_pruned_seglen() << "\t"
 			<< scenmgr.last_file_loaded();
 		if(mapdims || solpath)
 		{
@@ -307,6 +306,12 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
 				<< "\t" << exp->mapheight()
 				<< "\t" << exp->mapdepth();
 		}
+        if(constraint_pruning)
+        {
+            std::cout
+                << "\t" << expander.get_nodes_pruned_supp()
+                << "\t" << expander.get_nodes_pruned_seglen();
+        }
         if(dilation)
         {
             std::cout
