@@ -3,11 +3,11 @@
 bool
 warthog::morphology::cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth)
 {
-    for(int i = 0; i < width; ++i) 
+    for(int i = 0; i < width; i++) 
     {
-        for(int j = 0; j < height; ++j) 
+        for(int j = 0; j < height; j++) 
         {
-            for(int k = 0; k < depth; ++k) 
+            for(int k = 0; k < depth; k++) 
             {
                 if(!input.get_label(i, j, k) && !kernel.get_label(i, j, k))
                 {
