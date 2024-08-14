@@ -42,7 +42,8 @@ class voxelmap
         void
         dilate3D(int dilation_radius)
         {
-            warthog::morphology::dilate3D(db_, this->width(), this->height(), this->depth(), dilation_radius);
+            db_ = warthog::morphology::dilate3D(db_, this->width(), this->height(), this->depth(), dilation_radius,
+                        padding_per_row_, padded_rows_before_first_row_, padded_planes_before_first_plane_);
         }
 
 		// here we convert from the coordinate space of
