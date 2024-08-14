@@ -97,35 +97,19 @@ class jps6c_pr_expansion_policy : public expansion_policy
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 				if(succ_dirs & d)
 				{
-					// prune bends that are not supported 
-                    // i.e. we allow bends within supported regions (straight scans means no bend yet)
-                    if(dir_c == d || !supp_map_->get_label(current_id))
+                    warthog::cost_t jumpcost;
+                    uint32_t succ_id;
+
+                    jumptimer.start();
+                    jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
+                    jumptime_ += jumptimer.elapsed_time_nano();
+                    nodes_scanned_ += nodes_scanned;
+
+                    if(succ_id != warthog::INF32)
                     {
-                        // prune bends that are too short
-                        // i.e. bend violates min segment length
-                        uint32_t seglen = get_current_seglen(current);
-                        if(parent_id == warthog::GRID_ID_MAX || dir_c == d || seglen >= min_seglen_)
-                        {
-                            warthog::cost_t jumpcost;
-                            uint32_t succ_id;
-
-                            jumptimer.start();
-                            jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
-                            jumptime_ += jumptimer.elapsed_time_nano();
-                            nodes_scanned_ += nodes_scanned;
-
-                            if(succ_id != warthog::INF32)
-                            {
-                                warthog::search_node* jp_succ = this->generate(succ_id);
-                                add_neighbour(jp_succ, jumpcost);
-                            }
-                        }
-                        else {
-                            // std::cout << "failed for seglen: " << seglen << ", parentID: " << parent_id << "\n";
-                            nodes_pruned_seglen_++;
-                            }
+                        warthog::search_node* jp_succ = this->generate(succ_id);
+                        add_neighbour(jp_succ, jumpcost);
                     }
-                    else { nodes_pruned_supp_++; }
 				}
 			}
 		}

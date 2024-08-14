@@ -13,6 +13,7 @@
 #include "voxelmap.h"
 #include "voxelmap_expansion_policy.h"
 #include "jps6c_pr_expansion_policy.h"
+#include "jps6c_pr_prune_expansion_policy.h"
 #include "voxel_heuristic.h"
 #include "scenario_manager.h"
 #include "timer.h"
@@ -45,6 +46,8 @@ int hotq = 0;
 int piperoute = 0;
 // run Pipe-Routing with obstacle dilation (by pipe radius)
 int dilation = 0;
+// run Pipe-Routing with pruning of nodes by constraint feasibility
+int constraint_pruning = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -133,28 +136,11 @@ flip_instances(warthog::piperouting pr, warthog::experiment* exp, warthog::exper
 }
 
 
+template <class Astar, class Expander>
 void
-run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
-        std::vector<std::string> pr_vals, std::string alg_name)
+run_experiment(warthog::scenario_manager& scenmgr, Astar& astar, 
+        Expander& expander, warthog::piperouting& pr, std::string alg_name)
 {
-    // search with 6-connected JPS
-	warthog::voxelmap map(mapname.c_str());
-    warthog::voxelmap supp_map(pr_vals[1].c_str());
-	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
-	warthog::unbounded_bounding_policy jumplimit;
-	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
-	warthog::pqueue_min open;
-
-    // initiliase search framework
-	warthog::pr_astar<
-		warthog::manhattan3D_heuristic,
-		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
-		warthog::pqueue_min>
-			astar(&heuristic, &expander, &open);
-    
-    // initiliase pipe routing framework
-    warthog::piperouting pr(&supp_map);
-
     // initialise output formatting header
 	std::cout
 		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
@@ -363,6 +349,58 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	}
 }
 
+void
+run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
+        std::vector<std::string> pr_vals, std::string alg_name)
+{
+    // search with 6-connected JPS
+	warthog::voxelmap map(mapname.c_str());
+    warthog::voxelmap supp_map(pr_vals[1].c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
+	warthog::pqueue_min open;
+
+    // initiliase search framework
+	warthog::pr_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+    // initiliase pipe routing framework
+    warthog::piperouting pr(&supp_map);
+
+    // run the experiments
+    run_experiment(scenmgr, astar, expander, pr, alg_name);
+}
+
+void
+run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
+        std::vector<std::string> pr_vals, std::string alg_name)
+{
+    // search with 6-connected JPS
+	warthog::voxelmap map(mapname.c_str());
+    warthog::voxelmap supp_map(pr_vals[1].c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
+	warthog::pqueue_min open;
+
+    // initiliase search framework
+	warthog::pr_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+    // initiliase pipe routing framework
+    warthog::piperouting pr(&supp_map);
+
+    // run the experiments
+    run_experiment(scenmgr, astar, expander, pr, alg_name);
+}
+
 int
 main(int argc, char** argv)
 {
@@ -375,6 +413,7 @@ main(int argc, char** argv)
 		{"hotq", required_argument, &hotq, 1},
 		{"pr", required_argument, &piperoute, 0},
 		{"dilate", no_argument, &dilation, 1},
+		{"prune", no_argument, &constraint_pruning, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -465,7 +504,15 @@ main(int argc, char** argv)
 
     if(alg == "pr")
     {
-        run_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+        if(constraint_pruning)
+        {
+            run_pruning_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+        }
+        else
+        {
+            run_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+        }
+        
     }
 
 	else
