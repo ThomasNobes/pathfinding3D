@@ -407,6 +407,9 @@ class voxelmap
 		void
 		printdb(std::ostream& out);
 
+        void
+        write_3dmap(const char* filename);
+
 		uint32_t
 		mem()
 		{

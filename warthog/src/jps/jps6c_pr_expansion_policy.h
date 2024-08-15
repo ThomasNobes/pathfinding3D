@@ -307,6 +307,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
         dilate3D(int dilation_radius)
         {
             map_->dilate3D(dilation_radius);
+            map_->write_3dmap(("mzn_dilated_" + std::to_string(dilation_radius) + ".3dmap").c_str());
         }
 
 		void

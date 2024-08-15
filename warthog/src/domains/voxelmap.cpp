@@ -120,3 +120,38 @@ warthog::voxelmap::print(std::ostream& out)
 		out << std::endl;
 	}
 }
+
+void
+warthog::voxelmap::write_3dmap(const char* filename)
+{
+    std::ofstream out(filename);
+    if(!out.is_open())
+    {
+        std::cerr << "err; could not open file " << filename << std::endl;
+        exit(1);
+    }
+    
+    std::string header = "voxel " + std::to_string(this->header_width()) + " " + std::to_string(this->header_height()) + " " + std::to_string(this->header_depth()) + "\n";
+    out << header;
+    for(unsigned int z=0; z < this->header_depth(); z++)
+    {
+        for(unsigned int y=0; y < this->header_height(); y++)
+        {
+            for(unsigned int x=0; x < this->header_width(); x++)
+            {
+                // adjust x, y, z to account for padding
+                int px = x;
+                // int px = x + padding_per_row_;
+                int py = y + padded_rows_before_first_row_;
+                int pz = z + padded_planes_before_first_plane_;
+                // write (x, y, z) to file if it is an obstacle
+                bool val = this->get_label(py*this->width()+px+pz*this->width()*this->height());
+                if(!val)
+                {
+                    out << x << " " << y << " " << z << "\n";
+                }
+            }
+        }
+    }
+    out.close();
+}
