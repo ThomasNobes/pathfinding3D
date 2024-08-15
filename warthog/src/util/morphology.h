@@ -24,43 +24,46 @@ class Matrix
 {
     public:
         Matrix(int width, int height, int depth, bool free=true)
-                : width_(width), height_(height), depth_(depth)
+                : inplace_(false), width_(width), height_(height), depth_(depth)
         {
             int size = width * height * depth;
             data_ = new warthog::dbword[size];
+            int val; 
+            if(free) { val = 255; } // default: everything is traversable - max byte value
+            else { val = 0; } // nothing is traversable (obstacles)
             // initialise data_
-            if(free)
+            for(unsigned int i=0; i < size; i++)
             {
-                for(unsigned int i=0; i < size; i++)
-                {
-                    // default: everything is traversable
-                    data_[i] = 255; // max byte value (all 1)
-                }
-            }
-            else
-            {
-                for(unsigned int i=0; i < size; i++)
-                {
-                    // nothing is traversable (obstacles)
-                    data_[i] = 0;
-                }
+                data_[i] = val;
             }
             max_id_ = size - 1;
         }
         
-        Matrix(warthog::dbword* data, int width, int height, int depth)
-                : width_(width), height_(height), depth_(depth)
+        Matrix(warthog::dbword* data, int width, int height, int depth, bool inplace=false)
+                : inplace_(inplace), width_(width), height_(height), depth_(depth)
         {
-            data_ = data;
-            max_id_ = width * height * depth - 1;
+            // default is to create a new copy of the data
+            if(!inplace_)
+            {
+                int size = (width >> warthog::LOG2_DBWORD_BITS) * height * depth;
+                data_ = new warthog::dbword[size];
+                std::memcpy(data_, data, size*sizeof(warthog::dbword));
+                max_id_ = width * height * depth - 1;
+            }
+            // we can also create a matrix that uses the data in-place
+            else
+            {
+                data_ = data;
+                max_id_ = width * height * depth - 1;
+            }
         }
 
-        ~Matrix() {}
-
-        inline void
-        free()
+        ~Matrix()
         {
-            delete[] data_;
+            if(!inplace_)
+            {
+                delete[] data_;
+            }
         }
 
         inline warthog::dbword
@@ -129,6 +132,7 @@ class Matrix
         warthog::dbword* data() { return data_; }
 
     private:
+        bool inplace_;
         warthog::dbword* data_;
         int width_;
         int height_;
@@ -140,11 +144,11 @@ class Matrix
 bool
 cwiseProduct(Matrix &input, Matrix &kernel, int sx, int sy, int sz, int width, int height, int depth);
 
-warthog::dbword*
-Convolution3D(Matrix &input, Matrix &kernel, const int padding,
+void
+Convolution3D(Matrix &input, Matrix &base_input, Matrix &kernel, const int padding,
             int padding_per_row, int padded_rows_before_first_row, int padded_planes_before_first_plane);
 
-warthog::dbword*
+void
 dilate3D(warthog::dbword* input, uint32_t width, uint32_t height, uint32_t depth, int diameter,
             int padding_per_row, int padded_rows_before_first_row, int padded_planes_before_first_plane);
 
