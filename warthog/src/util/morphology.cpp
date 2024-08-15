@@ -71,7 +71,7 @@ warthog::morphology::Convolution3D(Matrix &input, Matrix &base_input, Matrix &ke
                     Matrix input_kernel = kernel.block(kernel_i, kernel_j, kernel_k, size_i, size_j, size_k);
                     Matrix input_tile = base_input.block(input_i, input_j + padded_rows_before_first_row, input_k + padded_planes_before_first_plane, size_i, size_j, size_k);
                     bool val = warthog::morphology::cwiseProduct(input_tile, input_kernel, input_i, input_j, input_k, size_i, size_j, size_k);
-                    if(!val) { input.set_label(i, j + padded_rows_before_first_row, k + padded_planes_before_first_plane, val); }
+                    if(!val) { input.set_label(i, j, k, val); }
                 }
             }
         }
