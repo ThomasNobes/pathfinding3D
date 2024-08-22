@@ -175,6 +175,7 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
 
     // used for adding initial nozzle segments as obstacles.
     // this avoids earlier paths routing through what is a required nozzle for a later pipe
+    std::vector<std::array<uint32_t, 4>> nozzle_segments;
     for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         int i = std::get<1>(diameters[j]);
@@ -191,6 +192,8 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
                 + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
+        
+        nozzle_segments.push_back({startid, start_touchid, goalid, goal_touchid});
 
         if(piperoute)
         {
@@ -212,15 +215,11 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
         warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
 
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
-				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
-				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
-
-        uint32_t start_touchid = pr_exp->startz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
-        uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
-                + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
+		uint32_t startid, goalid, start_touchid, goal_touchid;
+        startid = nozzle_segments[j][0];
+        goalid = nozzle_segments[j][2];
+        start_touchid = nozzle_segments[j][1];
+        goal_touchid = nozzle_segments[j][3];
 
         // change direction of search for better pipe-favourable behaviour
         flip_instances(pr, exp, pr_exp, startid, goalid, start_touchid, goal_touchid);
