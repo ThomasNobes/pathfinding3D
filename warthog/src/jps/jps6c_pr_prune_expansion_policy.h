@@ -330,6 +330,25 @@ class jps6c_pr_prune_expansion_policy : public expansion_policy
             map_->dilate3D(dilation_radius);
         }
 
+        void
+        dilate_nozzle(uint32_t id1, uint32_t id2, int dilation_radius, bool free)
+        {
+            // convert current and next node_ids to x, y, z coords
+            bool update_base_map = false;
+            uint32_t x1, y1, z1, x2, y2, z2;
+            uint32_t front_x, front_y, front_z, back_x, back_y, back_z;
+            map_->to_unpadded_xyz_uid(id1, x1, y1, z1);
+            map_->to_unpadded_xyz_uid(id2, x2, y2, z2);
+            // create a new bounding box around the nozzle
+            front_x = std::max(std::min(x1, x2) - dilation_radius, 0U);
+            front_y = std::max(std::min(y1, y2) - dilation_radius, 0U);
+            front_z = std::max(std::min(z1, z2) - dilation_radius, 0U);
+            back_x = std::min(std::max(x1, x2) + dilation_radius, map_->header_width());
+            back_y = std::min(std::max(y1, y2) + dilation_radius, map_->header_height());
+            back_z = std::min(std::max(z1, z2) + dilation_radius, map_->header_depth());
+            set_wall_voxels(free, update_base_map, front_x, front_y, front_z, back_x, back_y, back_z);
+        }
+
 		void
 		reset_search_metrics()
 		{
