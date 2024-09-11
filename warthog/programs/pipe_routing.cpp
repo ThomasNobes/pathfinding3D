@@ -40,6 +40,8 @@ int verbose = 0;
 int solpath = 0;
 // add map dimensions to output
 int mapdims = 0;
+// ignore loading map an additional time for sanity checking start/goal locations
+int scen_sanity_check = 1;
 // swap priority queue for a heap-on-top queue
 int hotq = 0;
 // run as a Pipe-Routing (PR) problem (previous paths are blocked)
@@ -425,6 +427,7 @@ main(int argc, char** argv)
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
 		{"mapdims",  no_argument, &mapdims, 1},
+        {"skip_ssc",  no_argument, &scen_sanity_check, 0},
 		{"sol",  no_argument, &solpath, 1},
 		{0, 0, 0, 0}
 	};
@@ -476,7 +479,7 @@ main(int argc, char** argv)
 
 	// load up the instances
 	warthog::scenario_manager scenmgr;
-	scenmgr.load_scenario(sfile.c_str());
+	scenmgr.load_scenario(sfile.c_str(), scen_sanity_check);
 
 	if(scenmgr.num_experiments() == 0)
 	{

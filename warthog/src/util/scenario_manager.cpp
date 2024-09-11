@@ -199,10 +199,11 @@ warthog::scenario_manager::load_search_output(const char* filelocation)
 }
 
 void 
-warthog::scenario_manager::load_scenario(const char* filelocation)
+warthog::scenario_manager::load_scenario(const char* filelocation, bool sanity_check)
 {
 	std::ifstream infile;
 	infile.open(filelocation,std::ios::in);
+    sanity_check_ = sanity_check;
 
 	if(!infile.good())
 	{
@@ -524,38 +525,41 @@ warthog::scenario_manager::load_pr_voxel_scenario(std::ifstream& infile, std::st
     // sanity check
     if(experiments_.size() == 0) { return; }
 
-    warthog::voxelmap vm(experiments_.at(0)->map().c_str());
-    for(uint32_t i = 0; i < experiments_.size(); i++)
+    if(sanity_check_)
     {
-        if(experiments_.at(i)->map() != experiments_.at(0)->map())
+        warthog::voxelmap vm(experiments_.at(0)->map().c_str());
+        for(uint32_t i = 0; i < experiments_.size(); i++)
         {
-            std::cerr << "err; scenario file contains instances for multiple different maps\n";
-            exit(EINVAL);
-        }
-        if(vm.header_width() != experiments_.at(i)->mapwidth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
-            exit(EINVAL);
-        }
-        if(vm.header_height() != experiments_.at(i)->mapheight())
-        {
-            std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
-            exit(EINVAL);
-        }
-        if(vm.header_depth() != experiments_.at(i)->mapdepth())
-        {
-            std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
-            exit(EINVAL);
-        }
-        if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
-        {
-            std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
-            exit(EINVAL);
+            if(experiments_.at(i)->map() != experiments_.at(0)->map())
+            {
+                std::cerr << "err; scenario file contains instances for multiple different maps\n";
+                exit(EINVAL);
+            }
+            if(vm.header_width() != experiments_.at(i)->mapwidth())
+            {
+                std::cerr << "err; instance " << i+1 << " map-width value doesn't match actual map width\n";
+                exit(EINVAL);
+            }
+            if(vm.header_height() != experiments_.at(i)->mapheight())
+            {
+                std::cerr << "err; instance " << i+1 << " map-height value doesn't match actual map height\n";
+                exit(EINVAL);
+            }
+            if(vm.header_depth() != experiments_.at(i)->mapdepth())
+            {
+                std::cerr << "err; instance " << i+1 << " map-depth value doesn't match actual map depth\n";
+                exit(EINVAL);
+            }
+            if(vm.get_label(vm.to_padded_id(experiments_.at(i)->startx(), experiments_.at(i)->starty(), experiments_.at(i)->startz())) == 0)
+            {
+                std::cerr << "err; instance " << i+1 << " has non-traversable start location\n";
+                exit(EINVAL);
+            }
+            if(vm.get_label(vm.to_padded_id(experiments_.at(i)->goalx(), experiments_.at(i)->goaly(), experiments_.at(i)->goalz())) == 0)
+            {
+                std::cerr << "err; instance " << i+1 << " has non-traversable goal location\n";
+                exit(EINVAL);
+            }
         }
     }
 }

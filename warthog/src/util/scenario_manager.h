@@ -107,7 +107,7 @@ class scenario_manager
 		inline void clear() { experiments_.clear(); }
 		
 		void generate_experiments(warthog::gridmap*, int num);
-		void load_scenario(const char* filelocation);
+		void load_scenario(const char* filelocation, bool sanity_check=true);
 		void write_scenario(std::ostream& out);
 		void load_search_output(const char* filelocation);
 		void sort(); // organise by increasing solution length
@@ -125,6 +125,8 @@ class scenario_manager
         std::vector<warthog::experiment*> skirt_bounding_boxes_;
 		std::string sfile_;
         warthog::search_output search_output_;
+        
+        bool sanity_check_;
         
     public:
         
