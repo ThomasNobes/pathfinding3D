@@ -144,11 +144,11 @@ warthog::piperouting::flexibility_check()
             {
                 num_fails++;
                 flex_anal_metrics_.failed_segments.push_back(std::tuple(segments[seg],
-                        inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
+                        inst, seg, segments[seg].touch, segments[seg].start, aS_E[seg],
                         allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
             }
             flex_anal_metrics_.segments.push_back(std::tuple(segments[seg],
-                        inst, seg, segments[seg].start, segments[seg].end, aS_E[seg],
+                        inst, seg, segments[seg].touch, segments[seg].start, aS_E[seg],
                         allowable_stress_[inst], deltaUB[seg], delta_max[seg]/deltaUB[seg]));
         }
         // std::cout << "max_stress = " << max_stress << std::endl;
@@ -167,13 +167,13 @@ warthog::piperouting::get_segment_lengths(std::vector<uint32_t> path, double dia
     {
         warthog::jps3D::direction dir = compute_direction(path[i], path[i+1]);
         warthog::pipe_segment segment;
-        segment.start = path[i];
-        segment.end = path[i+1];
+        segment.touch = path[i];
+        segment.start = path[i+1];
         segment.diameter = diameter;
 
         uint32_t x1, y1, z1, x2, y2, z2;
-        support_map_->to_unpadded_xyz_uid(segment.start, x1, y1, z1);
-        support_map_->to_unpadded_xyz_uid(segment.end, x2, y2, z2);
+        support_map_->to_unpadded_xyz_uid(segment.touch, x1, y1, z1);
+        support_map_->to_unpadded_xyz_uid(segment.start, x2, y2, z2);
 
         if(dir == warthog::jps3D::direction::EAST || dir == warthog::jps3D::direction::WEST)
         {   
