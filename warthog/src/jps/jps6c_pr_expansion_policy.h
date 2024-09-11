@@ -189,7 +189,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
         // takes the bounding box of an obstacle (x, y, z, x2, y2, z2)
         // and returns the voxels corresponding to its walls
         void
-        set_wall_voxels(bool free,
+        set_wall_voxels(bool free, bool update_base_map,
                 uint32_t x, uint32_t y, uint32_t z,
                 uint32_t x2, uint32_t y2, uint32_t z2)
         {
@@ -199,16 +199,16 @@ class jps6c_pr_expansion_policy : public expansion_policy
             depth  = z2 - z;
 
             // fills in the wall voxels
-            fill_in_wall(free, x, y, z, x+width, y+height, z);                // bottom face
-            fill_in_wall(free, x, y, z, x+width, y, z+depth);                 // front face
-            fill_in_wall(free, x, y, z, x, y+height, z+depth);                // left face
-            fill_in_wall(free, x, y+height, z, x+width, y+height, z+depth);   // back face
-            fill_in_wall(free, x+width, y, z, x+width, y+height, z+depth);    // right face
-            fill_in_wall(free, x, y, z+depth, x+width, y+height, z+depth);    // top face
+            fill_in_wall(free, update_base_map, x, y, z, x+width, y+height, z);                // bottom face
+            fill_in_wall(free, update_base_map, x, y, z, x+width, y, z+depth);                 // front face
+            fill_in_wall(free, update_base_map, x, y, z, x, y+height, z+depth);                // left face
+            fill_in_wall(free, update_base_map, x, y+height, z, x+width, y+height, z+depth);   // back face
+            fill_in_wall(free, update_base_map, x+width, y, z, x+width, y+height, z+depth);    // right face
+            fill_in_wall(free, update_base_map, x, y, z+depth, x+width, y+height, z+depth);    // top face
         }
 
         void
-        fill_in_wall(bool free,
+        fill_in_wall(bool free, bool update_base_map,
                 uint32_t x1, uint32_t y1, uint32_t z1,
                 uint32_t x2, uint32_t y2, uint32_t z2)
         {
@@ -232,7 +232,10 @@ class jps6c_pr_expansion_policy : public expansion_policy
                 while(coords[(axis + 2) % 3] <= coords2[(axis + 2) % 3])
                 {
                     map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
-                    base_map_->set_label(base_map_->to_padded_id(coords[0], coords[1], coords[2]), free);
+                    if(update_base_map)
+                    {
+                        base_map_->set_label(base_map_->to_padded_id(coords[0], coords[1], coords[2]), free);
+                    }
                     coords[(axis + 2) % 3]++;   // increment coord
                 }
                 coords[(axis + 2) % 3] = z1;    // reset for next line
@@ -241,7 +244,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
         }
 
         void
-		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false)
+		fill(std::vector<warthog::sn_id_t> node_ids, bool free=false, bool update_base_map=false)
 		{
             if(node_ids.size() == 0) { return; }
             // solution path is defined in terms of jumpnodes,
@@ -252,7 +255,10 @@ class jps6c_pr_expansion_policy : public expansion_policy
 			{
                 // node ids from sol.path_ must be converted to padded id
 				map_->set_label(map_->to_padded_id(filled[i]), free);
-				base_map_->set_label(base_map_->to_padded_id(filled[i]), free);
+                if(update_base_map)
+                {
+                    base_map_->set_label(base_map_->to_padded_id(filled[i]), free);
+                }
 			}
 		}
 

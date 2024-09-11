@@ -174,7 +174,7 @@ class cbs_ll_expansion_policy
 
         // resets any algorithm specific metrics
         void
-        fill(std::vector<warthog::sn_id_t> node_ids, bool free=false)
+        fill(std::vector<warthog::sn_id_t> node_ids, bool free=false, bool update_base_map=false)
         {
             // set the label of each node to 0 (blocked)
             for(uint32_t i = 0; i < node_ids.size(); i++)

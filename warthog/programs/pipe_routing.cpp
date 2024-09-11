@@ -231,7 +231,9 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
         if(in_skirt)
         {
             // need to free skirt voxels (only if the current instance nozzles start inside a skirt)
-            expander.set_wall_voxels(true, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
+            bool free = true;
+            bool update_base_map = false;
+            expander.set_wall_voxels(free, update_base_map, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
 
@@ -347,12 +349,14 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
 
 		if(checkopt) { check_optimality(sol, exp); }
 
-		if(piperoute) { astar.fill(sol.path_, false); } // fill-in path as an obstacle for future pipes
+		if(piperoute) { astar.fill(sol.path_, false, true); } // fill-in path as an obstacle for future pipes
         
         if(in_skirt)
         {
+            bool free = false;
+            bool update_base_map = false;
             // need to re-fill skirts as obstacles for future pipes
-            expander.set_wall_voxels(false, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
+            expander.set_wall_voxels(free, update_base_map, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
         }
 	}

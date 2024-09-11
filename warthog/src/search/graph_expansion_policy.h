@@ -201,7 +201,7 @@ class graph_expansion_policy
 
         // resets any algorithm specific metrics
         void
-        fill(std::vector<warthog::sn_id_t> node_ids, bool free=false) { }
+        fill(std::vector<warthog::sn_id_t> node_ids, bool free=false, bool update_base_map=false) { }
 
         void
         reset_search_metrics() {}
