@@ -48,6 +48,8 @@ int hotq = 0;
 int piperoute = 0;
 // run Pipe-Routing with obstacle dilation (by pipe radius)
 int dilation = 0;
+// order pipe radius by increasing diameter (defualt is decreasing)
+int rev_dilation = 0;
 // run Pipe-Routing with pruning of nodes by constraint feasibility
 int constraint_pruning = 0;
 // display program help on startup
@@ -165,7 +167,7 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
     // order instances by diameter
     std::sort(diameters.begin(), diameters.end());
     // reverse order to search from largest to smallest diameter
-    std::reverse(diameters.begin(), diameters.end());
+    if(!rev_dilation) { std::reverse(diameters.begin(), diameters.end()); }
 
     // set a series of pipe_routing constraint constants
     pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
@@ -426,6 +428,7 @@ main(int argc, char** argv)
 		{"hotq", required_argument, &hotq, 1},
 		{"pr", required_argument, &piperoute, 0},
 		{"dilate", no_argument, &dilation, 1},
+		{"rev_dil", no_argument, &rev_dilation, 1},
 		{"prune", no_argument, &constraint_pruning, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
