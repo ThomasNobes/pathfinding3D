@@ -110,7 +110,7 @@ check_optimality(warthog::solution& sol, warthog::experiment* exp)
 
 void
 flip_instances(warthog::piperouting pr, warthog::experiment* exp, warthog::experiment* pr_exp,
-        uint32_t& startid, uint32_t& goalid, uint32_t& start_touchid, uint32_t& goal_touchid)
+        uint32_t& start_touchid, uint32_t& goal_touchid, uint32_t& startid, uint32_t& goalid)
 {
     // height of ground support region (3 meters) -> 3000mm = 30 x 10cm(voxel)
     uint32_t voxel_dist_from_ground = 3000 / pr.dMmPer10Cm_;
@@ -234,7 +234,7 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
         goal_touchid = nozzle_segments[j][3];
 
         // change direction of search for better pipe-favourable behaviour
-        flip_instances(pr, exp, pr_exp, startid, goalid, start_touchid, goal_touchid);
+        flip_instances(pr, exp, pr_exp, start_touchid, goal_touchid, startid, goalid);
 
         // remove skirt voxels from obstacles for current instance (if we start inside a skirt)
         bool in_skirt = skirt_box->distance(); // in_skirt is stored in the distance variable
