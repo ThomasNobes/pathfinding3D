@@ -216,6 +216,8 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
         }
     }
 
+    bool first_run = true;
+    double curr_diam = 0.0;
 	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         // load instances by diameter
@@ -227,11 +229,11 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
         warthog::experiment* skirt_box = scenmgr.get_skirt_bounding_box(i);
 
-		uint32_t startid, goalid, start_touchid, goal_touchid;
-        startid = nozzle_segments[j][0];
-        goalid = nozzle_segments[j][2];
-        start_touchid = nozzle_segments[j][1];
-        goal_touchid = nozzle_segments[j][3];
+        warthog::pipe_instance curr_pipe = nozzle_segments[j];
+        uint32_t start_touchid = curr_pipe.start_nozzle.touch;
+        uint32_t startid = curr_pipe.start_nozzle.start;
+        uint32_t goal_touchid = curr_pipe.end_nozzle.touch;
+        uint32_t goalid = curr_pipe.end_nozzle.start;
 
         // change direction of search for better pipe-favourable behaviour
         flip_instances(pr, exp, pr_exp, start_touchid, goal_touchid, startid, goalid);
@@ -245,49 +247,59 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
             bool update_base_map = false;
             expander.set_wall_voxels(free, update_base_map, skirt_box->startx(), skirt_box->starty(), skirt_box->startz(),
                 skirt_box->goalx(), skirt_box->goaly(), skirt_box->goalz());
-        }
-
-        // remove current pipe's nozzle segments from obstacles before dilation
-        if(dilation)
-        {
-            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, true); // true = free
-            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, true);
+            // TODO: ensure skirt voxels dont overlap obstacles (allow entry into modules)
         }
 
         // dilate the map by the current pipe's radius (we search a feasible path for pipe center)
         double restore_time, dilation_time;
-        if(dilation )
-        {
-            double next_diam = std::get<0>(diameters[j]);
-            int dilation_radius = std::ceil(next_diam / 2.0 / pr.dMmPer10Cm_);
-            if(curr_diam != next_diam)
-            {   
-                // restore map to original state
-                warthog::timer dilation_timer;
+        double next_diam = std::get<0>(diameters[j]);
+        int dilation_radius = std::ceil(next_diam / 2.0 / pr.dMmPer10Cm_);
+        if(dilation)
+        // if(dilation && curr_diam != next_diam)
+        { 
+            // restore map to original state
+            warthog::timer dilation_timer;
+            dilation_timer.start();
+            if(!first_run) { expander.restore_map(); }
+            expander.restore_map();
+            restore_time = dilation_timer.elapsed_time_nano();
+            std::cout << "time to restore: " << restore_time << std::endl;
+            // ignore dilation if at voxel resolution
+            if(dilation_radius > 0)
+            {
+                // std::cout << "dilating the nozzles" << std::endl;
+                dilation_timer.reset();
                 dilation_timer.start();
-                expander.restore_map();
-                restore_time = dilation_timer.elapsed_time_nano();
-                // dilate map according to the current diameter
-                if(dilation_radius > 0)
+                bool free = false, update_base_map = false;
+                // fill-in pipe nozzles as obstacles prio to dilation
+                for(int k = 0; k < nozzle_segments.size(); k++)
                 {
-                    dilation_timer.reset();
-                    dilation_timer.start();
-                    expander.dilate3D(dilation_radius);
-                    dilation_time = dilation_timer.elapsed_time_nano();
-                    curr_diam = next_diam;
+                    // std::cout << "filling in pipe " << k << " | " << i << std::endl;
+                    if(k == i) { continue; } // skip the current pipe to avoid double dilation
+                    std::array<warthog::bounding_box, 2> pipe = dilated_nozzle_segments[k];
+                    for(int n = 0; n < 2; n++)
+                    {
+                        int front_x = pipe[n].x1;
+                        int front_y = pipe[n].y1;
+                        int front_z = pipe[n].z1;
+                        int back_x = pipe[n].x2;
+                        int back_y = pipe[n].y2;
+                        int back_z = pipe[n].z2;
+                        
+                        expander.set_wall_voxels(free, update_base_map, front_x, front_y, front_z, back_x, back_y, back_z);
+                    }
                 }
+                // dilate map according to the current diameter
+                // std::cout << "dilating the map" << std::endl;
+                expander.dilate3D(dilation_radius);
+                dilation_time = dilation_timer.elapsed_time_nano();
+                std::cout << "time to dilate: " << dilation_time << std::endl;
+                curr_diam = next_diam;
+                first_run = false;
+                
+                // shift current nozzles to be outside of dilated obstacles
+                pr.shift_nozzles(start_touchid, goal_touchid, startid, goalid, dilation_radius);
             }
-
-            // shift current nozzles to be outside of dilated obstacles
-            pr.shift_nozzles(startid, goalid, start_touchid, goal_touchid, dilation_radius);
-        }
-
-        // add back the current pipe's nozzle segments as obstacles
-        if(piperoute)
-        {
-            // fills in the path from start and target to their corresponding touch points
-            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false); // false = filled
-            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
         }
 
         // need to free the start/goal locations (were obstacles for higher priority pipes)
