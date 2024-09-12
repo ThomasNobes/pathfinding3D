@@ -177,12 +177,13 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
     pr.set_min_segment_lengths(diameters);
     pr.set_max_segment_lengths(diameters.size());
 
-    // used for adding initial nozzle segments as obstacles.
-    // this avoids earlier paths routing through what is a required nozzle for a later pipe
-    std::vector<std::array<uint32_t, 4>> nozzle_segments;
+    // used for initialising nozzle segments & their dilated represenation.
+    std::vector<warthog::pipe_instance> nozzle_segments;
+    std::vector<std::array<warthog::bounding_box, 2>> dilated_nozzle_segments;
     for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         int i = std::get<1>(diameters[j]);
+        double diameter = std::get<0>(diameters[j]);
         
 		warthog::experiment* exp = scenmgr.get_experiment(i);
         warthog::experiment* pr_exp = scenmgr.get_pr_experiment(i);
@@ -196,18 +197,25 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
                 + pr_exp->starty() * pr_exp->mapwidth() + pr_exp->startx();
         uint32_t goal_touchid = pr_exp->goalz() * pr_exp->mapwidth() * pr_exp->mapheight()
                 + pr_exp->goaly() * pr_exp->mapwidth()+ pr_exp->goalx();
-        
-        nozzle_segments.push_back({startid, start_touchid, goalid, goal_touchid});
 
-        if(piperoute)
+        warthog::pipe_instance pipe = {
+            pr.init_segment(start_touchid, startid, diameter),
+            pr.init_segment(goal_touchid, goalid, diameter)
+        };
+        nozzle_segments.push_back(pipe);
+        
+        if(dilation)
         {
-            // fills in the path from start and target to their corresponding touch points
-            astar.fill({(warthog::sn_id_t)start_touchid, (warthog::sn_id_t)startid}, false);
-            astar.fill({(warthog::sn_id_t)goal_touchid, (warthog::sn_id_t)goalid}, false);
+            int dilation_radius = std::ceil(diameter / 2.0 / pr.dMmPer10Cm_);
+            // construct the dilated bounding box for nozzle segments of each pipe
+            std::array<warthog::bounding_box, 2> dilated_nozzles = {
+                pr.dilate_nozzle(pipe.start_nozzle.touch, pipe.start_nozzle.start, dilation_radius),
+                pr.dilate_nozzle(pipe.end_nozzle.touch, pipe.end_nozzle.start, dilation_radius)
+            };
+            dilated_nozzle_segments.push_back(dilated_nozzles);
         }
     }
 
-    double curr_diam = std::get<1>(diameters[0]);
 	for(unsigned int j=0; j < scenmgr.num_experiments(); j++)
 	{
         // load instances by diameter
