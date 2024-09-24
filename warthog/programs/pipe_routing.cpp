@@ -301,7 +301,7 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
             first_run = false;
             
             // shift current nozzles to be outside of dilated obstacles
-            // pr.shift_nozzles(start_touchid, goal_touchid, startid, goalid, dilation_radius);
+            pr.shift_nozzles(start_touchid, goal_touchid, startid, goalid, dilation_radius);
         }
 
         // need to free the start/goal locations (were obstacles for higher priority pipes)
