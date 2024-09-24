@@ -229,6 +229,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
             // loop through the two axes on the wall & fill respective voxels
             while(coords[(axis + 1) % 3] <= coords2[(axis + 1) % 3])
             {
+                uint32_t orig = coords[(axis + 2) % 3];
                 while(coords[(axis + 2) % 3] <= coords2[(axis + 2) % 3])
                 {
                     map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
@@ -238,7 +239,7 @@ class jps6c_pr_expansion_policy : public expansion_policy
                     }
                     coords[(axis + 2) % 3]++;   // increment coord
                 }
-                coords[(axis + 2) % 3] = z1;    // reset for next line
+                coords[(axis + 2) % 3] = orig;   // reset for next line
                 coords[(axis + 1) % 3]++;       // increment coord
             }
         }
