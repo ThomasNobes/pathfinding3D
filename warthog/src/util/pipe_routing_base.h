@@ -350,40 +350,47 @@ class piperouting
         dilate_nozzle(uint32_t id1, uint32_t id2, int dilation_radius)
         {
             // convert current and next node_ids to x, y, z coords
-            uint32_t x1, y1, z1, x2, y2, z2;
-            uint32_t front_x, front_y, front_z, back_x, back_y, back_z;
-            support_map_->to_unpadded_xyz_uid(id1, x1, y1, z1);
-            support_map_->to_unpadded_xyz_uid(id2, x2, y2, z2);
+            uint32_t u_x1, u_y1, u_z1, u_x2, u_y2, u_z2;
+            int32_t x1, y1, z1, x2, y2, z2;
+            int32_t front_x, front_y, front_z, back_x, back_y, back_z;
+            support_map_->to_unpadded_xyz_uid(id1, u_x1, u_y1, u_z1);
+            support_map_->to_unpadded_xyz_uid(id2, u_x2, u_y2, u_z2);
             // calculate the direction of the nozzle
             warthog::jps3D::direction dir = compute_direction(id1, id2);
             // create a new bounding box around the nozzle.
             // we do not dilate the nozzle in the direction of travel
-            // if(dilation_radius > 0) { std::cout << "dilation radius: " << dilation_radius << "\n"; std::cout << "nozzle: " << x1 << " " << y1 << " " << z1 << " " << x2 << " " << y2 << " " << z2 << std::endl; std::cout << "dilation axis: " << dir << "\n"; }
+            x1 = (int32_t)u_x1; y1 = (int32_t)u_y1; z1 = (int32_t)u_z1;
+            x2 = (int32_t)u_x2; y2 = (int32_t)u_y2; z2 = (int32_t)u_z2;
+            // if(dilation_radius > 0) { 
+                // std::cout << "dilation radius: " << dilation_radius << "\n";
+                // std::cout << "nozzle: " << x1 << " " << y1 << " " << z1 << " " << x2 << " " << y2 << " " << z2 << std::endl;
+                // std::cout << "dilation axis: " << dir << "\n";
+            // }
             if(dir == warthog::jps3D::EAST || dir == warthog::jps3D::WEST)
             {
                 front_x = std::min(x1, x2);
-                front_y = std::max(std::min(y1, y2) - dilation_radius, 0U);
-                front_z = std::max(std::min(z1, z2) - dilation_radius, 0U);
+                front_y = std::max(std::min(y1, y2) - dilation_radius, 0);
+                front_z = std::max(std::min(z1, z2) - dilation_radius, 0);
                 back_x = std::max(x1, x2);
-                back_y = std::min(std::max(y1, y2) + dilation_radius, support_map_->header_height());
-                back_z = std::min(std::max(z1, z2) + dilation_radius, support_map_->header_depth());
+                back_y = std::min(std::max(y1, y2) + dilation_radius, (int32_t)support_map_->header_height());
+                back_z = std::min(std::max(z1, z2) + dilation_radius, (int32_t)support_map_->header_depth());
             }
             else if(dir == warthog::jps3D::NORTH || dir == warthog::jps3D::SOUTH)
             {
-                front_x = std::max(std::min(x1, x2) - dilation_radius, 0U);
+                front_x = std::max(std::min(x1, x2) - dilation_radius, 0);
                 front_y = std::min(y1, y2);
-                front_z = std::max(std::min(z1, z2) - dilation_radius, 0U);
-                back_x = std::min(std::max(x1, x2) + dilation_radius, support_map_->header_width());
+                front_z = std::max(std::min(z1, z2) - dilation_radius, 0);
+                back_x = std::min(std::max(x1, x2) + dilation_radius, (int32_t)support_map_->header_width());
                 back_y = std::max(y1, y2);
-                back_z = std::min(std::max(z1, z2) + dilation_radius, support_map_->header_depth());
+                back_z = std::min(std::max(z1, z2) + dilation_radius, (int32_t)support_map_->header_depth());
             }
             else if(dir == warthog::jps3D::DOWN || dir == warthog::jps3D::UP)
             {
-                front_x = std::max(std::min(x1, x2) - dilation_radius, 0U);
-                front_y = std::max(std::min(y1, y2) - dilation_radius, 0U);
+                front_x = std::max(std::min(x1, x2) - dilation_radius, 0);
+                front_y = std::max(std::min(y1, y2) - dilation_radius, 0);
                 front_z = std::min(z1, z2);
-                back_x = std::min(std::max(x1, x2) + dilation_radius, support_map_->header_width());
-                back_y = std::min(std::max(y1, y2) + dilation_radius, support_map_->header_height());
+                back_x = std::min(std::max(x1, x2) + dilation_radius, (int32_t)support_map_->header_width());
+                back_y = std::min(std::max(y1, y2) + dilation_radius, (int32_t)support_map_->header_height());
                 back_z = std::max(z1, z2);
             }
             else // warthog::jps3D::NONE
@@ -397,7 +404,7 @@ class piperouting
                 back_z = std::max(z1, z2);
             }
             // if(dilation_radius > 0) { std::cout << "dilate: " << front_x << " " << front_y << " " << front_z << " " << back_x << " " << back_y << " " << back_z << std::endl; }
-            return warthog::bounding_box{front_x, front_y, front_z, back_x, back_y, back_z};
+            return warthog::bounding_box{(uint32_t)front_x, (uint32_t)front_y, (uint32_t)front_z, (uint32_t)back_x, (uint32_t)back_y, (uint32_t)back_z};
         }
 
         void
