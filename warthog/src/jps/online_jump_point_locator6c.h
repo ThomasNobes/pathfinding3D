@@ -33,17 +33,11 @@ template< class B = warthog::unbounded_bounding_policy >
 class online_jump_point_locator6c
 {
 	public:
-		online_jump_point_locator6c(warthog::voxelmap* map,
+        online_jump_point_locator6c(warthog::voxelmap& map,
 				B* jumplimit): map_(map), bounding_policy_(jumplimit)
 		{
 			rmap_ = create_rmap();
 			zmap_ = create_zmap();
-		}
-
-		~online_jump_point_locator6c()
-		{
-			delete rmap_;
-			delete zmap_;
 		}
 
 		// Finds a jump point successor of node (x, y, z) in Direction d.
@@ -102,8 +96,8 @@ class online_jump_point_locator6c
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint32_t mapw = map_.width();
+			uint32_t mapd = map_.height();
 
 			uint32_t jp_n_id;
 			uint32_t jp_s_id;
@@ -121,7 +115,7 @@ class online_jump_point_locator6c
 				num_steps++;
 
 				// verify the next location is traversable
-				if(!map_->get_label(next_id))
+				if(!map_.get_label(next_id))
 				{ next_id = warthog::INF32; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
@@ -156,8 +150,8 @@ class online_jump_point_locator6c
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint32_t mapw = map_.width();
+			uint32_t mapd = map_.height();
 
 			uint32_t jp_n_id;
 			uint32_t jp_s_id;
@@ -175,7 +169,7 @@ class online_jump_point_locator6c
 				num_steps++;
 
 				// verify the next location is traversable
-				if(!map_->get_label(next_id))
+				if(!map_.get_label(next_id))
 				{ next_id = warthog::INF32; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
@@ -210,7 +204,7 @@ class online_jump_point_locator6c
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint32_t mapw = map_.width();
 
 			uint32_t jp_w_id;
 			uint32_t jp_e_id;
@@ -222,7 +216,7 @@ class online_jump_point_locator6c
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
-			map_->get_neighbours(next_id, (uint8_t*)&neis);
+			map_.get_neighbours(next_id, (uint8_t*)&neis);
 			if((neis & 514) != 514) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
@@ -231,13 +225,13 @@ class online_jump_point_locator6c
 				num_steps++;
 
 				// verify the next location is traversable
-				if(!map_->get_label(next_id))
+				if(!map_.get_label(next_id))
 				{ next_id = warthog::INF32; break; }
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
 				boost::multiprecision::uint128_t neis = 0;
-				map_->get_neighbours(next_id, (uint8_t*)&neis);
+				map_.get_neighbours(next_id, (uint8_t*)&neis);
 				if((neis & 2207613190144) == 8589934592) {break;} // D forced
 				if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
 
@@ -265,7 +259,7 @@ class online_jump_point_locator6c
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint32_t mapw = map_.width();
 
 			uint32_t jp_w_id;
 			uint32_t jp_e_id;
@@ -277,7 +271,7 @@ class online_jump_point_locator6c
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
-			map_->get_neighbours(next_id, (uint8_t*)&neis);
+			map_.get_neighbours(next_id, (uint8_t*)&neis);
 			if((neis & 131584) != 131584) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
@@ -286,13 +280,13 @@ class online_jump_point_locator6c
 				num_steps++;
 
 				// verify the next location is traversable
-				if(!map_->get_label(next_id))
+				if(!map_.get_label(next_id))
 				{ next_id = warthog::INF32; break; }
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
 				boost::multiprecision::uint128_t neis = 0;
-				map_->get_neighbours(next_id, (uint8_t*)&neis);
+				map_.get_neighbours(next_id, (uint8_t*)&neis);
 				if((neis & 8623489024) == 8589934592) {break;} // D forced
 				if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
 
@@ -328,7 +322,7 @@ class online_jump_point_locator6c
 			// - from the row below node_id
 			// NB: the jump direction (here, EAST) corresponds to moving from the
 			// low bit of the tileset and towards the high bit
-			map_->get_neighbours_64bit(node_id, neis);
+			map_.get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
 			uint32_t bit_offset = node_id & 63;
@@ -403,7 +397,7 @@ class online_jump_point_locator6c
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we can return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(map_.get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -422,7 +416,7 @@ class online_jump_point_locator6c
 				uint64_t high_pa = neis[7] >> 63;
 
 				// read next 64bit set of tile data
-				map_->get_neighbours_64bit(jumpnode_id, neis);
+				map_.get_neighbours_64bit(jumpnode_id, neis);
 
 				// identity forced neighbours and deadend tiles.
 				uint64_t
@@ -449,7 +443,7 @@ class online_jump_point_locator6c
 					// NB: need to check that the last node in the current window
 					// is free. Otherwise we can return a "jump point" at the edge
 					// of the jumplimit outside of the map
-					if(map_->get_label(jumpnode_id) == 0)
+					if(map_.get_label(jumpnode_id) == 0)
 					{
 						// don't jump over the target
 						goal_dist = goal_id - node_id;
@@ -508,7 +502,7 @@ class online_jump_point_locator6c
 			// - from the row below node_id
 			// NB: the jump direction (here, WEST) corresponds to moving from the
 			// high bit of the tileset and towards the low bit
-			map_->get_neighbours_64bit(node_id, neis);
+			map_.get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
 			uint32_t bit_offset = node_id & 63;
@@ -586,7 +580,7 @@ class online_jump_point_locator6c
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we could return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(map_.get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -605,7 +599,7 @@ class online_jump_point_locator6c
 				uint64_t low_pa = neis[7] << 63;
 
 				// read next 64 bit set of tile data
-				map_->get_neighbours_64bit(jumpnode_id, neis);
+				map_.get_neighbours_64bit(jumpnode_id, neis);
 
 				// identify forced and dead-end nodes
 				uint64_t
@@ -632,7 +626,7 @@ class online_jump_point_locator6c
 					// NB: need to check that the last node in the current window
 					// is free. Otherwise we can return a "jump point" at the edge
 					// of the jumplimit outside of the map
-					if(map_->get_label(jumpnode_id) == 0)
+					if(map_.get_label(jumpnode_id) == 0)
 					{
 						// don't jump over the target
 						goal_dist = node_id - goal_id;
@@ -680,16 +674,16 @@ class online_jump_point_locator6c
 
 		// create a copy of the grid map which is rotated by 90 degrees clockwise.
 		// this version will be used when jumping North or South.
-		warthog::voxelmap*
+		std::unique_ptr<warthog::voxelmap>
 		create_rmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
+			uint32_t mapd = map_.header_depth();
+			uint32_t mapw = map_.header_width();
+			uint32_t maph = map_.header_height();
 			uint32_t rmaph = mapw;
 			uint32_t rmapw = maph;
 			uint32_t rmapd = mapd;
-			warthog::voxelmap* rmap = new warthog::voxelmap(rmapw, rmaph, rmapd);
+			std::unique_ptr<warthog::voxelmap> rmap = std::make_unique<warthog::voxelmap>(rmapw, rmaph, rmapd);
 
 			for (uint32_t z = 0; z < mapd; z++)
 			{
@@ -697,7 +691,7 @@ class online_jump_point_locator6c
 				{
 					for(uint32_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint32_t label = map_.get_label(map_.to_padded_id(x, y, z));
 						uint32_t rx = ((rmapw-1) - y);
 						uint32_t ry = x;
 						uint32_t rz = z;
@@ -713,17 +707,17 @@ class online_jump_point_locator6c
 		// create a copy of the grid map which is rotated by 90 degrees such that the XZ plane is now the bottom of the cube
 		// and is then rotated 90 degrees in the new XY plane
 		// this version will be used when jumping Down or Up and North or South.
-		warthog::voxelmap*
+		std::unique_ptr<warthog::voxelmap>
 		create_zmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
+			uint32_t mapd = map_.header_depth();
+			uint32_t mapw = map_.header_width();
+			uint32_t maph = map_.header_height();
 			// we swap the map depth and width
 			uint32_t zmaph = maph;
 			uint32_t zmapw = mapd;
 			uint32_t zmapd = mapw;
-			warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
+			std::unique_ptr<warthog::voxelmap> zmap = std::make_unique<warthog::voxelmap>(zmapw, zmaph, zmapd);
 
 			for (uint32_t z = 0; z < mapd; z++)
 			{
@@ -731,7 +725,7 @@ class online_jump_point_locator6c
 				{
 					for(uint32_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint32_t label = map_.get_label(map_.to_padded_id(x, y, z));
 						uint32_t rx = z;
 						uint32_t ry = y;
 						uint32_t rz = x;
@@ -751,8 +745,8 @@ class online_jump_point_locator6c
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
-			map_->to_unpadded_xyz(mapid, x, y, z);
-			rx = map_->header_height() - y - 1;
+			map_.to_unpadded_xyz(mapid, x, y, z);
+			rx = map_.header_height() - y - 1;
 			ry = x;
 			rz = z;
 			return rmap_->to_padded_id(rx, ry, rz);
@@ -769,7 +763,7 @@ class online_jump_point_locator6c
 			x = ry;
 			y = rmap_->header_width() - rx - 1;
 			z = rz;
-			return map_->to_padded_id(x, y, z);
+			return map_.to_padded_id(x, y, z);
 		}
 
 		inline uint32_t
@@ -779,7 +773,7 @@ class online_jump_point_locator6c
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
-			map_->to_unpadded_xyz(mapid, x, y, z);
+			map_.to_unpadded_xyz(mapid, x, y, z);
 			rx = z;
 			ry = y;
 			rz = x;
@@ -797,12 +791,12 @@ class online_jump_point_locator6c
 			x = rz;
 			y = ry;
 			z = rx;
-			return map_->to_padded_id(x, y, z);
+			return map_.to_padded_id(x, y, z);
 		}
 
-		warthog::voxelmap* map_;
-		warthog::voxelmap* rmap_;
-		warthog::voxelmap* zmap_;
+		warthog::voxelmap& map_;
+		std::unique_ptr<warthog::voxelmap> rmap_;
+		std::unique_ptr<warthog::voxelmap> zmap_;
 
 		uint32_t nodes_scanned_;
 

@@ -34,10 +34,11 @@ class voxelmap
 	public:
 		voxelmap(uint32_t width, uint32_t height, uint32_t depth);
 		voxelmap(const char* filename);
+        voxelmap(const warthog::voxelmap& other);
 		~voxelmap();
         
         // cloning a map
-        voxelmap* clone() const { return new voxelmap(*this); }
+        std::unique_ptr<warthog::voxelmap> clone() const { return std::make_unique<warthog::voxelmap>(*this); }
 
         void
         dilate3D(int dilation_radius)
@@ -443,8 +444,7 @@ class voxelmap
 		uint32_t max_id_;
 		uint32_t num_obstacles_ = 0;
 
-		voxelmap(const warthog::voxelmap& other);
-		voxelmap& operator=(const warthog::voxelmap& other) { return *this; }
+		voxelmap& operator=(const warthog::voxelmap& other) { return *this; } // TODO: fix this 3-5-0 rule
 		void init_db();
 };
 

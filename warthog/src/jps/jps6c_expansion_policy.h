@@ -45,14 +45,9 @@ class jps6c_expansion_policy : public expansion_policy
 			: expansion_policy(map->width()*map->height()*map->depth())
 		{
 			map_ = map;
-			jpl_ = new warthog::online_jump_point_locator6c<B>(map, bounding_policy);
+			jpl_ = std::make_unique<warthog::online_jump_point_locator6c<B>>(*map_, bounding_policy);
 			bounding_policy_ = bounding_policy;
 			reset();
-		}
-
-		~jps6c_expansion_policy()
-		{
-			delete jpl_;
 		}
 
 		void
@@ -270,7 +265,7 @@ class jps6c_expansion_policy : public expansion_policy
 
 	private:
 		warthog::voxelmap* map_;
-		warthog::online_jump_point_locator6c<B>* jpl_;
+		std::unique_ptr<warthog::online_jump_point_locator6c<B>> jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
 		B* bounding_policy_;
