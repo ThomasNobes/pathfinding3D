@@ -286,12 +286,15 @@ class piperouting
         void
         shift_nozzles(uint32_t start_touchid, uint32_t goal_touchid, uint32_t& startid, uint32_t& goalid, int dilation_radius)
         {
+            // NB - assumes that the nozzle direction is in the same direction as the closest wall is dilated,
+            //      and that the nozzle does not get shifted the dilated wall of another obstacle. TODO: remove these assumptions
+            
             // calculate the direction from touch point to node
             warthog::jps3D::direction start_dir = compute_direction(start_touchid, startid);
             warthog::jps3D::direction goal_dir = compute_direction(goal_touchid, goalid);
             // shift the start and goal nodes by dilation radius
-            shift_nozzle(startid, start_dir, dilation_radius);
-            shift_nozzle(goalid, goal_dir, dilation_radius);
+            shift_nozzle(startid, start_dir, dilation_radius+1);
+            shift_nozzle(goalid, goal_dir, dilation_radius+1);
         }
         
         void
