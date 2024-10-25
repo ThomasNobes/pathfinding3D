@@ -232,10 +232,22 @@ class jps6c_pr_expansion_policy : public expansion_policy
                 uint32_t orig = coords[(axis + 2) % 3];
                 while(coords[(axis + 2) % 3] <= coords2[(axis + 2) % 3])
                 {
-                    map_->set_label(map_->to_padded_id(coords[0], coords[1], coords[2]), free);
+                    uint32_t nid = map_->to_padded_id(coords[0], coords[1], coords[2]);
+                    bool prev_label = map_->get_label(nid);
+                    if(prev_label != free)
+                    {
+                        free ? map_->decrement_obstacles() : map_->increment_obstacles();
+                    }
+                    map_->set_label(nid, free);
                     if(update_base_map)
                     {
-                        base_map_->set_label(base_map_->to_padded_id(coords[0], coords[1], coords[2]), free);
+                        nid = base_map_->to_padded_id(coords[0], coords[1], coords[2]);
+                        bool prev_label = base_map_->get_label(nid);
+                        if(prev_label != free)
+                        {
+                            free ? base_map_->decrement_obstacles() : base_map_->increment_obstacles();
+                        }
+                        base_map_->set_label(nid, free);
                     }
                     coords[(axis + 2) % 3]++;   // increment coord
                 }

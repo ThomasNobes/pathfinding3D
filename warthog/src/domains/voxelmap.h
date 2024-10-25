@@ -395,6 +395,12 @@ class voxelmap
 			num_obstacles_++;
 		}
 
+		inline void
+		decrement_obstacles()
+		{
+			if(num_obstacles_ > 0) { num_obstacles_--; }
+		}
+
 		inline const char*
 		filename()
 		{
