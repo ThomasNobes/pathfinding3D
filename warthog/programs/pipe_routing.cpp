@@ -251,7 +251,6 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
             if(!first_run) { expander.restore_map(); }
             expander.restore_map();
             restore_time = dilation_timer.elapsed_time_nano();
-            std::cout << "time to restore: " << restore_time << std::endl;
         }
         
         // remove skirt voxels from obstacles for current instance (if we start inside a skirt)
