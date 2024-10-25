@@ -296,7 +296,6 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
             // std::cout << "dilating the map" << std::endl;
             expander.dilate3D(dilation_radius);
             dilation_time = dilation_timer.elapsed_time_nano();
-            std::cout << "time to dilate: " << dilation_time << std::endl;
             curr_diam = next_diam;
             first_run = false;
             
@@ -417,25 +416,25 @@ run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname
         std::vector<std::string> pr_vals, std::string alg_name)
 {
     // // search with 6-connected JPS
-	// warthog::voxelmap map(mapname.c_str());
-    // warthog::voxelmap supp_map(pr_vals[1].c_str());
-	// warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
-	// warthog::unbounded_bounding_policy jumplimit;
-	// warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
-	// warthog::pqueue_min open;
+	warthog::voxelmap map(mapname.c_str());
+    warthog::voxelmap supp_map(pr_vals[1].c_str());
+	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
+	warthog::pqueue_min open;
 
-    // // initiliase search framework
-	// warthog::pr_astar<
-	// 	warthog::manhattan3D_heuristic,
-	// 	warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy>,
-	// 	warthog::pqueue_min>
-	// 		astar(&heuristic, &expander, &open);
+    // initiliase search framework
+	warthog::pr_astar<
+		warthog::manhattan3D_heuristic,
+		warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
 
-    // // initiliase pipe routing framework
-    // warthog::piperouting pr(&supp_map);
+    // initiliase pipe routing framework
+    warthog::piperouting pr(&supp_map);
 
-    // // run the experiments
-    // run_experiment(scenmgr, astar, expander, pr, alg_name);
+    // run the experiments
+    run_experiment(scenmgr, astar, expander, pr, alg_name);
 }
 
 int
