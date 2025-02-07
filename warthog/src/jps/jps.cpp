@@ -200,6 +200,42 @@ warthog::jps::compute_forced_cc(warthog::jps::direction d, uint32_t tiles)
             ret |= (force_sw << 7); // force southwest
 			break;
         }
+        case warthog::jps::NORTHEAST:
+        {
+            uint32_t branch_nw = ((tiles & 259) == 2); // W blocked, N & NW free
+            ret |= (branch_nw << 5); // force northwest
+
+            uint32_t branch_se = ((tiles & 394240) == 263168); // S blocked, SE & E free
+            ret |= (branch_se << 6); // force southeast
+            break;
+        }
+        case warthog::jps::NORTHWEST:
+        {
+            uint32_t branch_ne = ((tiles & 1030) == 6); // E blocked, N & NE free
+            ret |= (branch_ne << 4); // force northeast
+
+            uint32_t branch_sw = ((tiles & 196864) == 65792); // S blocked, W & SW free
+            ret |= (branch_sw << 7); // force southwest
+            break;
+        }
+        case warthog::jps::SOUTHEAST:
+        {
+            uint32_t branch_ne = ((tiles & 1030) == 1028); // N blocked, NE & E free
+            ret |= (branch_ne << 4); // force northeast
+
+            uint32_t branch_sw = ((tiles & 196864) == 196608); // W blocked, S & SW free
+            ret |= (branch_sw << 7); // force southwest
+            break;
+        }
+        case warthog::jps::SOUTHWEST:
+        {
+            uint32_t branch_nw = ((tiles & 259) == 257); // N blocked, NW & W free
+            ret |= (branch_nw << 5); // force northwest
+
+            uint32_t branch_se = ((tiles & 394240) == 393216); // S blocked, SE & E free
+            ret |= (branch_se << 6); // force southeast
+            break;
+        }
 		default:
 			break;
 	}
@@ -264,14 +300,18 @@ warthog::jps::compute_natural_cc(warthog::jps::direction d, uint32_t tiles)
 			ret |= (uint32_t)((tiles & 263168) == 263168) << 6; // E, SE free
 			break;
 		default:
-			ret |= (uint32_t)((tiles & 2) == 2) << 0;
-			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
-			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 259) == 259) << 5;
-			ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
-			ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
-			ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
+			ret |= (uint32_t)((tiles & 2) == 2) << 0; // N
+			ret |= (uint32_t)((tiles & 131072) == 131072) << 1; // S
+			ret |= (uint32_t)((tiles & 1024) == 1024) << 2; // E
+			ret |= (uint32_t)((tiles & 256) == 256) << 3; // W
+			ret |= (uint32_t)((tiles & 3) == 3) << 5; // N, NW free
+			ret |= (uint32_t)((tiles & 257) == 257) << 5; // W, NW free
+			ret |= (uint32_t)((tiles & 6) == 6) << 4; // N, NE free
+			ret |= (uint32_t)((tiles & 1028) == 1028) << 4; // E, NE free
+			ret |= (uint32_t)((tiles & 196608) == 196608) << 7; // S, SW free
+			ret |= (uint32_t)((tiles & 65792) == 65792) << 7; // W, SW free
+			ret |= (uint32_t)((tiles & 393216) == 393216) << 6; // S, SE free
+			ret |= (uint32_t)((tiles & 263168) == 263168) << 6; // E, SE free
 			break;
 	}
 	return ret;
