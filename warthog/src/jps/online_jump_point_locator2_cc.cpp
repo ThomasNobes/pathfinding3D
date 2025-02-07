@@ -516,10 +516,11 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-	uint32_t jumpnode_id, jp1_id, jp2_id;
+	uint32_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 	warthog::cost_t jumpcost, jp1_cost, jp2_cost, cost_to_nodeid;
 	jumpnode_id = jp1_id = jp2_id = 0;
 	jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+    jp3_id = warthog::INF32;
 
 	uint32_t node_id = current_node_id_;
 	uint32_t goal_id = current_goal_id_;
@@ -532,7 +533,14 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
 				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
-				jp2_id, jp2_cost);
+				jp2_id, jp2_cost, jp3_id);
+
+        if(jp3_id != warthog::INF32)
+        {
+            jpoints.push_back(jp3_id);
+            costs.push_back(cost_to_nodeid + jumpcost);
+            break;
+        }
 
 		if(jp1_id != warthog::INF32)
 		{
@@ -559,7 +567,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northeast(
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost, 
 		uint32_t& jp_id1, warthog::cost_t& cost1,
-		uint32_t& jp_id2, warthog::cost_t& cost2)
+		uint32_t& jp_id2, warthog::cost_t& cost2,
+        uint32_t& jp3_id)
 {
 	uint32_t num_steps = 0;
 
@@ -571,6 +580,13 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northeast(
 		num_steps++;
 		node_id = node_id - mapw + 1;
 		rnode_id = rnode_id + rmapw + 1;
+
+        // before searching further, we identify any forced neighbours 
+        // -- if so, we must stop here (forced nei trumps int. pruning) 
+        uint32_t neis;
+        map_->get_neighbours(node_id, (uint8_t*)&neis);
+        if((neis & 259) == 2) { jp3_id = node_id; break; } // W blocked, N & NW free
+        if((neis & 394240) == 263168) { jp3_id = node_id; break; } // S blocked, SE & E free
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
@@ -595,10 +611,11 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-	uint32_t jumpnode_id, jp1_id, jp2_id;
+	uint32_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 	warthog::cost_t jumpcost, jp1_cost, jp2_cost, cost_to_nodeid;
 	jumpnode_id = jp1_id = jp2_id = 0;
 	jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+    jp3_id = warthog::INF32;
 
 	uint32_t node_id = current_node_id_;
 	uint32_t goal_id = current_goal_id_;
@@ -611,7 +628,14 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
 				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
-				jp2_id, jp2_cost);
+				jp2_id, jp2_cost, jp3_id);
+
+        if(jp3_id != warthog::INF32)
+        {
+            jpoints.push_back(jp3_id);
+            costs.push_back(cost_to_nodeid + jumpcost);
+            break;
+        }
 
 		if(jp1_id != warthog::INF32)
 		{
@@ -638,7 +662,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northwest(
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		uint32_t& jp_id1, warthog::cost_t& cost1, 
-		uint32_t& jp_id2, warthog::cost_t& cost2)
+		uint32_t& jp_id2, warthog::cost_t& cost2,
+        uint32_t& jp3_id)
 
 {
 	uint32_t num_steps = 0;
@@ -651,6 +676,13 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northwest(
 		num_steps++;
 		node_id = node_id - mapw - 1;
 		rnode_id = rnode_id - (rmapw - 1);
+
+        // before searching further, we identify any forced neighbours 
+        // -- if so, we must stop here (forced nei trumps int. pruning) 
+        uint32_t neis;
+        map_->get_neighbours(node_id, (uint8_t*)&neis);
+        if((neis & 1030) == 6) { jp3_id = node_id; break; } // E blocked, N & NE free
+        if((neis & 196864) == 65792) { jp3_id = node_id; break; } // S blocked, W & SW free
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
@@ -674,10 +706,11 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-	uint32_t jumpnode_id, jp1_id, jp2_id;
+	uint32_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 	warthog::cost_t jumpcost, jp1_cost, jp2_cost, cost_to_nodeid;
 	jumpnode_id = jp1_id = jp2_id = 0;
 	jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+    jp3_id = warthog::INF32;
 
 	uint32_t node_id = current_node_id_;
 	uint32_t goal_id = current_goal_id_;
@@ -690,7 +723,14 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
 				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
-				jp2_id, jp2_cost);
+				jp2_id, jp2_cost, jp3_id);
+
+        if(jp3_id != warthog::INF32)
+        {
+            jpoints.push_back(jp3_id);
+            costs.push_back(cost_to_nodeid + jumpcost);
+            break;
+        }
 
 		if(jp1_id != warthog::INF32)
 		{
@@ -717,7 +757,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southeast(
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		uint32_t& jp_id1, warthog::cost_t& cost1, 
-		uint32_t& jp_id2, warthog::cost_t& cost2)
+		uint32_t& jp_id2, warthog::cost_t& cost2,
+        uint32_t& jp3_id)
 
 {
 	uint32_t num_steps = 0;
@@ -730,6 +771,13 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southeast(
 		num_steps++;
 		node_id = node_id + mapw + 1;
 		rnode_id = rnode_id + rmapw - 1;
+
+        // before searching further, we identify any forced neighbours 
+        // -- if so, we must stop here (forced nei trumps int. pruning) 
+        uint32_t neis;
+        map_->get_neighbours(node_id, (uint8_t*)&neis);
+        if((neis & 1030) == 1028) { jp3_id = node_id; break; } // N blocked, NE & E free
+        if((neis & 196864) == 196608) { jp3_id = node_id; break; } // W blocked, S & SW free
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
@@ -753,10 +801,11 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 		std::vector<uint32_t>& jpoints,
 		std::vector<warthog::cost_t>& costs)
 {
-	uint32_t jumpnode_id, jp1_id, jp2_id;
+	uint32_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 	warthog::cost_t jumpcost, jp1_cost, jp2_cost, cost_to_nodeid;
 	jumpnode_id = jp1_id = jp2_id = 0;
 	jumpcost = jp1_cost = jp2_cost = cost_to_nodeid = 0;
+    jp3_id = warthog::INF32;
 
 	uint32_t node_id = current_node_id_;
 	uint32_t goal_id = current_goal_id_;
@@ -768,8 +817,15 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 		__jump_southwest(
 				node_id, rnode_id,
 				goal_id, rgoal_id,
-				jumpnode_id, jumpcost, 
-				jp1_id, jp1_cost, jp2_id, jp2_cost);
+				jumpnode_id, jumpcost, jp1_id, jp1_cost, 
+				jp2_id, jp2_cost, jp3_id);
+
+        if(jp3_id != warthog::INF32)
+        {
+            jpoints.push_back(jp3_id);
+            costs.push_back(cost_to_nodeid + jumpcost);
+            break;
+        }
 
 		if(jp1_id != warthog::INF32)
 		{
@@ -796,7 +852,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southwest(
 		uint32_t goal_id, uint32_t rgoal_id,
 		uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
 		uint32_t& jp_id1, warthog::cost_t& cost1, 
-		uint32_t& jp_id2, warthog::cost_t& cost2)
+		uint32_t& jp_id2, warthog::cost_t& cost2,
+        uint32_t& jp3_id)
 {
 	// jump a single step (no corner cutting)
 	uint32_t num_steps = 0;
@@ -807,6 +864,13 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southwest(
 		num_steps++;
 		node_id = node_id + mapw - 1;
 		rnode_id = rnode_id - (rmapw + 1);
+
+        // before searching further, we identify any forced neighbours 
+        // -- if so, we must stop here (forced nei trumps int. pruning) 
+        uint32_t neis;
+        map_->get_neighbours(node_id, (uint8_t*)&neis);
+        if((neis & 259) == 257) { jp3_id = node_id; break; } // N blocked, NW & W free
+        if((neis & 394240) == 393216) { jp3_id = node_id; break; } // S blocked, SE & E free
 
 		// recurse straight before stepping again diagonally;
 		// (ensures we do not miss any optimal turning points)
