@@ -250,22 +250,26 @@ warthog::jps::compute_natural_cc(warthog::jps::direction d, uint32_t tiles)
 		case warthog::jps::NORTHWEST:
 			ret |= (uint32_t)((tiles & 2) == 2) << 0;
 			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 259) == 259) << 5;
+			ret |= (uint32_t)((tiles & 3) == 3) << 5; // N, NW free
+			ret |= (uint32_t)((tiles & 257) == 257) << 5; // W, NW free
 			break;
 		case warthog::jps::NORTHEAST:
 			ret |= (uint32_t)((tiles & 2) == 2) << 0;
 			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 1030) == 1030) << 4;
+			ret |= (uint32_t)((tiles & 6) == 6) << 4; // N, NE free
+			ret |= (uint32_t)((tiles & 1028) == 1028) << 4; // E, NE free
 			break;
 		case warthog::jps::SOUTHWEST:
 			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
 			ret |= (uint32_t)((tiles & 256) == 256) << 3;
-			ret |= (uint32_t)((tiles & 196864) == 196864) << 7;
+			ret |= (uint32_t)((tiles & 196608) == 196608) << 7; // S, SW free
+			ret |= (uint32_t)((tiles & 65792) == 65792) << 7; // W, SW free
 			break;
 		case warthog::jps::SOUTHEAST:
 			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
 			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
-			ret |= (uint32_t)((tiles & 394240) == 394240) << 6;
+			ret |= (uint32_t)((tiles & 393216) == 393216) << 6; // S, SE free
+			ret |= (uint32_t)((tiles & 263168) == 263168) << 6; // E, SE free
 			break;
 		default:
 			ret |= (uint32_t)((tiles & 2) == 2) << 0;
