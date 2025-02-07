@@ -526,15 +526,6 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 1542) != 1542) { return; }
-
 	while(node_id != warthog::INF32)
 	{
 		__jump_northeast(
@@ -548,14 +539,12 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 			jp1_id = node_id - (uint32_t)(jp1_cost ) * map_->width();
 			jpoints.push_back(jp1_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp1_cost);
-			if(jp2_cost == 0) { break; } // no corner cutting
 		}
 
 		if(jp2_id != warthog::INF32)
 		{
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
-			if(jp1_cost == 0) { break; } // no corner cutting
 		}
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
@@ -587,8 +576,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northeast(
 		(this->*(__jump_east_fp))(node_id, goal_id, jp_id2, cost2, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
-		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
+		// couldn't move in both straight dir; next step is an obstacle
+		if((uint64_t)cost1 || (uint64_t)cost2)
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32; 
 			break; 
@@ -614,15 +603,6 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 771) != 771) { return; }
-
 	while(node_id != warthog::INF32)
 	{
 		__jump_northwest(
@@ -636,14 +616,12 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 			jp1_id = node_id - (uint32_t)(jp1_cost ) * map_->width();
 			jpoints.push_back(jp1_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp1_cost);
-			if(jp2_cost == 0) { break; } // no corner cutting
 		}
 
 		if(jp2_id != warthog::INF32)
 		{
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
-			if(jp1_cost == 0) { break; } // no corner cutting
 		}
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
@@ -676,8 +654,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northwest(
 		(this->*(__jump_west_fp))(node_id, goal_id, jp_id2, cost2, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
-		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
+		// couldn't move in both straight dir; next step is an obstacle
+		if((uint64_t)cost1 || (uint64_t)cost2) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
 		   	break; 
@@ -702,15 +680,6 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. next_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 394752) != 394752) { return; }
-
 	while(node_id != warthog::INF32)
 	{
 		__jump_southeast(
@@ -724,14 +693,12 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 			jp1_id = node_id + (uint32_t)(jp1_cost ) * map_->width();
 			jpoints.push_back(jp1_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp1_cost);
-			if(jp2_cost == 0) { break; } // no corner cutting
 		}
 
 		if(jp2_id != warthog::INF32)
 		{
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
-			if(jp1_cost == 0) { break; } // no corner cutting
 		}
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
@@ -764,8 +731,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southeast(
 		(this->*(__jump_east_fp))(node_id, goal_id, jp_id2, cost2, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
-		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
+		// couldn't move in both straight dir; next step is an obstacle
+		if((uint64_t)cost1 || (uint64_t)cost2) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32; 
 			break; 
@@ -789,14 +756,6 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 	uint32_t goal_id = current_goal_id_;
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
-	
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. next_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early termination (first step is invalid)
-	if((neis & 197376) != 197376) { return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -811,14 +770,12 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 			jp1_id = node_id + (uint32_t)(jp1_cost ) * map_->width();
 			jpoints.push_back(jp1_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp1_cost);
-			if(jp2_cost == 0) { break; }
 		}
 
 		if(jp2_id != warthog::INF32)
 		{
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
-			if(jp1_cost == 0) { break; }
 		}
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
@@ -849,8 +806,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southwest(
 		(this->*(__jump_west_fp))(node_id, goal_id, jp_id2, cost2, map_);
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
-		// couldn't move in a straight dir; next step is an obstacle
-		if(!((uint64_t)cost1 && (uint64_t)cost2)) 
+		// couldn't move in both straight dir; next step is an obstacle
+		if((uint64_t)cost1 || (uint64_t)cost2) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
 		   	break; 
