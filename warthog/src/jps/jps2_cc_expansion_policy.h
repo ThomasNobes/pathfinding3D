@@ -13,7 +13,7 @@
 // @author: dharabor
 // @created: 06/01/2010
 
-#include "expansion_cc_policy.h"
+#include "expansion_policy.h"
 #include "gridmap.h"
 #include "helpers.h"
 #include "jps.h"

@@ -169,6 +169,13 @@ compute_successors(warthog::jps::direction d, uint32_t tiles)
 	   	warthog::jps::compute_natural(d, tiles);
 }
 
+inline uint32_t
+compute_successors_cc(warthog::jps::direction d, uint32_t tiles)
+{
+	return warthog::jps::compute_forced_cc(d, tiles) |
+	   	warthog::jps::compute_natural_cc(d, tiles);
+}
+
 // Computes all the natural and forced directions of a node (x, y)
 // This function is specialised for 4-connected uniform cost grid maps.
 // 
