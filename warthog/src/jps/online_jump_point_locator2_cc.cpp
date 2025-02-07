@@ -546,6 +546,8 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
+        
+        if(jp1_cost == jp2_cost == 0) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -577,7 +579,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in both straight dir; next step is an obstacle
-		if((uint64_t)cost1 || (uint64_t)cost2)
+		if(!((uint64_t)cost1 || (uint64_t)cost2)) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32; 
 			break; 
@@ -623,6 +625,8 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
+        
+        if(jp1_cost == jp2_cost == 0) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -655,7 +659,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_northwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in both straight dir; next step is an obstacle
-		if((uint64_t)cost1 || (uint64_t)cost2) 
+		if(!((uint64_t)cost1 || (uint64_t)cost2)) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
 		   	break; 
@@ -700,6 +704,8 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
+        
+        if(jp1_cost == jp2_cost == 0) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -732,7 +738,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southeast(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in both straight dir; next step is an obstacle
-		if((uint64_t)cost1 || (uint64_t)cost2) 
+		if(!((uint64_t)cost1 || (uint64_t)cost2)) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32; 
 			break; 
@@ -777,6 +783,8 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 			jpoints.push_back(jp2_id);
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
+        
+        if(jp1_cost == jp2_cost == 0) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -807,7 +815,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_southwest(
 		if((jp_id1 & jp_id2) != warthog::INF32) { break; }
 
 		// couldn't move in both straight dir; next step is an obstacle
-		if((uint64_t)cost1 || (uint64_t)cost2) 
+		if(!((uint64_t)cost1 || (uint64_t)cost2)) 
 		{ 
 			node_id = jp_id1 = jp_id2 = warthog::INF32;
 		   	break; 
