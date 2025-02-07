@@ -1842,6 +1842,7 @@ warthog::jps3D::compute_natural_cc(warthog::jps3D::direction d, boost::multiprec
 			ret |= ((tiles & 2) == 2) << 0; // N
 			ret |= ((tiles & 256) == 256) << 3; // W
 			ret |= ((tiles & 1) == 1) << 5; // NW
+			ret |= ((tiles & 1) == 1) << 5; // NW
 			break;
 		case warthog::jps3D::NORTHEAST:
 			ret |= ((tiles & 2) == 2) << 0;
