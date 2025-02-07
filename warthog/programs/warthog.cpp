@@ -23,6 +23,7 @@
 #include "voxelmap_expansion_policy.h"
 #include "jps_expansion_policy.h"
 #include "jps2_expansion_policy.h"
+#include "jps2_cc_expansion_policy.h"
 #include "jps2plus_expansion_policy.h"
 #include "jps4c_expansion_policy.h"
 #include "jpsplus_expansion_policy.h"
@@ -252,6 +253,25 @@ run_jps2(warthog::scenario_manager& scenmgr, std::string mapname, std::string al
 	warthog::flexible_astar<
 		warthog::octile_heuristic,
 	   	warthog::jps2_expansion_policy,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps2_cc(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+	warthog::gridmap map(mapname.c_str());
+	warthog::jps2_cc_expansion_policy expander(&map);
+	warthog::octile_heuristic heuristic(map.width(), map.height());
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::octile_heuristic,
+	   	warthog::jps2_cc_expansion_policy,
 		warthog::pqueue_min>
 			astar(&heuristic, &expander, &open);
 
@@ -1329,6 +1349,10 @@ main(int argc, char** argv)
 	else if(alg == "jps2")
 	{
 		run_jps2(scenmgr, mapfile, alg);
+	}
+	else if(alg == "jps2_cc")
+	{
+		run_jps2_cc(scenmgr, mapfile, alg);
 	}
 
 	else if(alg == "jps2+")
