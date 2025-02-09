@@ -262,8 +262,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_east(uint32_t node_id,
 		// immediately  after an obstacle tile. A dead-end tile is
 		// an obstacle found  on the middle row; 
 		uint32_t 
-		forced_bits = (~neis[0] << 1) & neis[0];
-		forced_bits |= (~neis[2] << 1) & neis[2];
+		forced_bits = (~neis[0]) & (neis[0] >> 1); // adjusted >> 1 for both to allow corner-cutting
+		forced_bits |= (~neis[2]) & (neis[2] >> 1); // adjusted >> 1 for both to allow corner-cutting
 		uint32_t 
 		deadend_bits = ~neis[1];
 
@@ -326,8 +326,8 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_east(uint32_t node_id,
 		// immediately  after an obstacle tile. A dead-end tile is
 		// an obstacle found  on the middle row; 
 		uint32_t 
-		forced_bits =  (~neis[0] >> 1) & neis[0];
-		forced_bits |= (~neis[2] >> 1) & neis[2];
+		forced_bits =  (~neis[0]) & (neis[0] << 1); // adjusted << 1 for both to allow corner-cutting
+		forced_bits |= (~neis[2]) & (neis[2] << 1); // adjusted << 1 for both to allow corner-cutting
         
 		uint32_t 
 		deadend_bits = ~neis[1];
@@ -411,8 +411,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_west(uint32_t node_id,
 
 		// identify forced and dead-end nodes
 		uint32_t 
-		forced_bits = (~neis[0] >> 1) & neis[0];
-		forced_bits |= (~neis[2] >> 1) & neis[2];
+		forced_bits = (~neis[0]) & (neis[0] << 1); // adjusted << 1 for both to allow corner-cutting
+		forced_bits |= (~neis[2]) & (neis[2] << 1); // adjusted << 1 for both to allow corner-cutting
 		uint32_t 
 		deadend_bits = ~neis[1];
 
@@ -468,8 +468,8 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_west(uint32_t node_id,
 
 		// identify forced and dead-end nodes
 		uint32_t 
-		forced_bits = (~neis[0] << 1) & neis[0];
-		forced_bits |= (~neis[2] << 1) & neis[2];
+		forced_bits = (~neis[0]) & (neis[0] >> 1); // adjusted >> 1 for both to allow corner-cutting
+		forced_bits |= (~neis[2]) & (neis[2] >> 1); // adjusted >> 1 for both to allow corner-cutting
 		uint32_t 
 		deadend_bits = ~neis[1];
 
