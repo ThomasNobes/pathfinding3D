@@ -248,6 +248,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_east(uint32_t node_id,
 {
 	uint32_t neis[3] = {0, 0, 0};
 	bool deadend = false;
+    bool first_call = true;
 
 	jumpnode_id = node_id;
 	while(true)
@@ -264,7 +265,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_east(uint32_t node_id,
 		uint32_t 
 		forced_bits = (~neis[0]) & (neis[0] >> 1); // adjusted >> 1 for both to allow corner-cutting
 		forced_bits |= (~neis[2]) & (neis[2] >> 1); // adjusted >> 1 for both to allow corner-cutting
-		uint32_t 
+		if(first_call) { forced_bits &= ~1; }
+        uint32_t 
 		deadend_bits = ~neis[1];
 
 		// stop if we found any forced or dead-end tiles
@@ -282,6 +284,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_east(uint32_t node_id,
 		// Such a tile, followed by a non-obstacle tile, would yield a forced 
 		// neighbour that we don't want to miss.
 		jumpnode_id += 31;
+        first_call = false;
 	}
 
 	uint32_t num_steps = jumpnode_id - node_id;
@@ -312,6 +315,7 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_east(uint32_t node_id,
 {
     uint32_t neis[3] = {0, 0, 0};
 	bool deadend = false;
+    bool first_call = true;
 
 	jumpnode_id = node_id;
 	while(true)
@@ -328,7 +332,7 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_east(uint32_t node_id,
 		uint32_t 
 		forced_bits =  (~neis[0]) & (neis[0] << 1); // adjusted << 1 for both to allow corner-cutting
 		forced_bits |= (~neis[2]) & (neis[2] << 1); // adjusted << 1 for both to allow corner-cutting
-        
+        if(first_call) { forced_bits &= ~1; }
 		uint32_t 
 		deadend_bits = ~neis[1];
 
@@ -400,6 +404,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_west(uint32_t node_id,
 		warthog::gridmap* mymap)
 {
 	bool deadend = false;
+    bool first_call = true;
 	uint32_t neis[3] = {0, 0, 0};
 
 	jumpnode_id = node_id;
@@ -413,7 +418,8 @@ warthog::jps::online_jump_point_locator2_cc::__jump_west(uint32_t node_id,
 		uint32_t 
 		forced_bits = (~neis[0]) & (neis[0] << 1); // adjusted << 1 for both to allow corner-cutting
 		forced_bits |= (~neis[2]) & (neis[2] << 1); // adjusted << 1 for both to allow corner-cutting
-		uint32_t 
+		if(first_call) { forced_bits &= ~0x80000000; }
+        uint32_t 
 		deadend_bits = ~neis[1];
 
 		// stop if we encounter any forced or deadend nodes
@@ -428,7 +434,7 @@ warthog::jps::online_jump_point_locator2_cc::__jump_west(uint32_t node_id,
 		// jump to the end of cache. jumping +32 involves checking
 		// for forced neis between adjacent sets of contiguous tiles
 		jumpnode_id -= 31;
-	
+        first_call = false;
 	}
 
 	uint32_t num_steps = node_id - jumpnode_id;
@@ -457,6 +463,7 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_west(uint32_t node_id,
 		warthog::gridmap* mymap)
 {
 	bool deadend = false;
+    bool first_call = true;
 	uint32_t neis[3] = {0, 0, 0};
 
 	jumpnode_id = node_id;
@@ -470,7 +477,8 @@ warthog::jps::online_jump_point_locator2_cc::__rjump_west(uint32_t node_id,
 		uint32_t 
 		forced_bits = (~neis[0]) & (neis[0] >> 1); // adjusted >> 1 for both to allow corner-cutting
 		forced_bits |= (~neis[2]) & (neis[2] >> 1); // adjusted >> 1 for both to allow corner-cutting
-		uint32_t 
+		if(first_call) { forced_bits &= ~0x80000000; }
+        uint32_t 
 		deadend_bits = ~neis[1];
 
         // hacky: need this to avoid false positives
