@@ -555,7 +555,7 @@ warthog::jps::online_jump_point_locator2_cc::jump_northeast(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
         
-        if(jp1_cost == jp2_cost == 0) { break; }
+        if((jp1_cost == 0) && (jp2_cost == 0)) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -650,7 +650,7 @@ warthog::jps::online_jump_point_locator2_cc::jump_northwest(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
         
-        if(jp1_cost == jp2_cost == 0) { break; }
+        if((jp1_cost == 0) && (jp2_cost == 0)) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -745,7 +745,7 @@ warthog::jps::online_jump_point_locator2_cc::jump_southeast(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
         
-        if(jp1_cost == jp2_cost == 0) { break; }
+        if((jp1_cost == 0) && (jp2_cost == 0)) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
@@ -840,7 +840,7 @@ warthog::jps::online_jump_point_locator2_cc::jump_southwest(
 			costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
 		}
         
-        if(jp1_cost == jp2_cost == 0) { break; }
+        if((jp1_cost == 0) && (jp2_cost == 0)) { break; }
 		node_id = jumpnode_id;
 		cost_to_nodeid += jumpcost;
 	}
