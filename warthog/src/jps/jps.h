@@ -141,6 +141,18 @@ compute_forced(warthog::jps::direction d, uint32_t tiles);
 uint32_t 
 compute_natural(warthog::jps::direction d, uint32_t tiles);
 
+// Computes the set of "forced" directions in which to search for jump points
+// from a given location (x, y). 
+// A neighbour is forced if it cannot be proven that there is at least one 
+// alternative optimal path that does not pass through the node (x, y).
+uint32_t
+compute_forced_cc(warthog::jps::direction d, uint32_t tiles);
+
+// Computes the set of "natural" neighbours for a given location
+// (x, y).
+uint32_t 
+compute_natural_cc(warthog::jps::direction d, uint32_t tiles);
+
 // Computes all successors (forced \union natural) of a node (x, y).
 // This function is specialised for uniform cost grid maps.
 //
@@ -155,6 +167,13 @@ compute_successors(warthog::jps::direction d, uint32_t tiles)
 {
 	return warthog::jps::compute_forced(d, tiles) |
 	   	warthog::jps::compute_natural(d, tiles);
+}
+
+inline uint32_t
+compute_successors_cc(warthog::jps::direction d, uint32_t tiles)
+{
+	return warthog::jps::compute_forced_cc(d, tiles) |
+	   	warthog::jps::compute_natural_cc(d, tiles);
 }
 
 // Computes all the natural and forced directions of a node (x, y)

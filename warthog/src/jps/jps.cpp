@@ -155,6 +155,168 @@ warthog::jps::compute_natural(warthog::jps::direction d, uint32_t tiles)
 	return ret;
 }
 
+uint32_t
+warthog::jps::compute_forced_cc(warthog::jps::direction d, uint32_t tiles)
+{
+	// NB: to avoid branching statements, bit operations are
+	// used below to determine which neighbours are traversable
+    // and which are obstacles
+	uint32_t ret = 0;
+	switch(d)
+	{
+		case warthog::jps::NORTH:
+        {
+            uint32_t branch_nw = ((tiles & 259) == 3); // W blocked, NW & N free
+            ret |= (branch_nw << 5); // force northwest
+
+            uint32_t branch_ne = ((tiles & 1030) == 6); // E blocked, NE & N free
+            ret |= (branch_ne << 4); // force northeast
+			break;
+        }
+		case warthog::jps::SOUTH:
+        {
+            uint32_t branch_sw = ((tiles & 196864) == 196608); // W blocked, SW & S free
+            ret |= (branch_sw << 7); // force southwest
+
+            uint32_t branch_se = ((tiles & 394240) == 393216); // E blocked, SE & S free
+            ret |= (branch_se << 6); // force southeast
+            break;
+        }
+		case warthog::jps::EAST:
+        {
+			uint32_t branch_ne = ((tiles & 1030) == 1028); // N blocked, NE & E free
+            ret |= (branch_ne << 4); // force northeast
+
+            uint32_t branch_se= ((tiles & 394240) == 263168); // S blocked, SE & E free
+            ret |= (branch_se << 6); // force southeast
+			break;
+        }
+		case warthog::jps::WEST:
+        {
+            uint32_t force_nw = ((tiles & 259) == 257); // N blocked, NW & W free
+            ret |= (force_nw << 5); // force northwest
+
+			uint32_t force_sw = ((tiles & 196864) == 65792); // S blocked, SW & W free
+            ret |= (force_sw << 7); // force southwest
+			break;
+        }
+        case warthog::jps::NORTHEAST:
+        {
+            uint32_t branch_nw = ((tiles & 259) == 2); // W blocked, N & NW free
+            ret |= (branch_nw << 5); // force northwest
+
+            uint32_t branch_se = ((tiles & 394240) == 263168); // S blocked, SE & E free
+            ret |= (branch_se << 6); // force southeast
+            break;
+        }
+        case warthog::jps::NORTHWEST:
+        {
+            uint32_t branch_ne = ((tiles & 1030) == 6); // E blocked, N & NE free
+            ret |= (branch_ne << 4); // force northeast
+
+            uint32_t branch_sw = ((tiles & 196864) == 65792); // S blocked, W & SW free
+            ret |= (branch_sw << 7); // force southwest
+            break;
+        }
+        case warthog::jps::SOUTHEAST:
+        {
+            uint32_t branch_ne = ((tiles & 1030) == 1028); // N blocked, NE & E free
+            ret |= (branch_ne << 4); // force northeast
+
+            uint32_t branch_sw = ((tiles & 196864) == 196608); // W blocked, S & SW free
+            ret |= (branch_sw << 7); // force southwest
+            break;
+        }
+        case warthog::jps::SOUTHWEST:
+        {
+            uint32_t branch_nw = ((tiles & 259) == 257); // N blocked, NW & W free
+            ret |= (branch_nw << 5); // force northwest
+
+            uint32_t branch_se = ((tiles & 394240) == 393216); // S blocked, SE & E free
+            ret |= (branch_se << 6); // force southeast
+            break;
+        }
+		default:
+			break;
+	}
+	return ret;
+}
+
+// Computes the natural neighbours of a node. 
+//
+// NB: the first 3 bits of the first 3 bytes of @param tiles represent
+// a 3x3 block of nodes. the current node is at the centre of
+// the block.
+// its NW neighbour is bit 0
+// its N neighbour is bit 1
+// its NE neighbour is bit 2
+// its W neighbour is bit 8
+// ...
+// its SE neighbour is bit 18 
+// There are optimisations below that use bitmasks in order
+// to speed up forced neighbour computation. 
+uint32_t 
+warthog::jps::compute_natural_cc(warthog::jps::direction d, uint32_t tiles)
+{
+	// In the shift operations below the constant values
+	// correspond to bit offsets for warthog::jps::direction
+	uint32_t ret = 0;
+	switch(d)
+	{
+		case warthog::jps::NORTH:
+			ret |= (uint32_t)((tiles & 2) == 2) << 0;
+			break;
+		case warthog::jps::SOUTH:
+			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+			break;
+		case warthog::jps::EAST: 
+			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+			break;
+		case warthog::jps::WEST:
+			ret |= (uint32_t)((tiles & 256) == 256) << 3;
+			break;
+		case warthog::jps::NORTHWEST:
+			ret |= (uint32_t)((tiles & 2) == 2) << 0;
+			ret |= (uint32_t)((tiles & 256) == 256) << 3;
+			ret |= (uint32_t)((tiles & 3) == 3) << 5; // N, NW free
+			ret |= (uint32_t)((tiles & 257) == 257) << 5; // W, NW free
+			break;
+		case warthog::jps::NORTHEAST:
+			ret |= (uint32_t)((tiles & 2) == 2) << 0;
+			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+			ret |= (uint32_t)((tiles & 6) == 6) << 4; // N, NE free
+			ret |= (uint32_t)((tiles & 1028) == 1028) << 4; // E, NE free
+			break;
+		case warthog::jps::SOUTHWEST:
+			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+			ret |= (uint32_t)((tiles & 256) == 256) << 3;
+			ret |= (uint32_t)((tiles & 196608) == 196608) << 7; // S, SW free
+			ret |= (uint32_t)((tiles & 65792) == 65792) << 7; // W, SW free
+			break;
+		case warthog::jps::SOUTHEAST:
+			ret |= (uint32_t)((tiles & 131072) == 131072) << 1;
+			ret |= (uint32_t)((tiles & 1024) == 1024) << 2;
+			ret |= (uint32_t)((tiles & 393216) == 393216) << 6; // S, SE free
+			ret |= (uint32_t)((tiles & 263168) == 263168) << 6; // E, SE free
+			break;
+		default:
+			ret |= (uint32_t)((tiles & 2) == 2) << 0; // N
+			ret |= (uint32_t)((tiles & 131072) == 131072) << 1; // S
+			ret |= (uint32_t)((tiles & 1024) == 1024) << 2; // E
+			ret |= (uint32_t)((tiles & 256) == 256) << 3; // W
+			ret |= (uint32_t)((tiles & 3) == 3) << 5; // N, NW free
+			ret |= (uint32_t)((tiles & 257) == 257) << 5; // W, NW free
+			ret |= (uint32_t)((tiles & 6) == 6) << 4; // N, NE free
+			ret |= (uint32_t)((tiles & 1028) == 1028) << 4; // E, NE free
+			ret |= (uint32_t)((tiles & 196608) == 196608) << 7; // S, SW free
+			ret |= (uint32_t)((tiles & 65792) == 65792) << 7; // W, SW free
+			ret |= (uint32_t)((tiles & 393216) == 393216) << 6; // S, SE free
+			ret |= (uint32_t)((tiles & 263168) == 263168) << 6; // E, SE free
+			break;
+	}
+	return ret;
+}
+
 warthog::graph::xy_graph*
 warthog::jps::create_jump_point_graph(warthog::gridmap* gm) 
 {
