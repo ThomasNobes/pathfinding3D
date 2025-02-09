@@ -526,15 +526,6 @@ warthog::jps::online_jump_point_locator2::jump_northeast(
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 1542) != 1542) { return; }
-
 	while(node_id != warthog::INF32)
 	{
 		__jump_northeast(
@@ -613,15 +604,6 @@ warthog::jps::online_jump_point_locator2::jump_northwest(
 	uint32_t goal_id = current_goal_id_;
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
-
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. node_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 771) != 771) { return; }
 
 	while(node_id != warthog::INF32)
 	{
@@ -702,15 +684,6 @@ warthog::jps::online_jump_point_locator2::jump_southeast(
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
 
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. next_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-	
-	// early return if the first diagonal step is invalid
-	// (validity of subsequent steps is checked by straight jump functions)
-	if((neis & 394752) != 394752) { return; }
-
 	while(node_id != warthog::INF32)
 	{
 		__jump_southeast(
@@ -789,14 +762,6 @@ warthog::jps::online_jump_point_locator2::jump_southwest(
 	uint32_t goal_id = current_goal_id_;
 	uint32_t rnode_id = current_rnode_id_;
 	uint32_t rgoal_id = current_rgoal_id_;
-	
-	// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
-	// from the grid. next_id at centre. Assume little endian format.
-	uint32_t neis;
-	map_->get_neighbours(node_id, (uint8_t*)&neis);
-
-	// early termination (first step is invalid)
-	if((neis & 197376) != 197376) { return; }
 
 	while(node_id != warthog::INF32)
 	{
