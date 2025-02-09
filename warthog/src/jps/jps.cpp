@@ -166,7 +166,7 @@ warthog::jps::compute_forced_cc(warthog::jps::direction d, uint32_t tiles)
 	{
 		case warthog::jps::NORTH:
         {
-            uint32_t branch_nw = ((tiles & 2) == 3); // W blocked, NW & N free
+            uint32_t branch_nw = ((tiles & 259) == 3); // W blocked, NW & N free
             ret |= (branch_nw << 5); // force northwest
 
             uint32_t branch_ne = ((tiles & 1030) == 6); // E blocked, NE & N free
