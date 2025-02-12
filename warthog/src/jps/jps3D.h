@@ -62,6 +62,38 @@ typedef enum
 	ALL = 67108864,             // 00000100 00000000 00000000 00000000
 } direction;
 
+typedef enum
+{
+	SHIFT_N = 0,
+	SHIFT_S = 1,
+	SHIFT_E = 2,
+	SHIFT_W = 3,
+	SHIFT_NE = 4,
+	SHIFT_NW = 5,
+	SHIFT_SE = 6,
+	SHIFT_SW = 7,
+
+	SHIFT_D = 8,
+	SHIFT_DN = 9,
+	SHIFT_DS = 10,
+	SHIFT_DE = 11,
+	SHIFT_DW = 12,
+	SHIFT_DNE = 13,
+	SHIFT_DNW = 14,
+	SHIFT_DSE = 15,
+	SHIFT_DSW = 16,
+
+	SHIFT_U = 17,
+	SHIFT_UN = 18,
+	SHIFT_US = 19,
+	SHIFT_UE = 20,
+	SHIFT_UW = 21,
+	SHIFT_UNE = 22,
+	SHIFT_UNW = 23,
+	SHIFT_USE = 24,
+	SHIFT_USW = 25,
+} shift;
+
 // Computes the set of "forced" directions in which to search for jump points
 // from a given location (x, y, z).
 // A neighbour is forced if it cannot be proven that there is at least one
