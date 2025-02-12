@@ -642,182 +642,182 @@ warthog::jps3D::compute_natural(warthog::jps3D::direction d, boost::multiprecisi
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
+			ret |= ((tiles & 2) == 2) << N;
 			break;
 		case warthog::jps3D::SOUTH:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
+			ret |= ((tiles & 131072) == 131072) << S;
 			break;
 		case warthog::jps3D::EAST:
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
+			ret |= ((tiles & 1024) == 1024) << E;
 			break;
 		case warthog::jps3D::WEST:
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
+			ret |= ((tiles & 256) == 256) << W;
 			break;
 		case warthog::jps3D::DOWN:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
 			break;
 		case warthog::jps3D::UP:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
 			break;
 		case warthog::jps3D::NORTHWEST:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 259) == 259) << warthog::jps3D::SHIFT_NW; // NW
+			ret |= ((tiles & 2) == 2) << N; // N
+			ret |= ((tiles & 256) == 256) << W; // W
+			ret |= ((tiles & 259) == 259) << NW; // NW
 			break;
 		case warthog::jps3D::NORTHEAST:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 1030) == 1030) << warthog::jps3D::SHIFT_NE;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 1030) == 1030) << NE;
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 196864) == 196864) << warthog::jps3D::SHIFT_SW;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 196864) == 196864) << SW;
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 394240) == 394240) << warthog::jps3D::SHIFT_SE;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 394240) == 394240) << SE;
 			break;
 		case warthog::jps3D::DOWNNORTH:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 8623489026) == 8623489026) << warthog::jps3D::SHIFT_DN;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 8623489026) == 8623489026) << DN;
 			break;
 		case warthog::jps3D::DOWNSOUTH:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 2207613321216) == 2207613321216) << warthog::jps3D::SHIFT_DS;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 2207613321216) == 2207613321216) << DS;
 			break;
 		case warthog::jps3D::DOWNEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 25769804800) == 25769804800) << warthog::jps3D::SHIFT_DE;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 25769804800) == 25769804800) << DE;
 			break;
 		case warthog::jps3D::DOWNWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 12884902144) == 12884902144) << warthog::jps3D::SHIFT_DW;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 12884902144) == 12884902144) << DW;
 			break;
 		case warthog::jps3D::UPNORTH:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 144678138029277186) == 144678138029277186) << warthog::jps3D::SHIFT_UN;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 144678138029277186) == 144678138029277186) << UN;
 			break;
 		case warthog::jps3D::UPSOUTH:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << warthog::jps3D::SHIFT_US;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << US;
 			break;
 		case warthog::jps3D::UPEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 432345564227568640) == 432345564227568640) << warthog::jps3D::SHIFT_UE;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 432345564227568640) == 432345564227568640) << UE;
 			break;
 		case warthog::jps3D::UPWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 216172782113784064) == 216172782113784064) << warthog::jps3D::SHIFT_UW;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 216172782113784064) == 216172782113784064) << UW;
 			break;
 		case warthog::jps3D::DOWNNORTHEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 8623489026) == 8623489026) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 25769804800) == 25769804800) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 1030) == 1030) << warthog::jps3D::SHIFT_NE; // NE
-			ret |= ((tiles & 25870468102) == 25870468102) << warthog::jps3D::SHIFT_DNE; // DNE
+			ret |= ((tiles & 8589934592) == 8589934592) << D; // D
+			ret |= ((tiles & 2) == 2) << N; // N
+			ret |= ((tiles & 8623489026) == 8623489026) << DN; // DN
+			ret |= ((tiles & 1024) == 1024) << E; // E
+			ret |= ((tiles & 25769804800) == 25769804800) << DE; // DE
+			ret |= ((tiles & 1030) == 1030) << NE; // NE
+			ret |= ((tiles & 25870468102) == 25870468102) << DNE; // DNE
 			break;
 		case warthog::jps3D::DOWNNORTHWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 8623489026) == 8623489026) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 12884902144) == 12884902144) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 259) == 259) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 12935233795) == 12935233795) << warthog::jps3D::SHIFT_DNW; // DNW
+			ret |= ((tiles & 8589934592) == 8589934592) << D; // D
+			ret |= ((tiles & 2) == 2) << N; // N
+			ret |= ((tiles & 8623489026) == 8623489026) << DN; // DN
+			ret |= ((tiles & 256) == 256) << W; // W
+			ret |= ((tiles & 12884902144) == 12884902144) << DW; // DW
+			ret |= ((tiles & 259) == 259) << NW; // NW
+			ret |= ((tiles & 12935233795) == 12935233795) << DNW; // DNW
 			break;
 		case warthog::jps3D::DOWNSOUTHEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & 2207613321216) == 2207613321216) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 25769804800) == 25769804800) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 394240) == 394240) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & 6622839964672) == 6622839964672) << warthog::jps3D::SHIFT_DSE; // DSE
+			ret |= ((tiles & 8589934592) == 8589934592) << D; // D
+			ret |= ((tiles & 131072) == 131072) << S; // S
+			ret |= ((tiles & 2207613321216) == 2207613321216) << DS; // DS
+			ret |= ((tiles & 1024) == 1024) << E; // E
+			ret |= ((tiles & 25769804800) == 25769804800) << DE; // DE
+			ret |= ((tiles & 394240) == 394240) << SE; // SE
+			ret |= ((tiles & 6622839964672) == 6622839964672) << DSE; // DSE
 			break;
 		case warthog::jps3D::DOWNSOUTHWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & 2207613321216) == 2207613321216) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 12884902144) == 12884902144) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 196864) == 196864) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & 3311419982080) == 3311419982080) << warthog::jps3D::SHIFT_DSW; // DSW
+			ret |= ((tiles & 8589934592) == 8589934592) << D; // D
+			ret |= ((tiles & 131072) == 131072) << S; // S
+			ret |= ((tiles & 2207613321216) == 2207613321216) << DS; // DS
+			ret |= ((tiles & 256) == 256) << W; // W
+			ret |= ((tiles & 12884902144) == 12884902144) << DW; // DW
+			ret |= ((tiles & 196864) == 196864) << SW; // SW
+			ret |= ((tiles & 3311419982080) == 3311419982080) << DSW; // DSW
 			break;
 		case warthog::jps3D::UPNORTHEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 144678138029277186) == 144678138029277186) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 432345564227568640) == 432345564227568640) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 1030) == 1030) << warthog::jps3D::SHIFT_NE; // NE
-			ret |= ((tiles & 434034414087832582) == 434034414087832582) << warthog::jps3D::SHIFT_UNE; // UNE
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U; // U
+			ret |= ((tiles & 2) == 2) << N; // N
+			ret |= ((tiles & 144678138029277186) == 144678138029277186) << UN; // UN
+			ret |= ((tiles & 1024) == 1024) << E; // E
+			ret |= ((tiles & 432345564227568640) == 432345564227568640) << UE; // UE
+			ret |= ((tiles & 1030) == 1030) << NE; // NE
+			ret |= ((tiles & 434034414087832582) == 434034414087832582) << UNE; // UNE
 			break;
 		case warthog::jps3D::UPNORTHWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 144678138029277186) == 144678138029277186) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 216172782113784064) == 216172782113784064) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 259) == 259) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 217017207043916035) == 217017207043916035) << warthog::jps3D::SHIFT_UNW; // UNW
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U; // U
+			ret |= ((tiles & 2) == 2) << N; // N
+			ret |= ((tiles & 144678138029277186) == 144678138029277186) << UN; // UN
+			ret |= ((tiles & 256) == 256) << W; // W
+			ret |= ((tiles & 216172782113784064) == 216172782113784064) << UW; // UW
+			ret |= ((tiles & 259) == 259) << NW; // NW
+			ret |= ((tiles & 217017207043916035) == 217017207043916035) << UNW; // UNW
 			break;
 		case warthog::jps3D::UPSOUTHEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << warthog::jps3D::SHIFT_US;  // US
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 432345564227568640) == 432345564227568640) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 394240) == 394240) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & warthog::lnum_USE) == warthog::lnum_USE) << warthog::jps3D::SHIFT_USE; // USE
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U; // U
+			ret |= ((tiles & 131072) == 131072) << S; // S
+			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << US;  // US
+			ret |= ((tiles & 1024) == 1024) << E; // E
+			ret |= ((tiles & 432345564227568640) == 432345564227568640) << UE; // UE
+			ret |= ((tiles & 394240) == 394240) << SE; // SE
+			ret |= ((tiles & warthog::lnum_USE) == warthog::lnum_USE) << USE; // USE
 			break;
 		case warthog::jps3D::UPSOUTHWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << warthog::jps3D::SHIFT_US;  // US
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 216172782113784064) == 216172782113784064) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 196864) == 196864) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & warthog::lnum_USW) == warthog::lnum_USW) << warthog::jps3D::SHIFT_USW; // USW
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U; // U
+			ret |= ((tiles & 131072) == 131072) << S; // S
+			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << US;  // US
+			ret |= ((tiles & 256) == 256) << W; // W
+			ret |= ((tiles & 216172782113784064) == 216172782113784064) << UW; // UW
+			ret |= ((tiles & 196864) == 196864) << SW; // SW
+			ret |= ((tiles & warthog::lnum_USW) == warthog::lnum_USW) << USW; // USW
 			break;
 		default:
-            ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-            ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-            ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-            ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-            ret |= ((tiles & 1030) == 1030) << warthog::jps3D::SHIFT_NE; // NE
-            ret |= ((tiles & 259) == 259) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 394240) == 394240) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & 196864) == 196864) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 8623489026) == 8623489026) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 2207613321216) == 2207613321216) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 25769804800) == 25769804800) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 12884902144) == 12884902144) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 25870468102) == 25870468102) << warthog::jps3D::SHIFT_DNE; // DNE
-			ret |= ((tiles & 12935233795) == 12935233795) << warthog::jps3D::SHIFT_DNW; // DNW
-			ret |= ((tiles & 6622839964672) == 6622839964672) << warthog::jps3D::SHIFT_DSE; // DSE
-			ret |= ((tiles & 3311419982080) == 3311419982080) << warthog::jps3D::SHIFT_DSW; // DSW
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 144678138029277186) == 144678138029277186) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << warthog::jps3D::SHIFT_US; // US -- 37037603335495090688
-			ret |= ((tiles & 432345564227568640) == 432345564227568640) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 216172782113784064) == 216172782113784064) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 434034414087832582) == 434034414087832582) << warthog::jps3D::SHIFT_UNE; // UNE
-			ret |= ((tiles & 217017207043916035) == 217017207043916035) << warthog::jps3D::SHIFT_UNW; // UNW
-			ret |= ((tiles & warthog::lnum_USE) == warthog::lnum_USE) << warthog::jps3D::SHIFT_USE; // USE -- 111112810006485271552
-			ret |= ((tiles & warthog::lnum_USW) == warthog::lnum_USW) << warthog::jps3D::SHIFT_USW; // USW -- 55556405003242635520
+            ret |= ((tiles & 2) == 2) << N; // N
+            ret |= ((tiles & 131072) == 131072) << S; // S
+            ret |= ((tiles & 1024) == 1024) << E; // E
+            ret |= ((tiles & 256) == 256) << W; // W
+            ret |= ((tiles & 1030) == 1030) << NE; // NE
+            ret |= ((tiles & 259) == 259) << NW; // NW
+			ret |= ((tiles & 394240) == 394240) << SE; // SE
+			ret |= ((tiles & 196864) == 196864) << SW; // SW
+			ret |= ((tiles & 8589934592) == 8589934592) << D; // D
+			ret |= ((tiles & 8623489026) == 8623489026) << DN; // DN
+			ret |= ((tiles & 2207613321216) == 2207613321216) << DS; // DS
+			ret |= ((tiles & 25769804800) == 25769804800) << DE; // DE
+			ret |= ((tiles & 12884902144) == 12884902144) << DW; // DW
+			ret |= ((tiles & 25870468102) == 25870468102) << DNE; // DNE
+			ret |= ((tiles & 12935233795) == 12935233795) << DNW; // DNW
+			ret |= ((tiles & 6622839964672) == 6622839964672) << DSE; // DSE
+			ret |= ((tiles & 3311419982080) == 3311419982080) << DSW; // DSW
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U; // U
+			ret |= ((tiles & 144678138029277186) == 144678138029277186) << UN; // UN
+			ret |= ((tiles & warthog::lnum_US) == warthog::lnum_US) << US; // US -- 37037603335495090688
+			ret |= ((tiles & 432345564227568640) == 432345564227568640) << UE; // UE
+			ret |= ((tiles & 216172782113784064) == 216172782113784064) << UW; // UW
+			ret |= ((tiles & 434034414087832582) == 434034414087832582) << UNE; // UNE
+			ret |= ((tiles & 217017207043916035) == 217017207043916035) << UNW; // UNW
+			ret |= ((tiles & warthog::lnum_USE) == warthog::lnum_USE) << USE; // USE -- 111112810006485271552
+			ret |= ((tiles & warthog::lnum_USW) == warthog::lnum_USW) << USW; // USW -- 55556405003242635520
 			break;
 	}
 	return ret;
@@ -1821,183 +1821,183 @@ warthog::jps3D::compute_natural_cc(warthog::jps3D::direction d, boost::multiprec
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
+			ret |= ((tiles & 2) == 2) << N;
 			break;
 		case warthog::jps3D::SOUTH:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
+			ret |= ((tiles & 131072) == 131072) << S;
 			break;
 		case warthog::jps3D::EAST:
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
+			ret |= ((tiles & 1024) == 1024) << E;
 			break;
 		case warthog::jps3D::WEST:
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
+			ret |= ((tiles & 256) == 256) << W;
 			break;
 		case warthog::jps3D::DOWN:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
 			break;
 		case warthog::jps3D::UP:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
 			break;
 		case warthog::jps3D::NORTHWEST:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 1) == 1) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 1) == 1) << warthog::jps3D::SHIFT_NW; // NW
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 1) == 1) << NW;
+			ret |= ((tiles & 1) == 1) << NW;
 			break;
 		case warthog::jps3D::NORTHEAST:
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 4) == 4) << warthog::jps3D::SHIFT_NE;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 4) == 4) << NE;
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 65536) == 65536) << warthog::jps3D::SHIFT_SW;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 65536) == 65536) << SW;
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 262144) == 262144) << warthog::jps3D::SHIFT_SE;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 262144) == 262144) << SE;
 			break;
 		case warthog::jps3D::DOWNNORTH:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 33554432) == 33554432) << warthog::jps3D::SHIFT_DN;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 33554432) == 33554432) << DN;
 			break;
 		case warthog::jps3D::DOWNSOUTH:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & 2199023255552) == 2199023255552) << warthog::jps3D::SHIFT_DS;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 2199023255552) == 2199023255552) << DS;
 			break;
 		case warthog::jps3D::DOWNEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 17179869184) == 17179869184) << warthog::jps3D::SHIFT_DE;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 17179869184) == 17179869184) << DE;
 			break;
 		case warthog::jps3D::DOWNWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 4294967296) == 4294967296) << warthog::jps3D::SHIFT_DW;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 4294967296) == 4294967296) << DW;
 			break;
 		case warthog::jps3D::UPNORTH:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N;
-			ret |= ((tiles & 562949953421312) == 562949953421312) << warthog::jps3D::SHIFT_UN;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 562949953421312) == 562949953421312) << UN;
 			break;
 		case warthog::jps3D::UPSOUTH:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S;
-			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << warthog::jps3D::SHIFT_US;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << US;
 			break;
 		case warthog::jps3D::UPEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E;
-			ret |= ((tiles & 288230376151711744) == 288230376151711744) << warthog::jps3D::SHIFT_UE;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 288230376151711744) == 288230376151711744) << UE;
 			break;
 		case warthog::jps3D::UPWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U;
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W;
-			ret |= ((tiles & 72057594037927936) == 72057594037927936) << warthog::jps3D::SHIFT_UW;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 72057594037927936) == 72057594037927936) << UW;
 			break;
 		case warthog::jps3D::DOWNNORTHEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 33554432) == 33554432) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 17179869184) == 17179869184) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 4) == 4) << warthog::jps3D::SHIFT_NE; // NE
-			ret |= ((tiles & 67108864) == 67108864) << warthog::jps3D::SHIFT_DNE; // DNE
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 33554432) == 33554432) << DN;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 17179869184) == 17179869184) << DE;
+			ret |= ((tiles & 4) == 4) << NE;
+			ret |= ((tiles & 67108864) == 67108864) << DNE;
 			break;
 		case warthog::jps3D::DOWNNORTHWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 33554432) == 33554432) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 4294967296) == 4294967296) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 1) == 1) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 16777216) == 16777216) << warthog::jps3D::SHIFT_DNW; // DNW
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 33554432) == 33554432) << DN;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 4294967296) == 4294967296) << DW;
+			ret |= ((tiles & 1) == 1) << NW;
+			ret |= ((tiles & 16777216) == 16777216) << DNW;
 			break;
 		case warthog::jps3D::DOWNSOUTHEAST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & 2199023255552) == 2199023255552) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 17179869184) == 17179869184) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 262144) == 262144) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & 4398046511104) == 4398046511104) << warthog::jps3D::SHIFT_DSE; // DSE
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 2199023255552) == 2199023255552) << DS;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 17179869184) == 17179869184) << DE;
+			ret |= ((tiles & 262144) == 262144) << SE;
+			ret |= ((tiles & 4398046511104) == 4398046511104) << DSE;
 			break;
 		case warthog::jps3D::DOWNSOUTHWEST:
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & 2199023255552) == 2199023255552) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 4294967296) == 4294967296) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 65536) == 65536) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & 1099511627776) == 1099511627776) << warthog::jps3D::SHIFT_DSW; // DSW
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & 2199023255552) == 2199023255552) << DS;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 4294967296) == 4294967296) << DW;
+			ret |= ((tiles & 65536) == 65536) << SW;
+			ret |= ((tiles & 1099511627776) == 1099511627776) << DSW;
 			break;
 		case warthog::jps3D::UPNORTHEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 562949953421312) == 562949953421312) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 288230376151711744) == 288230376151711744) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 4) == 4) << warthog::jps3D::SHIFT_NE; // NE
-			ret |= ((tiles & 1125899906842624) == 1125899906842624) << warthog::jps3D::SHIFT_UNE; // UNE
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 562949953421312) == 562949953421312) << UN;
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 288230376151711744) == 288230376151711744) << UE;
+			ret |= ((tiles & 4) == 4) << NE;
+			ret |= ((tiles & 1125899906842624) == 1125899906842624) << UNE;
 			break;
 		case warthog::jps3D::UPNORTHWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-			ret |= ((tiles & 562949953421312) == 562949953421312) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 72057594037927936) == 72057594037927936) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 1) == 1) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 281474976710656) == 281474976710656) << warthog::jps3D::SHIFT_UNW; // UNW
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 2) == 2) << N;
+			ret |= ((tiles & 562949953421312) == 562949953421312) << UN;
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 72057594037927936) == 72057594037927936) << UW;
+			ret |= ((tiles & 1) == 1) << NW;
+			ret |= ((tiles & 281474976710656) == 281474976710656) << UNW;
 			break;
 		case warthog::jps3D::UPSOUTHEAST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << warthog::jps3D::SHIFT_US;  // US
-			ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-			ret |= ((tiles & 288230376151711744) == 288230376151711744) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 262144) == 262144) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & warthog::lnum_onlyUSE) == warthog::lnum_onlyUSE) << warthog::jps3D::SHIFT_USE; // USE
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << US; 
+			ret |= ((tiles & 1024) == 1024) << E;
+			ret |= ((tiles & 288230376151711744) == 288230376151711744) << UE;
+			ret |= ((tiles & 262144) == 262144) << SE;
+			ret |= ((tiles & warthog::lnum_onlyUSE) == warthog::lnum_onlyUSE) << USE;
 			break;
 		case warthog::jps3D::UPSOUTHWEST:
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << warthog::jps3D::SHIFT_US;  // US
-			ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-			ret |= ((tiles & 72057594037927936) == 72057594037927936) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 65536) == 65536) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & warthog::lnum_onlyUSW) == warthog::lnum_onlyUSW) << warthog::jps3D::SHIFT_USW; // USW
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 131072) == 131072) << S;
+			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << US; 
+			ret |= ((tiles & 256) == 256) << W;
+			ret |= ((tiles & 72057594037927936) == 72057594037927936) << UW;
+			ret |= ((tiles & 65536) == 65536) << SW;
+			ret |= ((tiles & warthog::lnum_onlyUSW) == warthog::lnum_onlyUSW) << USW;
 			break;
 		default:
-            ret |= ((tiles & 2) == 2) << warthog::jps3D::SHIFT_N; // N
-            ret |= ((tiles & 131072) == 131072) << warthog::jps3D::SHIFT_S; // S
-            ret |= ((tiles & 1024) == 1024) << warthog::jps3D::SHIFT_E; // E
-            ret |= ((tiles & 256) == 256) << warthog::jps3D::SHIFT_W; // W
-            ret |= ((tiles & 4) == 4) << warthog::jps3D::SHIFT_NE; // NE
-            ret |= ((tiles & 1) == 1) << warthog::jps3D::SHIFT_NW; // NW
-			ret |= ((tiles & 262144) == 262144) << warthog::jps3D::SHIFT_SE; // SE
-			ret |= ((tiles & 65536) == 65536) << warthog::jps3D::SHIFT_SW; // SW
-			ret |= ((tiles & 8589934592) == 8589934592) << warthog::jps3D::SHIFT_D; // D
-			ret |= ((tiles & 33554432) == 33554432) << warthog::jps3D::SHIFT_DN; // DN
-			ret |= ((tiles & 2199023255552) == 2199023255552) << warthog::jps3D::SHIFT_DS; // DS
-			ret |= ((tiles & 17179869184) == 17179869184) << warthog::jps3D::SHIFT_DE; // DE
-			ret |= ((tiles & 4294967296) == 4294967296) << warthog::jps3D::SHIFT_DW; // DW
-			ret |= ((tiles & 67108864) == 67108864) << warthog::jps3D::SHIFT_DNE; // DNE
-			ret |= ((tiles & 16777216) == 16777216) << warthog::jps3D::SHIFT_DNW; // DNW
-			ret |= ((tiles & 4398046511104) == 4398046511104) << warthog::jps3D::SHIFT_DSE; // DSE
-			ret |= ((tiles & 1099511627776) == 1099511627776) << warthog::jps3D::SHIFT_DSW; // DSW
-			ret |= ((tiles & 144115188075855872) == 144115188075855872) << warthog::jps3D::SHIFT_U; // U
-			ret |= ((tiles & 562949953421312) == 562949953421312) << warthog::jps3D::SHIFT_UN; // UN
-			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << warthog::jps3D::SHIFT_US; // US -- 36893488147419103232
-			ret |= ((tiles & 288230376151711744) == 288230376151711744) << warthog::jps3D::SHIFT_UE; // UE
-			ret |= ((tiles & 72057594037927936) == 72057594037927936) << warthog::jps3D::SHIFT_UW; // UW
-			ret |= ((tiles & 1125899906842624) == 1125899906842624) << warthog::jps3D::SHIFT_UNE; // UNE
-			ret |= ((tiles & 281474976710656) == 281474976710656) << warthog::jps3D::SHIFT_UNW; // UNW
-			ret |= ((tiles & warthog::lnum_onlyUSE) == warthog::lnum_onlyUSE) << warthog::jps3D::SHIFT_USE; // USE -- 73786976294838206464
-			ret |= ((tiles & warthog::lnum_onlyUSW) == warthog::lnum_onlyUSW) << warthog::jps3D::SHIFT_USW; // USW -- 18446744073709551616
+            ret |= ((tiles & 2) == 2) << N;
+            ret |= ((tiles & 131072) == 131072) << S;
+            ret |= ((tiles & 1024) == 1024) << E;
+            ret |= ((tiles & 256) == 256) << W;
+            ret |= ((tiles & 4) == 4) << NE;
+            ret |= ((tiles & 1) == 1) << NW;
+			ret |= ((tiles & 262144) == 262144) << SE;
+			ret |= ((tiles & 65536) == 65536) << SW;
+			ret |= ((tiles & 8589934592) == 8589934592) << D;
+			ret |= ((tiles & 33554432) == 33554432) << DN;
+			ret |= ((tiles & 2199023255552) == 2199023255552) << DS;
+			ret |= ((tiles & 17179869184) == 17179869184) << DE;
+			ret |= ((tiles & 4294967296) == 4294967296) << DW;
+			ret |= ((tiles & 67108864) == 67108864) << DNE;
+			ret |= ((tiles & 16777216) == 16777216) << DNW;
+			ret |= ((tiles & 4398046511104) == 4398046511104) << DSE;
+			ret |= ((tiles & 1099511627776) == 1099511627776) << DSW;
+			ret |= ((tiles & 144115188075855872) == 144115188075855872) << U;
+			ret |= ((tiles & 562949953421312) == 562949953421312) << UN;
+			ret |= ((tiles & warthog::lnum_onlyUS) == warthog::lnum_onlyUS) << US;
+			ret |= ((tiles & 288230376151711744) == 288230376151711744) << UE;
+			ret |= ((tiles & 72057594037927936) == 72057594037927936) << UW;
+			ret |= ((tiles & 1125899906842624) == 1125899906842624) << UNE;
+			ret |= ((tiles & 281474976710656) == 281474976710656) << UNW;
+			ret |= ((tiles & warthog::lnum_onlyUSE) == warthog::lnum_onlyUSE) << USE;
+			ret |= ((tiles & warthog::lnum_onlyUSW) == warthog::lnum_onlyUSW) << USW;
 			break;
 	}
 	return ret;
