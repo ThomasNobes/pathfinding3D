@@ -40,68 +40,68 @@ warthog::jps::compute_forced(warthog::jps::direction d, uint32_t tiles)
 	{
 		case warthog::jps::NORTH:
         {
-            bool branch_w = ((tiles & 65792) == 256);
+            uint32_t branch_w = ((tiles & 65792) == 256);
             if(branch_w)
             {
-                ret |= ((uint32_t)branch_w << 3); // force west
+                ret |= (branch_w << 3); // force west
                 ret |= ((tiles & 65795) == 259) << 5; // force northwest
             }
 
-            bool branch_e = ((tiles & 263168) == 1024);
+            uint32_t branch_e = ((tiles & 263168) == 1024);
             if(branch_e)
             {
-                ret |= ((uint32_t)branch_e << 2); // force east
+                ret |= (branch_e << 2); // force east
                 ret |= ((tiles & 263174) == 1030) << 4; // force northeast
             }
 			break;
         }
 		case warthog::jps::SOUTH:
         {
-            bool branch_w = ((tiles & 257) == 256);
+            uint32_t branch_w = ((tiles & 257) == 256);
             if(branch_w)
             {
-                ret |= ((uint32_t)branch_w << 3); // force west
+                ret |= (branch_w << 3); // force west
                 ret |= ((tiles & 196865) == 196864) << 7; // force southwest
             }
 
-            bool branch_e = ((tiles & 1028) == 1024);
+            uint32_t branch_e = ((tiles & 1028) == 1024);
             if(branch_e)
             {
-                ret |= ((uint32_t)branch_e << 2); // force east
+                ret |= (branch_e << 2); // force east
                 ret |= ((tiles & 394244) == 394240) << 6; // force southeast
             }
             break;
         }
 		case warthog::jps::EAST:
         {
-            bool branch_n = ((tiles & 3) == 2);
+            uint32_t branch_n = ((tiles & 3) == 2);
             if (branch_n)
             {
-                ret |= ((uint32_t)branch_n); // force north
+                ret |= branch_n; // force north
                 ret |= ((tiles & 1031) == 1030) << 4; // force northeast
             }            
 
-            bool branch_s = ((tiles & 196608) == 131072);
+            uint32_t branch_s = ((tiles & 196608) == 131072);
             if (branch_s)
             {
-                ret |= ((uint32_t)branch_s << 1); // force south
+                ret |= (branch_s << 1); // force south
                 ret |= ((tiles & 459776) == 394240) << 6; // force southeast
             }
 			break;
         }
 		case warthog::jps::WEST:
         {
-            bool branch_n = ((tiles & 6) == 2);
+            uint32_t branch_n = ((tiles & 6) == 2);
             if (branch_n)
             {
-                ret |= ((uint32_t)branch_n); // force north
+                ret |= branch_n; // force north
                 ret |= ((tiles & 263) == 259) << 5; // force northwest
             }
 
-            bool branch_s = ((tiles & 393216) == 131072);
+            uint32_t branch_s = ((tiles & 393216) == 131072);
             if (branch_s)
             {
-                ret |= ((uint32_t)branch_s << 1); // force south
+                ret |= (branch_s << 1); // force south
                 ret |= ((tiles & 459008) == 196864) << 7; // force southwest
             }
 			break;
