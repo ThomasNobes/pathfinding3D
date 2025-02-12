@@ -64,35 +64,53 @@ typedef enum
 
 typedef enum
 {
-	SHIFT_N = 0,
-	SHIFT_S = 1,
-	SHIFT_E = 2,
-	SHIFT_W = 3,
-	SHIFT_NE = 4,
-	SHIFT_NW = 5,
-	SHIFT_SE = 6,
-	SHIFT_SW = 7,
+	N = 0,
+	S = 1,
+	E = 2,
+	W = 3,
+	NE = 4,
+	NW = 5,
+	SE = 6,
+	SW = 7,
 
-	SHIFT_D = 8,
-	SHIFT_DN = 9,
-	SHIFT_DS = 10,
-	SHIFT_DE = 11,
-	SHIFT_DW = 12,
-	SHIFT_DNE = 13,
-	SHIFT_DNW = 14,
-	SHIFT_DSE = 15,
-	SHIFT_DSW = 16,
+	D = 8,
+	DN = 9,
+	DS = 10,
+	DE = 11,
+	DW = 12,
+	DNE = 13,
+	DNW = 14,
+	DSE = 15,
+	DSW = 16,
 
-	SHIFT_U = 17,
-	SHIFT_UN = 18,
-	SHIFT_US = 19,
-	SHIFT_UE = 20,
-	SHIFT_UW = 21,
-	SHIFT_UNE = 22,
-	SHIFT_UNW = 23,
-	SHIFT_USE = 24,
-	SHIFT_USW = 25,
+	U = 17,
+	UN = 18,
+	US = 19,
+	UE = 20,
+	UW = 21,
+	UNE = 22,
+	UNW = 23,
+	USE = 24,
+	USW = 25,
 } shift;
+
+typedef
+std::vector<warthog::jps3D::shift> vmask;
+
+// The following constexpr function converts a 
+// series of directions into a corresponding bitmask.
+// E.g. {N, W, D, UE} -> 00000000 00010000 00000001 00001001
+// Compare with jps3D.h direction enum.
+constexpr boost::multiprecision::uint128_t
+dbm(const vmask& dir_shifts)
+{
+    boost::multiprecision::uint128_t bitmask = 0;
+    for (auto shift : dir_shifts)
+    {
+        bitmask |= (1 << shift);
+    }
+    return bitmask;
+}
 
 // Computes the set of "forced" directions in which to search for jump points
 // from a given location (x, y, z).
