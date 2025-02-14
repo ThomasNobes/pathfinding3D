@@ -64,38 +64,80 @@ typedef enum
 
 typedef enum
 {
-	N = 0,
-	S = 1,
-	E = 2,
-	W = 3,
-	NE = 4,
-	NW = 5,
-	SE = 6,
-	SW = 7,
+	SHIFT_N = 0,
+	SHIFT_S = 1,
+	SHIFT_E = 2,
+	SHIFT_W = 3,
+	SHIFT_NE = 4,
+	SHIFT_NW = 5,
+	SHIFT_SE = 6,
+	SHIFT_SW = 7,
 
-	D = 8,
-	DN = 9,
-	DS = 10,
-	DE = 11,
-	DW = 12,
-	DNE = 13,
-	DNW = 14,
-	DSE = 15,
-	DSW = 16,
+	SHIFT_D = 8,
+	SHIFT_DN = 9,
+	SHIFT_DS = 10,
+	SHIFT_DE = 11,
+	SHIFT_DW = 12,
+	SHIFT_DNE = 13,
+	SHIFT_DNW = 14,
+	SHIFT_DSE = 15,
+	SHIFT_DSW = 16,
 
-	U = 17,
-	UN = 18,
-	US = 19,
-	UE = 20,
-	UW = 21,
-	UNE = 22,
-	UNW = 23,
-	USE = 24,
-	USW = 25,
+	SHIFT_U = 17,
+	SHIFT_UN = 18,
+	SHIFT_US = 19,
+	SHIFT_UE = 20,
+	SHIFT_UW = 21,
+	SHIFT_UNE = 22,
+	SHIFT_UNW = 23,
+	SHIFT_USE = 24,
+	SHIFT_USW = 25,
 } shift;
 
+// defines locations of directions in neighbours tile
+// key positions are in the first 3 bits of each byte.
+// See voxelmap.h get_neighbours for details.
+typedef enum
+{
+	NW = 0,
+	N = 1,
+	NE = 2,
+    
+    W = 8,
+    C = 9,
+    E = 10,
+    
+    SW = 16,
+    S = 17,
+    SE = 18,
+    
+    DNW = 24,
+    DN = 25,
+    DNE = 26,
+    
+    DW = 32,
+    D = 33,
+    DE = 34,
+    
+    DSW = 40,
+    DS = 41,
+    DSE = 42,
+    
+    UNW = 48,
+    UN = 49,
+    UNE = 50,
+    
+    UW = 56,
+    U = 57,
+    UE = 58,
+    
+    USW = 64,
+    US = 65,
+    USE = 66
+} dmask;
+
 typedef
-std::vector<warthog::jps3D::shift> vmask;
+std::vector<warthog::jps3D::dmask> vmask;
 
 // The following constexpr function converts a 
 // series of directions into a corresponding bitmask.
@@ -105,9 +147,9 @@ constexpr boost::multiprecision::uint128_t
 dbm(const vmask& dir_shifts)
 {
     boost::multiprecision::uint128_t bitmask = 0;
-    for (warthog::jps3D::shift shift : dir_shifts)
+    for (warthog::jps3D::dmask shift : dir_shifts)
     {
-        bitmask |= (1 << shift);
+        bitmask |= ((boost::multiprecision::uint128_t)1 << (int)shift);
     }
     return bitmask;
 }

@@ -642,182 +642,182 @@ warthog::jps3D::compute_natural(warthog::jps3D::direction d, boost::multiprecisi
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
 			break;
 		case warthog::jps3D::SOUTH:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
 			break;
 		case warthog::jps3D::EAST:
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
 			break;
 		case warthog::jps3D::WEST:
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
 			break;
 		case warthog::jps3D::DOWN:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
 			break;
 		case warthog::jps3D::UP:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
 			break;
 		case warthog::jps3D::NORTHWEST:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << NW; // NW
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << SHIFT_NW; // NW
 			break;
 		case warthog::jps3D::NORTHEAST:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << NE;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << SHIFT_NE;
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SW;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SHIFT_SW;
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SE;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SHIFT_SE;
 			break;
 		case warthog::jps3D::DOWNNORTH:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << DN;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << SHIFT_DN;
 			break;
 		case warthog::jps3D::DOWNSOUTH:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << DS;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << SHIFT_DS;
 			break;
 		case warthog::jps3D::DOWNEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << DE;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << SHIFT_DE;
 			break;
 		case warthog::jps3D::DOWNWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << DW;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << SHIFT_DW;
 			break;
 		case warthog::jps3D::UPNORTH:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << UN;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << SHIFT_UN;
 			break;
 		case warthog::jps3D::UPSOUTH:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << US;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << SHIFT_US;
 			break;
 		case warthog::jps3D::UPEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << UE;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << SHIFT_UE;
 			break;
 		case warthog::jps3D::UPWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << UW;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << SHIFT_UW;
 			break;
 		case warthog::jps3D::DOWNNORTHEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << NE; // NE
-			ret |= ((tiles & dbm(vmask({N, E, D, NE, DN, DE, DNE}))) == dbm(vmask({N, E, D, NE, DN, DE, DNE}))) << DNE; // DNE
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << SHIFT_NE; // NE
+			ret |= ((tiles & dbm(vmask({N, E, D, NE, DN, DE, DNE}))) == dbm(vmask({N, E, D, NE, DN, DE, DNE}))) << SHIFT_DNE; // DNE
 			break;
 		case warthog::jps3D::DOWNNORTHWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({N, W, D, NW, DN, DW, DNW}))) == dbm(vmask({N, W, D, NW, DN, DW, DNW}))) << DNW; // DNW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({N, W, D, NW, DN, DW, DNW}))) == dbm(vmask({N, W, D, NW, DN, DW, DNW}))) << SHIFT_DNW; // DNW
 			break;
 		case warthog::jps3D::DOWNSOUTHEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({S, E, D, SE, DS, DE, DSE}))) == dbm(vmask({S, E, D, SE, DS, DE, DSE}))) << DSE; // DSE
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({S, E, D, SE, DS, DE, DSE}))) == dbm(vmask({S, E, D, SE, DS, DE, DSE}))) << SHIFT_DSE; // DSE
 			break;
 		case warthog::jps3D::DOWNSOUTHWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({W, S, D, SW, DW, DSW}))) == dbm(vmask({W, S, D, SW, DW, DSW}))) << DSW; // DSW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({W, S, D, SW, DW, DSW}))) == dbm(vmask({W, S, D, SW, DW, DSW}))) << SHIFT_DSW; // DSW
 			break;
 		case warthog::jps3D::UPNORTHEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << NE; // NE
-			ret |= ((tiles & dbm(vmask({N, E, U, NE, UN, UE, UNE}))) == dbm(vmask({N, E, U, NE, UN, UE, UNE}))) << UNE; // UNE
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << SHIFT_NE; // NE
+			ret |= ((tiles & dbm(vmask({N, E, U, NE, UN, UE, UNE}))) == dbm(vmask({N, E, U, NE, UN, UE, UNE}))) << SHIFT_UNE; // UNE
 			break;
 		case warthog::jps3D::UPNORTHWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({N, W, U, NW, UN, UW, UNW}))) == dbm(vmask({N, W, U, NW, UN, UW, UNW}))) << UNW; // UNW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({N, W, U, NW, UN, UW, UNW}))) == dbm(vmask({N, W, U, NW, UN, UW, UNW}))) << SHIFT_UNW; // UNW
 			break;
 		case warthog::jps3D::UPSOUTHEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << US;  // US
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({E, S, U, SE, US, UE, USE}))) == dbm(vmask({E, S, U, SE, US, UE, USE}))) << USE; // USE
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << SHIFT_US;  // US
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({E, S, U, SE, US, UE, USE}))) == dbm(vmask({E, S, U, SE, US, UE, USE}))) << SHIFT_USE; // USE
 			break;
 		case warthog::jps3D::UPSOUTHWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << US;  // US
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({W, S, U, SW, US, UW, USW}))) == dbm(vmask({W, S, U, SW, US, UW, USW}))) << USW; // USW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << SHIFT_US;  // US
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({W, S, U, SW, US, UW, USW}))) == dbm(vmask({W, S, U, SW, US, UW, USW}))) << SHIFT_USW; // USW
 			break;
 		default:
-            ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-            ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-            ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-            ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-            ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << NE; // NE
-            ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({N, E, D, NE, DN, DE, DNE}))) == dbm(vmask({N, E, D, NE, DN, DE, DNE}))) << DNE; // DNE
-			ret |= ((tiles & dbm(vmask({N, W, D, NW, DN, DW, DNW}))) == dbm(vmask({N, W, D, NW, DN, DW, DNW}))) << DNW; // DNW
-			ret |= ((tiles & dbm(vmask({S, E, D, SE, DS, DE, DSE}))) == dbm(vmask({S, E, D, SE, DS, DE, DSE}))) << DSE; // DSE
-			ret |= ((tiles & dbm(vmask({W, S, D, SW, DW, DSW}))) == dbm(vmask({W, S, D, SW, DW, DSW}))) << DSW; // DSW
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << US; // US
-			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({N, E, U, NE, UN, UE, UNE}))) == dbm(vmask({N, E, U, NE, UN, UE, UNE}))) << UNE; // UNE
-			ret |= ((tiles & dbm(vmask({N, W, U, NW, UN, UW, UNW}))) == dbm(vmask({N, W, U, NW, UN, UW, UNW}))) << UNW; // UNW
-			ret |= ((tiles & dbm(vmask({E, S, U, SE, US, UE, USE}))) == dbm(vmask({E, S, U, SE, US, UE, USE}))) << USE; // USE
-			ret |= ((tiles & dbm(vmask({W, S, U, SW, US, UW, USW}))) == dbm(vmask({W, S, U, SW, US, UW, USW}))) << USW; // USW
+            ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+            ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+            ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+            ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+            ret |= ((tiles & dbm(vmask({N, E, NE}))) == dbm(vmask({N, E, NE}))) << SHIFT_NE; // NE
+            ret |= ((tiles & dbm(vmask({N, W, NW}))) == dbm(vmask({N, W, NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({E, S, SE}))) == dbm(vmask({E, S, SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({W, S, SW}))) == dbm(vmask({W, S, SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({N, D, DN}))) == dbm(vmask({N, D, DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({S, D, DS}))) == dbm(vmask({S, D, DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({E, D, DE}))) == dbm(vmask({E, D, DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({W, D, DW}))) == dbm(vmask({W, D, DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({N, E, D, NE, DN, DE, DNE}))) == dbm(vmask({N, E, D, NE, DN, DE, DNE}))) << SHIFT_DNE; // DNE
+			ret |= ((tiles & dbm(vmask({N, W, D, NW, DN, DW, DNW}))) == dbm(vmask({N, W, D, NW, DN, DW, DNW}))) << SHIFT_DNW; // DNW
+			ret |= ((tiles & dbm(vmask({S, E, D, SE, DS, DE, DSE}))) == dbm(vmask({S, E, D, SE, DS, DE, DSE}))) << SHIFT_DSE; // DSE
+			ret |= ((tiles & dbm(vmask({W, S, D, SW, DW, DSW}))) == dbm(vmask({W, S, D, SW, DW, DSW}))) << SHIFT_DSW; // DSW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({N, U, UN}))) == dbm(vmask({N, U, UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({S, U, US}))) == dbm(vmask({S, U, US}))) << SHIFT_US; // US
+			ret |= ((tiles & dbm(vmask({E, U, UE}))) == dbm(vmask({E, U, UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({W, U, UW}))) == dbm(vmask({W, U, UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({N, E, U, NE, UN, UE, UNE}))) == dbm(vmask({N, E, U, NE, UN, UE, UNE}))) << SHIFT_UNE; // UNE
+			ret |= ((tiles & dbm(vmask({N, W, U, NW, UN, UW, UNW}))) == dbm(vmask({N, W, U, NW, UN, UW, UNW}))) << SHIFT_UNW; // UNW
+			ret |= ((tiles & dbm(vmask({E, S, U, SE, US, UE, USE}))) == dbm(vmask({E, S, U, SE, US, UE, USE}))) << SHIFT_USE; // USE
+			ret |= ((tiles & dbm(vmask({W, S, U, SW, US, UW, USW}))) == dbm(vmask({W, S, U, SW, US, UW, USW}))) << SHIFT_USW; // USW
 			break;
 	}
 	return ret;
@@ -1821,183 +1821,183 @@ warthog::jps3D::compute_natural_cc(warthog::jps3D::direction d, boost::multiprec
 	switch(d)
 	{
 		case warthog::jps3D::NORTH:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
 			break;
 		case warthog::jps3D::SOUTH:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
 			break;
 		case warthog::jps3D::EAST:
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
 			break;
 		case warthog::jps3D::WEST:
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
 			break;
 		case warthog::jps3D::DOWN:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
 			break;
 		case warthog::jps3D::UP:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
 			break;
 		case warthog::jps3D::NORTHWEST:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << NW; // NW
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << SHIFT_NW; // NW
 			break;
 		case warthog::jps3D::NORTHEAST:
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << NE;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << SHIFT_NE;
 			break;
 		case warthog::jps3D::SOUTHWEST:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SW;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SHIFT_SW;
 			break;
 		case warthog::jps3D::SOUTHEAST:
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SE;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SHIFT_SE;
 			break;
 		case warthog::jps3D::DOWNNORTH:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << DN;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << SHIFT_DN;
 			break;
 		case warthog::jps3D::DOWNSOUTH:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << DS;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << SHIFT_DS;
 			break;
 		case warthog::jps3D::DOWNEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << DE;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << SHIFT_DE;
 			break;
 		case warthog::jps3D::DOWNWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << DW;
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << SHIFT_DW;
 			break;
 		case warthog::jps3D::UPNORTH:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N;
-			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << UN;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N;
+			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << SHIFT_UN;
 			break;
 		case warthog::jps3D::UPSOUTH:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S;
-			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << US;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S;
+			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << SHIFT_US;
 			break;
 		case warthog::jps3D::UPEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E;
-			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << UE;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E;
+			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << SHIFT_UE;
 			break;
 		case warthog::jps3D::UPWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U;
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W;
-			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << UW;
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U;
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W;
+			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << SHIFT_UW;
 			break;
 		case warthog::jps3D::DOWNNORTHEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << NE; // NE
-			ret |= ((tiles & dbm(vmask({DNE}))) == dbm(vmask({DNE}))) << DNE; // DNE
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << SHIFT_NE; // NE
+			ret |= ((tiles & dbm(vmask({DNE}))) == dbm(vmask({DNE}))) << SHIFT_DNE; // DNE
 			break;
 		case warthog::jps3D::DOWNNORTHWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({DNW}))) == dbm(vmask({DNW}))) << DNW; // DNW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({DNW}))) == dbm(vmask({DNW}))) << SHIFT_DNW; // DNW
 			break;
 		case warthog::jps3D::DOWNSOUTHEAST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({DSE}))) == dbm(vmask({DSE}))) << DSE; // DSE
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({DSE}))) == dbm(vmask({DSE}))) << SHIFT_DSE; // DSE
 			break;
 		case warthog::jps3D::DOWNSOUTHWEST:
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DSW}))) << DSW; // DSW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DSW}))) << SHIFT_DSW; // DSW
 			break;
 		case warthog::jps3D::UPNORTHEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << NE; // NE
-			ret |= ((tiles & dbm(vmask({UNE}))) == dbm(vmask({UNE}))) << UNE; // UNE
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << SHIFT_NE; // NE
+			ret |= ((tiles & dbm(vmask({UNE}))) == dbm(vmask({UNE}))) << SHIFT_UNE; // UNE
 			break;
 		case warthog::jps3D::UPNORTHWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({UNW}))) == dbm(vmask({UNW}))) << UNW; // UNW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({UNW}))) == dbm(vmask({UNW}))) << SHIFT_UNW; // UNW
 			break;
 		case warthog::jps3D::UPSOUTHEAST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << US;  // US
-			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({USE}))) == dbm(vmask({USE}))) << USE; // USE
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << SHIFT_US;  // US
+			ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({USE}))) == dbm(vmask({USE}))) << SHIFT_USE; // USE
 			break;
 		case warthog::jps3D::UPSOUTHWEST:
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << US;  // US
-			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({USW}))) == dbm(vmask({USW}))) << USW; // USW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << SHIFT_US;  // US
+			ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({USW}))) == dbm(vmask({USW}))) << SHIFT_USW; // USW
 			break;
 		default:
-            ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << N; // N
-            ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << S; // S
-            ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << E; // E
-            ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << W; // W
-            ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << NE; // NE
-            ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << NW; // NW
-			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SE; // SE
-			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SW; // SW
-			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << D; // D
-			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << DN; // DN
-			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << DS; // DS
-			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << DE; // DE
-			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << DW; // DW
-			ret |= ((tiles & dbm(vmask({DNE}))) == dbm(vmask({DNE}))) << DNE; // DNE
-			ret |= ((tiles & dbm(vmask({DNW}))) == dbm(vmask({DNW}))) << DNW; // DNW
-			ret |= ((tiles & dbm(vmask({DSE}))) == dbm(vmask({DSE}))) << DSE; // DSE
-			ret |= ((tiles & dbm(vmask({DSW}))) == dbm(vmask({DSW}))) << DSW; // DSW
-			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << U; // U
-			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << UN; // UN
-			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << US; // US
-			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << UE; // UE
-			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << UW; // UW
-			ret |= ((tiles & dbm(vmask({UNE}))) == dbm(vmask({UNE}))) << UNE; // UNE
-			ret |= ((tiles & dbm(vmask({UNW}))) == dbm(vmask({UNW}))) << UNW; // UNW
-			ret |= ((tiles & dbm(vmask({USE}))) == dbm(vmask({USE}))) << USE; // USE
-			ret |= ((tiles & dbm(vmask({USW}))) == dbm(vmask({USW}))) << USW; // USW
+            ret |= ((tiles & dbm(vmask({N}))) == dbm(vmask({N}))) << SHIFT_N; // N
+            ret |= ((tiles & dbm(vmask({S}))) == dbm(vmask({S}))) << SHIFT_S; // S
+            ret |= ((tiles & dbm(vmask({E}))) == dbm(vmask({E}))) << SHIFT_E; // E
+            ret |= ((tiles & dbm(vmask({W}))) == dbm(vmask({W}))) << SHIFT_W; // W
+            ret |= ((tiles & dbm(vmask({NE}))) == dbm(vmask({NE}))) << SHIFT_NE; // NE
+            ret |= ((tiles & dbm(vmask({NW}))) == dbm(vmask({NW}))) << SHIFT_NW; // NW
+			ret |= ((tiles & dbm(vmask({SE}))) == dbm(vmask({SE}))) << SHIFT_SE; // SE
+			ret |= ((tiles & dbm(vmask({SW}))) == dbm(vmask({SW}))) << SHIFT_SW; // SW
+			ret |= ((tiles & dbm(vmask({D}))) == dbm(vmask({D}))) << SHIFT_D; // D
+			ret |= ((tiles & dbm(vmask({DN}))) == dbm(vmask({DN}))) << SHIFT_DN; // DN
+			ret |= ((tiles & dbm(vmask({DS}))) == dbm(vmask({DS}))) << SHIFT_DS; // DS
+			ret |= ((tiles & dbm(vmask({DE}))) == dbm(vmask({DE}))) << SHIFT_DE; // DE
+			ret |= ((tiles & dbm(vmask({DW}))) == dbm(vmask({DW}))) << SHIFT_DW; // DW
+			ret |= ((tiles & dbm(vmask({DNE}))) == dbm(vmask({DNE}))) << SHIFT_DNE; // DNE
+			ret |= ((tiles & dbm(vmask({DNW}))) == dbm(vmask({DNW}))) << SHIFT_DNW; // DNW
+			ret |= ((tiles & dbm(vmask({DSE}))) == dbm(vmask({DSE}))) << SHIFT_DSE; // DSE
+			ret |= ((tiles & dbm(vmask({DSW}))) == dbm(vmask({DSW}))) << SHIFT_DSW; // DSW
+			ret |= ((tiles & dbm(vmask({U}))) == dbm(vmask({U}))) << SHIFT_U; // U
+			ret |= ((tiles & dbm(vmask({UN}))) == dbm(vmask({UN}))) << SHIFT_UN; // UN
+			ret |= ((tiles & dbm(vmask({US}))) == dbm(vmask({US}))) << SHIFT_US; // US
+			ret |= ((tiles & dbm(vmask({UE}))) == dbm(vmask({UE}))) << SHIFT_UE; // UE
+			ret |= ((tiles & dbm(vmask({UW}))) == dbm(vmask({UW}))) << SHIFT_UW; // UW
+			ret |= ((tiles & dbm(vmask({UNE}))) == dbm(vmask({UNE}))) << SHIFT_UNE; // UNE
+			ret |= ((tiles & dbm(vmask({UNW}))) == dbm(vmask({UNW}))) << SHIFT_UNW; // UNW
+			ret |= ((tiles & dbm(vmask({USE}))) == dbm(vmask({USE}))) << SHIFT_USE; // USE
+			ret |= ((tiles & dbm(vmask({USW}))) == dbm(vmask({USW}))) << SHIFT_USW; // USW
 			break;
 	}
 	return ret;
