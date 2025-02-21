@@ -149,7 +149,7 @@ constexpr boost::multiprecision::uint128_t
 dbm(const vmask& dir_shifts)
 {
     boost::multiprecision::uint128_t bitmask = 0;
-    for (warthog::jps3D::dmask shift : dir_shifts)
+    for (auto shift : dir_shifts)
     {
         bitmask |= ((boost::multiprecision::uint128_t)1 << (int)shift);
     }
