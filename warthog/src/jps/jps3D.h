@@ -143,6 +143,8 @@ std::vector<warthog::jps3D::dmask> vmask;
 // series of directions into a corresponding bitmask.
 // E.g. {N, W, D, UE} -> 00000000 00010000 00000001 00001001
 // Compare with jps3D.h direction enum.
+// NB: find and replace regex: (use $1 for replace)
+//      dbm\(vmask\(\{(([A-Z]){1,3}(, ([A-Z]){1,3})*)\}\)\)\)  
 constexpr boost::multiprecision::uint128_t
 dbm(const vmask& dir_shifts)
 {
