@@ -137,7 +137,7 @@ typedef enum
 } dmask;
 
 typedef
-std::vector<warthog::jps3D::dmask> vmask;
+const std::vector<warthog::jps3D::dmask> vmask;
 
 // The following constexpr function converts a 
 // series of directions into a corresponding bitmask.
@@ -149,7 +149,7 @@ constexpr boost::multiprecision::uint128_t
 dbm(const vmask& dir_shifts)
 {
     boost::multiprecision::uint128_t bitmask = 0;
-    for (auto shift : dir_shifts)
+    for (warthog::jps3D::dmask shift : dir_shifts)
     {
         bitmask |= ((boost::multiprecision::uint128_t)1 << (int)shift);
     }
