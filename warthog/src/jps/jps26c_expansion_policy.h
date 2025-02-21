@@ -81,7 +81,7 @@ class jps26c_expansion_policy : public expansion_policy
 			// and forced neighbour
 			uint32_t succ_dirs = warthog::jps3D::compute_successors(dir_c, c_tiles);
             uint32_t forced_dirs = warthog::jps3D::compute_forced(dir_c, c_tiles);
-            if(!forced_dirs) { int_jp_expanded_++; }
+            if(!forced_dirs && (parent_direction != warthog::GRID_ID_MAX)) { int_jp_expanded_++; }
 			for(uint32_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
