@@ -80,8 +80,9 @@ class jps26c_expansion_policy : public expansion_policy
 			// look for jump points in the direction of each natural
 			// and forced neighbour
 			uint32_t succ_dirs = warthog::jps3D::compute_successors(dir_c, c_tiles);
+            bool int_jp_exp = false;
             uint32_t forced_dirs = warthog::jps3D::compute_forced(dir_c, c_tiles);
-            if(!forced_dirs && (parent_direction != warthog::GRID_ID_MAX)) { int_jp_expanded_++; }
+            if(!forced_dirs && (parent_id != warthog::GRID_ID_MAX)) { int_jp_exp=true; int_jp_expanded_++; }
 			for(uint32_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
@@ -95,6 +96,7 @@ class jps26c_expansion_policy : public expansion_policy
 					jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned, int_jp);
 					jumptime_ += jumptimer.elapsed_time_nano();
 					nodes_scanned_ += nodes_scanned;
+					if(int_jp_exp) { int_jp_scanned_ += nodes_scanned; }
 
 					if(succ_id != warthog::INF32)
 					{
@@ -144,6 +146,9 @@ class jps26c_expansion_policy : public expansion_policy
 		get_nodes_scanned() { return nodes_scanned_; }
 
 		uint32_t
+		get_int_jp_scanned() { return int_jp_scanned_; }
+
+		uint32_t
 		get_int_jp_expanded() { return int_jp_expanded_; }
 
 		uint32_t
@@ -157,6 +162,7 @@ class jps26c_expansion_policy : public expansion_policy
 		{
 			nodes_scanned_ = 0;
 			jumptime_ = 0;
+			int_jp_scanned_ = 0;
             int_jp_expanded_ = 0;
             int_jp_generated_ = 0;
 		}
@@ -173,6 +179,7 @@ class jps26c_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator26c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
+		uint32_t int_jp_scanned_;
 		uint32_t int_jp_generated_;
 		uint32_t int_jp_expanded_;
 		B* bounding_policy_;
