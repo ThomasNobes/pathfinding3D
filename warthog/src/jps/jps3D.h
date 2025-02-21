@@ -137,7 +137,7 @@ typedef enum
 } dmask;
 
 typedef
-std::vector<warthog::jps3D::dmask> vmask;
+const std::vector<warthog::jps3D::dmask> vmask;
 
 // The following constexpr function converts a 
 // series of directions into a corresponding bitmask.
