@@ -28,6 +28,8 @@ struct search_metrics
         nodes_surplus_ = other.nodes_surplus_;
         nodes_reopen_ = other.nodes_reopen_;
         heap_ops_ = other.heap_ops_;
+        int_jp_expanded_ = other.int_jp_expanded_;
+        int_jp_generated_ = other.int_jp_generated_;
         lb_ = other.lb_;
         ub_ = other.ub_;
         return *this;
@@ -42,6 +44,8 @@ struct search_metrics
         nodes_surplus_ = 0;
         nodes_reopen_ = 0;
         heap_ops_ = 0;
+        int_jp_expanded_ = 0;
+        int_jp_generated_ = 0;
         lb_ = warthog::COST_MAX;
         ub_ = warthog::COST_MAX;
     }
@@ -52,6 +56,8 @@ struct search_metrics
     uint32_t nodes_surplus_;
     uint32_t nodes_reopen_;
     uint32_t heap_ops_;
+    uint32_t int_jp_expanded_;
+    uint32_t int_jp_generated_;
 
     // bounds established during the search
     warthog::cost_t lb_;

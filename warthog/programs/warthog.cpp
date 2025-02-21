@@ -441,6 +441,8 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 	{
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
+		vec.push_back(std::pair<std::string, double> ("int_jp_expanded", expander.get_int_jp_expanded()));
+		vec.push_back(std::pair<std::string, double> ("int_jp_generated", expander.get_int_jp_generated()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,

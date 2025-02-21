@@ -45,6 +45,8 @@ class jps26c_expansion_policy : public expansion_policy
 			map_ = map;
 			jpl_ = new warthog::online_jump_point_locator26c<B>(map, bounding_policy);
 			bounding_policy_ = bounding_policy;
+            int_jp_generated_ = 0;
+            int_jp_expanded_ = 0;
 			reset();
 		}
 
@@ -78,6 +80,8 @@ class jps26c_expansion_policy : public expansion_policy
 			// look for jump points in the direction of each natural
 			// and forced neighbour
 			uint32_t succ_dirs = warthog::jps3D::compute_successors(dir_c, c_tiles);
+            uint32_t forced_dirs = warthog::jps3D::compute_forced(dir_c, c_tiles);
+            if(!forced_dirs) { int_jp_expanded_++; }
 			for(uint32_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
@@ -87,7 +91,8 @@ class jps26c_expansion_policy : public expansion_policy
 					uint32_t succ_id;
 
 					jumptimer.start();
-					jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned);
+                    bool int_jp = false;
+					jpl_->jump(d, current_id, goal_id, succ_id, jumpcost, jlt, nodes_scanned, int_jp);
 					jumptime_ += jumptimer.elapsed_time_nano();
 					nodes_scanned_ += nodes_scanned;
 
@@ -95,6 +100,7 @@ class jps26c_expansion_policy : public expansion_policy
 					{
 						warthog::search_node* jp_succ = this->generate(succ_id);
 						add_neighbour(jp_succ, jumpcost);
+                        if(int_jp) { int_jp_generated_++; }
 					}
 				}
 			}
@@ -137,6 +143,12 @@ class jps26c_expansion_policy : public expansion_policy
 		uint32_t
 		get_nodes_scanned() { return nodes_scanned_; }
 
+		uint32_t
+		get_int_jp_expanded() { return int_jp_expanded_; }
+
+		uint32_t
+		get_int_jp_generated() { return int_jp_generated_; }
+
 		double
 		get_jumptime() { return jumptime_; }
 
@@ -145,6 +157,8 @@ class jps26c_expansion_policy : public expansion_policy
 		{
 			nodes_scanned_ = 0;
 			jumptime_ = 0;
+            int_jp_expanded_ = 0;
+            int_jp_generated_ = 0;
 		}
 
 		virtual inline size_t
@@ -159,6 +173,8 @@ class jps26c_expansion_policy : public expansion_policy
 		warthog::online_jump_point_locator26c<B>* jpl_;
 		double jumptime_;
 		uint32_t nodes_scanned_;
+		uint32_t int_jp_generated_;
+		uint32_t int_jp_expanded_;
 		B* bounding_policy_;
 
 		// computes the direction of travel; from a node n1
