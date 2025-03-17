@@ -337,7 +337,7 @@ class hotqueue
             top_fmax_ = 0;
         }
 
-        // insert a new element into the hotqueueu
+        // insert a new element into the hotqueue
         void
         push(warthog::search_node* val)
         {

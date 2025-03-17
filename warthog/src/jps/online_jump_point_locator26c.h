@@ -2066,8 +2066,8 @@ class online_jump_point_locator26c
 			return rmap;
 		}
 
-		// create a copy of the grid map which is rotated by 90 degrees such that the XZ plane is now the bottom of the cube
-		// and is then rotated 90 degrees in the new XY plane
+		// create a copy of the grid map which is rotated by 90 degrees counter-clockwise
+        // about the Y-axis so that the YZ plane is on the bottom.
 		// this version will be used when jumping Down or Up and North or South.
 		warthog::voxelmap*
 		create_zmap()
