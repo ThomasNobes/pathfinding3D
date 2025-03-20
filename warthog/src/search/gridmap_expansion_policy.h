@@ -39,7 +39,7 @@ class gridmap_expansion_policy : public expansion_policy
 		virtual void 
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        virtual uint32_t
+        virtual sn_id_t
         get_state(sn_id_t nid)
         {
             return map_->to_unpadded_id((uint32_t)nid);

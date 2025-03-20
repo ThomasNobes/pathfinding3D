@@ -30,7 +30,7 @@ index_to_xy(uint32_t grid_id, uint32_t mapwidth, int32_t& x, int32_t& y)
 
 // convert a one-dimensional grid index into x/y/z coordinates 
 inline void
-index_to_xyz(uint32_t grid_id, uint32_t mapwidth, uint32_t mapheight, int32_t& x, int32_t& y, int32_t& z)
+index_to_xyz(sn_id_t grid_id, uint32_t mapwidth, uint32_t mapheight, int32_t& x, int32_t& y, int32_t& z)
 {	
     z = (int32_t)(grid_id / (mapwidth * mapheight));
     int32_t a = (int32_t)(grid_id - z * mapwidth * mapheight);

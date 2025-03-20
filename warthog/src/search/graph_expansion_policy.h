@@ -182,7 +182,7 @@ class graph_expansion_policy
                 current_graph_node_ ?  current_graph_node_->out_degree() : 0; 
         }
 
-        uint32_t
+        sn_id_t
         get_state(sn_id_t node_id)
         {
             return g_->to_external_id((uint32_t)node_id);

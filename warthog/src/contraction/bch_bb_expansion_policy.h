@@ -38,7 +38,7 @@ class bch_bb_expansion_policy : public  expansion_policy
 		virtual void 
 		expand(warthog::search_node*, warthog::problem_instance*);
 
-        uint32_t
+        sn_id_t
         get_state(warthog::sn_id_t nid)
         {
             return lab_->get_ch_data()->g_->to_external_id((uint32_t)nid);

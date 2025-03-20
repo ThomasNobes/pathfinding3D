@@ -143,7 +143,7 @@ class expansion_policy
 		virtual warthog::search_node*
 		generate_target_node(warthog::problem_instance* pi) = 0;
 
-        virtual uint32_t
+        virtual sn_id_t
         get_state(sn_id_t node_id) = 0;
 
 		virtual void

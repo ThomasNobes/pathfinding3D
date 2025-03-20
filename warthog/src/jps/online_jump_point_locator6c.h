@@ -54,8 +54,8 @@ class online_jump_point_locator6c
 		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
 		void
 		jump(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, uint32_t& nodes_scanned)
 		{
 			// reset nodes scanned
@@ -97,24 +97,24 @@ class online_jump_point_locator6c
 	private:
 
 		void
-		jump_up(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_up(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 			uint32_t mapd = map_->height();
 
-			uint32_t jp_n_id;
-			uint32_t jp_s_id;
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_n_id;
+			sn_id_t jp_s_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_n_cost;
 			warthog::cost_t jp_s_cost;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
 				next_id += (mapw * mapd);
@@ -151,24 +151,24 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_down(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_down(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 			uint32_t mapd = map_->height();
 
-			uint32_t jp_n_id;
-			uint32_t jp_s_id;
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_n_id;
+			sn_id_t jp_s_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_n_cost;
 			warthog::cost_t jp_s_cost;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
 				next_id -= (mapw * mapd);
@@ -205,19 +205,19 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_north(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_north(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -260,19 +260,19 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_south(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_south(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -315,8 +315,8 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_east(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_east(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -495,8 +495,8 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_west(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_west(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};

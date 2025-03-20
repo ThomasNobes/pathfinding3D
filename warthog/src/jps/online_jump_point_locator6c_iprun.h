@@ -54,8 +54,8 @@ class online_jump_point_locator6c_iprun
 		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
 		void
 		jump(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				std::vector<uint32_t>& jpoints,
+				sn_id_t node_id, sn_id_t goal_id,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt,
                 uint32_t& nodes_scanned)
@@ -101,8 +101,8 @@ class online_jump_point_locator6c_iprun
 	private:
 
 		void
-		jump_up(uint32_t node_id, uint32_t goal_id,
-				std::vector<uint32_t>& jpoints,
+		jump_up(sn_id_t node_id, sn_id_t goal_id,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{
@@ -112,7 +112,7 @@ class online_jump_point_locator6c_iprun
 
             warthog::cost_t jumpcost = 0;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(true)
 			{
 				num_steps++;
@@ -142,8 +142,8 @@ class online_jump_point_locator6c_iprun
 		}
 
 		void
-		jump_down(uint32_t node_id, uint32_t goal_id,
-				std::vector<uint32_t>& jpoints,
+		jump_down(sn_id_t node_id, sn_id_t goal_id,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{
@@ -153,7 +153,7 @@ class online_jump_point_locator6c_iprun
 
 			warthog::cost_t jumpcost = 0;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(true)
 			{
                 jumpcost++;
@@ -185,14 +185,14 @@ class online_jump_point_locator6c_iprun
 		void
 		jump_north(uint32_t node_id, uint32_t goal_id,
                 warthog::cost_t cost_to_nodeid,
-				std::vector<uint32_t>& jpoints,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
             warthog::cost_t jumpcost = cost_to_nodeid;
 
 			// early return if the first step is invalid
@@ -240,14 +240,14 @@ class online_jump_point_locator6c_iprun
 		void
 		jump_south(uint32_t node_id, uint32_t goal_id,
                 warthog::cost_t cost_to_nodeid,
-				std::vector<uint32_t>& jpoints,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
 			uint32_t mapw = map_->width();
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
             warthog::cost_t jumpcost = cost_to_nodeid;
 
 			// early return if the first step is invalid
@@ -295,7 +295,7 @@ class online_jump_point_locator6c_iprun
 		void
 		jump_east(uint32_t node_id, uint32_t goal_id,
                 warthog::cost_t cost_to_nodeid,
-				std::vector<uint32_t>& jpoints,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{
@@ -471,7 +471,7 @@ class online_jump_point_locator6c_iprun
 		void
 		jump_west(uint32_t node_id, uint32_t goal_id,
                 warthog::cost_t cost_to_nodeid,
-				std::vector<uint32_t>& jpoints,
+				std::vector<sn_id_t>& jpoints,
 				std::vector<warthog::cost_t>& costs,
 				warthog::jl_tracker jlt)
 		{

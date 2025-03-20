@@ -123,7 +123,7 @@ class sipp_expansion_policy
             //return n->get_id() == pi->target_;
         }
 
-        uint32_t
+        sn_id_t
         get_state(warthog::sn_id_t nid)
         {
             return sipp_map_->gm_->to_unpadded_id((uint32_t)nid);

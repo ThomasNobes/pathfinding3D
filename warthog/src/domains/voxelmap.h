@@ -27,7 +27,6 @@
 namespace warthog
 {
 
-// const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
 class voxelmap
 {
 	public:
@@ -37,11 +36,11 @@ class voxelmap
 
 		// here we convert from the coordinate space of
 		// the original grid to the coordinate space of db_.
-		inline uint32_t
-		to_padded_id(uint32_t node_id)
+		inline sn_id_t
+		to_padded_id(sn_id_t node_id)
 		{
 			uint32_t z = node_id / (header_.width_ * header_.height_);
-			uint32_t flat_id = node_id - (header_.width_ * header_.height_ * z);
+			sn_id_t flat_id = node_id - (header_.width_ * header_.height_ * z);
 			return node_id +
 				// ------ padding on the current plane before this one -------
 				padded_rows_before_first_row_ * padded_width_ +    // padded rows before the actual map data starts
@@ -57,14 +56,14 @@ class voxelmap
 
 		// here we convert from the coordinate space of
 		// the original grid to the coordinate space of db_.
-		inline uint32_t
+		inline sn_id_t
 		to_padded_id(uint32_t x, uint32_t y, uint32_t z)
 		{
 			return to_padded_id(y * this->header_width() + x + z * header_width() * header_height());
 		}
 
-        inline uint32_t
-        to_unpadded_id(uint32_t padded_id)
+        inline sn_id_t
+        to_unpadded_id(sn_id_t padded_id)
         {
             uint32_t x, y, z;
             z = padded_id / (padded_width_ * padded_height_);
@@ -77,14 +76,14 @@ class voxelmap
             return y * this->header_width() + x + z * header_width() * header_height();
         }
 
-		inline uint32_t
+		inline sn_id_t
 		to_unpadded_id(uint32_t x, uint32_t y, uint32_t z)
 		{
 			return y * this->header_width() + x + z * header_width() * header_height();
 		}
 
 		inline void
-		to_unpadded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
+		to_unpadded_xyz(sn_id_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
 			z = padded_id / (padded_width_ * padded_height_);
 			int a = padded_id - (padded_width_ * padded_height_ * z);
@@ -96,7 +95,7 @@ class voxelmap
 		}
 
 		inline void
-		to_padded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
+		to_padded_xyz(sn_id_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
 			z = padded_id / (padded_width_ * padded_height_);
 			int a = padded_id - (padded_width_ * padded_height_ * z);
@@ -183,21 +182,21 @@ class voxelmap
 		// the middle row contains tile grid_id_p.
 		// the other tiles are from the row above and below grid_id_p.
 		void
-		get_neighbours_64bit(uint32_t grid_id_p, uint64_t tiles[9])
+		get_neighbours_64bit(sn_id_t grid_id_p, uint64_t tiles[9])
 		{
 			// convert grid_id_p into a 64bit db_ index.
-			uint32_t dbindex = grid_id_p >> 6;
+			sn_id_t dbindex = grid_id_p >> 6;
 
 			// compute 64bit dbword indexes for the tiles around node_id
-			uint32_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
-			uint32_t pos2 = dbindex;                                           // horiz same row (W, C, E)
-			uint32_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
-			uint32_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
-			uint32_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
-			uint32_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
-			uint32_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
-			uint32_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)
-			uint32_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
+			uint64_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
+			uint64_t pos2 = dbindex;                                           // horiz same row (W, C, E)
+			uint64_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
+			uint64_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
+			uint64_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
+			uint64_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
+			uint64_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
+			uint64_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)
+			uint64_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
 
 			// read 64bits of tile data from each of the three rows
 			tiles[0] = *((uint64_t*)(db_)+pos1);
@@ -244,8 +243,8 @@ class voxelmap
 		}
 
 		inline void
-		get_neighbours(uint32_t padded_id, uint8_t tiles[9])
-		// used to expand all neighbours in the 27 voxel box around current node
+		get_neighbours(sn_id_t padded_id, uint8_t tiles[9])
+		// used to expand the 27 immediately adjacent neighbours around the current node
 		{
 			// 1. calculate the offset for the node at index padded_id
 			// 2. convert padded_id into a dbword index.

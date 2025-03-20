@@ -160,9 +160,9 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	{
 		warthog::experiment* exp = scenmgr.get_experiment(i);
 
-		uint32_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
+		warthog::sn_id_t startid = exp->startz() * exp->mapwidth() * exp->mapheight()
 				+ exp->starty() * exp->mapwidth() + exp->startx();
-		uint32_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
+		warthog::sn_id_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;

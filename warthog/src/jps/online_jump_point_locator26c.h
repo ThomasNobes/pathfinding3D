@@ -52,8 +52,8 @@ class online_jump_point_locator26c
 		//
 		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
 		void
-		jump(warthog::jps3D::direction d, uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump(warthog::jps3D::direction d, sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, uint32_t& nodes_scanned)
 		{
 			// reset nodes scanned
@@ -156,8 +156,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_north(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -171,8 +171,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_north(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping north in the original map is the same as jumping
@@ -182,8 +182,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_south(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -197,8 +197,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_south(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping north in the original map is the same as jumping
@@ -208,8 +208,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_east(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -221,8 +221,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_east(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -417,8 +417,8 @@ class online_jump_point_locator26c
 		// analogous to ::jump_east
 		void
 		jump_west(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -429,8 +429,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_west(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -624,8 +624,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_down(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -641,8 +641,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_down(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping down in the original map is the same as jumping
@@ -653,8 +653,8 @@ class online_jump_point_locator26c
 		// analogous to ::jump_down
 		void
 		jump_up(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			// calculate a step bound according to jumplimit policy
@@ -670,8 +670,8 @@ class online_jump_point_locator26c
 
 		void
 		__jump_up(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
 			// jumping up in the original map is the same as jumping
@@ -681,8 +681,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_northeast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -691,7 +691,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t rnext_id = map_id_to_rmap_id(next_id);
 			uint32_t rgoal_id = map_id_to_rmap_id(goal_id);
@@ -723,8 +723,8 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				// uint32_t jp_id1, jp_id2;
-				uint32_t jp_id1, jp_id2;
+				// sn_id_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -743,8 +743,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_northwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -752,7 +752,7 @@ class online_jump_point_locator26c
 			bounding_policy_->update_allowed_steps(d, jlt, warthog::dirtype::DIAG2D);
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 
 			// early termination (invalid first step)
@@ -785,7 +785,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -805,8 +805,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_southeast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -815,7 +815,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 
 			// early return if the first diagonal step is invalid
@@ -849,7 +849,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -869,8 +869,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_southwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -880,7 +880,7 @@ class online_jump_point_locator26c
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
 			boost::multiprecision::uint128_t neis = 0;
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 
 			// early termination (first step is invalid)
@@ -912,7 +912,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -931,8 +931,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downnorth(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -941,7 +941,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -981,7 +981,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1000,8 +1000,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downsouth(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1010,7 +1010,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1050,7 +1050,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1069,8 +1069,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downeast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1079,7 +1079,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1115,7 +1115,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_east(warthog::jps3D::direction::EAST, next_id, goal_id, jp_id1, cost1, jlt, map_);
@@ -1134,8 +1134,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1144,7 +1144,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1180,7 +1180,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_west(warthog::jps3D::direction::WEST, next_id, goal_id, jp_id1, cost1, jlt, map_);
@@ -1199,8 +1199,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upnorth(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1209,7 +1209,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1249,7 +1249,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1268,8 +1268,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upsouth(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1278,7 +1278,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1318,7 +1318,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1337,8 +1337,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upeast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1347,7 +1347,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1383,7 +1383,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_east(warthog::jps3D::direction::EAST, next_id, goal_id, jp_id1, cost1, jlt, map_);
@@ -1402,8 +1402,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1412,7 +1412,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1448,7 +1448,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2;
+				sn_id_t jp_id1, jp_id2;
 				warthog::cost_t cost1, cost2;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_west(warthog::jps3D::direction::WEST, next_id, goal_id, jp_id1, cost1, jlt, map_);
@@ -1467,8 +1467,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downnortheast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1477,7 +1477,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1507,7 +1507,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1538,8 +1538,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downnorthwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1548,7 +1548,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1578,7 +1578,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::DOWN, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1609,8 +1609,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downsoutheast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1619,7 +1619,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1649,7 +1649,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1680,8 +1680,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_downsouthwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1690,7 +1690,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1720,7 +1720,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1751,8 +1751,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upnortheast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1761,7 +1761,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1791,7 +1791,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1822,8 +1822,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upnorthwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1832,7 +1832,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1862,7 +1862,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_north(warthog::jps3D::direction::NORTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1893,8 +1893,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upsoutheast(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1903,7 +1903,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -1933,7 +1933,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
@@ -1964,8 +1964,8 @@ class online_jump_point_locator26c
 
 		void
 		jump_upsouthwest(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint32_t num_steps = 0;
@@ -1974,7 +1974,7 @@ class online_jump_point_locator26c
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			uint32_t mapw = map_->width();
 			uint32_t maph = map_->height();
 
@@ -2004,7 +2004,7 @@ class online_jump_point_locator26c
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
-				uint32_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
+				sn_id_t jp_id1, jp_id2, jp_id3, jp_id4, jp_id5, jp_id6;
 				warthog::cost_t cost1, cost2, cost3, cost4, cost5, cost6;
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::STRAIGHT);
 				__jump_south(warthog::jps3D::direction::SOUTH, rnext_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
