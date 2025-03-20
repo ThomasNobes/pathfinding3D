@@ -51,7 +51,7 @@ class online_jump_point_locator6c_iprun
 		// search instance. If encountered, the goal node is always returned as a
 		// jump point successor.
 		//
-		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
+		// @return: the id of a jump point successor or warthog::INF64 if no jp exists.
 		void
 		jump(warthog::jps3D::direction d,
 				sn_id_t node_id, sn_id_t goal_id,
@@ -714,7 +714,7 @@ class online_jump_point_locator6c_iprun
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -728,7 +728,7 @@ class online_jump_point_locator6c_iprun
 		inline uint32_t
 		rmap_id_to_map_id(uint32_t rmapid)
 		{
-			if(rmapid == warthog::INF32) { return rmapid; }
+			if(rmapid == warthog::INF64) { return rmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -742,7 +742,7 @@ class online_jump_point_locator6c_iprun
 		inline uint32_t
 		map_id_to_zmap_id(uint32_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -756,7 +756,7 @@ class online_jump_point_locator6c_iprun
 		inline uint32_t
 		zmap_id_to_map_id(uint32_t zmapid)
 		{
-			if(zmapid == warthog::INF32) { return zmapid; }
+			if(zmapid == warthog::INF64) { return zmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;

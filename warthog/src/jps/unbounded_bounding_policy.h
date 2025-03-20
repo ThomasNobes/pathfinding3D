@@ -23,7 +23,7 @@ namespace warthog
 struct jl_tracker
 {
 	// the current jump limit
-	double jumplimit = warthog::INF32;
+	double jumplimit = warthog::INF64;
 	// define up to three heuristic-recommended
 	// directions from node n to the goal
 	warthog::jps3D::direction rec_dirs[3] = {warthog::jps3D::direction::NONE,

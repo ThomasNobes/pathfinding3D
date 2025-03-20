@@ -51,7 +51,7 @@ class online_jump_point_locator26c_iprun
 		// search instance. If encountered, the goal node is always returned as a
 		// jump point successor.
 		//
-		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
+		// @return: the id of a jump point successor or warthog::INF64 if no jp exists.
 		void
 		jump(warthog::jps3D::direction d,
 				sn_id_t node_id, sn_id_t goal_id,
@@ -215,7 +215,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_north(d, rnode_id, rgoal_id, jumpnode_id, jumpcost, jlt, rmap_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jumpnode_id = node_id - (uint32_t)(jumpcost) * map_->width();
 				jpoints.push_back(jumpnode_id);
@@ -252,7 +252,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_south(d, rnode_id, rgoal_id, jumpnode_id, jumpcost, jlt, rmap_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jumpnode_id = node_id + (uint32_t)(jumpcost) * map_->width();
 				jpoints.push_back(jumpnode_id);
@@ -289,7 +289,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_east(d, node_id, goal_id, jumpnode_id, jumpcost, jlt, map_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jpoints.push_back(jumpnode_id);
 				costs.push_back(cost_to_nodeid + jumpcost);
@@ -365,7 +365,7 @@ class online_jump_point_locator26c_iprun
 				if(deadend)
 				{
 					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF32;
+					jumpnode_id = warthog::INF64;
 					return;
 				}
 
@@ -392,7 +392,7 @@ class online_jump_point_locator26c_iprun
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we can return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -457,7 +457,7 @@ class online_jump_point_locator26c_iprun
 							jumpcost = goal_dist;
 							return;
 						}
-						jumpnode_id = warthog::INF32;
+						jumpnode_id = warthog::INF64;
 						jumpcost = jumpnode_id - node_id;
 						return;
 					}
@@ -485,7 +485,7 @@ class online_jump_point_locator26c_iprun
 				// the last traversable tile (not to the obstacle)
 				// need -1 to fix it.
 				num_steps -= (1 && num_steps);
-				jumpnode_id = warthog::INF32;
+				jumpnode_id = warthog::INF64;
 			}
 
 			// return the number of steps to reach the jump point or deadend
@@ -511,7 +511,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_west(d, node_id, goal_id, jumpnode_id, jumpcost, jlt, map_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jpoints.push_back(jumpnode_id);
 				costs.push_back(cost_to_nodeid + jumpcost);
@@ -586,7 +586,7 @@ class online_jump_point_locator26c_iprun
 					// correct here since we just inverted neis[1] and then
 					// counted leading zeroes. need -1 to fix it.
 					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF32;
+					jumpnode_id = warthog::INF64;
 					return;
 				}
 
@@ -613,7 +613,7 @@ class online_jump_point_locator26c_iprun
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we could return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -678,7 +678,7 @@ class online_jump_point_locator26c_iprun
 							jumpcost = goal_dist;
 							return;
 						}
-						jumpnode_id = warthog::INF32;
+						jumpnode_id = warthog::INF64;
 						jumpcost = node_id - jumpnode_id;
 						return;
 					}
@@ -706,7 +706,7 @@ class online_jump_point_locator26c_iprun
 				// the last traversable tile (not to the obstacle)
 				// need -1 to fix it.
 				num_steps -= (1 && num_steps);
-				jumpnode_id = warthog::INF32;
+				jumpnode_id = warthog::INF64;
 			}
 
 			// return the number of steps to reach the jump point or deadend
@@ -731,7 +731,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_down(d, znode_id, zgoal_id, jumpnode_id, jumpcost, jlt, zmap_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jumpnode_id = node_id - (uint32_t)(jumpcost) * map_->width() * map_->height();
 				jpoints.push_back(jumpnode_id);
@@ -769,7 +769,7 @@ class online_jump_point_locator26c_iprun
 
 			__jump_up(d, znode_id, zgoal_id, jumpnode_id, jumpcost, jlt, zmap_);
 
-			if(jumpnode_id != warthog::INF32)
+			if(jumpnode_id != warthog::INF64)
 			{
 				jumpnode_id = node_id + (uint32_t)(jumpcost) * map_->width() * map_->height();
 				jpoints.push_back(jumpnode_id);
@@ -801,7 +801,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -814,26 +814,26 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 1542) != 1542) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 1542) != 1542) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_northeast(
 						d, node_id, rnode_id, goal_id, rgoal_id,
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw;
 					jpoints.push_back(jp1_id);
@@ -841,7 +841,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -893,12 +893,12 @@ class online_jump_point_locator26c_iprun
 				__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jlt, map_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -927,7 +927,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -940,25 +940,25 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 771) != 771) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 771) != 771) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_northwest(
 						d, node_id, rnode_id, goal_id, rgoal_id,
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw;
 					jpoints.push_back(jp1_id);
@@ -966,7 +966,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1018,12 +1018,12 @@ class online_jump_point_locator26c_iprun
 				__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jlt, map_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1052,7 +1052,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1065,25 +1065,25 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 394752) != 394752) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 394752) != 394752) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_southeast(
 						d, node_id, rnode_id, goal_id, rgoal_id,
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw;
 					jpoints.push_back(jp1_id);
@@ -1091,7 +1091,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1143,12 +1143,12 @@ class online_jump_point_locator26c_iprun
 				__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jlt, map_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1177,7 +1177,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1190,25 +1190,25 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 197376) != 197376) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 197376) != 197376) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_southwest(
 						d, node_id, rnode_id, goal_id, rgoal_id,
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw;
 					jpoints.push_back(jp1_id);
@@ -1216,7 +1216,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1268,12 +1268,12 @@ class online_jump_point_locator26c_iprun
 				__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id1, cost1, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jlt, map_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1302,7 +1302,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1317,11 +1317,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 8623489538) != 8623489538) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 8623489538) != 8623489538) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_downnorth(
 						d, node_id, rnode_id, znode_id,
@@ -1329,14 +1329,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -1344,7 +1344,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jp2_id = node_id - (uint32_t)(jp2_cost) * mapw;
 					jpoints.push_back(jp2_id);
@@ -1401,12 +1401,12 @@ class online_jump_point_locator26c_iprun
 				__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id2, cost2, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::DOWN, jlt, warthog::dirtype::STRAIGHT);
 				__jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1435,7 +1435,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1450,11 +1450,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 2207613321728) != 2207613321728) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 2207613321728) != 2207613321728) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_downsouth(
 						d, node_id, rnode_id, znode_id,
@@ -1462,14 +1462,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -1477,7 +1477,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jp2_id = node_id + (uint32_t)(jp2_cost) * mapw;
 					jpoints.push_back(jp2_id);
@@ -1534,12 +1534,12 @@ class online_jump_point_locator26c_iprun
 				__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id2, cost2, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::DOWN, jlt, warthog::dirtype::STRAIGHT);
 				__jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1568,7 +1568,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t zgoal_id = current_zgoal_id_;
@@ -1582,11 +1582,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 25769805312) != 25769805312) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 25769805312) != 25769805312) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_downeast(
 						d, node_id, znode_id,
@@ -1594,14 +1594,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -1609,7 +1609,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1663,12 +1663,12 @@ class online_jump_point_locator26c_iprun
 				__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jlt, map_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::DOWN, jlt, warthog::dirtype::STRAIGHT);
 				__jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1697,7 +1697,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t zgoal_id = current_zgoal_id_;
@@ -1711,11 +1711,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 12884902656) != 12884902656) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 12884902656) != 12884902656) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_downwest(
 						d, node_id, znode_id,
@@ -1723,14 +1723,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id - (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -1738,7 +1738,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -1792,12 +1792,12 @@ class online_jump_point_locator26c_iprun
 				__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jlt, map_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::DOWN, jlt, warthog::dirtype::STRAIGHT);
 				__jump_down(warthog::jps3D::direction::DOWN, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1826,7 +1826,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1841,11 +1841,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 144678138029277698) != 144678138029277698) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 144678138029277698) != 144678138029277698) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_upnorth(
 						d, node_id, rnode_id, znode_id,
@@ -1853,14 +1853,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -1868,7 +1868,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jp2_id = node_id - (uint32_t)(jp2_cost) * mapw;
 					jpoints.push_back(jp2_id);
@@ -1925,12 +1925,12 @@ class online_jump_point_locator26c_iprun
 				__jump_north(warthog::jps3D::direction::NORTH, rnode_id, rgoal_id, jp_id2, cost2, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::UP, jlt, warthog::dirtype::STRAIGHT);
 				__jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -1959,7 +1959,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t rgoal_id = current_rgoal_id_;
@@ -1974,11 +1974,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & warthog::lnum_US_wc) != warthog::lnum_US_wc) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_upsouth(
 						d, node_id, rnode_id, znode_id,
@@ -1986,14 +1986,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -2001,7 +2001,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jp2_id = node_id + (uint32_t)(jp2_cost) * mapw;
 					jpoints.push_back(jp2_id);
@@ -2058,12 +2058,12 @@ class online_jump_point_locator26c_iprun
 				__jump_south(warthog::jps3D::direction::SOUTH, rnode_id, rgoal_id, jp_id2, cost2, jlt, rmap_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::UP, jlt, warthog::dirtype::STRAIGHT);
 				__jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -2092,7 +2092,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t zgoal_id = current_zgoal_id_;
@@ -2106,11 +2106,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 432345564227569152) != 432345564227569152) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 432345564227569152) != 432345564227569152) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_upeast(
 						d, node_id, znode_id,
@@ -2118,14 +2118,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -2133,7 +2133,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -2187,12 +2187,12 @@ class online_jump_point_locator26c_iprun
 				__jump_east(warthog::jps3D::direction::EAST, node_id, goal_id, jp_id2, cost2, jlt, map_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::UP, jlt, warthog::dirtype::STRAIGHT);
 				__jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -2221,7 +2221,7 @@ class online_jump_point_locator26c_iprun
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
 			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
-			jp3_id = warthog::INF32;
+			jp3_id = warthog::INF64;
 
 			sn_id_t goal_id = current_goal_id_;
 			sn_id_t zgoal_id = current_zgoal_id_;
@@ -2235,11 +2235,11 @@ class online_jump_point_locator26c_iprun
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis & 216172782113784576) != 216172782113784576) { jumpnode_id = warthog::INF32; jumpcost = 0; blocked = false; return; }
+			if((neis & 216172782113784576) != 216172782113784576) { jumpnode_id = warthog::INF64; jumpcost = 0; blocked = false; return; }
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF32 && jl_flag)
+			while(node_id != warthog::INF64 && jl_flag)
 			{
 				__jump_upwest(
 						d, node_id, znode_id,
@@ -2247,14 +2247,14 @@ class online_jump_point_locator26c_iprun
 						jumpnode_id, jumpcost, jlt, jl_flag,
 						jp1_id, jp1_cost, jp2_id, jp2_cost, jp3_id);
 
-				if(jp3_id != warthog::INF32)
+				if(jp3_id != warthog::INF64)
 				{
 					jpoints.push_back(jp3_id);
 					costs.push_back(cost_to_nodeid + jumpcost);
 					break;
 				}
 
-				if(jp1_id != warthog::INF32)
+				if(jp1_id != warthog::INF64)
 				{
 					jp1_id = node_id + (uint32_t)(jp1_cost) * mapw * maph;
 					jpoints.push_back(jp1_id);
@@ -2262,7 +2262,7 @@ class online_jump_point_locator26c_iprun
 					if(jp2_cost == 0) { break; } // no corner cutting
 				}
 
-				if(jp2_id != warthog::INF32)
+				if(jp2_id != warthog::INF64)
 				{
 					jpoints.push_back(jp2_id);
 					costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
@@ -2316,12 +2316,12 @@ class online_jump_point_locator26c_iprun
 				__jump_west(warthog::jps3D::direction::WEST, node_id, goal_id, jp_id2, cost2, jlt, map_);
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::UP, jlt, warthog::dirtype::STRAIGHT);
 				__jump_up(warthog::jps3D::direction::UP, znode_id, zgoal_id, jp_id1, cost1, jlt, zmap_);
-				if((jp_id1 & jp_id2) != warthog::INF32) { break; }
+				if((jp_id1 & jp_id2) != warthog::INF64) { break; }
 
 				// couldn't move in a straight dir; next step is an obstacle
 				if(!((uint64_t)cost1 && (uint64_t)cost2))
 				{
-					node_id = jp_id1 = jp_id2 = warthog::INF32;
+					node_id = jp_id1 = jp_id2 = warthog::INF64;
 					break;
 				}
 
@@ -2395,7 +2395,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2467,7 +2467,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2539,7 +2539,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2611,7 +2611,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2683,7 +2683,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2755,7 +2755,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2827,7 +2827,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2899,7 +2899,7 @@ class online_jump_point_locator26c_iprun
 				// couldn't move in any lessor straight or diagonal; node_id is an obstacle
 				if(!(block1 && block2 && block3 && block4 && block5 && block6))
 				{
-					node_id = warthog::INF32;
+					node_id = warthog::INF64;
 					break;
 				}
 
@@ -2984,7 +2984,7 @@ class online_jump_point_locator26c_iprun
 		inline uint32_t
 		map_id_to_rmap_id(uint32_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -2998,7 +2998,7 @@ class online_jump_point_locator26c_iprun
 		inline uint32_t
 		rmap_id_to_map_id(uint32_t rmapid)
 		{
-			if(rmapid == warthog::INF32) { return rmapid; }
+			if(rmapid == warthog::INF64) { return rmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -3012,7 +3012,7 @@ class online_jump_point_locator26c_iprun
 		inline uint32_t
 		map_id_to_zmap_id(uint32_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -3026,7 +3026,7 @@ class online_jump_point_locator26c_iprun
 		inline uint32_t
 		zmap_id_to_map_id(uint32_t zmapid)
 		{
-			if(zmapid == warthog::INF32) { return zmapid; }
+			if(zmapid == warthog::INF64) { return zmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;

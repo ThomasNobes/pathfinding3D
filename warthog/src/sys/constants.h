@@ -41,6 +41,7 @@ namespace warthog
     static const int32_t ONE = 100000;
 
     static const uint32_t INF32 = UINT32_MAX; // indicates uninitialised or undefined values 
+    static const uint64_t INF64 = UINT64_MAX; // indicates uninitialised or undefined values 
     static const uint64_t INFTY = UINT64_MAX; // indicates uninitialised or undefined values 
 
     typedef double cost_t;

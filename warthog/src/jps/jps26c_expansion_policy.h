@@ -91,7 +91,7 @@ class jps26c_expansion_policy : public expansion_policy
 					jumptime_ += jumptimer.elapsed_time_nano();
 					nodes_scanned_ += nodes_scanned;
 
-					if(succ_id != warthog::INF32)
+					if(succ_id != warthog::INF64)
 					{
 						warthog::search_node* jp_succ = this->generate(succ_id);
 						add_neighbour(jp_succ, jumpcost);
