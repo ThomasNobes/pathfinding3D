@@ -23,7 +23,7 @@ namespace warthog
 struct jl_tracker
 {
 	// the current jump limit
-	double jumplimit = warthog::INF32;
+	double jumplimit = warthog::INF64;
 	// define up to three heuristic-recommended
 	// directions from node n to the goal
 	warthog::jps3D::direction rec_dirs[3] = {warthog::jps3D::direction::NONE,
@@ -50,7 +50,7 @@ class unbounded_bounding_policy
 		~unbounded_bounding_policy() {}
 
 		inline void
-		expansion_update(uint32_t current_id, uint32_t goal_id,
+		expansion_update(sn_id_t current_id, sn_id_t goal_id,
 				warthog::jl_tracker& jlt) {}
 
 		inline bool

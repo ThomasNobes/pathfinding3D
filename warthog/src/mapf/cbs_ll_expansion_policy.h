@@ -78,7 +78,7 @@ class cbs_ll_expansion_policy
         void
         get_xy(warthog::sn_id_t nid, int32_t& x, int32_t& y);
 
-        uint32_t
+        sn_id_t
         get_state(warthog::sn_id_t nid)
         {
             return map_->to_unpadded_id((uint32_t)nid);

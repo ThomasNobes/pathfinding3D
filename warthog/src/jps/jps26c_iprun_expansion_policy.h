@@ -64,12 +64,12 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 			jp_ids_.clear();
 			jp_costs_.clear();
 			warthog::timer jumptimer;
-			uint32_t nodes_scanned = 0;
+			uint64_t nodes_scanned = 0;
 
 			// compute the direction of travel used to reach the current node.
-			uint32_t goal_id = (uint32_t)problem->target_;
-			uint32_t parent_id = (uint32_t)current->get_parent();
-			uint32_t current_id = (uint32_t)current->get_id();
+			sn_id_t goal_id = problem->target_;
+			sn_id_t parent_id = current->get_parent();
+			sn_id_t current_id = current->get_id();
 			warthog::jps3D::direction dir_c =
 				this->compute_direction(parent_id, current_id);
 
@@ -98,7 +98,7 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 
 			for(uint32_t i = 0; i < jp_ids_.size(); i++)
 			{
-				uint32_t jp_id = jp_ids_.at(i);
+				sn_id_t jp_id = jp_ids_.at(i);
 				warthog::cost_t jp_cost = jp_costs_.at(i);
 
 				warthog::search_node* mynode = generate(jp_id);
@@ -106,26 +106,26 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 			}
 		}
 
-        uint32_t
+        sn_id_t
         get_state(warthog::sn_id_t nid)
         {
-            return map_->to_unpadded_id((uint32_t)nid);
+            return map_->to_unpadded_id(nid);
         }
 
 		void
 		print_node(warthog::search_node* n, std::ostream& out)
 		{
 			int32_t x, y, z;
-            map_->to_unpadded_xyz((uint32_t)n->get_id(), (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
+            map_->to_unpadded_xyz(n->get_id(), (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
             out << "(" << x << ", " << y << ", " << z << ")...";
         }
 
 		warthog::search_node*
 		generate_start_node(warthog::problem_instance* pi)
 		{
-			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
-			if((uint32_t)pi->start_ >= max_id) { return 0; }
-			uint32_t padded_id = map_->to_padded_id((uint32_t)pi->start_);
+			sn_id_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
+			if((sn_id_t)pi->start_ >= max_id) { return 0; }
+			sn_id_t padded_id = map_->to_padded_id((sn_id_t)pi->start_);
 			if(map_->get_label(padded_id) == 0) { return 0; }
 			return generate(padded_id);
 		}
@@ -133,14 +133,14 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 		warthog::search_node*
 		generate_target_node(warthog::problem_instance* pi)
 		{
-			uint32_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
-			if((uint32_t)pi->target_ >= max_id) { return 0; }
-			uint32_t padded_id = map_->to_padded_id((uint32_t)pi->target_);
+			sn_id_t max_id = map_->header_width() * map_->header_height() * map_->header_depth();
+			if((sn_id_t)pi->target_ >= max_id) { return 0; }
+			sn_id_t padded_id = map_->to_padded_id((sn_id_t)pi->target_);
 			if(map_->get_label(padded_id) == 0) { return 0; }
 			return generate(padded_id);
 		}
 
-		uint32_t
+		uint64_t
 		get_nodes_scanned() { return nodes_scanned_; }
 
 		double
@@ -163,18 +163,18 @@ class jps26c_iprun_expansion_policy : public expansion_policy
 	private:
 		warthog::voxelmap* map_;
 		warthog::online_jump_point_locator26c_iprun<B>* jpl_;
-		std::vector<uint32_t> jp_ids_;
+		std::vector<sn_id_t> jp_ids_;
 		std::vector<warthog::cost_t> jp_costs_;
 		double jumptime_;
-		uint32_t nodes_scanned_;
+		uint64_t nodes_scanned_;
 		B* bounding_policy_;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.
 		inline warthog::jps3D::direction
-		compute_direction(uint32_t n1_id, uint32_t n2_id)
+		compute_direction(sn_id_t n1_id, sn_id_t n2_id)
 		{
-			if(n1_id == warthog::GRID_ID_MAX) { return warthog::jps3D::NONE; }
+			if(n1_id == warthog::SN_ID_MAX) { return warthog::jps3D::NONE; }
 
 			int32_t x, y, z, x2, y2, z2;
 			warthog::helpers::index_to_xyz(n1_id, map_->width(), map_->height(), x, y, z);

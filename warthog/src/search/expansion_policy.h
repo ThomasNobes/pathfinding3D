@@ -72,7 +72,7 @@ class expansion_policy
 		// NB: also adjust the current neighbour index such that the
 		// subsequent call to ::next will return the nth+1 neighbour.
 		inline void
-		get_successor(uint32_t which, warthog::search_node*& ret, double& cost)
+		get_successor(sn_id_t which, warthog::search_node*& ret, double& cost)
 		{
 			if(which < neis_->size())
 			{
@@ -143,7 +143,7 @@ class expansion_policy
 		virtual warthog::search_node*
 		generate_target_node(warthog::problem_instance* pi) = 0;
 
-        virtual uint32_t
+        virtual sn_id_t
         get_state(sn_id_t node_id) = 0;
 
 		virtual void
@@ -190,7 +190,7 @@ class expansion_policy
 		}
 
 		// return the index associated with the successor ::n()
-		inline uint32_t
+		inline sn_id_t
 		get_current_successor_index() { return current_; }
 
 	private:
@@ -209,7 +209,7 @@ class expansion_policy
 		warthog::mem::node_pool* nodepool_;
 		//std::vector<neighbour_record>* neis_;
 		arraylist<neighbour_record>* neis_;
-		uint32_t current_;
+		sn_id_t current_;
 		size_t nodes_pool_size_;
 };
 

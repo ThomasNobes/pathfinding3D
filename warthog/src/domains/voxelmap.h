@@ -27,7 +27,6 @@
 namespace warthog
 {
 
-// const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
 class voxelmap
 {
 	public:
@@ -37,11 +36,11 @@ class voxelmap
 
 		// here we convert from the coordinate space of
 		// the original grid to the coordinate space of db_.
-		inline uint32_t
-		to_padded_id(uint32_t node_id)
+		inline sn_id_t
+		to_padded_id(sn_id_t node_id)
 		{
 			uint32_t z = node_id / (header_.width_ * header_.height_);
-			uint32_t flat_id = node_id - (header_.width_ * header_.height_ * z);
+			sn_id_t flat_id = node_id - (header_.width_ * header_.height_ * z);
 			return node_id +
 				// ------ padding on the current plane before this one -------
 				padded_rows_before_first_row_ * padded_width_ +    // padded rows before the actual map data starts
@@ -57,14 +56,14 @@ class voxelmap
 
 		// here we convert from the coordinate space of
 		// the original grid to the coordinate space of db_.
-		inline uint32_t
+		inline sn_id_t
 		to_padded_id(uint32_t x, uint32_t y, uint32_t z)
 		{
 			return to_padded_id(y * this->header_width() + x + z * header_width() * header_height());
 		}
 
-        inline uint32_t
-        to_unpadded_id(uint32_t padded_id)
+        inline sn_id_t
+        to_unpadded_id(sn_id_t padded_id)
         {
             uint32_t x, y, z;
             z = padded_id / (padded_width_ * padded_height_);
@@ -77,14 +76,14 @@ class voxelmap
             return y * this->header_width() + x + z * header_width() * header_height();
         }
 
-		inline uint32_t
+		inline sn_id_t
 		to_unpadded_id(uint32_t x, uint32_t y, uint32_t z)
 		{
 			return y * this->header_width() + x + z * header_width() * header_height();
 		}
 
 		inline void
-		to_unpadded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
+		to_unpadded_xyz(sn_id_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
 			z = padded_id / (padded_width_ * padded_height_);
 			int a = padded_id - (padded_width_ * padded_height_ * z);
@@ -96,7 +95,7 @@ class voxelmap
 		}
 
 		inline void
-		to_padded_xyz(uint32_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
+		to_padded_xyz(sn_id_t padded_id, uint32_t& x, uint32_t& y, uint32_t& z)
 		{
 			z = padded_id / (padded_width_ * padded_height_);
 			int a = padded_id - (padded_width_ * padded_height_ * z);
@@ -183,21 +182,21 @@ class voxelmap
 		// the middle row contains tile grid_id_p.
 		// the other tiles are from the row above and below grid_id_p.
 		void
-		get_neighbours_64bit(uint32_t grid_id_p, uint64_t tiles[9])
+		get_neighbours_64bit(sn_id_t grid_id_p, uint64_t tiles[9])
 		{
 			// convert grid_id_p into a 64bit db_ index.
-			uint32_t dbindex = grid_id_p >> 6;
+			sn_id_t dbindex = grid_id_p >> 6;
 
 			// compute 64bit dbword indexes for the tiles around node_id
-			uint32_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
-			uint32_t pos2 = dbindex;                                           // horiz same row (W, C, E)
-			uint32_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
-			uint32_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
-			uint32_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
-			uint32_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
-			uint32_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
-			uint32_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)
-			uint32_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
+			uint64_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
+			uint64_t pos2 = dbindex;                                           // horiz same row (W, C, E)
+			uint64_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
+			uint64_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
+			uint64_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
+			uint64_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
+			uint64_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
+			uint64_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)
+			uint64_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
 
 			// read 64bits of tile data from each of the three rows
 			tiles[0] = *((uint64_t*)(db_)+pos1);
@@ -219,61 +218,61 @@ class voxelmap
 		// lowest positions of the byte.
 		// position :0 is the nei in direction NW, :1 is N and :2 is NE
 		inline void
-		get_neighbours_rectilinear(uint32_t padded_id, uint8_t tiles[5])
+		get_neighbours_rectilinear(sn_id_t padded_id, uint8_t tiles[5])
 		// neighbours w/ recti-linear movement
 		{
 			// 1. calculate the offset for the node at index padded_id
 			// 2. convert padded_id into a dbword index.
-			uint32_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
-			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift down id by number of required bits to read a dbword
+			uint64_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
+			uint64_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift down id by number of required bits to read a dbword
 
 			// compute dbword indexes for tiles..
-			uint32_t pos1 = dbindex - dbwidth_;                    // immediately above horiz (N)
-			uint32_t pos2 = dbindex;                                // in the same row (W, E)
-			uint32_t pos3 = dbindex + dbwidth_;                    // immediately below horiz (S)
-			uint32_t pos4 = dbindex - (dbwidth_ * dbheight_);      // immediately above vert (Down)
-			uint32_t pos5 = dbindex + (dbwidth_ * dbheight_);      // immediately above vert (Up)
+			uint64_t pos1 = dbindex - dbwidth_;                    // immediately above horiz (N)
+			uint64_t pos2 = dbindex;                                // in the same row (W, E)
+			uint64_t pos3 = dbindex + dbwidth_;                    // immediately below horiz (S)
+			uint64_t pos4 = dbindex - (dbwidth_ * dbheight_);      // immediately above vert (Down)
+			uint64_t pos5 = dbindex + (dbwidth_ * dbheight_);      // immediately above vert (Up)
 
 			// read from the byte just before node_id and shift down until the
 			// nei adjacent to node_id is in the lowest position
-			tiles[0] = (uint8_t)(*((uint32_t*)(db_+(pos1-1))) >> (bit_offset+7));
-			tiles[1] = (uint8_t)(*((uint32_t*)(db_+(pos2-1))) >> (bit_offset+7));
-			tiles[2] = (uint8_t)(*((uint32_t*)(db_+(pos3-1))) >> (bit_offset+7));
-			tiles[3] = (uint8_t)(*((uint32_t*)(db_+(pos4-1))) >> (bit_offset+7));
-			tiles[4] = (uint8_t)(*((uint32_t*)(db_+(pos5-1))) >> (bit_offset+7));
+			tiles[0] = (uint8_t)(*((uint64_t*)(db_+(pos1-1))) >> (bit_offset+7));
+			tiles[1] = (uint8_t)(*((uint64_t*)(db_+(pos2-1))) >> (bit_offset+7));
+			tiles[2] = (uint8_t)(*((uint64_t*)(db_+(pos3-1))) >> (bit_offset+7));
+			tiles[3] = (uint8_t)(*((uint64_t*)(db_+(pos4-1))) >> (bit_offset+7));
+			tiles[4] = (uint8_t)(*((uint64_t*)(db_+(pos5-1))) >> (bit_offset+7));
 		}
 
 		inline void
-		get_neighbours(uint32_t padded_id, uint8_t tiles[9])
-		// used to expand all neighbours in the 27 voxel box around current node
+		get_neighbours(sn_id_t padded_id, uint8_t tiles[9])
+		// used to expand the 27 immediately adjacent neighbours around the current node
 		{
 			// 1. calculate the offset for the node at index padded_id
 			// 2. convert padded_id into a dbword index.
-			uint32_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
-			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift down id by number of required bits to read a dbword
+			uint64_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
+			uint64_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift down id by number of required bits to read a dbword
 
 			// compute dbword indexes for tiles..
-			uint32_t pos1 = dbindex - dbwidth_;                                // horiz row above (NW, N, NE)
-			uint32_t pos2 = dbindex;                                            // horiz same row (W, C, E)
-			uint32_t pos3 = dbindex + dbwidth_;                                // horiz row below (SW, S, SE)
-			uint32_t pos4 = dbindex - (dbwidth_ * dbheight_) - dbwidth_;      // plane below, horiz row above (DNW, DN, DNE)
-			uint32_t pos5 = dbindex - (dbwidth_ * dbheight_);                  // plane below, horiz same row (DW, D, DE)
-			uint32_t pos6 = dbindex - (dbwidth_ * dbheight_) + dbwidth_;      // plane below, horiz row below (DSW, DS, DSE)
-			uint32_t pos7 = dbindex + (dbwidth_ * dbheight_) - dbwidth_;      // plane above, horiz row above (UNW, UN, UNE)
-			uint32_t pos8 = dbindex + (dbwidth_ * dbheight_);                  // plane above, horiz same row (UW, U, UE)
-			uint32_t pos9 = dbindex + (dbwidth_ * dbheight_) + dbwidth_;      // plane above, horiz row below (USW, US, USE)
+			uint64_t pos1 = dbindex - dbwidth_;                                // horiz row above (NW, N, NE)
+			uint64_t pos2 = dbindex;                                            // horiz same row (W, C, E)
+			uint64_t pos3 = dbindex + dbwidth_;                                // horiz row below (SW, S, SE)
+			uint64_t pos4 = dbindex - (dbwidth_ * dbheight_) - dbwidth_;      // plane below, horiz row above (DNW, DN, DNE)
+			uint64_t pos5 = dbindex - (dbwidth_ * dbheight_);                  // plane below, horiz same row (DW, D, DE)
+			uint64_t pos6 = dbindex - (dbwidth_ * dbheight_) + dbwidth_;      // plane below, horiz row below (DSW, DS, DSE)
+			uint64_t pos7 = dbindex + (dbwidth_ * dbheight_) - dbwidth_;      // plane above, horiz row above (UNW, UN, UNE)
+			uint64_t pos8 = dbindex + (dbwidth_ * dbheight_);                  // plane above, horiz same row (UW, U, UE)
+			uint64_t pos9 = dbindex + (dbwidth_ * dbheight_) + dbwidth_;      // plane above, horiz row below (USW, US, USE)
 
 			// read from the byte just before node_id and shift down until the
 			// nei adjacent to node_id is in the lowest position
-			tiles[0] = (uint8_t)(*((uint32_t*)(db_+(pos1-1))) >> (bit_offset+7));
-			tiles[1] = (uint8_t)(*((uint32_t*)(db_+(pos2-1))) >> (bit_offset+7));
-			tiles[2] = (uint8_t)(*((uint32_t*)(db_+(pos3-1))) >> (bit_offset+7));
-			tiles[3] = (uint8_t)(*((uint32_t*)(db_+(pos4-1))) >> (bit_offset+7));
-			tiles[4] = (uint8_t)(*((uint32_t*)(db_+(pos5-1))) >> (bit_offset+7));
-			tiles[5] = (uint8_t)(*((uint32_t*)(db_+(pos6-1))) >> (bit_offset+7));
-			tiles[6] = (uint8_t)(*((uint32_t*)(db_+(pos7-1))) >> (bit_offset+7));
-			tiles[7] = (uint8_t)(*((uint32_t*)(db_+(pos8-1))) >> (bit_offset+7));
-			tiles[8] = (uint8_t)(*((uint32_t*)(db_+(pos9-1))) >> (bit_offset+7));
+			tiles[0] = (uint8_t)(*((uint64_t*)(db_+(pos1-1))) >> (bit_offset+7));
+			tiles[1] = (uint8_t)(*((uint64_t*)(db_+(pos2-1))) >> (bit_offset+7));
+			tiles[2] = (uint8_t)(*((uint64_t*)(db_+(pos3-1))) >> (bit_offset+7));
+			tiles[3] = (uint8_t)(*((uint64_t*)(db_+(pos4-1))) >> (bit_offset+7));
+			tiles[4] = (uint8_t)(*((uint64_t*)(db_+(pos5-1))) >> (bit_offset+7));
+			tiles[5] = (uint8_t)(*((uint64_t*)(db_+(pos6-1))) >> (bit_offset+7));
+			tiles[6] = (uint8_t)(*((uint64_t*)(db_+(pos7-1))) >> (bit_offset+7));
+			tiles[7] = (uint8_t)(*((uint64_t*)(db_+(pos8-1))) >> (bit_offset+7));
+			tiles[8] = (uint8_t)(*((uint64_t*)(db_+(pos9-1))) >> (bit_offset+7));
 		}
 
 		// get the label associated with the padded coordinate pair (x, y, z)
@@ -284,12 +283,12 @@ class voxelmap
 		}
 
 		inline warthog::dbword
-		get_label(uint32_t padded_id)
+		get_label(sn_id_t padded_id)
 		{
 			// now we can fetch the label
 			warthog::dbword bitmask = 1;
 			bitmask <<= (padded_id & warthog::DBWORD_BITS_MASK);
-			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
+			sn_id_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
 			if(dbindex > max_id_) { return 0; }
 			return (db_[dbindex] & bitmask) != 0;
 		}
@@ -302,11 +301,11 @@ class voxelmap
 		}
 
 		inline void
-		set_label(uint32_t padded_id, bool label)
+		set_label(sn_id_t padded_id, bool label)
 		{
 			warthog::dbword bitmask =
 				(1 << (padded_id & warthog::DBWORD_BITS_MASK));
-			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
+			sn_id_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
 			if(dbindex > max_id_) { return; }
 
 			if(label)
@@ -412,7 +411,7 @@ class voxelmap
 		uint32_t padded_rows_after_last_row_;
 		uint32_t padded_planes_before_first_plane_;
 		uint32_t padded_planes_after_last_plane_;
-		uint32_t max_id_;
+		uint64_t max_id_;
 		uint32_t num_obstacles_ = 0;
 
 		voxelmap(const warthog::voxelmap& other) {}

@@ -55,7 +55,7 @@ class vl_gridmap_expansion_policy : public expansion_policy
                 sizeof(*this) + map_->mem();
 		}
 
-        uint32_t
+        sn_id_t
         get_state(sn_id_t nid)
         {
             return map_->to_unpadded_id(nid);

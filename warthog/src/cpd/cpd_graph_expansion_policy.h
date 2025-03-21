@@ -39,7 +39,7 @@ class cpd_graph_expansion_policy  : public expansion_policy
         virtual warthog::search_node*
         generate_target_node(warthog::problem_instance* pi);
 
-        uint32_t
+        sn_id_t
         get_state(warthog::sn_id_t nid)
         {
             return oracle_->get_graph()->to_external_id((uint32_t)nid);

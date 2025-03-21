@@ -98,12 +98,10 @@ warthog::scenario_manager::generate_single_experiment(warthog::gridmap* map)
     warthog::solution sol;
 	astar.get_path(pi, sol);
 
-	if(sol.sum_of_edge_costs_ == warthog::INF32)
+	if(sol.sum_of_edge_costs_ == warthog::INF32 || sol.sum_of_edge_costs_ == warthog::INF64)
 	{
-	//	std::cout << " no path;" <<std::endl;
 		return 0;
 	}
-	//std::cout << " found path;" << std::endl;
 		
 	uint32_t x1, x2, y1, y2;
 	map->to_unpadded_xy(id1,x1,y1);

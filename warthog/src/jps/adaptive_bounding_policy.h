@@ -52,7 +52,7 @@ class adaptive_bounding_policy
 		~adaptive_bounding_policy() {}
 
 		void
-		expansion_update(uint32_t current_id, uint32_t goal_id, warthog::jl_tracker& jlt)
+		expansion_update(sn_id_t current_id, sn_id_t goal_id, warthog::jl_tracker& jlt)
 		{
 			current_id_ = current_id;
 			goal_id_ = goal_id;
@@ -212,7 +212,7 @@ class adaptive_bounding_policy
 		{
 			// penalty arr is indexed first by recommended direction,
 			// then second by current direction of travel
-			if(rec_d == warthog::jps3D::NONE) { return warthog::INF32; }
+			if(rec_d == warthog::jps3D::NONE) { return warthog::INF64; }
 			else { return penalty_arr_[get_dir_ind(rec_d)][get_dir_ind(curr_d)]; }
 		}
 

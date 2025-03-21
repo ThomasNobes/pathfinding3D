@@ -51,12 +51,12 @@ class online_jump_point_locator6c
 		// search instance. If encountered, the goal node is always returned as a
 		// jump point successor.
 		//
-		// @return: the id of a jump point successor or warthog::INF32 if no jp exists.
+		// @return: the id of a jump point successor or warthog::INF64 if no jp exists.
 		void
 		jump(warthog::jps3D::direction d,
-				uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
-				warthog::jl_tracker jlt, uint32_t& nodes_scanned)
+				sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
+				warthog::jl_tracker jlt, uint64_t& nodes_scanned)
 		{
 			// reset nodes scanned
 			nodes_scanned_ = 0;
@@ -86,7 +86,7 @@ class online_jump_point_locator6c
 			nodes_scanned = nodes_scanned_;
 		}
 
-		uint32_t
+		uint64_t
 		mem()
 		{
 			return sizeof(this) +
@@ -97,24 +97,24 @@ class online_jump_point_locator6c
 	private:
 
 		void
-		jump_up(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_up(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
+			uint64_t mapd = map_->height();
 
-			uint32_t jp_n_id;
-			uint32_t jp_s_id;
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_n_id;
+			sn_id_t jp_s_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_n_cost;
 			warthog::cost_t jp_s_cost;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
 				next_id += (mapw * mapd);
@@ -122,24 +122,24 @@ class online_jump_point_locator6c
 
 				// verify the next location is traversable
 				if(!map_->get_label(next_id))
-				{ next_id = warthog::INF32; break; }
+				{ next_id = warthog::INF64; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
-				if(jp_e_id != warthog::INF32) { break; }
+				if(jp_e_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
-				if(jp_w_id != warthog::INF32) { break; }
+				if(jp_w_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
-				if(jp_n_id != warthog::INF32) { break; }
+				if(jp_n_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
-				if(jp_s_id != warthog::INF32) { break; }
+				if(jp_s_id != warthog::INF64) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = next_id;
@@ -147,28 +147,28 @@ class online_jump_point_locator6c
 
 			// adjust num_steps if we stopped due to a deadend
 			// (we return the distance to the last traversable tile)
-			num_steps -= (1 * (next_id == warthog::INF32));
+			num_steps -= (1 * (next_id == warthog::INF64));
 		}
 
 		void
-		jump_down(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_down(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
+			uint64_t mapd = map_->height();
 
-			uint32_t jp_n_id;
-			uint32_t jp_s_id;
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_n_id;
+			sn_id_t jp_s_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_n_cost;
 			warthog::cost_t jp_s_cost;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
 				next_id -= (mapw * mapd);
@@ -176,24 +176,24 @@ class online_jump_point_locator6c
 
 				// verify the next location is traversable
 				if(!map_->get_label(next_id))
-				{ next_id = warthog::INF32; break; }
+				{ next_id = warthog::INF64; break; }
 
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
-				if(jp_e_id != warthog::INF32) { break; }
+				if(jp_e_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
-				if(jp_w_id != warthog::INF32) { break; }
+				if(jp_w_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::NORTH,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_north(next_id, goal_id, jp_n_id, jp_n_cost, jlt);
-				if(jp_n_id != warthog::INF32) { break; }
+				if(jp_n_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_south(next_id, goal_id, jp_s_id, jp_s_cost, jlt);
-				if(jp_s_id != warthog::INF32) { break; }
+				if(jp_s_id != warthog::INF64) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = next_id;
@@ -201,29 +201,29 @@ class online_jump_point_locator6c
 
 			// adjust num_steps if we stopped due to a deadend
 			// (we return the distance to the last traversable tile)
-			num_steps -= (1 * (next_id == warthog::INF32));
+			num_steps -= (1 * (next_id == warthog::INF64));
 		}
 
 		void
-		jump_north(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_north(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
 
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
 			map_->get_neighbours(next_id, (uint8_t*)&neis);
-			if((neis & 514) != 514) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+			if((neis & 514) != 514) { jumpnode_id = warthog::INF64; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
@@ -232,7 +232,7 @@ class online_jump_point_locator6c
 
 				// verify the next location is traversable
 				if(!map_->get_label(next_id))
-				{ next_id = warthog::INF32; break; }
+				{ next_id = warthog::INF64; break; }
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -244,11 +244,11 @@ class online_jump_point_locator6c
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
-				if(jp_e_id != warthog::INF32) { break; }
+				if(jp_e_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
-				if(jp_w_id != warthog::INF32) { break; }
+				if(jp_w_id != warthog::INF64) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = next_id;
@@ -256,29 +256,29 @@ class online_jump_point_locator6c
 
 			// adjust num_steps if we stopped due to a deadend
 			// (we return the distance to the last traversable tile)
-			num_steps -= (1 * (next_id == warthog::INF32));
+			num_steps -= (1 * (next_id == warthog::INF64));
 		}
 
 		void
-		jump_south(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_south(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
 
-			uint32_t jp_w_id;
-			uint32_t jp_e_id;
+			sn_id_t jp_w_id;
+			sn_id_t jp_e_id;
 			warthog::cost_t jp_w_cost;
 			warthog::cost_t jp_e_cost;
 
-			uint32_t next_id = node_id;
+			sn_id_t next_id = node_id;
 
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
 			map_->get_neighbours(next_id, (uint8_t*)&neis);
-			if((neis & 131584) != 131584) { jumpnode_id = warthog::INF32; jumpcost=0; return; }
+			if((neis & 131584) != 131584) { jumpnode_id = warthog::INF64; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
 			{
@@ -287,7 +287,7 @@ class online_jump_point_locator6c
 
 				// verify the next location is traversable
 				if(!map_->get_label(next_id))
-				{ next_id = warthog::INF32; break; }
+				{ next_id = warthog::INF64; break; }
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -299,11 +299,11 @@ class online_jump_point_locator6c
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::EAST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_east(next_id, goal_id, jp_e_id, jp_e_cost, jlt);
-				if(jp_e_id != warthog::INF32) { break; }
+				if(jp_e_id != warthog::INF64) { break; }
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST,
 					jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jp_w_id, jp_w_cost, jlt);
-				if(jp_w_id != warthog::INF32) { break; }
+				if(jp_w_id != warthog::INF64) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = next_id;
@@ -311,12 +311,12 @@ class online_jump_point_locator6c
 
 			// adjust num_steps if we stopped due to a deadend
 			// (we return the distance to the last traversable tile)
-			num_steps -= (1 * (next_id == warthog::INF32));
+			num_steps -= (1 * (next_id == warthog::INF64));
 		}
 
 		void
-		jump_east(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_east(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -331,7 +331,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint32_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & 63;
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -360,10 +360,10 @@ class online_jump_point_locator6c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				int stop_pos = __builtin_ctzll(stop_bits);
-				uint32_t num_steps = (stop_pos - bit_offset);
+				uint64_t num_steps = (stop_pos - bit_offset);
 
 				// don't jump over the target
-				uint32_t goal_dist = goal_id - node_id;
+				uint64_t goal_dist = goal_id - node_id;
 				if(num_steps > goal_dist)
 				{
 					jumpnode_id = goal_id;
@@ -376,7 +376,7 @@ class online_jump_point_locator6c
 				if(deadend)
 				{
 					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF32;
+					jumpnode_id = warthog::INF64;
 					return;
 				}
 
@@ -386,8 +386,8 @@ class online_jump_point_locator6c
 			}
 
 			// don't jump over the target
-			uint32_t goal_dist = goal_id - node_id;
-			uint32_t num_steps = 64 - bit_offset;
+			uint64_t goal_dist = goal_id - node_id;
+			uint64_t num_steps = 64 - bit_offset;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -403,7 +403,7 @@ class online_jump_point_locator6c
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we can return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -459,7 +459,7 @@ class online_jump_point_locator6c
 							jumpcost = goal_dist;
 							return;
 						}
-						jumpnode_id = warthog::INF32;
+						jumpnode_id = warthog::INF64;
 						jumpcost = jumpnode_id - node_id;
 						return;
 					}
@@ -487,7 +487,7 @@ class online_jump_point_locator6c
 				// the last traversable tile (not to the obstacle)
 				// need -1 to fix it.
 				num_steps -= (1 && num_steps);
-				jumpnode_id = warthog::INF32;
+				jumpnode_id = warthog::INF64;
 			}
 
 			// return the number of steps to reach the jump point or deadend
@@ -495,8 +495,8 @@ class online_jump_point_locator6c
 		}
 
 		void
-		jump_west(uint32_t node_id, uint32_t goal_id,
-				uint32_t& jumpnode_id, warthog::cost_t& jumpcost,
+		jump_west(sn_id_t node_id, sn_id_t goal_id,
+				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -511,7 +511,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint32_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & 63;
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -540,10 +540,10 @@ class online_jump_point_locator6c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				uint64_t stop_pos = __builtin_clzll(stop_bits);
-				uint32_t num_steps = (stop_pos - (63 - bit_offset));
+				uint64_t num_steps = (stop_pos - (63 - bit_offset));
 
 				// don't jump over the target
-				uint32_t goal_dist = node_id - goal_id;
+				uint64_t goal_dist = node_id - goal_id;
 				if(num_steps > goal_dist)
 				{
 					jumpnode_id = goal_id;
@@ -559,7 +559,7 @@ class online_jump_point_locator6c
 					// correct here since we just inverted neis[1] and then
 					// counted leading zeroes. need -1 to fix it.
 					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF32;
+					jumpnode_id = warthog::INF64;
 					return;
 				}
 
@@ -569,8 +569,8 @@ class online_jump_point_locator6c
 			}
 
 			// don't jump over the target
-			uint32_t goal_dist = node_id - goal_id;
-			uint32_t num_steps = bit_offset + 1;
+			uint64_t goal_dist = node_id - goal_id;
+			uint64_t num_steps = bit_offset + 1;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -586,7 +586,7 @@ class online_jump_point_locator6c
 				// NB: need to check that the last node in the current window
 				// is free. Otherwise we could return a "jump point" at the edge
 				// of the jumplimit outside of the map
-				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF32; }
+				if(map_->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
 				jumpcost = num_steps;
 				return;
 			}
@@ -642,7 +642,7 @@ class online_jump_point_locator6c
 							jumpcost = goal_dist;
 							return;
 						}
-						jumpnode_id = warthog::INF32;
+						jumpnode_id = warthog::INF64;
 						jumpcost = node_id - jumpnode_id;
 						return;
 					}
@@ -670,7 +670,7 @@ class online_jump_point_locator6c
 				// the last traversable tile (not to the obstacle)
 				// need -1 to fix it.
 				num_steps -= (1 && num_steps);
-				jumpnode_id = warthog::INF32;
+				jumpnode_id = warthog::INF64;
 			}
 
 			// return the number of steps to reach the jump point or deadend
@@ -683,25 +683,25 @@ class online_jump_point_locator6c
 		warthog::voxelmap*
 		create_rmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
-			uint32_t rmaph = mapw;
-			uint32_t rmapw = maph;
-			uint32_t rmapd = mapd;
+			uint64_t mapd = map_->header_depth();
+			uint64_t mapw = map_->header_width();
+			uint64_t maph = map_->header_height();
+			uint64_t rmaph = mapw;
+			uint64_t rmapw = maph;
+			uint64_t rmapd = mapd;
 			warthog::voxelmap* rmap = new warthog::voxelmap(rmapw, rmaph, rmapd);
 
-			for (uint32_t z = 0; z < mapd; z++)
+			for (uint64_t z = 0; z < mapd; z++)
 			{
-				for(uint32_t x = 0; x < mapw; x++)
+				for(uint64_t x = 0; x < mapw; x++)
 				{
-					for(uint32_t y = 0; y < maph; y++)
+					for(uint64_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-						uint32_t rx = ((rmapw-1) - y);
-						uint32_t ry = x;
-						uint32_t rz = z;
-						uint32_t rid = rmap->to_padded_id(rx, ry, rz);
+						uint64_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint64_t rx = ((rmapw-1) - y);
+						uint64_t ry = x;
+						uint64_t rz = z;
+						uint64_t rid = rmap->to_padded_id(rx, ry, rz);
 						rmap->set_label(rid, label);
 					}
 				}
@@ -716,26 +716,26 @@ class online_jump_point_locator6c
 		warthog::voxelmap*
 		create_zmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
+			uint64_t mapd = map_->header_depth();
+			uint64_t mapw = map_->header_width();
+			uint64_t maph = map_->header_height();
 			// we swap the map depth and width
-			uint32_t zmaph = maph;
-			uint32_t zmapw = mapd;
-			uint32_t zmapd = mapw;
+			uint64_t zmaph = maph;
+			uint64_t zmapw = mapd;
+			uint64_t zmapd = mapw;
 			warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
 
-			for (uint32_t z = 0; z < mapd; z++)
+			for (uint64_t z = 0; z < mapd; z++)
 			{
-				for(uint32_t x = 0; x < mapw; x++)
+				for(uint64_t x = 0; x < mapw; x++)
 				{
-					for(uint32_t y = 0; y < maph; y++)
+					for(uint64_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-						uint32_t rx = z;
-						uint32_t ry = y;
-						uint32_t rz = x;
-						uint32_t rid = zmap->to_padded_id(rx, ry, rz);
+						uint64_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint64_t rx = z;
+						uint64_t ry = y;
+						uint64_t rz = x;
+						uint64_t rid = zmap->to_padded_id(rx, ry, rz);
 						zmap->set_label(rid, label);
 					}
 				}
@@ -744,10 +744,10 @@ class online_jump_point_locator6c
 			return zmap;
 		}
 
-		inline uint32_t
-		map_id_to_rmap_id(uint32_t mapid)
+		inline uint64_t
+		map_id_to_rmap_id(uint64_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -758,10 +758,10 @@ class online_jump_point_locator6c
 			return rmap_->to_padded_id(rx, ry, rz);
 		}
 
-		inline uint32_t
-		rmap_id_to_map_id(uint32_t rmapid)
+		inline uint64_t
+		rmap_id_to_map_id(uint64_t rmapid)
 		{
-			if(rmapid == warthog::INF32) { return rmapid; }
+			if(rmapid == warthog::INF64) { return rmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -772,10 +772,10 @@ class online_jump_point_locator6c
 			return map_->to_padded_id(x, y, z);
 		}
 
-		inline uint32_t
-		map_id_to_zmap_id(uint32_t mapid)
+		inline uint64_t
+		map_id_to_zmap_id(uint64_t mapid)
 		{
-			if(mapid == warthog::INF32) { return mapid; }
+			if(mapid == warthog::INF64) { return mapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -786,10 +786,10 @@ class online_jump_point_locator6c
 			return zmap_->to_padded_id(rx, ry, rz);
 		}
 
-		inline uint32_t
-		zmap_id_to_map_id(uint32_t zmapid)
+		inline uint64_t
+		zmap_id_to_map_id(uint64_t zmapid)
 		{
-			if(zmapid == warthog::INF32) { return zmapid; }
+			if(zmapid == warthog::INF64) { return zmapid; }
 
 			uint32_t x, y, z;
 			uint32_t rx, ry, rz;
@@ -804,7 +804,7 @@ class online_jump_point_locator6c
 		warthog::voxelmap* rmap_;
 		warthog::voxelmap* zmap_;
 
-		uint32_t nodes_scanned_;
+		uint64_t nodes_scanned_;
 
 		B* bounding_policy_;
 };

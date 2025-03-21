@@ -368,7 +368,7 @@ class hotqueue
                 // set priority to inf if the node has been generated,
                 // but not yet on open.
                 totsize_++;
-                val->set_priority(warthog::INF32);
+                val->set_priority(warthog::INF64);
                 buckets_.push(val, weight_, val_f);
             }
         }
