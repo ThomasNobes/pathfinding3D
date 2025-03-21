@@ -181,34 +181,77 @@ class voxelmap
 		// fetches a contiguous set of tiles from three adjacent rows.
 		// the middle row contains tile grid_id_p.
 		// the other tiles are from the row above and below grid_id_p.
-		void
+		inline void
 		get_neighbours_64bit(sn_id_t grid_id_p, uint64_t tiles[9])
 		{
-			// convert grid_id_p into a 64bit db_ index.
-			sn_id_t dbindex = grid_id_p >> 6;
+            // 1. calculate the dbword offset for the node at index padded_id
+			// 2. convert padded_id into a dbword index.
+			uint64_t bit_offset = (grid_id_p & warthog::DBWORD_BITS_MASK);
+			uint64_t dbindex = grid_id_p >> warthog::LOG2_DBWORD_BITS;
 
-			// compute 64bit dbword indexes for the tiles around node_id
-			uint64_t pos1 = dbindex - dbwidth64_;                              // horiz row above (NW, N, NE)
-			uint64_t pos2 = dbindex;                                           // horiz same row (W, C, E)
-			uint64_t pos3 = dbindex + dbwidth64_;                              // horiz row below (SW, S, SE)
-			uint64_t pos4 = dbindex - (dbwidth64_ * dbheight_) - dbwidth64_;   // plane below, horiz row above (DNW, DN, DNE)
-			uint64_t pos5 = dbindex - (dbwidth64_ * dbheight_);                // plane below, horiz same row (DW, D, DE)
-			uint64_t pos6 = dbindex - (dbwidth64_ * dbheight_) + dbwidth64_;   // plane below, horiz row below (DSW, DS, DSE)
-			uint64_t pos7 = dbindex + (dbwidth64_ * dbheight_) - dbwidth64_;   // plane above, horiz row above (UNW, UN, UNE)
-			uint64_t pos8 = dbindex + (dbwidth64_ * dbheight_);                // plane above, horiz same row (UW, U, UE)
-			uint64_t pos9 = dbindex + (dbwidth64_ * dbheight_) + dbwidth64_;   // plane above, horiz row below (USW, US, USE)
+			// compute dbword indexes for tiles
+			uint64_t pos1 = dbindex - dbwidth_;                                // horiz row above (NW, N, NE)
+			uint64_t pos2 = dbindex;                                            // horiz same row (W, C, E)
+			uint64_t pos3 = dbindex + dbwidth_;                                // horiz row below (SW, S, SE)
+			uint64_t pos4 = dbindex - (dbwidth_ * dbheight_) - dbwidth_;      // plane below, horiz row above (DNW, DN, DNE)
+			uint64_t pos5 = dbindex - (dbwidth_ * dbheight_);                  // plane below, horiz same row (DW, D, DE)
+			uint64_t pos6 = dbindex - (dbwidth_ * dbheight_) + dbwidth_;      // plane below, horiz row below (DSW, DS, DSE)
+			uint64_t pos7 = dbindex + (dbwidth_ * dbheight_) - dbwidth_;      // plane above, horiz row above (UNW, UN, UNE)
+			uint64_t pos8 = dbindex + (dbwidth_ * dbheight_);                  // plane above, horiz same row (UW, U, UE)
+			uint64_t pos9 = dbindex + (dbwidth_ * dbheight_) + dbwidth_;      // plane above, horiz row below (USW, US, USE)
 
-			// read 64bits of tile data from each of the three rows
-			tiles[0] = *((uint64_t*)(db_)+pos1);
-			tiles[1] = *((uint64_t*)(db_)+pos2);
-			tiles[2] = *((uint64_t*)(db_)+pos3);
-			tiles[3] = *((uint64_t*)(db_)+pos4);
-			tiles[4] = *((uint64_t*)(db_)+pos5);
-			tiles[5] = *((uint64_t*)(db_)+pos6);
-			tiles[6] = *((uint64_t*)(db_)+pos7);
-			tiles[7] = *((uint64_t*)(db_)+pos8);
-			tiles[8] = *((uint64_t*)(db_)+pos9);
+			// read 32bits of memory; padded_id is in the
+			// lowest bit position of tiles[1]
+			tiles[0] = (uint64_t)(*((uint64_t*)(db_+pos1)) >> (bit_offset));
+			tiles[1] = (uint64_t)(*((uint64_t*)(db_+pos2)) >> (bit_offset));
+			tiles[2] = (uint64_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset));
+			tiles[3] = (uint64_t)(*((uint64_t*)(db_+pos4)) >> (bit_offset));
+			tiles[4] = (uint64_t)(*((uint64_t*)(db_+pos5)) >> (bit_offset));
+			tiles[5] = (uint64_t)(*((uint64_t*)(db_+pos6)) >> (bit_offset));
+			tiles[6] = (uint64_t)(*((uint64_t*)(db_+pos7)) >> (bit_offset));
+			tiles[7] = (uint64_t)(*((uint64_t*)(db_+pos8)) >> (bit_offset));
+			tiles[8] = (uint64_t)(*((uint64_t*)(db_+pos9)) >> (bit_offset));
 		}
+
+        // similar to get_neighbours_32bit but padded_id is placed into the
+		// upper bit of the return value. this variant is useful when jumping
+		// toward smaller memory addresses (i.e. west instead of east).
+		inline void
+		get_neighbours_upper_64bit(sn_id_t grid_id_p, uint64_t tiles[9])
+		{
+			// 1. calculate the dbword offset for the node at index padded_id
+			// 2. convert padded_id into a dbword index.
+			uint64_t bit_offset = (grid_id_p & warthog::DBWORD_BITS_MASK);
+			uint64_t dbindex = grid_id_p >> warthog::LOG2_DBWORD_BITS;
+
+			// start reading from a prior index. this way everything
+			// up to padded_id is cached.
+			dbindex -= (64 / DBWORD_BITS);
+
+			// compute dbword indexes for tiles..
+			uint32_t pos1 = dbindex - dbwidth_;                                // horiz row above (NW, N, NE)
+			uint32_t pos2 = dbindex;                                            // horiz same row (W, C, E)
+			uint32_t pos3 = dbindex + dbwidth_;                                // horiz row below (SW, S, SE)
+			uint32_t pos4 = dbindex - (dbwidth_ * dbheight_) - dbwidth_;      // plane below, horiz row above (DNW, DN, DNE)
+			uint32_t pos5 = dbindex - (dbwidth_ * dbheight_);                  // plane below, horiz same row (DW, D, DE)
+			uint32_t pos6 = dbindex - (dbwidth_ * dbheight_) + dbwidth_;      // plane below, horiz row below (DSW, DS, DSE)
+			uint32_t pos7 = dbindex + (dbwidth_ * dbheight_) - dbwidth_;      // plane above, horiz row above (UNW, UN, UNE)
+			uint32_t pos8 = dbindex + (dbwidth_ * dbheight_);                  // plane above, horiz same row (UW, U, UE)
+			uint32_t pos9 = dbindex + (dbwidth_ * dbheight_) + dbwidth_;      // plane above, horiz row below (USW, US, USE)
+
+			// read 32bits of memory; padded_id is in the
+			// highest bit position of tiles[1]
+			tiles[0] = (uint64_t)(*((uint64_t*)(db_+pos1)) >> (bit_offset+1));
+			tiles[1] = (uint64_t)(*((uint64_t*)(db_+pos2)) >> (bit_offset+1));
+			tiles[2] = (uint64_t)(*((uint64_t*)(db_+pos3)) >> (bit_offset+1));
+			tiles[3] = (uint64_t)(*((uint64_t*)(db_+pos4)) >> (bit_offset+1));
+			tiles[4] = (uint64_t)(*((uint64_t*)(db_+pos5)) >> (bit_offset+1));
+			tiles[5] = (uint64_t)(*((uint64_t*)(db_+pos6)) >> (bit_offset+1));
+			tiles[6] = (uint64_t)(*((uint64_t*)(db_+pos7)) >> (bit_offset+1));
+			tiles[7] = (uint64_t)(*((uint64_t*)(db_+pos8)) >> (bit_offset+1));
+			tiles[8] = (uint64_t)(*((uint64_t*)(db_+pos9)) >> (bit_offset+1));
+		}
+
 
 		// get the immediately adjacent neighbours of @param node_id
 		// neighbours from the row above node_id are stored in
@@ -398,7 +441,6 @@ class voxelmap
 		char filename_[256];
 
 		uint32_t dbwidth_;
-		uint32_t dbwidth64_;
 		uint32_t dbheight_;
 		uint32_t dbdepth_;
 		uint32_t db_size_;
