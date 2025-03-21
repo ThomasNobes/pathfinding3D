@@ -22,7 +22,7 @@ class search_node
 		search_node(warthog::sn_id_t id = warthog::SN_ID_MAX) :
             id_(id), parent_id_(warthog::SN_ID_MAX),
             g_(warthog::COST_MAX), f_(warthog::COST_MAX), ub_(warthog::COST_MAX),
-            status_(0), priority_(warthog::INF32), search_number_(UINT32_MAX)
+            status_(0), priority_(warthog::INF32), search_number_(UINT64_MAX)
 		{
 			refcount_++;
 		}
@@ -31,7 +31,7 @@ class search_node
 		{ refcount_--; }
 
 		inline void
-		init(uint32_t search_number,
+		init(sn_id_t search_number,
              warthog::sn_id_t parent_id,
              warthog::cost_t g,
              warthog::cost_t f,
@@ -45,12 +45,12 @@ class search_node
             status_ = false;
 		}
 
-		inline uint32_t
+		inline sn_id_t
 		get_search_number() const 
         { return search_number_; }
 
         inline void
-        set_search_number(uint32_t search_number)
+        set_search_number(sn_id_t search_number)
         { search_number_ = search_number; }
 
 		inline warthog::sn_id_t
@@ -231,7 +231,7 @@ class search_node
         uint8_t status_; // open or closed
 		uint32_t priority_; // expansion priority
 
-		uint32_t search_number_;
+		sn_id_t search_number_;
         static uint32_t refcount_;
 };
 

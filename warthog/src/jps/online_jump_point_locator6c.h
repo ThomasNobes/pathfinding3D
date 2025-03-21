@@ -56,7 +56,7 @@ class online_jump_point_locator6c
 		jump(warthog::jps3D::direction d,
 				sn_id_t node_id, sn_id_t goal_id,
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
-				warthog::jl_tracker jlt, uint32_t& nodes_scanned)
+				warthog::jl_tracker jlt, uint64_t& nodes_scanned)
 		{
 			// reset nodes scanned
 			nodes_scanned_ = 0;
@@ -86,7 +86,7 @@ class online_jump_point_locator6c
 			nodes_scanned = nodes_scanned_;
 		}
 
-		uint32_t
+		uint64_t
 		mem()
 		{
 			return sizeof(this) +
@@ -101,9 +101,9 @@ class online_jump_point_locator6c
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
+			uint64_t mapd = map_->height();
 
 			sn_id_t jp_n_id;
 			sn_id_t jp_s_id;
@@ -155,9 +155,9 @@ class online_jump_point_locator6c
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
-			uint32_t mapd = map_->height();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
+			uint64_t mapd = map_->height();
 
 			sn_id_t jp_n_id;
 			sn_id_t jp_s_id;
@@ -209,8 +209,8 @@ class online_jump_point_locator6c
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
 
 			sn_id_t jp_w_id;
 			sn_id_t jp_e_id;
@@ -264,8 +264,8 @@ class online_jump_point_locator6c
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt)
 		{
-			uint32_t num_steps = 0;
-			uint32_t mapw = map_->width();
+			uint64_t num_steps = 0;
+			uint64_t mapw = map_->width();
 
 			sn_id_t jp_w_id;
 			sn_id_t jp_e_id;
@@ -331,7 +331,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint32_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & 63;
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -360,10 +360,10 @@ class online_jump_point_locator6c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				int stop_pos = __builtin_ctzll(stop_bits);
-				uint32_t num_steps = (stop_pos - bit_offset);
+				uint64_t num_steps = (stop_pos - bit_offset);
 
 				// don't jump over the target
-				uint32_t goal_dist = goal_id - node_id;
+				uint64_t goal_dist = goal_id - node_id;
 				if(num_steps > goal_dist)
 				{
 					jumpnode_id = goal_id;
@@ -386,8 +386,8 @@ class online_jump_point_locator6c
 			}
 
 			// don't jump over the target
-			uint32_t goal_dist = goal_id - node_id;
-			uint32_t num_steps = 64 - bit_offset;
+			uint64_t goal_dist = goal_id - node_id;
+			uint64_t num_steps = 64 - bit_offset;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -511,7 +511,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint32_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & 63;
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -540,10 +540,10 @@ class online_jump_point_locator6c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				uint64_t stop_pos = __builtin_clzll(stop_bits);
-				uint32_t num_steps = (stop_pos - (63 - bit_offset));
+				uint64_t num_steps = (stop_pos - (63 - bit_offset));
 
 				// don't jump over the target
-				uint32_t goal_dist = node_id - goal_id;
+				uint64_t goal_dist = node_id - goal_id;
 				if(num_steps > goal_dist)
 				{
 					jumpnode_id = goal_id;
@@ -569,8 +569,8 @@ class online_jump_point_locator6c
 			}
 
 			// don't jump over the target
-			uint32_t goal_dist = node_id - goal_id;
-			uint32_t num_steps = bit_offset + 1;
+			uint64_t goal_dist = node_id - goal_id;
+			uint64_t num_steps = bit_offset + 1;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -683,25 +683,25 @@ class online_jump_point_locator6c
 		warthog::voxelmap*
 		create_rmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
-			uint32_t rmaph = mapw;
-			uint32_t rmapw = maph;
-			uint32_t rmapd = mapd;
+			uint64_t mapd = map_->header_depth();
+			uint64_t mapw = map_->header_width();
+			uint64_t maph = map_->header_height();
+			uint64_t rmaph = mapw;
+			uint64_t rmapw = maph;
+			uint64_t rmapd = mapd;
 			warthog::voxelmap* rmap = new warthog::voxelmap(rmapw, rmaph, rmapd);
 
-			for (uint32_t z = 0; z < mapd; z++)
+			for (uint64_t z = 0; z < mapd; z++)
 			{
-				for(uint32_t x = 0; x < mapw; x++)
+				for(uint64_t x = 0; x < mapw; x++)
 				{
-					for(uint32_t y = 0; y < maph; y++)
+					for(uint64_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-						uint32_t rx = ((rmapw-1) - y);
-						uint32_t ry = x;
-						uint32_t rz = z;
-						uint32_t rid = rmap->to_padded_id(rx, ry, rz);
+						uint64_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint64_t rx = ((rmapw-1) - y);
+						uint64_t ry = x;
+						uint64_t rz = z;
+						uint64_t rid = rmap->to_padded_id(rx, ry, rz);
 						rmap->set_label(rid, label);
 					}
 				}
@@ -716,26 +716,26 @@ class online_jump_point_locator6c
 		warthog::voxelmap*
 		create_zmap()
 		{
-			uint32_t mapd = map_->header_depth();
-			uint32_t mapw = map_->header_width();
-			uint32_t maph = map_->header_height();
+			uint64_t mapd = map_->header_depth();
+			uint64_t mapw = map_->header_width();
+			uint64_t maph = map_->header_height();
 			// we swap the map depth and width
-			uint32_t zmaph = maph;
-			uint32_t zmapw = mapd;
-			uint32_t zmapd = mapw;
+			uint64_t zmaph = maph;
+			uint64_t zmapw = mapd;
+			uint64_t zmapd = mapw;
 			warthog::voxelmap* zmap = new warthog::voxelmap(zmapw, zmaph, zmapd);
 
-			for (uint32_t z = 0; z < mapd; z++)
+			for (uint64_t z = 0; z < mapd; z++)
 			{
-				for(uint32_t x = 0; x < mapw; x++)
+				for(uint64_t x = 0; x < mapw; x++)
 				{
-					for(uint32_t y = 0; y < maph; y++)
+					for(uint64_t y = 0; y < maph; y++)
 					{
-						uint32_t label = map_->get_label(map_->to_padded_id(x, y, z));
-						uint32_t rx = z;
-						uint32_t ry = y;
-						uint32_t rz = x;
-						uint32_t rid = zmap->to_padded_id(rx, ry, rz);
+						uint64_t label = map_->get_label(map_->to_padded_id(x, y, z));
+						uint64_t rx = z;
+						uint64_t ry = y;
+						uint64_t rz = x;
+						uint64_t rid = zmap->to_padded_id(rx, ry, rz);
 						zmap->set_label(rid, label);
 					}
 				}
@@ -744,8 +744,8 @@ class online_jump_point_locator6c
 			return zmap;
 		}
 
-		inline uint32_t
-		map_id_to_rmap_id(uint32_t mapid)
+		inline uint64_t
+		map_id_to_rmap_id(uint64_t mapid)
 		{
 			if(mapid == warthog::INF64) { return mapid; }
 
@@ -758,8 +758,8 @@ class online_jump_point_locator6c
 			return rmap_->to_padded_id(rx, ry, rz);
 		}
 
-		inline uint32_t
-		rmap_id_to_map_id(uint32_t rmapid)
+		inline uint64_t
+		rmap_id_to_map_id(uint64_t rmapid)
 		{
 			if(rmapid == warthog::INF64) { return rmapid; }
 
@@ -772,8 +772,8 @@ class online_jump_point_locator6c
 			return map_->to_padded_id(x, y, z);
 		}
 
-		inline uint32_t
-		map_id_to_zmap_id(uint32_t mapid)
+		inline uint64_t
+		map_id_to_zmap_id(uint64_t mapid)
 		{
 			if(mapid == warthog::INF64) { return mapid; }
 
@@ -786,8 +786,8 @@ class online_jump_point_locator6c
 			return zmap_->to_padded_id(rx, ry, rz);
 		}
 
-		inline uint32_t
-		zmap_id_to_map_id(uint32_t zmapid)
+		inline uint64_t
+		zmap_id_to_map_id(uint64_t zmapid)
 		{
 			if(zmapid == warthog::INF64) { return zmapid; }
 
@@ -804,7 +804,7 @@ class online_jump_point_locator6c
 		warthog::voxelmap* rmap_;
 		warthog::voxelmap* zmap_;
 
-		uint32_t nodes_scanned_;
+		uint64_t nodes_scanned_;
 
 		B* bounding_policy_;
 };

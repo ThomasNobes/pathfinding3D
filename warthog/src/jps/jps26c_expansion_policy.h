@@ -58,7 +58,7 @@ class jps26c_expansion_policy : public expansion_policy
 		{
 			reset();
 			warthog::timer jumptimer;
-			uint32_t nodes_scanned = 0;
+			uint64_t nodes_scanned = 0;
 
 			// compute the direction of travel used to reach the current node.
 			sn_id_t goal_id = problem->target_;
@@ -110,7 +110,7 @@ class jps26c_expansion_policy : public expansion_policy
 		print_node(warthog::search_node* n, std::ostream& out)
 		{
 			int32_t x, y, z;
-            map_->to_unpadded_xyz((uint32_t)n->get_id(), (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
+            map_->to_unpadded_xyz(n->get_id(), (uint32_t&)x, (uint32_t&)y, (uint32_t&)z);
             out << "(" << x << ", " << y << ", " << z << ")...";
         }
 
@@ -134,7 +134,7 @@ class jps26c_expansion_policy : public expansion_policy
 			return generate(padded_id);
 		}
 
-		uint32_t
+		uint64_t
 		get_nodes_scanned() { return nodes_scanned_; }
 
 		double
@@ -158,7 +158,7 @@ class jps26c_expansion_policy : public expansion_policy
 		warthog::voxelmap* map_;
 		warthog::online_jump_point_locator26c<B>* jpl_;
 		double jumptime_;
-		uint32_t nodes_scanned_;
+		uint64_t nodes_scanned_;
 		B* bounding_policy_;
 
 		// computes the direction of travel; from a node n1

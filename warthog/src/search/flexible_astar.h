@@ -195,7 +195,7 @@ class flexible_astar: public warthog::search
 
 			open_->push(start);
 
-			listener_->generate_node(0, start, 0, UINT32_MAX);
+			listener_->generate_node(0, start, 0, UINT64_MAX);
 
 			#ifndef NDEBUG
 			if(pi->verbose_) { pi->print(std::cerr); std:: cerr << "\n";}

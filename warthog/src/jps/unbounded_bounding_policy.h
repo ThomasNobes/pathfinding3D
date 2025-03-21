@@ -50,7 +50,7 @@ class unbounded_bounding_policy
 		~unbounded_bounding_policy() {}
 
 		inline void
-		expansion_update(uint32_t current_id, uint32_t goal_id,
+		expansion_update(sn_id_t current_id, sn_id_t goal_id,
 				warthog::jl_tracker& jlt) {}
 
 		inline bool
