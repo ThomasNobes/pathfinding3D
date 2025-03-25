@@ -19,6 +19,8 @@ namespace warthog
     static const sn_id_t SN_ID_MAX = UINT64_MAX;
     static const uint32_t GRID_ID_MAX = (uint32_t)warthog::SN_ID_MAX;
     static const sn_id_t NO_PARENT = SN_ID_MAX;
+    
+    static const uint64_t STRIDE = 64; // JPS stride length (how many bits we read in at a time)
 
 	// each node in a weighted grid map uses sizeof(dbword) memory.
 	// in a uniform-cost grid map each dbword is a contiguous set
@@ -26,9 +28,9 @@ namespace warthog
 	typedef uint8_t dbword;
 
 	// gridmap constants
-	static const uint32_t DBWORD_BITS = sizeof(warthog::dbword)*8;
-	static const uint32_t DBWORD_BITS_MASK = (warthog::DBWORD_BITS-1);
-	static const uint32_t LOG2_DBWORD_BITS = static_cast<uint32_t>(ceil(log10(warthog::DBWORD_BITS) / log10(2)));
+	static const uint64_t DBWORD_BITS = sizeof(warthog::dbword)*8;
+	static const uint64_t DBWORD_BITS_MASK = (warthog::DBWORD_BITS-1);
+	static const uint64_t LOG2_DBWORD_BITS = static_cast<uint64_t>(ceil(log10(warthog::DBWORD_BITS) / log10(2)));
 
 	// search and sort constants
 	static const double DBL_ONE = 1.0f;

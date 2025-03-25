@@ -331,7 +331,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint64_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & (STRIDE - 1);
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -350,7 +350,7 @@ class online_jump_point_locator6c
 			uint64_t deadend_bits = ~neis[1];
 			deadend_bits &= ~((1LL << bit_offset)-1);
 
-			nodes_scanned_ += 64 - bit_offset;
+			nodes_scanned_ += STRIDE - bit_offset;
 
 			// stop jumping if any forced or deadend locations are found
 			uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -387,7 +387,7 @@ class online_jump_point_locator6c
 
 			// don't jump over the target
 			uint64_t goal_dist = goal_id - node_id;
-			uint64_t num_steps = 64 - bit_offset;
+			uint64_t num_steps = STRIDE - bit_offset;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -416,10 +416,10 @@ class online_jump_point_locator6c
 				// forced neighbours might occur across
 				// 64bit boundaries. to check for these we keep the
 				// high-byte of the previous set of neighbours
-				uint64_t high_ra = neis[0] >> 63;
-				uint64_t high_rb = neis[2] >> 63;
-				uint64_t high_pb = neis[4] >> 63;
-				uint64_t high_pa = neis[7] >> 63;
+				uint64_t high_ra = neis[0] >> (STRIDE - 1);
+				uint64_t high_rb = neis[2] >> (STRIDE - 1);
+				uint64_t high_pb = neis[4] >> (STRIDE - 1);
+				uint64_t high_pa = neis[7] >> (STRIDE - 1);
 
 				// read next 64bit set of tile data
 				map_->get_neighbours_64bit(jumpnode_id, neis);
@@ -441,7 +441,7 @@ class online_jump_point_locator6c
 					deadend = deadend_bits & (1LL << stop_pos);
 					break;
 				}
-				jumpnode_id += 64;
+				jumpnode_id += STRIDE;
 
 				// halt if we exceed the jumplimit
 				if(bounding_policy_->check_overscan_S(node_id, jumpnode_id))
@@ -511,7 +511,7 @@ class online_jump_point_locator6c
 			map_->get_neighbours_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
-			uint64_t bit_offset = node_id & 63;
+			uint64_t bit_offset = node_id & (STRIDE - 1);
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
@@ -540,7 +540,7 @@ class online_jump_point_locator6c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				uint64_t stop_pos = __builtin_clzll(stop_bits);
-				uint64_t num_steps = (stop_pos - (63 - bit_offset));
+				uint64_t num_steps = (stop_pos - ((STRIDE - 1) - bit_offset));
 
 				// don't jump over the target
 				uint64_t goal_dist = node_id - goal_id;
@@ -599,12 +599,12 @@ class online_jump_point_locator6c
 				// forced neighbours might occur across
 				// 64bit boundaries. To check for these we keep the
 				// low-byte of the previous set of neighbours
-				uint64_t low_ra = neis[0] << 63;
-				uint64_t low_rb = neis[2] << 63;
-				uint64_t low_pb = neis[4] << 63;
-				uint64_t low_pa = neis[7] << 63;
+				uint64_t low_ra = neis[0] << (STRIDE - 1);
+				uint64_t low_rb = neis[2] << (STRIDE - 1);
+				uint64_t low_pb = neis[4] << (STRIDE - 1);
+				uint64_t low_pa = neis[7] << (STRIDE - 1);
 
-				// read next 64 bit set of tile data
+				// read next 64bit set of tile data
 				map_->get_neighbours_64bit(jumpnode_id, neis);
 
 				// identify forced and dead-end nodes
@@ -624,7 +624,7 @@ class online_jump_point_locator6c
 					deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
 					break;
 				}
-				jumpnode_id -= 64;
+				jumpnode_id -= STRIDE;
 
 				// halt if we exceed the jumplimit
 				if(bounding_policy_->check_overscan_S(jumpnode_id, node_id))

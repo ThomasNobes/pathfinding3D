@@ -149,9 +149,8 @@ class voxelmap
 			uint32_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
 			uint32_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS;
 
-			// start reading from a prior index. this way everything
-			// up to padded_id is cached.
-			// dbindex -= 10;
+			// start reading from a prior index (# of dbwords in a stride);
+            // this way everything up to padded_id is cached.
 			dbindex -= 4;
 
 			// compute dbword indexes for tiles..
@@ -224,9 +223,9 @@ class voxelmap
 			uint64_t bit_offset = (grid_id_p & warthog::DBWORD_BITS_MASK);
 			uint64_t dbindex = grid_id_p >> warthog::LOG2_DBWORD_BITS;
 
-			// start reading from a prior index. this way everything
-			// up to padded_id is cached.
-			dbindex -= (64 / DBWORD_BITS);
+			// start reading from a prior index (# of dbwords in a stride);
+            // this way everything up to padded_id is cached.
+			dbindex -= (STRIDE >> warthog::LOG2_DBWORD_BITS);
 
 			// compute dbword indexes for tiles..
 			uint32_t pos1 = dbindex - dbwidth_;                                // horiz row above (NW, N, NE)
