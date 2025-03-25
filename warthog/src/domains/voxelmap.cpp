@@ -68,6 +68,7 @@ warthog::voxelmap::init_db()
 	// reduces the width of the array to be the number of dbwords that fit in a row
 	this->dbwidth_ = padded_width_ >> warthog::LOG2_DBWORD_BITS;
 
+    this->db_plane_size_ = this->dbwidth_ * this->dbheight_;
 	this->db_size_ = this->dbwidth_ * this->dbheight_ * this->dbdepth_;
 
 	// create a one dimensional dbword array to store the grid
