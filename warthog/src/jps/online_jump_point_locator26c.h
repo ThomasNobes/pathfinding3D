@@ -236,14 +236,9 @@ class online_jump_point_locator26c
 			// low bit of the tileset and towards the high bit
 			mymap->get_neighbours_64bit(node_id, neis);
 
-			// extract the bit position of node_id in the tileset
-			uint64_t bit_offset = node_id & (STRIDE - 1);
-
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
 			// follows immediately  after an obstacle tile.
-			// we ignore forced tiles which are at offsets >= bit_offset
-			// (i.e., all tiles in {WEST of, above, below} the current location)
 			uint64_t
 			forced_bits =  (~neis[0] << 1) & neis[0];    // row above
 			forced_bits |= (~neis[2] << 1) & neis[2];    // row below
@@ -254,14 +249,11 @@ class online_jump_point_locator26c
 			forced_bits |= (~neis[5] << 1) & neis[5];    // row below, plane below
 			forced_bits |= (~neis[6] << 1) & neis[6];    // row above, plane above
 			forced_bits |= (~neis[8] << 1) & neis[8];    // row below, plane above
-			forced_bits &= ~((1ULL << bit_offset) | ((1ULL << bit_offset)-1));
 
 			// look for obstacles tiles in the current row
-			// we ignore obstacles at offsets > bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= ~((1ULL << bit_offset)-1);
 
-			nodes_scanned_ += STRIDE - bit_offset;
+			nodes_scanned_ += STRIDE;
 
 			// stop jumping if any forced or deadend locations are found
 			uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -271,7 +263,7 @@ class online_jump_point_locator26c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				int stop_pos = __builtin_ctzll(stop_bits);
-				uint64_t num_steps = (stop_pos - bit_offset);
+				uint64_t num_steps = stop_pos;
 
 				// don't jump over the target
 				uint64_t goal_dist = goal_id - node_id;
@@ -298,7 +290,7 @@ class online_jump_point_locator26c
 
 			// don't jump over the target
 			uint64_t goal_dist = goal_id - node_id;
-			uint64_t num_steps = STRIDE - bit_offset;
+			uint64_t num_steps = STRIDE;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -439,16 +431,11 @@ class online_jump_point_locator26c
 			// read sets of 64 tiles from the grid:
 			// NB: the jump direction (here, WEST) corresponds to moving from the
 			// high bit of the tileset and towards the low bit
-			mymap->get_neighbours_64bit(node_id, neis);
-
-			// extract the bit position of node_id in the tileset
-			uint64_t bit_offset = node_id & (STRIDE - 1);
+			mymap->get_neighbours_upper_64bit(node_id, neis);
 
 			// look for tiles with forced neighbours in the rows above and below
 			// A forced neighbour can be identified as a non-obstacle tile that
 			// follows immediately  after an obstacle tile.
-			// NB: we ignore forced tiles which are at offsets <= bit_offset
-			// (i.e., all tiles in {EAST of, above, below} the current location)
 			uint64_t
 			forced_bits =  (~neis[0] >> 1) & neis[0];    // row above
 			forced_bits |= (~neis[2] >> 1) & neis[2];    // row below
@@ -459,14 +446,11 @@ class online_jump_point_locator26c
 			forced_bits |= (~neis[5] >> 1) & neis[5];    // row below, plane below
 			forced_bits |= (~neis[6] >> 1) & neis[6];    // row above, plane above
 			forced_bits |= (~neis[8] >> 1) & neis[8];    // row below, plane above
-			forced_bits &= ~(UINT64_MAX << bit_offset);
 
 			// look for obstacles tiles in the current row
-			// NB: we ignore obstacles at offsets < bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= (1ULL << bit_offset) | ((1ULL << bit_offset)-1);
 
-			nodes_scanned_ += bit_offset + 1;
+			nodes_scanned_ += STRIDE;
 
 			// stop jumping if any forced or deadend locations are found
 			uint64_t stop_bits = (forced_bits | deadend_bits);
@@ -476,7 +460,7 @@ class online_jump_point_locator26c
 				// we then subtract -1 because we want to know how many
 				// steps from the bit offset to the stop bit
 				uint64_t stop_pos = __builtin_clzll(stop_bits);
-				uint64_t num_steps = (stop_pos - ((STRIDE - 1) - bit_offset));
+				uint64_t num_steps = stop_pos;
 
 				// don't jump over the target
 				uint64_t goal_dist = node_id - goal_id;
@@ -506,7 +490,7 @@ class online_jump_point_locator26c
 
 			// don't jump over the target
 			uint64_t goal_dist = node_id - goal_id;
-			uint64_t num_steps = bit_offset + 1;
+			uint64_t num_steps = STRIDE;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -545,7 +529,7 @@ class online_jump_point_locator26c
 				uint64_t low_parb = neis[8] << (STRIDE - 1);
 
 				// read next 64bit set of tile data
-				mymap->get_neighbours_64bit(jumpnode_id, neis);
+				mymap->get_neighbours_upper_64bit(jumpnode_id, neis);
 
 				// identify forced and dead-end nodes
 				uint64_t
