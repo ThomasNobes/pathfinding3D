@@ -225,166 +225,66 @@ class online_jump_point_locator26c
 				sn_id_t& jumpnode_id, warthog::cost_t& jumpcost,
 				warthog::jl_tracker jlt, warthog::voxelmap* mymap)
 		{
-			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+            uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 			bool deadend = false;
-
-			// read tiles from the grid:
-			// - along the row of node_id
-			// - from the row above node_id
-			// - from the row below node_id
-			// NB: the jump direction (here, EAST) corresponds to moving from the
-			// low bit of the tileset and towards the high bit
-			mymap->get_neighbours_64bit(node_id, neis);
-
-			// look for tiles with forced neighbours in the rows above and below
-			// A forced neighbour can be identified as a non-obstacle tile that
-			// follows immediately  after an obstacle tile.
-			uint64_t
-			forced_bits =  (~neis[0] << 1) & neis[0];    // row above
-			forced_bits |= (~neis[2] << 1) & neis[2];    // row below
-			forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
-			forced_bits |= (~neis[7] << 1) & neis[7];    // same row, plane above
-			// diagonal obstacle checks
-			forced_bits |= (~neis[3] << 1) & neis[3];    // row above, plane below
-			forced_bits |= (~neis[5] << 1) & neis[5];    // row below, plane below
-			forced_bits |= (~neis[6] << 1) & neis[6];    // row above, plane above
-			forced_bits |= (~neis[8] << 1) & neis[8];    // row below, plane above
-
-			// look for obstacles tiles in the current row
-			uint64_t deadend_bits = ~neis[1];
-
-			nodes_scanned_ += STRIDE;
-
-			// stop jumping if any forced or deadend locations are found
-			uint64_t stop_bits = (forced_bits | deadend_bits);
-			if(stop_bits)
+            
+            // a bitshift is required to align gridmap w/ the exact position of node_id.
+            // subsequently, the highest dbword (byte) must be masked (can only stride 56)
+            uint64_t bit_offset = STRIDE - DBWORD_BITS;
+            uint64_t forced_mask = ~(UINT64_MAX << bit_offset);
+            uint64_t deadend_mask = (1ULL << bit_offset) | ((1ULL << bit_offset)-1);
+            
+            jumpnode_id = node_id;
+            while(true)
 			{
-				// figure out how far we jumped (we count trailing zeroes)
-				// we then subtract -1 because we want to know how many
-				// steps from the bit offset to the stop bit
-				int stop_pos = __builtin_ctzll(stop_bits);
-				uint64_t num_steps = stop_pos;
+                // read sets of 64 tiles from the grid:
+                // NB: the jump direction (here, EAST) corresponds to moving from the
+                // low bit of the tileset and towards the high bit
+                mymap->get_neighbours_64bit(jumpnode_id, neis);
+                nodes_scanned_ += (STRIDE -1);
 
-				// don't jump over the target
-				uint64_t goal_dist = goal_id - node_id;
-				if(num_steps > goal_dist)
-				{
-					jumpnode_id = goal_id;
-					jumpcost = goal_dist ;
-					return;
-				}
-
-				// did we reach a jump point or a dead-end?
-				deadend = (deadend_bits & (1ULL << stop_pos));
-				if(deadend)
-				{
-					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF64;
-					return;
-				}
-
-				jumpnode_id = node_id + num_steps;
-				jumpcost = num_steps;
-				return;
-			}
-
-			// don't jump over the target
-			uint64_t goal_dist = goal_id - node_id;
-			uint64_t num_steps = STRIDE;
-			if(num_steps > goal_dist)
-			{
-				jumpnode_id = goal_id;
-				jumpcost = goal_dist ;
-				return;
-			}
-
-			jumpnode_id = node_id + num_steps;
-
-			// also stop jumping if we have exceeded the jumplimit
-			if(bounding_policy_->check_overscan_S(num_steps))
-			{
-				// NB: need to check that the last node in the current window
-				// is free. Otherwise we can return a "jump point" at the edge
-				// of the jumplimit outside of the map
-				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
-				jumpcost = num_steps;
-				return;
-			}
-
-			// keep jumping. the procedure below is implemented
-			// similarly to the above. but now the stride is a
-			// fixed 64bit and the jumps are word-aligned.
-			while(true)
-			{
-				// forced neighbours might occur across
-				// 64bit boundaries. to check for these we keep the
-				// high-byte of the previous set of neighbours
-				uint64_t high_ra = neis[0] >> (STRIDE - 1);
-				uint64_t high_rb = neis[2] >> (STRIDE - 1);
-				uint64_t high_pb = neis[4] >> (STRIDE - 1);
-				uint64_t high_pa = neis[7] >> (STRIDE - 1);
-				uint64_t high_pbra = neis[3] >> (STRIDE - 1);
-				uint64_t high_pbrb = neis[5] >> (STRIDE - 1);
-				uint64_t high_para = neis[6] >> (STRIDE - 1);
-				uint64_t high_parb = neis[8] >> (STRIDE - 1);
-
-				// read next 64bit set of tile data
-				mymap->get_neighbours_64bit(jumpnode_id, neis);
-
-				// identity forced neighbours and deadend tiles.
+				// look for tiles with forced neighbours in the rows above and below
+                // A forced neighbour can be identified as a non-obstacle tile that
+                // follows immediately  after an obstacle tile.
 				uint64_t
-				forced_bits =  ~((neis[0] << 1) | high_ra) & neis[0];    // row above
-				forced_bits |= ~((neis[2] << 1) | high_rb) & neis[2];    // row below
-				forced_bits |= ~((neis[4] << 1) | high_pb) & neis[4];    // same row, plane below
-				forced_bits |= ~((neis[7] << 1) | high_pa) & neis[7];    // same row, plane above
+				forced_bits =  (~neis[0] << 1) & neis[0];    // row above
+				forced_bits |= (~neis[2] << 1) & neis[2];    // row below
+				forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
+				forced_bits |= (~neis[7] << 1) & neis[7];    // same row, plane above
 				// diagonal obstacle checks:
-				forced_bits |= ~((neis[3] << 1) | high_pbra) & neis[3];  // row above, plane below
-				forced_bits |= ~((neis[5] << 1) | high_pbrb) & neis[5];  // row below, pkane below
-				forced_bits |= ~((neis[6] << 1) | high_para) & neis[6];  // row above, plane above
-				forced_bits |= ~((neis[8] << 1) | high_parb) & neis[8];   // row below, plane above
+				forced_bits |= (~neis[3] << 1) & neis[3];   // row above, plane below
+				forced_bits |= (~neis[5] << 1) & neis[5];   // row below, pkane below
+				forced_bits |= (~neis[6] << 1) & neis[6];   // row above, plane above
+				forced_bits |= (~neis[8] << 1) & neis[8];   // row below, plane above
+                forced_bits &= forced_mask; // ignore highest dbword
+
+                // look for obstacles in the current row (deadends)
 				uint64_t deadend_bits = ~neis[1];
+                deadend_bits &= deadend_mask; // ignore highest dbword
 
 				// stop if we found any forced or dead-end tiles
 				uint64_t stop_bits = (forced_bits | deadend_bits);
 				if(stop_bits)
 				{
-					int stop_pos = __builtin_ctzll(stop_bits);
+					uint64_t stop_pos = std::min(__builtin_ctzll(stop_bits), (int)(STRIDE - DBWORD_BITS-1)); 
 					jumpnode_id += stop_pos;
 					deadend = deadend_bits & (1ULL << stop_pos);
 					break;
 				}
-				jumpnode_id += STRIDE;
+                
+                // jump to the last position in the cache. we do not jump past the end
+                // in case the last tile in a row is an obstacle.
+                // Such a tile, followed by a non-obstacle tile, would yield a forced
+                // neighbour that we don't want to miss.
+				jumpnode_id += (STRIDE - 1);
 
 				// halt if we exceed the jumplimit
-				if(bounding_policy_->check_overscan_S(node_id, jumpnode_id))
-				{
-					// NB: need to check that the last node in the current window
-					// is free. Otherwise we can return a "jump point" at the edge
-					// of the jumplimit outside of the map
-					if(mymap->get_label(jumpnode_id) == 0)
-					{
-						// don't jump over the target
-						goal_dist = goal_id - node_id;
-						if(jumpnode_id - node_id > goal_dist)
-						{
-							jumpnode_id = goal_id;
-							jumpcost = goal_dist;
-							return;
-						}
-						jumpnode_id = warthog::INF64;
-						jumpcost = jumpnode_id - node_id;
-						return;
-					}
-					break;
-				}
+				if(bounding_policy_->check_overscan_S(jumpnode_id, node_id)) { break; }
 			}
 
-			// figure out how far we jumped
-			num_steps = jumpnode_id - node_id;
-			nodes_scanned_ += num_steps;
-
 			// don't jump over the target
-			goal_dist = goal_id - node_id;
+			uint64_t num_steps = jumpnode_id - node_id;
+			uint64_t goal_dist = goal_id - node_id;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -428,163 +328,61 @@ class online_jump_point_locator26c
 			uint64_t neis[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 			bool deadend = false;
 
-			// read sets of 64 tiles from the grid:
-			// NB: the jump direction (here, WEST) corresponds to moving from the
-			// high bit of the tileset and towards the low bit
-			mymap->get_neighbours_upper_64bit(node_id, neis);
+            // a bitshift is required to align gridmap w/ the exact position of node_id.
+            // subsequently, the highest dbword (byte) must be masked (can only stride 56)
+            uint64_t bit_offset = STRIDE - DBWORD_BITS;
+            uint64_t forced_mask = ~(UINT64_MAX << bit_offset);
+            uint64_t deadend_mask = (1ULL << bit_offset) | ((1ULL << bit_offset)-1);
 
-			// look for tiles with forced neighbours in the rows above and below
-			// A forced neighbour can be identified as a non-obstacle tile that
-			// follows immediately  after an obstacle tile.
-			uint64_t
-			forced_bits =  (~neis[0] >> 1) & neis[0];    // row above
-			forced_bits |= (~neis[2] >> 1) & neis[2];    // row below
-			forced_bits |= (~neis[4] >> 1) & neis[4];    // same row, plane below
-			forced_bits |= (~neis[7] >> 1) & neis[7];    // same row, plane above
-			// diagonal obstacle checks
-			forced_bits |= (~neis[3] >> 1) & neis[3];    // row above, plane below
-			forced_bits |= (~neis[5] >> 1) & neis[5];    // row below, plane below
-			forced_bits |= (~neis[6] >> 1) & neis[6];    // row above, plane above
-			forced_bits |= (~neis[8] >> 1) & neis[8];    // row below, plane above
-
-			// look for obstacles tiles in the current row
-			uint64_t deadend_bits = ~neis[1];
-
-			nodes_scanned_ += STRIDE;
-
-			// stop jumping if any forced or deadend locations are found
-			uint64_t stop_bits = (forced_bits | deadend_bits);
-			if(stop_bits)
+            jumpnode_id = node_id;
+            while(true)
 			{
-				// figure out how far we jumped (we count leading zeroes)
-				// we then subtract -1 because we want to know how many
-				// steps from the bit offset to the stop bit
-				uint64_t stop_pos = __builtin_clzll(stop_bits);
-				uint64_t num_steps = stop_pos;
+                // read sets of 64 tiles from the grid:
+                // NB: the jump direction (here, WEST) corresponds to moving from the
+                // high bit of the tileset and towards the low bit
+                mymap->get_neighbours_upper_64bit(jumpnode_id, neis);
+                nodes_scanned_ += (STRIDE - DBWORD_BITS);                
 
-				// don't jump over the target
-				uint64_t goal_dist = node_id - goal_id;
-				if(num_steps > goal_dist)
-				{
-					jumpnode_id = goal_id;
-					jumpcost = goal_dist ;
-					return;
-				}
-
-				// did we reach a jump point or a dead-end?
-				deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
-				if(deadend)
-				{
-					// number of steps to reach the deadend tile is not
-					// correct here since we just inverted neis[1] and then
-					// counted leading zeroes. need -1 to fix it.
-					jumpcost = num_steps - (1 && num_steps);
-					jumpnode_id = warthog::INF64;
-					return;
-				}
-
-				jumpnode_id = node_id - num_steps;
-				jumpcost = num_steps;
-				return;
-			}
-
-			// don't jump over the target
-			uint64_t goal_dist = node_id - goal_id;
-			uint64_t num_steps = STRIDE;
-			if(num_steps > goal_dist)
-			{
-				jumpnode_id = goal_id;
-				jumpcost = goal_dist ;
-				return;
-			}
-
-			jumpnode_id = node_id - num_steps;
-
-			// also stop jumping if we have exceeded the jumplimit
-			if(bounding_policy_->check_overscan_S(num_steps))
-			{
-				// NB: need to check that the last node in the current window
-				// is free. Otherwise we could return a "jump point" at the edge
-				// of the jumplimit outside of the map
-				if(mymap->get_label(jumpnode_id) == 0) { jumpnode_id = warthog::INF64; }
-				jumpcost = num_steps;
-				return;
-			}
-
-			// keep jumping. the procedure below is implemented
-			// similarly to the above. but now the stride is a
-			// fixed 64bit and the jumps are word-aligned.
-			while(true)
-			{
-				// forced neighbours might occur across
-				// 64bit boundaries. To check for these we keep the
-				// low-byte of the previous set of neighbours
-				uint64_t low_ra = neis[0] << (STRIDE - 1);
-				uint64_t low_rb = neis[2] << (STRIDE - 1);
-				uint64_t low_pb = neis[4] << (STRIDE - 1);
-				uint64_t low_pa = neis[7] << (STRIDE - 1);
-				uint64_t low_pbra = neis[3] << (STRIDE - 1);
-				uint64_t low_pbrb = neis[5] << (STRIDE - 1);
-				uint64_t low_para = neis[6] << (STRIDE - 1);
-				uint64_t low_parb = neis[8] << (STRIDE - 1);
-
-				// read next 64bit set of tile data
-				mymap->get_neighbours_upper_64bit(jumpnode_id, neis);
-
-				// identify forced and dead-end nodes
+				// look for tiles with forced neighbours in the rows above and below
+                // A forced neighbour can be identified as a non-obstacle tile that
+                // follows immediately  after an obstacle tile.
 				uint64_t
-				forced_bits =  ~((neis[0] >> 1) | low_ra) & neis[0];   // row above
-				forced_bits |= ~((neis[2] >> 1) | low_rb) & neis[2];   // row below
-				forced_bits |= ~((neis[4] >> 1) | low_pb) & neis[4];   // same row, plane below
-				forced_bits |= ~((neis[7] >> 1) | low_pa) & neis[7];   // same row, plane above
+				forced_bits =  (~neis[0] >> 1) & neis[0];   // row above
+				forced_bits |= (~neis[2] >> 1) & neis[2];   // row below
+				forced_bits |= (~neis[4] >> 1) & neis[4];   // same row, plane below
+				forced_bits |= (~neis[7] >> 1) & neis[7];   // same row, plane above
 				// diagonal obstacle checks:
-				forced_bits |= ~((neis[3] >> 1) | low_pbra) & neis[3];   // row above, plane below
-				forced_bits |= ~((neis[5] >> 1) | low_pbrb) & neis[5];   // row below, plane below
-				forced_bits |= ~((neis[6] >> 1) | low_para) & neis[6];   // row above, plane above
-				forced_bits |= ~((neis[8] >> 1) | low_parb) & neis[8];   // row below, plane above
+				forced_bits |= (~neis[3] >> 1) & neis[3];   // row above, plane below
+				forced_bits |= (~neis[5] >> 1) & neis[5];   // row below, plane below
+				forced_bits |= (~neis[6] >> 1) & neis[6];   // row above, plane above
+				forced_bits |= (~neis[8] >> 1) & neis[8];   // row below, plane above
+                forced_bits &= forced_mask; // ignore highest dbword
+
+                // look for obstacles in the current row (deadends)
 				uint64_t deadend_bits = ~neis[1];
+                deadend_bits &= deadend_mask; // ignore highest dbword
 
 				// stop if we encounter any forced or deadend nodes
 				uint64_t stop_bits = (forced_bits | deadend_bits);
 				if(stop_bits)
 				{
-					uint64_t stop_pos = (uint64_t)__builtin_clzll(stop_bits);
+					uint64_t stop_pos = __builtin_clzll(stop_bits) - DBWORD_BITS;
 					jumpnode_id -= stop_pos;
 					deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 					break;
 				}
-				jumpnode_id -= STRIDE;
 
-				// halt if we exceed the jumplimit
-				if(bounding_policy_->check_overscan_S(jumpnode_id, node_id))
-				{
-					// NB: need to check that the last node in the current window
-					// is free. Otherwise we can return a "jump point" at the edge
-					// of the jumplimit outside of the map
-					if(mymap->get_label(jumpnode_id) == 0)
-					{
-						// don't jump over the target
-						goal_dist = node_id - goal_id;
-						if(node_id - jumpnode_id > goal_dist)
-						{
-							jumpnode_id = goal_id;
-							jumpcost = goal_dist;
-							return;
-						}
-						jumpnode_id = warthog::INF64;
-						jumpcost = node_id - jumpnode_id;
-						return;
-					}
-					break;
-				}
-			}
-
-			// figure out how far we jumped
-			num_steps = node_id - jumpnode_id;
-			nodes_scanned_ += num_steps;
+                // jump to the end of cache. jumping +STRIDE involves checking
+		        // for forced neis between adjacent sets of contiguous tiles
+				jumpnode_id -= (STRIDE - DBWORD_BITS);
+                
+                // halt if we exceed the jumplimit
+				if(bounding_policy_->check_overscan_S(node_id, jumpnode_id)) { break; }
+            }
 
 			// don't jump over the target
-			goal_dist = node_id - goal_id;
+            uint64_t num_steps = node_id - jumpnode_id;
+			uint64_t goal_dist = node_id - goal_id;
 			if(num_steps > goal_dist)
 			{
 				jumpnode_id = goal_id;
@@ -595,9 +393,9 @@ class online_jump_point_locator26c
 			// did we hit a dead-end?
 			if(deadend)
 			{
-				// in this case we want to return the number of steps to
-				// the last traversable tile (not to the obstacle)
-				// need -1 to fix it.
+				// number of steps to reach the deadend tile is not
+                // correct here since we just inverted neis[1] and then
+                // counted leading zeroes. need -1 to fix it.
 				num_steps -= (1 && num_steps);
 				jumpnode_id = warthog::INF64;
 			}

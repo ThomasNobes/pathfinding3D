@@ -226,7 +226,8 @@ class voxelmap
 
 			// start reading from a prior index (# of dbwords in a stride);
             // this way everything up to padded_id is cached.
-			dbindex -= (STRIDE >> warthog::LOG2_DBWORD_BITS);
+            // +1 to align to second highest byte (highest byte info is lost in bitshift)
+			dbindex -= (STRIDE >> warthog::LOG2_DBWORD_BITS) + 1; 
 
 			// compute dbword indexes for tiles..
 			uint64_t pos1 = dbindex - dbwidth_;                        // horiz row above (NW, N, NE)
