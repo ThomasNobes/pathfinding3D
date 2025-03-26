@@ -221,28 +221,63 @@ class voxelmap
 		// lowest positions of the byte.
 		// position :0 is the nei in direction NW, :1 is N and :2 is NE
 		inline void
-		get_neighbours_rectilinear(sn_id_t padded_id, uint8_t tiles[5])
+		get_neighbours_rectilinear_64bit(sn_id_t grid_id_p, uint64_t tiles[9])
 		// neighbours w/ recti-linear movement
+        // NB: retains full 9-row neighbour to keep forced logic equiv b/w 26c and 6c
 		{
-			// 1. calculate the offset for the node at index padded_id
+            // convert grid_id_p into a 64bit db_ index
+            // so that the 64bit chunk contains grid_id_p.
+            // (can be any offset within the chunk)
+			sn_id_t dbindex = grid_id_p >> 6;
+
+			// compute dbword indexes for tiles
+			uint64_t pos1 = dbindex - dbwidth64_;           // row above (N)
+            uint64_t pos2 = dbindex;                        // same row
+			uint64_t pos3 = dbindex + dbwidth64_;           // row below (S)
+			uint64_t pos5 = dbindex - db_plane_size64_;     // plane below (D)
+			uint64_t pos8 = dbindex + db_plane_size64_;     // plane above (U)
+
+			// read 64bits of memory; padded_id is in the
+			// lowest bit position of tiles[1]
+			tiles[0] = *((uint64_t*)(db_)+pos1);
+			tiles[1] = *((uint64_t*)(db_)+pos2);
+			tiles[2] = *((uint64_t*)(db_)+pos3);
+			tiles[4] = *((uint64_t*)(db_)+pos5);
+			tiles[7] = *((uint64_t*)(db_)+pos8);
+		}
+
+		// get the immediately adjacent neighbours of @param node_id
+		// neighbours from the row above node_id are stored in
+		// @param tiles[0], neighbours from the same row in tiles[1]
+		// and neighbours from the row below in tiles[2].
+		// In each case the bits for each neighbour are in the three
+		// lowest positions of the byte.
+		// position :0 is the nei in direction NW, :1 is N and :2 is NE
+		inline void
+		get_neighbours_rectilinear(sn_id_t padded_id, uint8_t tiles[9])
+        // used to expand the 27 immediately adjacent neighbours around the current node
+		// neighbours w/ recti-linear movement
+        // NB: retains full 9-row neighbour to keep forced logic equiv b/w 26c and 6c
+		{
+            // 1. calculate the offset for the node at index padded_id
 			// 2. convert padded_id into a dbword index.
 			uint64_t bit_offset = (padded_id & warthog::DBWORD_BITS_MASK);
-			uint64_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift down id by number of required bits to read a dbword
+			uint64_t dbindex = padded_id >> warthog::LOG2_DBWORD_BITS; // shift id by number of required bits to read a dbword
 
 			// compute dbword indexes for tiles..
-			uint64_t pos1 = dbindex - dbwidth_;            // immediately above horiz (N)
-			uint64_t pos2 = dbindex;                       // in the same row (W, E)
-			uint64_t pos3 = dbindex + dbwidth_;            // immediately below horiz (S)
-			uint64_t pos4 = dbindex - db_plane_size_;      // immediately above vert (Down)
-			uint64_t pos5 = dbindex + db_plane_size_;      // immediately above vert (Up)
+			uint64_t pos1 = dbindex - dbwidth_;         // row above (N)
+			uint64_t pos2 = dbindex;                    // same row
+			uint64_t pos3 = dbindex + dbwidth_;         // row below (S)
+			uint64_t pos5 = dbindex - db_plane_size_;   // plane below (D)
+			uint64_t pos8 = dbindex + db_plane_size_;   // plane above (U)
 
 			// read from the byte just before node_id and shift down until the
 			// nei adjacent to node_id is in the lowest position
 			tiles[0] = (uint8_t)(*((uint64_t*)(db_+(pos1-1))) >> (bit_offset+7));
 			tiles[1] = (uint8_t)(*((uint64_t*)(db_+(pos2-1))) >> (bit_offset+7));
 			tiles[2] = (uint8_t)(*((uint64_t*)(db_+(pos3-1))) >> (bit_offset+7));
-			tiles[3] = (uint8_t)(*((uint64_t*)(db_+(pos4-1))) >> (bit_offset+7));
 			tiles[4] = (uint8_t)(*((uint64_t*)(db_+(pos5-1))) >> (bit_offset+7));
+			tiles[7] = (uint8_t)(*((uint64_t*)(db_+(pos8-1))) >> (bit_offset+7));
 		}
 
 		inline void
