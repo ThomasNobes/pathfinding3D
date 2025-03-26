@@ -222,7 +222,7 @@ class online_jump_point_locator6c
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
-			map_->get_neighbours(next_id, (uint8_t*)&neis);
+			map_->get_neighbours_rectilinear(next_id, (uint8_t*)&neis);
 			if((neis & 514) != 514) { jumpnode_id = warthog::INF64; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
@@ -237,7 +237,7 @@ class online_jump_point_locator6c
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
 				boost::multiprecision::uint128_t neis = 0;
-				map_->get_neighbours(next_id, (uint8_t*)&neis);
+				map_->get_neighbours_rectilinear(next_id, (uint8_t*)&neis);
 				if((neis & 2207613190144) == 8589934592) {break;} // D forced
 				if((neis & warthog::lnum_US_forcedN) == 144115188075855872) {break;} // U forced
 
@@ -277,7 +277,7 @@ class online_jump_point_locator6c
 			// early return if the first step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
 			boost::multiprecision::uint128_t neis = 0;
-			map_->get_neighbours(next_id, (uint8_t*)&neis);
+			map_->get_neighbours_rectilinear(next_id, (uint8_t*)&neis);
 			if((neis & 131584) != 131584) { jumpnode_id = warthog::INF64; jumpcost=0; return; }
 
 			while(!bounding_policy_->check_overscan_S(num_steps))
@@ -292,7 +292,7 @@ class online_jump_point_locator6c
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
 				boost::multiprecision::uint128_t neis = 0;
-				map_->get_neighbours(next_id, (uint8_t*)&neis);
+				map_->get_neighbours_rectilinear(next_id, (uint8_t*)&neis);
 				if((neis & 8623489024) == 8589934592) {break;} // D forced
 				if((neis & 144678138029277184) == 144115188075855872) {break;} // U forced
 
@@ -328,7 +328,7 @@ class online_jump_point_locator6c
 			// - from the row below node_id
 			// NB: the jump direction (here, EAST) corresponds to moving from the
 			// low bit of the tileset and towards the high bit
-			map_->get_neighbours_64bit(node_id, neis);
+			map_->get_neighbours_rectilinear_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
 			uint64_t bit_offset = node_id & 63;
@@ -422,7 +422,7 @@ class online_jump_point_locator6c
 				uint64_t high_pa = neis[7] >> 63;
 
 				// read next 64bit set of tile data
-				map_->get_neighbours_64bit(jumpnode_id, neis);
+				map_->get_neighbours_rectilinear_64bit(jumpnode_id, neis);
 
 				// identity forced neighbours and deadend tiles.
 				uint64_t
@@ -508,7 +508,7 @@ class online_jump_point_locator6c
 			// - from the row below node_id
 			// NB: the jump direction (here, WEST) corresponds to moving from the
 			// high bit of the tileset and towards the low bit
-			map_->get_neighbours_64bit(node_id, neis);
+			map_->get_neighbours_rectilinear_64bit(node_id, neis);
 
 			// extract the bit position of node_id in the tileset
 			uint64_t bit_offset = node_id & 63;
@@ -605,7 +605,7 @@ class online_jump_point_locator6c
 				uint64_t low_pa = neis[7] << 63;
 
 				// read next 64 bit set of tile data
-				map_->get_neighbours_64bit(jumpnode_id, neis);
+				map_->get_neighbours_rectilinear_64bit(jumpnode_id, neis);
 
 				// identify forced and dead-end nodes
 				uint64_t
