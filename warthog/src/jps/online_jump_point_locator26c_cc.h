@@ -242,12 +242,12 @@ class online_jump_point_locator26c_cc
 			forced_bits |= (~neis[5] << 1) & neis[5];    // row below, plane below
 			forced_bits |= (~neis[6] << 1) & neis[6];    // row above, plane above
 			forced_bits |= (~neis[8] << 1) & neis[8];    // row below, plane above
-			forced_bits &= ~((1LL << bit_offset) | ((1LL << bit_offset)-1));
+			forced_bits &= ~((1ULL << bit_offset) | ((1ULL << bit_offset)-1));
 
 			// look for obstacles tiles in the current row
 			// we ignore obstacles at offsets > bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= ~((1LL << bit_offset)-1);
+			deadend_bits &= ~((1ULL << bit_offset)-1);
 
 			nodes_scanned_ += 64 - bit_offset;
 
@@ -271,7 +271,7 @@ class online_jump_point_locator26c_cc
 				}
 
 				// did we reach a jump point or a dead-end?
-				deadend = (deadend_bits & (1LL << stop_pos));
+				deadend = (deadend_bits & (1ULL << stop_pos));
 				if(deadend)
 				{
 					jumpcost = num_steps - (1 && num_steps);
@@ -354,12 +354,12 @@ class online_jump_point_locator26c_cc
 					if(stop_pos > 0) // corner cutting: must make sure that we have taken a step to stop
 					{
 						jumpnode_id += stop_pos;
-						deadend = deadend_bits & (1LL << stop_pos);
+						deadend = deadend_bits & (1ULL << stop_pos);
 						break;
 					}
 					else // corner cutting: otherwise we must find the next nearest forced/deadend tile
 					{
-						forced_bits = (forced_bits & ~(1LL << forced_pos));
+						forced_bits = (forced_bits & ~(1ULL << forced_pos));
 						stop_bits = (forced_bits | deadend_bits); // removes the forced index - so that the next is found
 						if(stop_bits)
 						{
@@ -371,7 +371,7 @@ class online_jump_point_locator26c_cc
 								stop_pos--; // corner cutting: we must stop one early
 							}
 							jumpnode_id += stop_pos;
-							deadend = deadend_bits & (1LL << stop_pos);
+							deadend = deadend_bits & (1ULL << stop_pos);
 							break;
 						}
 					}
@@ -478,7 +478,7 @@ class online_jump_point_locator26c_cc
 			// look for obstacles tiles in the current row
 			// NB: we ignore obstacles at offsets < bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
+			deadend_bits &= (1ULL << bit_offset) | ((1ULL << bit_offset)-1);
 
 			nodes_scanned_ += bit_offset + 1;
 
@@ -502,7 +502,7 @@ class online_jump_point_locator26c_cc
 				}
 
 				// did we reach a jump point or a dead-end?
-				deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
+				deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 				if(deadend)
 				{
 					// number of steps to reach the deadend tile is not
@@ -588,12 +588,12 @@ class online_jump_point_locator26c_cc
 					if(stop_pos > 0) // corner cutting: must make sure that we have taken a step to stop
 					{
 						jumpnode_id -= stop_pos;
-						deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
+						deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 						break;
 					}
 					else // corner cutting: otherwise we must find the next nearest forced/deadend tile
 					{
-						forced_bits = (forced_bits & ~(0x8000000000000000 >> forced_pos));
+						forced_bits = (forced_bits & ~(0x8000000000000000LL >> forced_pos));
 						stop_bits = (forced_bits | deadend_bits); // removes the forced index - so that the next is found
 						if(stop_bits)
 						{
@@ -605,7 +605,7 @@ class online_jump_point_locator26c_cc
 								stop_pos--; // corner cutting: we must stop one early
 							}
 							jumpnode_id -= stop_pos;
-							deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
+							deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 							break;
 						}
 					}

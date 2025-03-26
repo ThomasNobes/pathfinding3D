@@ -343,12 +343,12 @@ class online_jump_point_locator6c
 			forced_bits |= (~neis[2] << 1) & neis[2];    // row below
 			forced_bits |= (~neis[4] << 1) & neis[4];    // same row, plane below
 			forced_bits |= (~neis[7] << 1) & neis[7];    // same row, plane above
-			forced_bits &= ~((1LL << bit_offset) | ((1LL << bit_offset)-1));
+			forced_bits &= ~((1ULL << bit_offset) | ((1ULL << bit_offset)-1));
 
 			// look for obstacles tiles in the current row
 			// we ignore obstacles at offsets > bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= ~((1LL << bit_offset)-1);
+			deadend_bits &= ~((1ULL << bit_offset)-1);
 
 			nodes_scanned_ += 64 - bit_offset;
 
@@ -372,7 +372,7 @@ class online_jump_point_locator6c
 				}
 
 				// did we reach a jump point or a dead-end?
-				deadend = (deadend_bits & (1LL << stop_pos));
+				deadend = (deadend_bits & (1ULL << stop_pos));
 				if(deadend)
 				{
 					jumpcost = num_steps - (1 && num_steps);
@@ -438,7 +438,7 @@ class online_jump_point_locator6c
 				{
 					int stop_pos = __builtin_ctzll(stop_bits);
 					jumpnode_id += stop_pos;
-					deadend = deadend_bits & (1LL << stop_pos);
+					deadend = deadend_bits & (1ULL << stop_pos);
 					break;
 				}
 				jumpnode_id += 64;
@@ -528,7 +528,7 @@ class online_jump_point_locator6c
 			// look for obstacles tiles in the current row
 			// NB: we ignore obstacles at offsets < bit_offset
 			uint64_t deadend_bits = ~neis[1];
-			deadend_bits &= (1LL << bit_offset) | ((1LL << bit_offset)-1);
+			deadend_bits &= (1ULL << bit_offset) | ((1ULL << bit_offset)-1);
 
 			nodes_scanned_ += bit_offset + 1;
 
@@ -552,7 +552,7 @@ class online_jump_point_locator6c
 				}
 
 				// did we reach a jump point or a dead-end?
-				deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
+				deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 				if(deadend)
 				{
 					// number of steps to reach the deadend tile is not
@@ -621,7 +621,7 @@ class online_jump_point_locator6c
 				{
 					uint64_t stop_pos = (uint64_t)__builtin_clzll(stop_bits);
 					jumpnode_id -= stop_pos;
-					deadend = deadend_bits & (0x8000000000000000 >> stop_pos);
+					deadend = deadend_bits & (0x8000000000000000LL >> stop_pos);
 					break;
 				}
 				jumpnode_id -= 64;
