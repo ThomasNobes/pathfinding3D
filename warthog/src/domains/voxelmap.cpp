@@ -69,6 +69,9 @@ warthog::voxelmap::init_db()
 	this->dbwidth_ = padded_width_ >> warthog::LOG2_DBWORD_BITS;
 	this->dbwidth64_ = padded_width_ >> 6;
 
+    this->db_plane_size_ = this->dbwidth_ * this->dbheight_;
+    this->db_plane_size64_ = this->dbwidth64_ * this->dbheight_;
+
 	this->db_size_ = this->dbwidth_ * this->dbheight_ * this->dbdepth_;
 
 	// create a one dimensional dbword array to store the grid
