@@ -27,9 +27,9 @@ args=$4
 out=$5
 
 runs=
-if [ -n "$3" ]
+if [ -n "$6" ]
 then
-	runs=$3
+	runs=$6
 else
 	runs=1
 fi
