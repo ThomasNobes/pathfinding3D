@@ -65,6 +65,8 @@ int checkopt = 0;
 int verbose = 0;
 // add solution path and map dims to output
 int solpath = 0;
+// run scenarios in reverse (target-to-start)
+int reverse = 0;
 // add map dimensions to output
 int mapdims = 0;
 // swap priority queue for a heap-on-top queue
@@ -149,7 +151,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 	get_metrics(extra_metrics);
 
 	out
-		<< "id\talg\texpanded\tgenerated\treopen\tsurplus\theapops"
+		<< "id\talg\trev\texpanded\tgenerated\treopen\tsurplus\theapops"
 		<< "\tnanos\tpcost\tplen\tmap";
 	for(auto p : extra_metrics) { out << "\t" << p.first; }
 	if(mapdims || solpath){ out << "\tmapwidth\tmapheight\tmapdepth"; }
@@ -164,6 +166,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 				+ exp->starty() * exp->mapwidth() + exp->startx();
 		warthog::sn_id_t goalid = exp->goalz() * exp->mapwidth() * exp->mapheight()
 				+ exp->goaly() * exp->mapwidth()+ exp->goalx();
+        if(reverse) { std::swap(startid, goalid); } // run scenario in reverse (target-to-start)
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
 
@@ -175,6 +178,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 		out
 			<< i<<"\t"
 			<< alg_name << "\t"
+            << reverse << "\t"
 			<< sol.met_.nodes_expanded_ << "\t"
 			<< sol.met_.nodes_generated_ << "\t"
 			<< sol.met_.nodes_reopen_ << "\t"
@@ -1256,6 +1260,7 @@ main(int argc, char** argv)
 		{"verbose",  no_argument, &verbose, 1},
 		{"mapdims",  no_argument, &mapdims, 1},
 		{"sol",  no_argument, &solpath, 1},
+        {"rev", no_argument, &reverse, 1},
 		{0, 0, 0, 0}
 	};
 
