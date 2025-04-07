@@ -227,6 +227,36 @@ class circular_linked_list
         }
 
         void
+        set_f_ranges(double f_opt)
+        {
+            node *tmp = head;
+            if(tmp == tail)
+            {
+                tmp->b->set_fmax(DBL_MAX);
+            }
+            else
+            {
+                tmp->b->set_fmax(f_opt);
+            }
+            tmp = tmp->next;
+
+            double b_num = 2;
+            while (tmp != head)
+            {
+                if(tmp == tail)
+                {
+                    tmp->b->set_fmax(DBL_MAX);
+                }
+                else
+                {
+                    tmp->b->set_fmax(f_opt + b_num);
+                }
+                tmp = tmp->next;
+                b_num++;
+            }
+        }
+
+        void
         push(warthog::search_node* val, double w, double val_f)
         {
             node *tmp = head;
@@ -307,7 +337,7 @@ class hotqueue
 
         hotqueue(double weight=1, unsigned int size=1024)
             : k_(KLevelType().k_), weight_(weight), maxsize_(size), minqueue_(QType().is_min_),
-            heap_ops_(0), totsize_(0), times_maintained_heap_(0), top_fmax_(0)
+            heap_ops_(0), totsize_(0), times_maintained_heap_(0), top_fmax_(0), f_opt_(0)
         {
             top_ = new warthog::pqueue<Comparator, QType>;
             populate_buckets(k_);
@@ -335,6 +365,7 @@ class hotqueue
             totsize_ = 0;
             times_maintained_heap_ = 0;
             top_fmax_ = 0;
+            if(f_opt_) { buckets_.set_f_ranges(f_opt_); }
         }
 
         // insert a new element into the hotqueue
@@ -343,10 +374,20 @@ class hotqueue
         {
             double val_f = val->get_f();
             // if this is the start node, set w*fmin
+            // if this is the start node, set f-cutoff
             if(!top_fmax_)
             {
                 top_fmax_ = weight_ * val_f;
-                buckets_.set_f_ranges(weight_, val_f);
+                if(f_opt_)
+                {
+                    top_fmax_ = f_opt_;
+                    buckets_.set_f_ranges(f_opt_);
+                }
+                else
+                {
+                    top_fmax_ = weight_ * val_f;
+                    buckets_.set_f_ranges(weight_, val_f);
+                }
             }
 
             // belongs in top (min-heap)
@@ -433,7 +474,7 @@ class hotqueue
 
         // when the top heap is empty, shift buckets upwards
         // and heapify the new top bucket
-        void
+        inline void
         maintain_heap()
         {
             // if the top heap is empty,
@@ -486,6 +527,19 @@ class hotqueue
 		is_minqueue()
 		{ return top_->is_minqueue(); }
 
+        inline void
+        set_f_opt(double f_opt)
+        {
+            f_opt_ = f_opt;
+            // update the fmax ranges
+            buckets_.set_f_ranges(f_opt);
+        }
+
+        // @return the weight of the hotqueue
+        inline double
+        get_f_opt()
+        { return f_opt_; }
+
         void
         print(std::ostream& out)
         {
@@ -513,6 +567,7 @@ class hotqueue
         Comparator* cmp_;
         uint32_t times_maintained_heap_;
         double top_fmax_;
+        double f_opt_; // optimal cost of the query
 };
 
 typedef hotqueue<warthog::cmp_less_search_node, warthog::min_q, warthog::twolevel> hotqueue_min;

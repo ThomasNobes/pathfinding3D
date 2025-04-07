@@ -32,6 +32,12 @@ class search
         virtual void
         get_pathcost(warthog::problem_instance&, warthog::solution&) = 0;
 
+        virtual inline void
+        set_f_opt(double f_opt) { }
+
+        virtual inline double
+        get_f_opt() { return 0.0; }
+
         virtual size_t
         mem() = 0;
 };

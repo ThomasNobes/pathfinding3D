@@ -151,6 +151,14 @@ class pqueue
 		inline bool
 		is_minqueue() 
 		{ return minqueue_; } 
+
+        inline void
+        set_f_opt(double f_opt) 
+        { /* not used */ }
+
+        inline double
+        get_f_opt() 
+        { return 0.0; }
 		
         void 
         print(std::ostream& out)
@@ -169,7 +177,7 @@ class pqueue
 				+ sizeof(*this);
 		}
 
-        void
+        inline void
         maintain_heap() {}
 
 	private:

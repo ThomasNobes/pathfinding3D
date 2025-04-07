@@ -71,6 +71,8 @@ int reverse = 0;
 int mapdims = 0;
 // swap priority queue for a heap-on-top queue
 int hotq = 0;
+// use optimal hotq
+int hotq_opt = 0;
 // display program help on startup
 int print_help = 0;
 
@@ -170,6 +172,7 @@ run_experiments(warthog::search* algo, std::string alg_name,
 		warthog::problem_instance pi(startid, goalid, verbose);
 		warthog::solution sol;
 
+        if(hotq_opt) { algo->set_f_opt(exp->distance()); } // hotq f_opt -> optimal cost
 		algo->get_path(pi, sol);
 
 		extra_metrics.clear();
@@ -445,6 +448,37 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 	{
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
+	};
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout, extra_metrics);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_hotq_opt(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+	// runs JPS-3D w/ a Heap-on-Top queue (HOT-Q)
+    // Sets the hotq_weight to be the optimal cost for each instance
+
+	warthog::voxelmap map(mapname.c_str());
+	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::hotqueue_min open(0.0); // tmp 0.0 -> will be updated per instance
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+		warthog::jps26c_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::hotqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
+	{
+		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
+		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
+		vec.push_back(std::pair<std::string, double> ("hotq_fopt", open.get_f_opt()));
+		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -1255,6 +1289,7 @@ main(int argc, char** argv)
 		{"gen", required_argument, 0, 3},
 		{"costs", required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
+		{"hotq_opt", no_argument, &hotq_opt, 1},
 		{"help", no_argument, &print_help, 1},
 		{"checkopt",  no_argument, &checkopt, 1},
 		{"verbose",  no_argument, &verbose, 1},
@@ -1394,7 +1429,8 @@ main(int argc, char** argv)
 
 	else if(alg == "jps26c")
 	{
-		if(!hotq) { run_jps26c(scenmgr, mapfile, alg); }
+        if(hotq_opt) { run_jps26c_hotq_opt(scenmgr, mapfile, alg); }
+		else if(!hotq) { run_jps26c(scenmgr, mapfile, alg); }
 		else { run_jps26c_hotq(scenmgr, mapfile, alg, hotq_vals); }
 	}
 	else if(alg == "jps26c_iprun")

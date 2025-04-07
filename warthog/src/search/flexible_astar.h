@@ -119,6 +119,15 @@ class flexible_astar: public warthog::search
 		inline warthog::cost_t
 		get_cost_cutoff() { return cost_cutoff_; }
 
+        // update Heap On Top Queue optimal f_cutoff
+        inline void
+        set_f_opt(double f_opt)
+        { open_->set_f_opt(f_opt); }
+
+        inline double
+        get_f_opt()
+        { return open_->get_f_opt(); }
+
 		// set a cutoff on the maximum number of node expansions.
 		// the search terminates when the target is found or when
 		// the limit is reached
