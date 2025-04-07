@@ -260,14 +260,15 @@ class circular_linked_list
         push(warthog::search_node* val, double w, double val_f)
         {
             node *tmp = head;
-            if(val_f <= tmp->b->get_fmax())
+            
+            if(dbl_approx_leq(val_f, tmp->b->get_fmax()))
             {
                 tmp->b->insert(val, val_f);
             }
             tmp = tmp->next;
             while (tmp != head)
             {
-                if(val_f <= tmp->b->get_fmax())
+                if(dbl_approx_leq(val_f, tmp->b->get_fmax()))
                 {
                     tmp->b->insert(val, val_f);
                 }
@@ -373,11 +374,9 @@ class hotqueue
         push(warthog::search_node* val)
         {
             double val_f = val->get_f();
-            // if this is the start node, set w*fmin
             // if this is the start node, set f-cutoff
             if(!top_fmax_)
             {
-                top_fmax_ = weight_ * val_f;
                 if(f_opt_)
                 {
                     top_fmax_ = f_opt_;
@@ -391,7 +390,7 @@ class hotqueue
             }
 
             // belongs in top (min-heap)
-            if(val_f <= top_fmax_)
+            if(dbl_approx_leq(val_f, top_fmax_))
             {
                 // ignore the node if it is already expanded
                 // (have already expanded a relaxed version)

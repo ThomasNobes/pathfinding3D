@@ -93,5 +93,16 @@ parallel_compute(void*(*fn_worker)(void*), void* shared_data,
 }
 }
 
+// helper function to compare if two doubles are approximately equal
+inline bool
+dbl_approx_leq(double a, double b)
+{
+    const uint32_t precision = 2;
+    const double epsilon = (1.0 / (int)pow(10, precision)) / 2;
+    double delta = fabs(b - a);
+    bool approx_eq = fabs(delta - epsilon) <= epsilon;
+    return approx_eq || a < b;
+}
+
 #endif
 
