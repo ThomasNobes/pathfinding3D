@@ -394,6 +394,12 @@ warthog::piperouting::get_cost_by_length()
     return cost;
 }
 
+void
+warthog::piperouting::set_cost_by_length(std::vector<int32_t> costs)
+{
+    costs_by_length = costs;
+}
+
 uint32_t
 warthog::piperouting::get_seg_length(int32_t nid1, int32_t nid2)
 {
@@ -418,6 +424,12 @@ warthog::piperouting::get_cost_by_bends()
         }
     }
     return cost;
+}
+
+void
+warthog::piperouting::set_cost_by_bends(std::vector<int32_t> costs)
+{
+    costs_by_bend = costs;
 }
 
 warthog::piperouting::support_type
@@ -504,6 +516,12 @@ warthog::piperouting::get_cost_by_supports()
     assert(path_is_supported);
     return num_supported_bends * costs_by_support[warthog::piperouting::support_type::SUPP] +
             num_unsupported_bends * costs_by_support[warthog::piperouting::support_type::UNSUPP];
+}
+
+void
+warthog::piperouting::set_cost_by_supports(std::vector<int32_t> costs)
+{
+    costs_by_support = costs;
 }
 
 // computes the direction of travel; from a node n1 to a node n2.

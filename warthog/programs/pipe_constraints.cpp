@@ -43,6 +43,11 @@ int supp_bends = 0;
 int seg_lengths = 0;
 // add safety distance check
 int safety_dist = 0;
+// define costs for objective function
+int len_cost = 0;
+int bend_cost = 0;
+int supp_cost = 0;
+int mzn_unit = 0;
 // add nozzle lengths and directions check
 int nozzle_lengths = 0;
 
@@ -136,7 +141,91 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
     // if(nozzle_lengths)
     // {
     //     check_nozzle_lengths_and_directions();
-    // }    
+    // }
+}
+
+void
+mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
+                std::vector<std::string> len_costs, std::vector<std::string> bend_costs, std::vector<std::string> supp_costs,
+                std::vector<std::string> mzn_len_unit_mm_vals)
+{
+    // initialise pipe routing utils & solutions
+    warthog::voxelmap supp_map(suppname.c_str());
+    warthog::piperouting pr(&supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::search_output so = scenmgr.get_search_output();
+    pr.set_paths(so.spaths);
+    
+    // convert paths from node_ids to bends
+    std::vector<std::vector<uint32_t>> bends;
+    for(int k=0; k < pr.get_paths().size(); k++)
+    {
+        bends.push_back(pr.path_to_bends(pr.get_paths()[k]));
+    }
+    pr.set_paths(bends);
+    
+    // initialise important constants
+    std::vector<std::tuple<double, int>> diameters;
+    for(int k=0; k < so.diams.size(); k++)
+    {
+        diameters.push_back(std::make_tuple(so.diams[k], k));
+    }
+    pr.set_external_pipe_diameters(diameters);
+    pr.set_min_segment_lengths(diameters);
+    pr.set_max_segment_lengths(diameters.size());
+    
+    // flexibility analysis
+    if(flex_analysis)
+    {
+        // initialise flex analaysis constants
+        pr.set_unit_thermal_expansion(std::vector<double>(diameters.size(), 0.078));
+        pr.set_allowable_stress(std::vector<double>(diameters.size(), 21625.0));
+        pr.set_modulus_of_elasticity(std::vector<double>(diameters.size(), 29.0e6));
+        
+        // perform flexibility analysis
+        int num_failed_segs = pr.flexibility_check();
+        
+        // halt execution if we demand pipes to be flexible
+        if(check_fa && num_failed_segs > 0)
+        {
+            std::cout << "FA: " << num_failed_segs << " segments failed\n";
+        }
+        
+        // write fa metrics for each pipe
+        pr.write_fa_metrics(std::cout);
+    }
+    
+    // supported bends check
+    if(supp_bends)
+    {
+        int supp_feas = pr.supported_bends_check();
+        pr.write_supp_bend_metrics(std::cout);
+        if(!supp_feas)
+        {
+            std::cout << "Supported bends check failed\n";
+        }
+    }
+    
+    // minimum and maximum segment lengths check
+    if(seg_lengths)
+    {
+        int seg_feas = pr.segment_length_check();
+        pr.write_seg_len_metrics(std::cout);
+        if(!seg_feas)
+        {
+            std::cout << "Segment length check failed\n";
+        }
+    }
+
+    // calculate the OBJECTIVE solution cost
+    int p_m_cost = std::stod(len_costs[0].c_str());
+    int b_cost = std::stod(bend_costs[0].c_str());
+    int sz_cost = std::stod(supp_costs[0].c_str());
+    int mzn_len_unit_mm = std::stod(mzn_len_unit_mm_vals[0].c_str());
+    pr.set_cost_by_length(std::vector<int32_t>(diameters.size(), p_m_cost)); // default $200 p/ meter (MZN Chall 2017)
+    pr.set_cost_by_bends(std::vector<int32_t>(diameters.size(), b_cost)); // default 2x per meter cost (MZN Chall 2017)
+    pr.set_cost_by_supports(std::vector<int32_t>(diameters.size(), sz_cost)); // default 10x per meter cost (MZN Chall 2017)
+    pr.set_len_unit(mzn_len_unit_mm); // default 200mm (MZN Chall 2017)
+    int32_t objective = pr.get_solution_cost();
 }
 
 int
@@ -147,6 +236,10 @@ main(int argc, char** argv)
 	{
 		{"sol",  required_argument, 0, 0},
 		{"supp_map",  required_argument, 0, 0},
+        {"len_cost", required_argument, &len_cost, 1},
+        {"bend_cost",  required_argument, &bend_cost, 1},
+        {"supp_cost",  required_argument, &supp_cost, 1},
+        {"mzn_len_unit_mm", required_argument, &mzn_unit, 1},
 		{"all",  no_argument, &all_constraints, 1},
         {"fa",  no_argument, &flex_analysis, 1},
         {"sb",  no_argument, &supp_bends, 1},
@@ -179,6 +272,32 @@ main(int argc, char** argv)
 		exit(0);
 	}
 
+    // specify objective costs
+	std::vector<std::string> len_costs;
+	while(cfg.get_num_values("len_cost") > 0)
+	{
+		std::string val = cfg.get_param_value("len_cost");
+		len_costs.push_back(val);
+	}
+	std::vector<std::string> bend_costs;
+	while(cfg.get_num_values("bend_cost") > 0)
+	{
+		std::string val = cfg.get_param_value("bend_cost");
+		bend_costs.push_back(val);
+	}
+	std::vector<std::string> supp_costs;
+	while(cfg.get_num_values("supp_cost") > 0)
+	{
+		std::string val = cfg.get_param_value("supp_cost");
+		supp_costs.push_back(val);
+	}
+	std::vector<std::string> mzn_len_unit_val;
+	while(cfg.get_num_values("mzn_len_unit_mm") > 0)
+	{
+		std::string val = cfg.get_param_value("mzn_len_unit_mm");
+		mzn_len_unit_val.push_back(val);
+	}
+
 	// load up the instances
 	warthog::scenario_manager scenmgr;
 	scenmgr.load_search_output(solfile.c_str());
@@ -192,6 +311,8 @@ main(int argc, char** argv)
         nozzle_lengths = true;
     }
     feasibility_checks(scenmgr, supp_map);
+    
+    mzn_chall_checks(scenmgr, supp_map, len_costs, bend_costs, supp_costs, mzn_len_unit_val);
 }
 
 

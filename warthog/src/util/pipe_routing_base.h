@@ -174,11 +174,17 @@ class piperouting
         int32_t
         get_cost_by_length();
 
+        void
+        set_cost_by_length(std::vector<int32_t> costs);
+
         uint32_t
         get_seg_length(int32_t nid1, int32_t nid2);
 
         int32_t
         get_cost_by_bends();
+
+        void
+        set_cost_by_bends(std::vector<int32_t> costs);
 
         warthog::piperouting::bend_type
         get_bend_type(int32_t nid1, int32_t nid2, int32_t nid3);
@@ -188,7 +194,16 @@ class piperouting
 
         int32_t
         get_cost_by_supports();
-        
+
+        void
+        set_cost_by_supports(std::vector<int32_t> costs);
+
+        void
+        set_len_unit(int32_t unit)
+        {
+            mzn_len_unit_mm_ = unit;
+        }
+
         // computes the direction of travel; from a node n1 to a node n2.
         warthog::jps3D::direction
         compute_direction(uint32_t n1_id, uint32_t n2_id);
@@ -593,30 +608,32 @@ class piperouting
     private:
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)
         warthog::voxelmap* free_support_map_;                // map of free support zones (for bends)
-        
-        
+
         std::vector<std::vector<uint32_t>> paths_;           // solution paths for each pipe (each path is a vector of jumpnode ids - bends)
         std::vector<std::vector<uint32_t>> alternatives_;    // alternative paths for each pipe that satisfy constraints
-        
+
         int32_t min_height_cutoff_;                          // min height allowed for pipes to be near the ground
-                
-        std::vector<double> costs_by_length;               // pipe segment length
-        std::vector<double> costs_by_bend;                 // bend angle (type)
-        std::vector<double> costs_by_support;              // support zone (free/SZ/unsupported)
-        
-        std::vector<double> unit_thermal_expansion_;       // thermal expansion of each pipe material
-        std::vector<double> modulus_of_elasticity_;        // modulus of elasticity
-        std::vector<double> external_pipe_diameters_;      // external pipe diameter
-        std::vector<double> allowable_stress_;             // allowable stress
-        
-        std::vector<uint32_t> min_segment_lengths_;             // minimum allowed segment lengths for each pipe (2 * diameter)
-        std::vector<uint32_t> max_segment_lengths_;             // maximum allowed segment lengths for each pipe (6 meters)
-        
+
+        std::vector<int32_t> costs_by_length;                // pipe segment length
+        std::vector<int32_t> costs_by_bend;                  // bend angle (type)
+        std::vector<int32_t> costs_by_support;               // support zone (free/SZ/unsupported)
+
+        std::vector<double> unit_thermal_expansion_;         // thermal expansion of each pipe material
+        std::vector<double> modulus_of_elasticity_;          // modulus of elasticity
+        std::vector<double> external_pipe_diameters_;        // external pipe diameter
+        std::vector<double> allowable_stress_;               // allowable stress
+
+        std::vector<uint32_t> min_segment_lengths_;          // minimum allowed segment lengths for each pipe (2 * diameter)
+        std::vector<uint32_t> max_segment_lengths_;          // maximum allowed segment lengths for each pipe (6 meters)
+
         // statistic tracking
         warthog::flexanal flex_anal_metrics_;
         warthog::support supp_bend_metrics_;
         warthog::seglen seg_len_metrics_;
-        
+
+        // for MZN challenge comparisons
+        int32_t mzn_len_unit_mm_;                            // length unit in mm
+
     public:
         static constexpr double dMmPerFt_ = 304.8;           // conversion factor from mm to ft
         static constexpr double dInPerFt_ = 12.0;            // conversion factor from in to ft
