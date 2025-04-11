@@ -153,6 +153,24 @@ mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
     warthog::voxelmap supp_map(suppname.c_str());
     warthog::piperouting pr(&supp_map); // NB: requires a voxelmap to convert IDs to coords
     warthog::search_output so = scenmgr.get_search_output();
+    
+    // // hardcode paths
+    // std::vector<std::vector<int32_t>> path = {
+    //     {649, 92, 145}, {649, 62, 145}, {652, 62, 145}, {652, 62, 17},
+    //     {650, 62, 17}, {650, 54, 17}, {650, 54, 15}
+    // };
+    // // Convert all (x, y, z) coordinates in the path to padded node IDs
+    // std::vector<uint32_t> unpadded_node_ids;
+    // for (const auto& coord : path)
+    // {
+    //     uint32_t node_id = supp_map.to_unpadded_id(coord[0], coord[1], coord[2]);
+    //     unpadded_node_ids.push_back(node_id);
+    // }
+    // // Replace the hardcoded path with the padded node IDs
+    // std::vector<std::vector<uint32_t>> unpadded_paths = {unpadded_node_ids};
+    // pr.set_paths(unpadded_paths);
+    
+    
     pr.set_paths(so.spaths);
     
     // convert paths from node_ids to bends
@@ -193,21 +211,11 @@ mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
         // write fa metrics for each pipe
         pr.write_fa_metrics(std::cout);
     }
-    
-    // supported bends check
-    if(supp_bends)
-    {
-        int supp_feas = pr.supported_bends_check();
-        pr.write_supp_bend_metrics(std::cout);
-        if(!supp_feas)
-        {
-            std::cout << "Supported bends check failed\n";
-        }
-    }
-    
+
     // minimum and maximum segment lengths check
     if(seg_lengths)
     {
+        std::cout << "Segment length check\n";
         int seg_feas = pr.segment_length_check();
         pr.write_seg_len_metrics(std::cout);
         if(!seg_feas)
@@ -216,16 +224,36 @@ mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
         }
     }
 
+    // supported bends check
+    if(supp_bends)
+    {
+        std::cout << "Supported bends check\n";
+        int supp_feas = pr.supported_bends_check();
+        pr.write_supp_bend_metrics(std::cout);
+        if(!supp_feas)
+        {
+            std::cout << "Supported bends check failed\n";
+        }
+    }
+    
+
     // calculate the OBJECTIVE solution cost
-    int p_m_cost = std::stod(len_costs[0].c_str());
-    int b_cost = std::stod(bend_costs[0].c_str());
-    int sz_cost = std::stod(supp_costs[0].c_str());
-    int mzn_len_unit_mm = std::stod(mzn_len_unit_mm_vals[0].c_str());
-    pr.set_cost_by_length(std::vector<int32_t>(diameters.size(), p_m_cost)); // default $200 p/ meter (MZN Chall 2017)
-    pr.set_cost_by_bends(std::vector<int32_t>(diameters.size(), b_cost)); // default 2x per meter cost (MZN Chall 2017)
-    pr.set_cost_by_supports(std::vector<int32_t>(diameters.size(), sz_cost)); // default 10x per meter cost (MZN Chall 2017)
+    double p_m_cost = std::stod(len_costs[0].c_str());
+    double b_cost = std::stod(bend_costs[0].c_str());
+    double sz_cost = std::stod(supp_costs[0].c_str());
+    double mzn_len_unit_mm = std::stod(mzn_len_unit_mm_vals[0].c_str());
+    pr.set_cost_by_length(std::vector<double>(diameters.size(), p_m_cost)); // default $200 p/ meter (MZN Chall 2017)
+    pr.set_cost_by_bends(std::vector<double>(diameters.size(), b_cost)); // default 2x per meter cost (MZN Chall 2017)
+    pr.set_cost_by_supports(std::vector<double>(diameters.size(), sz_cost)); // default 10x per meter cost (MZN Chall 2017)
+    pr.set_cost_by_supp_type(std::unordered_map<warthog::piperouting::support_type, double>{
+        {warthog::piperouting::support_type::FREE, 0},
+        {warthog::piperouting::support_type::UNSUPP, DBL_MAX},
+        {warthog::piperouting::support_type::SUPP, sz_cost}
+    });
     pr.set_len_unit(mzn_len_unit_mm); // default 200mm (MZN Chall 2017)
     int32_t objective = pr.get_solution_cost();
+    pr.write_objective_metrics(std::cout);
+    
 }
 
 int
@@ -310,7 +338,7 @@ main(int argc, char** argv)
         safety_dist = true;
         nozzle_lengths = true;
     }
-    feasibility_checks(scenmgr, supp_map);
+    // feasibility_checks(scenmgr, supp_map);
     
     mzn_chall_checks(scenmgr, supp_map, len_costs, bend_costs, supp_costs, mzn_len_unit_val);
 }
