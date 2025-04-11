@@ -220,7 +220,7 @@ warthog::piperouting::supported_bends_check()
     for(int inst = 0; inst < paths_.size(); inst++)
     {
         // for each bend (jump point) along the path
-        for(int j = 0; j < paths_[inst].size(); j++)
+        for(int j = 1; j < paths_[inst].size()-1 ; j++) // ignore first & last points (nozzle attachments, not bends)
         {
             // verify the bend is supported by a module or support structure (or close to the ground)
             if(support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
@@ -245,8 +245,8 @@ warthog::piperouting::segment_length_check()
     // for each pipe in the solution
     for(int inst = 0; inst < paths_.size(); inst++)
     {
-        // for each bend (jump point) along the path
-        for(int j = 0; j < paths_[inst].size(); j++)
+        // for each segment (between two jump points) along the path
+        for(int j = 0; j < paths_[inst].size()-1; j++)
         {
             // verify the segment length is within the min/max allowed lengths
             uint32_t segment_length = get_seg_length(paths_[inst][j], paths_[inst][j+1]);
