@@ -75,6 +75,28 @@ struct seglen
     std::vector<std::tuple<uint32_t, uint32_t, uint32_t, uint32_t, bool>> max_seg_lens; // <pipe_id, seg_id, allowed_max_seg_length, seg_length, is_valid>
 };
 
+struct objective
+{
+    void
+    clear()
+    {
+        tot_cost = 0;
+        tot_len_cost = 0;
+        tot_bend_cost = 0;
+        tot_supp_cost = 0;
+        cost_by_length.clear();
+        cost_by_bends.clear();
+        cost_by_supports.clear();
+    }
+    double tot_cost;
+    double tot_len_cost;
+    double tot_bend_cost;
+    double tot_supp_cost;
+    std::vector<int32_t> pipe_ids;
+    std::vector<double> cost_by_length;
+    std::vector<double> cost_by_bends;
+    std::vector<double> cost_by_supports;
+};
 
 class piperouting
 {
@@ -90,7 +112,7 @@ class piperouting
             AXIAL = 3,      // double 45 degree bend (3D)
             CUSTOM = 4,     // any other angle bend
         };
-        
+
         enum support_type
         {
             FREE = 0,       // ground & rack zone 
@@ -168,23 +190,23 @@ class piperouting
         //      1) Summ over: the cost of each type of pipe sregment multiplied by the length of that segment
         //      2) Summ over: the cost of each bend (angle) multiplied by the number of that type of bends across all paths
         //      3) Summ over: the cost of each support region multiplied by the number of supports
-        int32_t
+        double
         get_solution_cost();
 
-        int32_t
+        double
         get_cost_by_length();
 
         void
-        set_cost_by_length(std::vector<int32_t> costs);
+        set_cost_by_length(std::vector<double> costs);
 
         uint32_t
         get_seg_length(int32_t nid1, int32_t nid2);
 
-        int32_t
+        double
         get_cost_by_bends();
 
         void
-        set_cost_by_bends(std::vector<int32_t> costs);
+        set_cost_by_bends(std::vector<double> costs);
 
         warthog::piperouting::bend_type
         get_bend_type(int32_t nid1, int32_t nid2, int32_t nid3);
@@ -192,11 +214,14 @@ class piperouting
         warthog::piperouting::support_type
         get_support_type(uint32_t nid);
 
-        int32_t
+        double
         get_cost_by_supports();
 
         void
-        set_cost_by_supports(std::vector<int32_t> costs);
+        set_cost_by_supports(std::vector<double> costs);
+
+        void
+        set_cost_by_supp_type(std::unordered_map<warthog::piperouting::support_type, double> costs);
 
         void
         set_len_unit(int32_t unit)
@@ -457,6 +482,7 @@ class piperouting
                 // min segment length is 2 * diameter
                 // convert to voxel units
                 lengths.push_back((uint32_t)std::ceil((2 * std::get<0>(d)) / dMmPer10Cm_));
+                // std::cout << 
             }
             min_segment_lengths_ = lengths; 
         }
@@ -531,8 +557,7 @@ class piperouting
         {
             std::ofstream outfile;
             outfile.open(out);
-            outfile
-                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
+            outfile << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
             for(auto& segment : flex_anal_metrics_.segments)
             {
                 outfile << std::get<1>(segment) << "\t"             // pipe_id
@@ -550,34 +575,32 @@ class piperouting
             }
             outfile.close();
         }
-        
+
         void
         write_fa_metrics(std::ostream& out)
         {
-            out
-                << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
+            out << "id\tseg_id\tstart\tend\tlen\tvoxlen\taxis\tdiameter\taS_E\tS_A\tdeltaUB\tstress_ratio\n";
             for(auto& segment : flex_anal_metrics_.segments)
             {
                 out << std::get<1>(segment) << "\t"             // pipe_id
-                        << std::get<2>(segment) << "\t"             // seg_id
-                        << std::get<3>(segment) << "\t"             // start node_id
-                        << std::get<4>(segment) << "\t"             // end node_id
-                        << std::get<0>(segment).length << "\t"      // segment length
-                        << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
-                        << std::get<0>(segment).axis << "\t"        // axis (direction)
-                        << std::get<0>(segment).diameter << "\t"    // diameter
-                        << std::get<5>(segment) << "\t"             // actual stress aS_E
-                        << std::get<6>(segment) << "\t"             // allowable stress S_A
-                        << std::get<7>(segment) << "\t"             // delta Upper Bound
-                        << std::get<8>(segment) << "\n";            // stress ratio
+                    << std::get<2>(segment) << "\t"             // seg_id
+                    << std::get<3>(segment) << "\t"             // start node_id
+                    << std::get<4>(segment) << "\t"             // end node_id
+                    << std::get<0>(segment).length << "\t"      // segment length
+                    << std::get<0>(segment).voxlength << "\t"   // segment length (voxels)
+                    << std::get<0>(segment).axis << "\t"        // axis (direction)
+                    << std::get<0>(segment).diameter << "\t"    // diameter
+                    << std::get<5>(segment) << "\t"             // actual stress aS_E
+                    << std::get<6>(segment) << "\t"             // allowable stress S_A
+                    << std::get<7>(segment) << "\t"             // delta Upper Bound
+                    << std::get<8>(segment) << "\n";            // stress ratio
             }
         }
-        
+
         void
         write_supp_bend_metrics(std::ostream& out)
         {
-            out
-                << "id\tbend_id\tsupported\n";
+            out << "id\tbend_id\tnode_id\tsupported\n";
             for(auto& bend : supp_bend_metrics_.bends)
             {
                 out << std::get<0>(bend) << "\t"            // pipe_id: 
@@ -586,12 +609,11 @@ class piperouting
                     << std::get<3>(bend) << "\n";           // is_supported: bool
             }
         }
-        
+
         void
         write_seg_len_metrics(std::ostream& out)
         {
-            out
-                << "id\tseg_id\tmin_seglen\tmax_seglen\tseglen\tvalid\n";
+            out << "id\tseg_id\tmin_seglen\tmax_seglen\tseglen\tvalid\n";
             for(int i = 0; i < seg_len_metrics_.min_seg_lens.size(); i++)
             {
                 auto& seg_min = seg_len_metrics_.min_seg_lens[i];
@@ -605,6 +627,30 @@ class piperouting
             }
         }
 
+        void
+        write_objective_metrics(std::ostream& out)
+        {
+            out << "objective_metrics:\n"
+                << "objective\tlen_cost\tbend_cost\tsupp_cost\n"
+                << objective_metrics_.tot_cost << "\t"            // total cost
+                << objective_metrics_.tot_len_cost << "\t"        // total length cost
+                << objective_metrics_.tot_bend_cost << "\t"       // total bend cost
+                << objective_metrics_.tot_supp_cost << "\n";      // total support cost
+            out
+                << "pipe_id\tlen_cost\tbend_cost\tsupp_cost\tC_l\tC_b\tC_sz\n";
+            for(int i = 0; i < objective_metrics_.cost_by_length.size(); i++)
+            {
+                out << i << "\t"                                        // pipe_id: 
+                    << objective_metrics_.cost_by_length[i] << "\t"     // cost of pipe length
+                    << objective_metrics_.cost_by_bends[i] << "\t"      // cost of pipe bends
+                    << objective_metrics_.cost_by_supports[i] << "\t"   // cost of supporting pipe
+                    // per unit costs - differ w/ pipe diameter, material, routing requirements
+                    << costs_by_length[i] << "\t"   // C_l
+                    << costs_by_bend[i] << "\t"     // C_b
+                    << costs_by_support[i] << "\n"; // C_sz
+            }
+        }
+
     private:
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)
         warthog::voxelmap* free_support_map_;                // map of free support zones (for bends)
@@ -614,9 +660,10 @@ class piperouting
 
         int32_t min_height_cutoff_;                          // min height allowed for pipes to be near the ground
 
-        std::vector<int32_t> costs_by_length;                // pipe segment length
-        std::vector<int32_t> costs_by_bend;                  // bend angle (type)
-        std::vector<int32_t> costs_by_support;               // support zone (free/SZ/unsupported)
+        std::vector<double> costs_by_length;                // pipe segment length
+        std::vector<double> costs_by_bend;                  // bend angle (type)
+        std::vector<double> costs_by_support;               // support zone cost
+        std::unordered_map<support_type, double> costs_by_supp_type; // support zone (free/SZ/unsupported)
 
         std::vector<double> unit_thermal_expansion_;         // thermal expansion of each pipe material
         std::vector<double> modulus_of_elasticity_;          // modulus of elasticity
@@ -630,16 +677,19 @@ class piperouting
         warthog::flexanal flex_anal_metrics_;
         warthog::support supp_bend_metrics_;
         warthog::seglen seg_len_metrics_;
+        warthog::objective objective_metrics_;
 
         // for MZN challenge comparisons
         int32_t mzn_len_unit_mm_;                            // length unit in mm
 
     public:
+        static constexpr double dMmPerM_ = 1000.0;           // conversion factor from mm to meter
         static constexpr double dMmPerFt_ = 304.8;           // conversion factor from mm to ft
         static constexpr double dInPerFt_ = 12.0;            // conversion factor from in to ft
         static constexpr double dMmPerIn_ = dMmPerFt_ / dInPerFt_;
         static constexpr double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
         static constexpr double d10CmToFt_ = dMmPer10Cm_ * (1.0/dMmPerFt_);
+        static constexpr double d10CmToM_ = dMmPer10Cm_ * (1.0/dMmPerM_);
 };
 
 }

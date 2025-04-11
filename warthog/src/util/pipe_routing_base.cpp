@@ -370,32 +370,43 @@ warthog::piperouting::valid_path(std::vector<uint32_t> path)
 //      1) Summ over: the cost of each type of pipe sregment multiplied by the length of that segment
 //      2) Summ over: the cost of each bend (angle) multiplied by the number of that type of bends across all paths
 //      3) Summ over: the cost of each support region multiplied by the number of supports
-int32_t
+double
 warthog::piperouting::get_solution_cost()
 {
-    return get_cost_by_length() +
+    double objective = 
+            get_cost_by_length() +
             get_cost_by_bends() +
             get_cost_by_supports();
+    objective_metrics_.tot_cost = objective;
+    return objective;
 }
 
-int32_t
+double
 warthog::piperouting::get_cost_by_length()
 {
-    int32_t cost = 0;
+    double tot_len_cost = 0;
     // Loop through each pipe's path in the solution
     for(int inst = 0; inst < paths_.size(); inst++)
     {
+        double pipe_length_m = 0;
         // Loop through each segment along the path and add the cost of that segment to the total cost
         for(int j = 0; j < paths_[inst].size()-1; j++)
-        {
-            cost += costs_by_length[get_seg_length(paths_[inst][j], paths_[inst][j+1])];
+        {            
+            int32_t vox_length = get_seg_length(paths_[inst][j], paths_[inst][j+1]);
+            double seg_len = vox_length; // converted to meters
+            // double seg_len = vox_length * d10CmToM_; // converted to meters
+            pipe_length_m += seg_len;
         }
+        double pipe_cost = costs_by_length[inst] * pipe_length_m;
+        tot_len_cost += pipe_cost; // per-meter-cost * seg-len-in-meters
+        objective_metrics_.cost_by_length.push_back(pipe_cost);
     }
-    return cost;
+    objective_metrics_.tot_len_cost = tot_len_cost;
+    return tot_len_cost;
 }
 
 void
-warthog::piperouting::set_cost_by_length(std::vector<int32_t> costs)
+warthog::piperouting::set_cost_by_length(std::vector<double> costs)
 {
     costs_by_length = costs;
 }
@@ -409,25 +420,31 @@ warthog::piperouting::get_seg_length(int32_t nid1, int32_t nid2)
     return std::ceil(abs(x1-x2) + abs(y1-y2) + abs(z1-z2));
 }
 
-int32_t
+double
 warthog::piperouting::get_cost_by_bends()
 {
-    int32_t cost = 0;
+    double tot_bend_cost = 0;
     // Loop through each pipe's path in the solution
     for(int inst = 0; inst < paths_.size(); inst++)
     {
+        double pipe_bend_cost = 0;
         // Loop through each segment along the path and add the cost of that segment to the total cost
-        for(int j = 1; j < paths_[inst].size()-1; j++)
+        for(int j = 1; j < paths_[inst].size()-1; j++) // ignore first & last points (nozzle attachments, not bends)
         {
-            cost += costs_by_bend[get_bend_type(paths_[inst][j-1], paths_[inst][j], paths_[inst][j+1])] * 
-                    costs_by_support[get_support_type(paths_[inst][j])];
+            double bend_cost = costs_by_bend[inst];
+            pipe_bend_cost += bend_cost;
+            // cost += costs_by_bend[get_bend_type(paths_[inst][j-1], paths_[inst][j], paths_[inst][j+1])] * 
+            //         costs_by_support[get_support_type(paths_[inst][j])];
         }
+        tot_bend_cost += pipe_bend_cost;
+        objective_metrics_.cost_by_bends.push_back(pipe_bend_cost);
     }
-    return cost;
+    objective_metrics_.tot_bend_cost = tot_bend_cost;
+    return tot_bend_cost;
 }
 
 void
-warthog::piperouting::set_cost_by_bends(std::vector<int32_t> costs)
+warthog::piperouting::set_cost_by_bends(std::vector<double> costs)
 {
     costs_by_bend = costs;
 }
@@ -435,8 +452,9 @@ warthog::piperouting::set_cost_by_bends(std::vector<int32_t> costs)
 warthog::piperouting::support_type
 warthog::piperouting::get_support_type(uint32_t nid)
 {
-    if(free_support_map_->get_label(nid)) { return warthog::piperouting::support_type::FREE; }
-    else if(support_map_->get_label(nid)) { return warthog::piperouting::support_type::SUPP; }
+    uint32_t padded_id = support_map_->to_padded_id(nid);
+    // if(!free_support_map_->get_label(nid)) { return warthog::piperouting::support_type::FREE; } // obs = supp (filled)
+    if(!support_map_->get_label(padded_id)) { return warthog::piperouting::support_type::SUPP; } // obs = supp (filled)
     return warthog::piperouting::support_type::UNSUPP;
 }
 
@@ -506,22 +524,39 @@ warthog::piperouting::get_bend_type(int32_t nid1, int32_t nid2, int32_t nid3)
     }
 }
 
-int32_t
+double
 warthog::piperouting::get_cost_by_supports()
 {
-    uint32_t num_supported_bends = 0;
-    uint32_t num_unsupported_bends = 0;
-    std::vector<std::tuple<uint32_t, uint32_t>> supported_bend_ids, unsupported_bend_ids;
-    bool path_is_supported = supported_bends_check();
+    bool path_is_supported = true;
+    double tot_supp_cost = 0;
+    // for each pipe in the solution
+    for(int inst = 0; inst < paths_.size(); inst++)
+    {
+        // for each bend (jump point) along the path
+        for(int j = 1; j < paths_[inst].size()-1; j++)
+        {
+            warthog::piperouting::support_type supp_type = get_support_type(paths_[inst][j]);
+            if(supp_type == warthog::piperouting::support_type::UNSUPP) { path_is_supported = false; }
+            double supp_cost = costs_by_supp_type[supp_type];
+            tot_supp_cost += supp_cost;
+            objective_metrics_.cost_by_supports.push_back(supp_cost);
+        }        
+    }
+    objective_metrics_.tot_supp_cost = tot_supp_cost;
     assert(path_is_supported);
-    return num_supported_bends * costs_by_support[warthog::piperouting::support_type::SUPP] +
-            num_unsupported_bends * costs_by_support[warthog::piperouting::support_type::UNSUPP];
+    return tot_supp_cost;
 }
 
 void
-warthog::piperouting::set_cost_by_supports(std::vector<int32_t> costs)
+warthog::piperouting::set_cost_by_supports(std::vector<double> costs)
 {
     costs_by_support = costs;
+}
+
+void
+warthog::piperouting::set_cost_by_supp_type(std::unordered_map<warthog::piperouting::support_type, double> cost_map)
+{
+    costs_by_supp_type = cost_map;
 }
 
 // computes the direction of travel; from a node n1 to a node n2.
