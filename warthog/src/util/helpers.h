@@ -101,7 +101,7 @@ dbl_approx_leq(double a, double b)
     const int precision = 2;
     const double epsilon = (1.0 / (int)pow(10, precision));
     double delta = fabs(b - a);
-    bool approx_eq = fabs(delta - epsilon) < epsilon;
+    bool approx_eq = fabs(delta - epsilon) <= epsilon;
     return approx_eq; // otherwise play safe and assume a == b if within epsilon
 }
 
