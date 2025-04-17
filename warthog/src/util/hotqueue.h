@@ -366,7 +366,7 @@ class hotqueue
             totsize_ = 0;
             times_maintained_heap_ = 0;
             top_fmax_ = 0;
-            if(f_opt_) { buckets_.set_f_ranges(f_opt_); }
+            if(f_opt_) { buckets_.set_f_ranges(f_opt_+1); }
         }
 
         // insert a new element into the hotqueue
@@ -379,8 +379,8 @@ class hotqueue
             {
                 if(f_opt_)
                 {
-                    top_fmax_ = f_opt_;
-                    buckets_.set_f_ranges(f_opt_);
+                    top_fmax_ = f_opt_+1;
+                    buckets_.set_f_ranges(f_opt_+1);
                 }
                 else
                 {
@@ -531,7 +531,7 @@ class hotqueue
         {
             f_opt_ = f_opt;
             // update the fmax ranges
-            buckets_.set_f_ranges(f_opt);
+            buckets_.set_f_ranges(f_opt+1);
         }
 
         // @return the weight of the hotqueue
