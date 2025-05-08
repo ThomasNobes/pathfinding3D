@@ -60,7 +60,7 @@ struct support
     {
         bends.clear();
     }
-    std::vector<std::tuple<uint32_t, uint32_t, uint32_t, bool>> bends; // <pipe_id, bend_id, node_id, is_supported>
+    std::vector<std::tuple<uint32_t, uint32_t, uint32_t, bool, bool>> bends; // <pipe_id, bend_id, node_id, is_supported, free_support>
 };
 
 struct seglen
@@ -101,7 +101,7 @@ struct objective
 class piperouting
 {
     public:
-        piperouting(warthog::voxelmap* support_map);
+        piperouting(warthog::voxelmap* support_map, warthog::voxelmap* free_support_map);
         ~piperouting() {};
 
         enum bend_type
@@ -600,13 +600,14 @@ class piperouting
         void
         write_supp_bend_metrics(std::ostream& out)
         {
-            out << "id\tbend_id\tnode_id\tsupported\n";
+            out << "id\tbend_id\tnode_id\tsupported\tfree\n";
             for(auto& bend : supp_bend_metrics_.bends)
             {
                 out << std::get<0>(bend) << "\t"            // pipe_id: 
                     << std::get<1>(bend) << "\t"            // bend_id
                     << std::get<2>(bend) << "\t"            // node_id (of bend)
-                    << std::get<3>(bend) << "\n";           // is_supported: bool
+                    << std::get<3>(bend) << "\t"            // is_supported: bool
+                    << std::get<4>(bend) << "\n";           // free_supp: bool
             }
         }
 

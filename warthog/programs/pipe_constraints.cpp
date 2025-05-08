@@ -47,6 +47,7 @@ int safety_dist = 0;
 int len_cost = 0;
 int bend_cost = 0;
 int supp_cost = 0;
+int unsupp_cost = 0;
 int mzn_unit = 0;
 // add nozzle lengths and directions check
 int nozzle_lengths = 0;
@@ -64,11 +65,12 @@ help()
 }
 
 void
-feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
+feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname)
 {
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
-    warthog::piperouting pr(&supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::voxelmap free_supp_map(free_suppname.c_str());
+    warthog::piperouting pr(&supp_map, &free_supp_map); // NB: requires a voxelmap to convert IDs to coords
     warthog::search_output so = scenmgr.get_search_output();
     pr.set_paths(so.spaths);
     
@@ -145,13 +147,15 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname)
 }
 
 void
-mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
-                std::vector<std::string> len_costs, std::vector<std::string> bend_costs, std::vector<std::string> supp_costs,
+mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname,
+                std::vector<std::string> len_costs, std::vector<std::string> bend_costs,
+                std::vector<std::string> supp_costs, std::vector<std::string> unsupp_costs,
                 std::vector<std::string> mzn_len_unit_mm_vals)
 {
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
-    warthog::piperouting pr(&supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::voxelmap free_supp_map(free_suppname.c_str());
+    warthog::piperouting pr(&supp_map, &free_supp_map); // NB: requires a voxelmap to convert IDs to coords
     warthog::search_output so = scenmgr.get_search_output();
     
     // // hardcode paths
@@ -236,18 +240,21 @@ mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname,
         }
     }
     
-
+    std::cout << "Calculating objective cost\n";
     // calculate the OBJECTIVE solution cost
     double p_m_cost = std::stod(len_costs[0].c_str());
     double b_cost = std::stod(bend_costs[0].c_str());
     double sz_cost = std::stod(supp_costs[0].c_str());
+    double unsupp_cost;
+    if(unsupp_costs.size() == 0) { unsupp_cost = DBL_MAX; }
+    else { unsupp_cost = std::stod(unsupp_costs[0].c_str()); }
     double mzn_len_unit_mm = std::stod(mzn_len_unit_mm_vals[0].c_str());
     pr.set_cost_by_length(std::vector<double>(diameters.size(), p_m_cost)); // default $200 p/ meter (MZN Chall 2017)
     pr.set_cost_by_bends(std::vector<double>(diameters.size(), b_cost)); // default 2x per meter cost (MZN Chall 2017)
     pr.set_cost_by_supports(std::vector<double>(diameters.size(), sz_cost)); // default 10x per meter cost (MZN Chall 2017)
     pr.set_cost_by_supp_type(std::unordered_map<warthog::piperouting::support_type, double>{
         {warthog::piperouting::support_type::FREE, 0},
-        {warthog::piperouting::support_type::UNSUPP, DBL_MAX},
+        {warthog::piperouting::support_type::UNSUPP, unsupp_cost},
         {warthog::piperouting::support_type::SUPP, sz_cost}
     });
     pr.set_len_unit(mzn_len_unit_mm); // default 200mm (MZN Chall 2017)
@@ -264,9 +271,11 @@ main(int argc, char** argv)
 	{
 		{"sol",  required_argument, 0, 0},
 		{"supp_map",  required_argument, 0, 0},
+		{"free_supp_map",  required_argument, 0, 0},
         {"len_cost", required_argument, &len_cost, 1},
         {"bend_cost",  required_argument, &bend_cost, 1},
         {"supp_cost",  required_argument, &supp_cost, 1},
+        {"unsupp_cost",  required_argument, &unsupp_cost, 1},
         {"mzn_len_unit_mm", required_argument, &mzn_unit, 1},
 		{"all",  no_argument, &all_constraints, 1},
         {"fa",  no_argument, &flex_analysis, 1},
@@ -299,6 +308,12 @@ main(int argc, char** argv)
 		help();
 		exit(0);
 	}
+	std::string free_supp_map = cfg.get_param_value("free_supp_map");
+    if(free_supp_map == "")
+	{
+		help();
+		exit(0);
+	}
 
     // specify objective costs
 	std::vector<std::string> len_costs;
@@ -318,6 +333,12 @@ main(int argc, char** argv)
 	{
 		std::string val = cfg.get_param_value("supp_cost");
 		supp_costs.push_back(val);
+	}
+	std::vector<std::string> unsupp_costs;
+    while(cfg.get_num_values("unsupp_cost") > 0)
+	{
+		std::string val = cfg.get_param_value("unsupp_cost");
+		unsupp_costs.push_back(val);
 	}
 	std::vector<std::string> mzn_len_unit_val;
 	while(cfg.get_num_values("mzn_len_unit_mm") > 0)
@@ -340,7 +361,7 @@ main(int argc, char** argv)
     }
     // feasibility_checks(scenmgr, supp_map);
     
-    mzn_chall_checks(scenmgr, supp_map, len_costs, bend_costs, supp_costs, mzn_len_unit_val);
+    mzn_chall_checks(scenmgr, supp_map, free_supp_map, len_costs, bend_costs, supp_costs, unsupp_costs, mzn_len_unit_val);
 }
 
 
