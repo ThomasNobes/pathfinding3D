@@ -1,7 +1,7 @@
 #include "pipe_routing_base.h"
 
-warthog::piperouting::piperouting(warthog::voxelmap* support_map, warthog::voxelmap* free_support_map)
-    : support_map_(support_map), free_support_map_(free_support_map) { }
+warthog::piperouting::piperouting(warthog::voxelmap* support_map, warthog::voxelmap* free_support_map, warthog::voxelmap* rack_map)
+    : support_map_(support_map), free_support_map_(free_support_map), rack_map_(rack_map) { }
 
 // overall feasibility check: ensures all constraints are met
 bool
@@ -464,6 +464,7 @@ warthog::piperouting::get_support_type(uint32_t nid)
     uint32_t padded_id = support_map_->to_padded_id(nid);
     if(!free_support_map_->get_label(padded_id)) { return warthog::piperouting::support_type::FREE; } // obs = supp (filled)
     if(!support_map_->get_label(padded_id)) { return warthog::piperouting::support_type::SUPP; } // obs = supp (filled)
+    if(!rack_map_->get_label(padded_id)) { return warthog::piperouting::support_type::FREE; } // obs = supp (filled)
     return warthog::piperouting::support_type::UNSUPP;
 }
 

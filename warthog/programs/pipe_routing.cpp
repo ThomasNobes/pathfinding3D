@@ -392,6 +392,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 	warthog::voxelmap map(mapname.c_str());
     warthog::voxelmap supp_map(pr_vals[1].c_str());
     warthog::voxelmap free_supp_map(pr_vals[2].c_str());
+    warthog::voxelmap rack_map(pr_vals[3].c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
 	warthog::jps6c_pr_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
@@ -405,7 +406,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 			astar(&heuristic, &expander, &open);
 
     // initiliase pipe routing framework
-    warthog::piperouting pr(&supp_map, &free_supp_map);
+    warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map);
 
     // run the experiments
     run_experiment(scenmgr, astar, expander, pr, alg_name);
@@ -419,6 +420,7 @@ run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname
 	warthog::voxelmap map(mapname.c_str());
     warthog::voxelmap supp_map(pr_vals[1].c_str());
     warthog::voxelmap free_supp_map(pr_vals[2].c_str());
+    warthog::voxelmap rack_map(pr_vals[3].c_str());
 	warthog::manhattan3D_heuristic heuristic(map.width(), map.height(), map.depth());
 	warthog::unbounded_bounding_policy jumplimit;
 	warthog::jps6c_pr_prune_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &supp_map, &jumplimit);
@@ -432,7 +434,7 @@ run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname
 			astar(&heuristic, &expander, &open);
 
     // initiliase pipe routing framework
-    warthog::piperouting pr(&supp_map, &free_supp_map);
+    warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map);
 
     // run the experiments
     run_experiment(scenmgr, astar, expander, pr, alg_name);

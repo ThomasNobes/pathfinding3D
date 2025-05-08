@@ -101,7 +101,9 @@ struct objective
 class piperouting
 {
     public:
-        piperouting(warthog::voxelmap* support_map, warthog::voxelmap* free_support_map);
+        piperouting(warthog::voxelmap* support_map,
+            warthog::voxelmap* free_support_map,
+            warthog::voxelmap* rack_map);
         ~piperouting() {};
 
         enum bend_type
@@ -655,6 +657,7 @@ class piperouting
     private:
         warthog::voxelmap* support_map_;                     // map of module support zones (for bends)
         warthog::voxelmap* free_support_map_;                // map of free support zones (for bends)
+        warthog::voxelmap* rack_map_;                // map of full support rack (for bends)
 
         std::vector<std::vector<uint32_t>> paths_;           // solution paths for each pipe (each path is a vector of jumpnode ids - bends)
         std::vector<std::vector<uint32_t>> alternatives_;    // alternative paths for each pipe that satisfy constraints

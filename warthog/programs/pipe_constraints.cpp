@@ -65,12 +65,13 @@ help()
 }
 
 void
-feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname)
+feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname, std::string rackname)
 {
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
     warthog::voxelmap free_supp_map(free_suppname.c_str());
-    warthog::piperouting pr(&supp_map, &free_supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::voxelmap rack_map(rackname.c_str());
+    warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map); // NB: requires a voxelmap to convert IDs to coords
     warthog::search_output so = scenmgr.get_search_output();
     pr.set_paths(so.spaths);
     
@@ -147,7 +148,7 @@ feasibility_checks(warthog::scenario_manager& scenmgr, std::string suppname, std
 }
 
 void
-mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname,
+mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname, std::string rackname,
                 std::vector<std::string> len_costs, std::vector<std::string> bend_costs,
                 std::vector<std::string> supp_costs, std::vector<std::string> unsupp_costs,
                 std::vector<std::string> mzn_len_unit_mm_vals)
@@ -155,7 +156,8 @@ mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
     warthog::voxelmap free_supp_map(free_suppname.c_str());
-    warthog::piperouting pr(&supp_map, &free_supp_map); // NB: requires a voxelmap to convert IDs to coords
+    warthog::voxelmap rack_map(rackname.c_str());
+    warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map); // NB: requires a voxelmap to convert IDs to coords
     warthog::search_output so = scenmgr.get_search_output();
     
     // // hardcode paths
@@ -272,6 +274,7 @@ main(int argc, char** argv)
 		{"sol",  required_argument, 0, 0},
 		{"supp_map",  required_argument, 0, 0},
 		{"free_supp_map",  required_argument, 0, 0},
+		{"rack_map",  required_argument, 0, 0},
         {"len_cost", required_argument, &len_cost, 1},
         {"bend_cost",  required_argument, &bend_cost, 1},
         {"supp_cost",  required_argument, &supp_cost, 1},
@@ -310,6 +313,12 @@ main(int argc, char** argv)
 	}
 	std::string free_supp_map = cfg.get_param_value("free_supp_map");
     if(free_supp_map == "")
+	{
+		help();
+		exit(0);
+	}
+	std::string rack_map = cfg.get_param_value("rack_map");
+    if(rack_map == "")
 	{
 		help();
 		exit(0);
@@ -361,7 +370,7 @@ main(int argc, char** argv)
     }
     // feasibility_checks(scenmgr, supp_map);
     
-    mzn_chall_checks(scenmgr, supp_map, free_supp_map, len_costs, bend_costs, supp_costs, unsupp_costs, mzn_len_unit_val);
+    mzn_chall_checks(scenmgr, supp_map, free_supp_map, rack_map, len_costs, bend_costs, supp_costs, unsupp_costs, mzn_len_unit_val);
 }
 
 
