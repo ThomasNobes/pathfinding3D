@@ -64,13 +64,13 @@ class adaptive_bounding_policy
 
 		// return True for jump termination if current steps exceed the jump limit,
 		bool
-		check_overscan_S(uint32_t steps)
+		check_overscan_S(uint64_t steps)
 		{
 			return steps > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
-		check_overscan_S(uint32_t val1, uint32_t val2)
+		check_overscan_S(sn_id_t val1, sn_id_t val2)
 		{
 			// NB: assume that we subtract val1 from val2
 			// to calculate the number of steps taken.
@@ -80,13 +80,13 @@ class adaptive_bounding_policy
 		}
 
 		bool
-		check_overscan_2D(uint32_t steps)
+		check_overscan_2D(uint64_t steps)
 		{
 			return steps > allowed_steps_[warthog::dirtype::DIAG2D];
 		}
 
 		bool
-		check_overscan_3D(uint32_t steps)
+		check_overscan_3D(uint64_t steps)
 		{
 			return steps > allowed_steps_[warthog::dirtype::DIAG3D];
 		}
@@ -104,8 +104,8 @@ class adaptive_bounding_policy
 			update_penalties(d, jlt);
 			// determine the order of each recommended direction's penalty
 			double pen_min, pen_mid, pen_max;
-			uint32_t num_steps_min, num_steps_mid, num_steps_max, rem_min, rem_mid, rem_max;
-			uint32_t rem_steps1 = jlt.rem_steps[0], rem_steps2 = jlt.rem_steps[1], rem_steps3 = jlt.rem_steps[2];
+			uint64_t num_steps_min, num_steps_mid, num_steps_max, rem_min, rem_mid, rem_max;
+			uint64_t rem_steps1 = jlt.rem_steps[0], rem_steps2 = jlt.rem_steps[1], rem_steps3 = jlt.rem_steps[2];
 			if(penalty1_ < penalty2_)
 			{
 				if(penalty1_ < penalty3_)
@@ -185,13 +185,13 @@ class adaptive_bounding_policy
 			allowed_steps_[dt] = num_steps_max + num_steps_mid + num_steps_min;
 		}
 
-		uint32_t&
+		uint64_t&
 		get_allowed_steps_S() { return allowed_steps_[warthog::dirtype::STRAIGHT]; }
 
-		uint32_t&
+		uint64_t&
 		get_allowed_steps_2D() { return allowed_steps_[warthog::dirtype::DIAG2D]; }
 
-		uint32_t&
+		uint64_t&
 		get_allowed_steps_3D() { return allowed_steps_[warthog::dirtype::DIAG3D]; }
 
 		double
@@ -329,12 +329,12 @@ class adaptive_bounding_policy
 		generate_opt_dir_lookup_array()
 		{
 			// loop through each direction
-			for(uint32_t i = 0; i < 26; i++)
+			for(uint64_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 
 				// loop through each inner direction
-				for(uint32_t j = 0; j < 26; j++)
+				for(uint64_t j = 0; j < 26; j++)
 				{
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 					int ord;
@@ -384,12 +384,12 @@ class adaptive_bounding_policy
 		generate_penalty_array()
 		{
 			// loop through each direction
-			for(uint32_t i = 0; i < 26; i++)
+			for(uint64_t i = 0; i < 26; i++)
 			{
 				warthog::jps3D::direction d = (warthog::jps3D::direction) (1 << i);
 
 				// loop through each inner direction
-				for(uint32_t j = 0; j < 26; j++)
+				for(uint64_t j = 0; j < 26; j++)
 				{
 					warthog::jps3D::direction inn_d = (warthog::jps3D::direction) (1 << j);
 
@@ -673,7 +673,7 @@ class adaptive_bounding_policy
 	private:
         // stores the allowed steps in each of the three direction types:
         // 0 = straights, 1 = 2D diagonals, 2 = 3D diagonals
-        uint32_t allowed_steps_[3];
+        uint64_t allowed_steps_[3];
 
 		// below variables relevant to an adaptive scan limit
 		// from the JPS-3D SoCS paper.
@@ -684,8 +684,8 @@ class adaptive_bounding_policy
 		double penalty2_;
 		double penalty3_;
 
-		uint32_t current_id_;
-		uint32_t goal_id_;
+		sn_id_t current_id_;
+		sn_id_t goal_id_;
 
 		std::vector<uint8_t> dirmap_east_;
 		std::vector<uint8_t> dirmap_northeast_;

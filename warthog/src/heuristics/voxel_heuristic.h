@@ -119,8 +119,8 @@ class voxel_heuristic
 			int32_t x, x2;
 			int32_t y, y2;
 			int32_t z, z2;
-			warthog::helpers::index_to_xyz((uint32_t)id, mapwidth_, mapheight_, x, y, z);
-			warthog::helpers::index_to_xyz((uint32_t)id2, mapwidth_, mapheight_, x2, y2, z2);
+			warthog::helpers::index_to_xyz(id, mapwidth_, mapheight_, x, y, z);
+			warthog::helpers::index_to_xyz(id2, mapwidth_, mapheight_, x2, y2, z2);
 			return this->h(x, y, z, x2, y2, z2);
 		}
 
@@ -133,8 +133,8 @@ class voxel_heuristic
 			int32_t x, x2;
 			int32_t y, y2;
 			int32_t z, z2;
-			warthog::helpers::index_to_xyz((uint32_t)id, mapwidth_, mapheight_, x, y, z);
-			warthog::helpers::index_to_xyz((uint32_t)id2, mapwidth_, mapheight_, x2, y2, z2);
+			warthog::helpers::index_to_xyz(id, mapwidth_, mapheight_, x, y, z);
+			warthog::helpers::index_to_xyz(id2, mapwidth_, mapheight_, x2, y2, z2);
 			int32_t sdx = x2 - x;
 			int32_t sdy = y2 - y;
 			int32_t sdz = z2 - z;
