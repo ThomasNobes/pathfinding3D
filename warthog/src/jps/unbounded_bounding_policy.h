@@ -39,7 +39,8 @@ typedef enum
 {
     STRAIGHT = 0,
     DIAG2D = 1,
-    DIAG3D = 2
+    DIAG3D = 2,
+    NONE = 3
 } dirtype;
 
 // adaptive scan limit from the JPS-3D SoCS paper

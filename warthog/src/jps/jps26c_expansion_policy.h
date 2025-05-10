@@ -46,6 +46,7 @@ class jps26c_expansion_policy : public expansion_policy
 			jpl_ = new warthog::online_jump_point_locator26c<B>(map, bounding_policy);
 			bounding_policy_ = bounding_policy;
 			reset();
+            reset_jp_tracking();
 		}
 
 		~jps26c_expansion_policy()
@@ -63,9 +64,14 @@ class jps26c_expansion_policy : public expansion_policy
 			// compute the direction of travel used to reach the current node.
 			sn_id_t goal_id = problem->target_;
 			sn_id_t parent_id = current->get_parent();
+			warthog::search_node* prev_parent = generate(current->get_parent());
+            sn_id_t prev_parent_id = warthog::INF64;
+            if (prev_parent != nullptr) { prev_parent_id = prev_parent->get_parent();}
 			sn_id_t current_id = current->get_id();
 			warthog::jps3D::direction dir_c =
 				this->compute_direction(parent_id, current_id);
+			warthog::jps3D::direction prev_dir =
+				this->compute_direction(prev_parent_id, parent_id);
 
 			// get the tiles around the current node c
 			boost::multiprecision::uint128_t c_tiles = 0;
@@ -91,14 +97,69 @@ class jps26c_expansion_policy : public expansion_policy
 					jumptime_ += jumptimer.elapsed_time_nano();
 					nodes_scanned_ += nodes_scanned;
 
-					if(succ_id != warthog::INF64)
-					{
+                    if(succ_id != warthog::INF64)
+                    {
+                        if(prev_parent_id != warthog::INF64)
+                        {
+                            // If previous direction was a straight..
+                            if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::STRAIGHT)
+                            {
+                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_straight++; } // straight jump point (forced)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal2D++; } // 2D diagonal jump point (forced)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D++; } // 3D diagonal jump point (forced)
+                            }
+                            // else if the previous direction was a 2D diagonal
+                            else if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::DIAG2D)
+                            {
+                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_diagonal2D_S++; } // straight jump point (intermediate)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal2D++; } // 2D diagonal jump point (forced)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D++; } // 3D diagonal jump point (forced)
+                            }
+                            // else if the previous direction was a 3D diagonal
+                            else if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::DIAG3D)
+                            {
+                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_diagonal3D_S++; } // straight jump point (intermediate)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal3D_2D++; } // 2D diagonal jump point (intermediate)
+                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D_3D++; } // 3D diagonal jump point (intermediate)
+                            }
+                        }
 						warthog::search_node* jp_succ = this->generate(succ_id);
 						add_neighbour(jp_succ, jumpcost);
 					}
 				}
 			}
 		}
+
+        warthog::dirtype
+        get_dirtype_from_dir(warthog::jps3D::direction d)
+        {
+            if(d == warthog::jps3D::NORTH || d == warthog::jps3D::SOUTH ||
+               d == warthog::jps3D::EAST || d == warthog::jps3D::WEST ||
+               d == warthog::jps3D::UP || d == warthog::jps3D::DOWN)
+            {
+                return warthog::dirtype::STRAIGHT;
+            }
+            else if(d == warthog::jps3D::NORTHEAST || d == warthog::jps3D::NORTHWEST ||
+                    d == warthog::jps3D::SOUTHEAST || d == warthog::jps3D::SOUTHWEST ||
+                    d == warthog::jps3D::DOWNNORTH || d == warthog::jps3D::DOWNSOUTH ||
+                    d == warthog::jps3D::DOWNEAST || d == warthog::jps3D::DOWNWEST ||
+                    d == warthog::jps3D::UPNORTH || d == warthog::jps3D::UPSOUTH ||
+                    d == warthog::jps3D::UPEAST || d == warthog::jps3D::UPWEST)
+            {
+                return warthog::dirtype::DIAG2D;
+            }
+            else if(d == warthog::jps3D::DOWNNORTHEAST || d == warthog::jps3D::DOWNNORTHWEST ||
+                    d == warthog::jps3D::DOWNSOUTHEAST || d == warthog::jps3D::DOWNSOUTHWEST ||
+                    d == warthog::jps3D::UPNORTHEAST || d == warthog::jps3D::UPNORTHWEST ||
+                    d == warthog::jps3D::UPSOUTHEAST || d == warthog::jps3D::UPSOUTHWEST)
+            {
+                return warthog::dirtype::DIAG3D;
+            }
+            else
+            {
+                return warthog::dirtype::NONE;
+            }
+        }
 
         sn_id_t
         get_state(warthog::sn_id_t nid)
@@ -147,6 +208,29 @@ class jps26c_expansion_policy : public expansion_policy
 			jumptime_ = 0;
 		}
 
+        void
+        reset_jp_tracking()
+        {
+            jp_straight = 0;
+            jp_diagonal2D = jp_diagonal2D_S = 0;
+            jp_diagonal3D = jp_diagonal3D_S = jp_diagonal3D_2D = jp_diagonal3D_3D = 0;
+        }
+
+        uint64_t
+        get_jp_straight() { return jp_straight; }
+        uint64_t
+        get_jp_diagonal2D() { return jp_diagonal2D; }
+        uint64_t
+        get_jp_diagonal2D_S() { return jp_diagonal2D_S; }
+        uint64_t
+        get_jp_diagonal3D() { return jp_diagonal3D; }
+        uint64_t
+        get_jp_diagonal3D_S() { return jp_diagonal3D_S; }
+        uint64_t
+        get_jp_diagonal3D_2D() { return jp_diagonal3D_2D; }
+        uint64_t
+        get_jp_diagonal3D_3D() { return jp_diagonal3D_3D; }
+
 		virtual inline size_t
 		mem()
 		{
@@ -160,6 +244,15 @@ class jps26c_expansion_policy : public expansion_policy
 		double jumptime_;
 		uint64_t nodes_scanned_;
 		B* bounding_policy_;
+
+        // tracking jump point types
+        uint64_t jp_straight;
+        uint64_t jp_diagonal2D;
+        uint64_t jp_diagonal2D_S;
+        uint64_t jp_diagonal3D;
+        uint64_t jp_diagonal3D_S;
+        uint64_t jp_diagonal3D_2D;
+        uint64_t jp_diagonal3D_3D;
 
 		// computes the direction of travel; from a node n1
 		// to a node n2.

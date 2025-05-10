@@ -441,6 +441,13 @@ run_jps26c(warthog::scenario_manager& scenmgr, std::string mapname, std::string 
 	{
 		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
+        vec.push_back(std::pair<std::string, double> ("jp_straight", expander.get_jp_straight()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal2D", expander.get_jp_diagonal2D()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal2D_S", expander.get_jp_diagonal2D_S()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal3D", expander.get_jp_diagonal3D()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal3D_S", expander.get_jp_diagonal3D_S()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal3D_2D", expander.get_jp_diagonal3D_2D()));
+        vec.push_back(std::pair<std::string, double> ("jp_diagonal3D_3D", expander.get_jp_diagonal3D_3D()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
