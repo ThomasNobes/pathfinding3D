@@ -54,16 +54,16 @@ class unbounded_bounding_policy
 				warthog::jl_tracker& jlt) {}
 
 		inline bool
-		check_overscan_S(uint32_t steps) { return false; }
+		check_overscan_S(uint64_t steps) { return false; }
 
 		inline bool
-		check_overscan_S(uint32_t val1, uint32_t val2) { return false; }
+		check_overscan_S(sn_id_t val1, sn_id_t val2) { return false; }
 
 		inline bool
-		check_overscan_2D(uint32_t steps) { return false; }
+		check_overscan_2D(uint64_t steps) { return false; }
 
 		inline bool
-		check_overscan_3D(uint32_t steps) { return false; }
+		check_overscan_3D(uint64_t steps) { return false; }
 
 		inline void
 		update_allowed_steps(warthog::jps3D::direction d,
