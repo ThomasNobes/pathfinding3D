@@ -99,30 +99,9 @@ class jps26c_expansion_policy : public expansion_policy
 
                     if(succ_id != warthog::INF64)
                     {
-                        if(prev_parent_id != warthog::INF64)
-                        {
-                            // If previous direction was a straight..
-                            if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::STRAIGHT)
-                            {
-                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_straight++; } // straight jump point (forced)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal2D++; } // 2D diagonal jump point (forced)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D++; } // 3D diagonal jump point (forced)
-                            }
-                            // else if the previous direction was a 2D diagonal
-                            else if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::DIAG2D)
-                            {
-                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_diagonal2D_S++; } // straight jump point (intermediate)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal2D++; } // 2D diagonal jump point (forced)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D++; } // 3D diagonal jump point (forced)
-                            }
-                            // else if the previous direction was a 3D diagonal
-                            else if(get_dirtype_from_dir(prev_dir) == warthog::dirtype::DIAG3D)
-                            {
-                                if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_diagonal3D_S++; } // straight jump point (intermediate)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal3D_2D++; } // 2D diagonal jump point (intermediate)
-                                else if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D_3D++; } // 3D diagonal jump point (intermediate)
-                            }
-                        }
+                        if(get_dirtype_from_dir(d) == warthog::dirtype::STRAIGHT) { jp_straight++; }
+                        if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG2D) { jp_diagonal2D++; }
+                        if(get_dirtype_from_dir(d) == warthog::dirtype::DIAG3D) { jp_diagonal3D++; }
 						warthog::search_node* jp_succ = this->generate(succ_id);
 						add_neighbour(jp_succ, jumpcost);
 					}
