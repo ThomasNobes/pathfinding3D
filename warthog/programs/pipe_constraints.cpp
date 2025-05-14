@@ -151,13 +151,14 @@ void
 mzn_chall_checks(warthog::scenario_manager& scenmgr, std::string suppname, std::string free_suppname, std::string rackname,
                 std::vector<std::string> len_costs, std::vector<std::string> bend_costs,
                 std::vector<std::string> supp_costs, std::vector<std::string> unsupp_costs,
-                std::vector<std::string> mzn_len_unit_mm_vals)
+                std::vector<std::string> mzn_len_unit_mm_vals, double mm_per_vox)
 {
     // initialise pipe routing utils & solutions
     warthog::voxelmap supp_map(suppname.c_str());
     warthog::voxelmap free_supp_map(free_suppname.c_str());
     warthog::voxelmap rack_map(rackname.c_str());
     warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map); // NB: requires a voxelmap to convert IDs to coords
+    pr.set_dMmPer10Cm(mm_per_vox); // default 200mm (MZN Chall 2017)
     warthog::search_output so = scenmgr.get_search_output();
     
     // // hardcode paths
@@ -280,6 +281,7 @@ main(int argc, char** argv)
         {"supp_cost",  required_argument, &supp_cost, 1},
         {"unsupp_cost",  required_argument, &unsupp_cost, 1},
         {"mzn_len_unit_mm", required_argument, &mzn_unit, 1},
+        {"mm_per_vox", required_argument, 0, 1},
 		{"all",  no_argument, &all_constraints, 1},
         {"fa",  no_argument, &flex_analysis, 1},
         {"sb",  no_argument, &supp_bends, 1},
@@ -323,6 +325,19 @@ main(int argc, char** argv)
 		help();
 		exit(0);
 	}
+
+	// sets the voxel size in mm per voxel
+    double mm_per_vox;
+	if(cfg.get_num_values("mm_per_vox") > 0)
+    {
+        std::string val = cfg.get_param_value("mm_per_vox");
+        mm_per_vox = std::stod(val);
+    }
+    else
+    {
+        // default value is 10cm per voxel
+        mm_per_vox = 100.0;
+    }
 
     // specify objective costs
 	std::vector<std::string> len_costs;
@@ -370,7 +385,7 @@ main(int argc, char** argv)
     }
     // feasibility_checks(scenmgr, supp_map);
     
-    mzn_chall_checks(scenmgr, supp_map, free_supp_map, rack_map, len_costs, bend_costs, supp_costs, unsupp_costs, mzn_len_unit_val);
+    mzn_chall_checks(scenmgr, supp_map, free_supp_map, rack_map, len_costs, bend_costs, supp_costs, unsupp_costs, mzn_len_unit_val, mm_per_vox);
 }
 
 

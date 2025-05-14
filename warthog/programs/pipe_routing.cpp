@@ -386,7 +386,7 @@ run_experiment(warthog::scenario_manager& scenmgr, Astar& astar,
 
 void
 run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
-        std::vector<std::string> pr_vals, std::string alg_name)
+        std::vector<std::string> pr_vals, std::string alg_name, double mm_per_vox)
 {
     // search with 6-connected JPS
 	warthog::voxelmap map(mapname.c_str());
@@ -407,6 +407,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
     // initiliase pipe routing framework
     warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map);
+    pr.set_dMmPer10Cm(mm_per_vox);
 
     // run the experiments
     run_experiment(scenmgr, astar, expander, pr, alg_name);
@@ -414,7 +415,7 @@ run_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
 
 void
 run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname,
-        std::vector<std::string> pr_vals, std::string alg_name)
+        std::vector<std::string> pr_vals, std::string alg_name, double mm_per_vox)
 {
     // // search with 6-connected JPS
 	warthog::voxelmap map(mapname.c_str());
@@ -435,6 +436,7 @@ run_pruning_pipe_routing(warthog::scenario_manager& scenmgr, std::string mapname
 
     // initiliase pipe routing framework
     warthog::piperouting pr(&supp_map, &free_supp_map, &rack_map);
+    pr.set_dMmPer10Cm(mm_per_vox);
 
     // run the experiments
     run_experiment(scenmgr, astar, expander, pr, alg_name);
@@ -451,6 +453,7 @@ main(int argc, char** argv)
 		{"map",  required_argument, 0, 1},
 		{"hotq", required_argument, &hotq, 1},
 		{"pr", required_argument, &piperoute, 0},
+        {"mm_per_vox", required_argument, 0, 1},
 		{"dilate", no_argument, &dilation, 1},
 		{"rev_dil", no_argument, &rev_dilation, 1},
 		{"prune", no_argument, &constraint_pruning, 1},
@@ -491,6 +494,19 @@ main(int argc, char** argv)
 		std::string val = cfg.get_param_value("hotq");
 		hotq_vals.push_back(val);
 	}
+
+	// sets the voxel size in mm per voxel
+    double mm_per_vox;
+	if(cfg.get_num_values("mm_per_vox") > 0)
+    {
+        std::string val = cfg.get_param_value("mm_per_vox");
+        mm_per_vox = std::stod(val);
+    }
+    else
+    {
+        // default value is 10cm per voxel
+        mm_per_vox = 100.0;
+    }
     
     // piperouting takes additional arguments
     std::vector<std::string> pr_vals;
@@ -547,11 +563,11 @@ main(int argc, char** argv)
     {
         if(constraint_pruning)
         {
-            run_pruning_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+            run_pruning_pipe_routing(scenmgr, mapfile, pr_vals, alg, mm_per_vox);
         }
         else
         {
-            run_pipe_routing(scenmgr, mapfile, pr_vals, alg);
+            run_pipe_routing(scenmgr, mapfile, pr_vals, alg, mm_per_vox);
         }
         
     }

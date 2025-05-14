@@ -515,6 +515,12 @@ class piperouting
         }
 
         void
+        set_dMmPer10Cm(double dMmPer10Cm)
+        {
+            dMmPer10Cm_ = dMmPer10Cm;
+        }
+
+        void
         print_flex_anal_metrics(std::ostream& os)
         {
             os << "Flexibility Analysis Metrics: " << std::endl;
@@ -691,9 +697,9 @@ class piperouting
         static constexpr double dMmPerFt_ = 304.8;           // conversion factor from mm to ft
         static constexpr double dInPerFt_ = 12.0;            // conversion factor from in to ft
         static constexpr double dMmPerIn_ = dMmPerFt_ / dInPerFt_;
-        static constexpr double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
-        static constexpr double d10CmToFt_ = dMmPer10Cm_ * (1.0/dMmPerFt_);
-        static constexpr double d10CmToM_ = dMmPer10Cm_ * (1.0/dMmPerM_);
+        double dMmPer10Cm_ = 100.0;         // conversion factor from 10cm to mm
+        double d10CmToFt_ = dMmPer10Cm_ * (1.0/dMmPerFt_);
+        double d10CmToM_ = dMmPer10Cm_ * (1.0/dMmPerM_);
 };
 
 }
