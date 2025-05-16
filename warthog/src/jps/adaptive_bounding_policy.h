@@ -66,6 +66,7 @@ class adaptive_bounding_policy
 		bool
 		check_overscan_S(uint64_t steps)
 		{
+            std::cout << "steps: " << steps << " | allowed: " << allowed_steps_[warthog::dirtype::STRAIGHT] << std::endl;
 			return steps > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
@@ -76,18 +77,21 @@ class adaptive_bounding_policy
 			// to calculate the number of steps taken.
 			// We do this here to avoid overhead for unbounded
 			// for straight jumps (unknown number of steps)
+            std::cout << "steps: " << val2 - val1 << " | allowed: " << allowed_steps_[warthog::dirtype::STRAIGHT] << std::endl;
 			return val2 - val1 > allowed_steps_[warthog::dirtype::STRAIGHT];
 		}
 
 		bool
 		check_overscan_2D(uint64_t steps)
 		{
+            std::cout << "steps: " << steps << " | allowed: " << allowed_steps_[warthog::dirtype::DIAG2D] << std::endl;
 			return steps > allowed_steps_[warthog::dirtype::DIAG2D];
 		}
 
 		bool
 		check_overscan_3D(uint64_t steps)
 		{
+            std::cout << "steps: " << steps << " | allowed: " << allowed_steps_[warthog::dirtype::DIAG3D] << std::endl;
 			return steps > allowed_steps_[warthog::dirtype::DIAG3D];
 		}
 
@@ -153,7 +157,7 @@ class adaptive_bounding_policy
 			}
 
 			// calculate the maximum number of steps allowed for each penalty
-			num_steps_min = (jlt.jumplimit / pen_min) < 1 ? 1 : jlt.jumplimit / pen_min;
+			num_steps_min = jlt.jumplimit / pen_min;
 			if(num_steps_min > rem_min)
 			{
 				// bound by the remaining steps in the direction
