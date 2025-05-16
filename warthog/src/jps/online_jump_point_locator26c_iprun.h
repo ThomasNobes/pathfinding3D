@@ -819,7 +819,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_northeast(
 						d, node_id, rnode_id, goal_id, rgoal_id,
@@ -850,6 +850,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -944,7 +951,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_northwest(
 						d, node_id, rnode_id, goal_id, rgoal_id,
@@ -975,6 +982,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1069,7 +1083,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_southeast(
 						d, node_id, rnode_id, goal_id, rgoal_id,
@@ -1100,6 +1114,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1194,7 +1215,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_southwest(
 						d, node_id, rnode_id, goal_id, rgoal_id,
@@ -1225,6 +1246,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1321,7 +1349,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_downnorth(
 						d, node_id, rnode_id, znode_id,
@@ -1354,6 +1382,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1454,7 +1489,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_downsouth(
 						d, node_id, rnode_id, znode_id,
@@ -1487,6 +1522,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1586,7 +1628,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_downeast(
 						d, node_id, znode_id,
@@ -1618,6 +1660,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1715,7 +1764,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_downwest(
 						d, node_id, znode_id,
@@ -1747,6 +1796,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1845,7 +1901,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_upnorth(
 						d, node_id, rnode_id, znode_id,
@@ -1878,6 +1934,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -1978,7 +2041,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_upsouth(
 						d, node_id, rnode_id, znode_id,
@@ -2011,6 +2074,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -2110,7 +2180,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_upeast(
 						d, node_id, znode_id,
@@ -2142,6 +2212,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
@@ -2239,7 +2316,7 @@ class online_jump_point_locator26c_iprun
 
 			// halt scan if we exceed the jumplimit
 			bool jl_flag = true;
-			while(node_id != warthog::INF64 && jl_flag)
+			while(node_id != warthog::INF64)
 			{
 				__jump_upwest(
 						d, node_id, znode_id,
@@ -2271,6 +2348,13 @@ class online_jump_point_locator26c_iprun
 
 				node_id = jumpnode_id;
 				cost_to_nodeid += jumpcost;
+                
+                if((node_id != warthog::INF64) & jl_flag)
+                {
+                    jpoints.push_back(node_id);
+                    costs.push_back(cost_to_nodeid);
+                    break;
+                }
 			}
 		}
 
