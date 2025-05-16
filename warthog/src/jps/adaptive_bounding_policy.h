@@ -153,7 +153,7 @@ class adaptive_bounding_policy
 			}
 
 			// calculate the maximum number of steps allowed for each penalty
-			num_steps_min = (jlt.jumplimit / pen_min) < 1 ? 1 : jlt.jumplimit / pen_min;
+			num_steps_min = jlt.jumplimit / pen_min;
 			if(num_steps_min > rem_min)
 			{
 				// bound by the remaining steps in the direction
