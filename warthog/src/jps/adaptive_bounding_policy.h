@@ -216,7 +216,7 @@ class adaptive_bounding_policy
 		{
 			// penalty arr is indexed first by recommended direction,
 			// then second by current direction of travel
-			if(rec_d == warthog::jps3D::NONE) { return warthog::INF64; }
+			if(rec_d == warthog::jps3D::NONE) { return DBL_MAX; }
 			else { return penalty_arr_[get_dir_ind(rec_d)][get_dir_ind(curr_d)]; }
 		}
 
