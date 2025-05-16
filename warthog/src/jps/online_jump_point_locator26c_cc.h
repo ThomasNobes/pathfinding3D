@@ -1617,7 +1617,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw = zmap_->width();
 			uint64_t zmaph = zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id - mapw*maph - mapw + 1;
@@ -1702,7 +1702,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw = zmap_->width();
 			uint64_t zmaph = zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id - mapw*maph - mapw - 1;
@@ -1787,7 +1787,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id - mapw*maph + mapw + 1;
@@ -1872,7 +1872,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id - mapw*maph + mapw - 1;
@@ -1957,7 +1957,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id + mapw*maph - mapw + 1;
@@ -2042,7 +2042,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id + mapw*maph - mapw - 1;
@@ -2127,7 +2127,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id + mapw*maph + mapw + 1;
@@ -2212,7 +2212,7 @@ class online_jump_point_locator26c_cc
 			uint64_t zmapw= zmap_->width();
 			uint64_t zmaph= zmap_->height();
 			// halt if we exceed the jumplimit
-			while(!bounding_policy_->check_overscan_2D(num_steps))
+			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
 				next_id = next_id + mapw*maph + mapw - 1;
