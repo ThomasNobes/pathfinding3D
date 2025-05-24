@@ -47,8 +47,8 @@ warthog::piperouting::path_to_bends(std::vector<uint32_t> path)
     std::vector<uint32_t> bends = {};
     bends.push_back(path.front()); // add the start nozzle location
     // loop through the path and add a bend when the direction changes
-    int i = 0; int j = 1;
-    warthog::jps3D::direction curr_dir = compute_direction(path[i], path[j]);
+    int i = 0; int j = 0;
+    warthog::jps3D::direction curr_dir = compute_direction(path[i], path[j+1]);
     warthog::jps3D::direction next_dir;
     // compute the direction of travel from node i to node j
     while(i < path.size() && j < path.size()-1)
