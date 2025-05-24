@@ -107,7 +107,7 @@ warthog::piperouting::flexibility_check()
         thermal_expansion.resize(3);
         for(int axis=0; axis < 3; axis++)
         {
-            thermal_expansion[axis] = unit_thermal_expansion_[inst] * (1.0/dMmPerFt_) * fabs((int32_t)path_start[axis] - (int32_t)path_end[axis]);
+            thermal_expansion[axis] = unit_thermal_expansion_[inst] * d10CmToFt_ * fabs((int32_t)path_start[axis] - (int32_t)path_end[axis]);
         }
 
         delta_xyz.resize(num_segments);
