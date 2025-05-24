@@ -130,7 +130,7 @@ warthog::piperouting::flexibility_check()
                 {
                     continue;
                 }
-                delta_xyz[seg][axis] = pow(segments[seg].length, 3.0) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(segments[seg].axis + 1) % 3] + cubed_sum_of_segment_lengths[(segments[seg].axis + 2) % 3]);
+                delta_xyz[seg][axis] = pow(segments[seg].length, 3.0) * thermal_expansion[axis] / (cubed_sum_of_segment_lengths[(axis + 1) % 3] + cubed_sum_of_segment_lengths[(axis + 2) % 3]);
                 if(delta_xyz[seg][axis] > delta_max[seg])
                 {
                     delta_max[seg] = delta_xyz[seg][axis];
@@ -141,7 +141,7 @@ warthog::piperouting::flexibility_check()
             {
                 max_stress = delta_max[seg]/deltaUB[seg];
             }
-            // std::cout << "delta_max = " << delta_max[seg] << ", deltaUB = " << deltaUB[seg] << ", stress ratio = " << delta_max[seg]/deltaUB[seg] << std::endl;
+            // std::cout << "delta_max = " << delta_max[seg] << ", deltaUB = " << deltaUB[seg] << ", stress ratio = " << delta_max[seg]/deltaUB[seg] << ", aS_E = " << allowable_stress_[inst] * delta_max[seg] / deltaUB[seg] << std::endl;
             aS_E[seg] = allowable_stress_[inst] * delta_max[seg] / deltaUB[seg];
             if(delta_max[seg]/deltaUB[seg] > 1)
             {
