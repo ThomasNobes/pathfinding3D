@@ -110,12 +110,15 @@ warthog::piperouting::flexibility_check()
             thermal_expansion[axis] = unit_thermal_expansion_[inst] * d10CmToFt_ * fabs((int32_t)path_start[axis] - (int32_t)path_end[axis]);
         }
 
+        delta_xyz.clear();
         delta_xyz.resize(num_segments);
         delta_max.clear();
         delta_max.resize(num_segments);
+        deltaUB.clear();
         deltaUB.resize(num_segments);
+        aS_E.clear();
         aS_E.resize(num_segments);
-        double max_stress = -1e100;
+        double max_stress = 0.0;
 
         for(int seg=0; seg < num_segments; seg++)
         {
