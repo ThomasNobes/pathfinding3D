@@ -225,19 +225,20 @@ warthog::piperouting::supported_bends_check()
     // for each pipe in the solution
     for(int inst = 0; inst < paths_.size(); inst++)
     {
+        std::vector<uint32_t> bends = path_to_bends(paths_[inst]);
         // for each bend (jump point) along the path
-        for(int j = 1; j < paths_[inst].size()-1 ; j++) // ignore first & last points (nozzle attachments, not bends)
+        for(int j = 1; j < bends.size()-1 ; j++) // ignore first & last points (nozzle attachments, not bends)
         {
-            bool free = !free_support_map_->get_label(free_support_map_->to_padded_id(paths_[inst][j]));
+            bool free = !free_support_map_->get_label(free_support_map_->to_padded_id(bends[j]));
             // verify the bend is supported by a module or support structure (or close to the ground)
-            if(support_map_->get_label(support_map_->to_padded_id(paths_[inst][j])))
+            if(support_map_->get_label(support_map_->to_padded_id(bends[j])))
             {
                 supported = false;
-                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, paths_[inst][j], false, free));
+                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, bends[j], false, free));
             }
             else
             {
-                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, paths_[inst][j], true, free));
+                supp_bend_metrics_.bends.push_back(std::tuple(inst, j, bends[j], true, free));
             }
         }
     }
@@ -435,8 +436,9 @@ warthog::piperouting::get_cost_by_bends()
     for(int inst = 0; inst < paths_.size(); inst++)
     {
         double pipe_bend_cost = 0;
-        // Loop through each segment along the path and add the cost of that segment to the total cost
-        for(int j = 1; j < paths_[inst].size()-1; j++) // ignore first & last points (nozzle attachments, not bends)
+        // loop through each bend along the path and add the cost of that bend to the total cost
+        std::vector<uint32_t> bends = path_to_bends(paths_[inst]);
+        for(int j = 1; j < bends.size()-1; j++) // ignore first & last points (nozzle attachments, not bends)
         {
             double bend_cost = costs_by_bend[inst];
             pipe_bend_cost += bend_cost;
