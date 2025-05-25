@@ -64,7 +64,10 @@ warthog::piperouting::path_to_bends(std::vector<uint32_t> path)
         j++;
     }
     // add the end nozzle location
-    bends.push_back(path.back());
+    if(path.back() != bends.back())
+    {
+        bends.push_back(path.back());
+    }
     return bends;
 }
 
