@@ -2401,14 +2401,13 @@ class online_jump_point_locator26c_iip
                 {
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
                     if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id - mapw * maph - mapw + 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2491,17 +2490,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & 12935234307) == 12935234307) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id - mapw * maph - mapw - 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2584,17 +2581,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph + mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & 6622839965184) == 6622839965184) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id - mapw * maph + mapw + 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2677,17 +2672,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph + mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & 3311419982592) == 3311419982592) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id - mapw * maph + mapw - 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2770,17 +2763,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id + mapw * maph - mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & 434034414087833094) == 434034414087833094) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id + mapw * maph - mapw + 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2863,17 +2854,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id + mapw * maph - mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & 217017207043916547) == 217017207043916547) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id + mapw * maph - mapw - 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -2958,14 +2947,13 @@ class online_jump_point_locator26c_iip
                 {
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id + mapw * maph + mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis & warthog::lnum_USE_wc) == warthog::lnum_USE_wc) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id + mapw * maph + mapw + 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
@@ -3010,7 +2998,7 @@ class online_jump_point_locator26c_iip
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
-			if((neis &warthog::lnum_USW_wc) != warthog::lnum_USW_wc) { return; }
+			if((neis & warthog::lnum_USW_wc) != warthog::lnum_USW_wc) { return; }
 
 			while(true)
 			{
@@ -3048,17 +3036,15 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id + mapw * maph + mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
                     map_->get_neighbours(node_id, (uint8_t*)&neis);
-                    if((neis & 25870468614) == 25870468614) // equal check (inverse of usual)
+                    if((neis &  warthog::lnum_USW_wc) ==  warthog::lnum_USW_wc) // equal check (inverse of usual)
                     {
-                        jpoints.push_back(node_id);
+                        jpoints.push_back(node_id + mapw * maph + mapw - 1);
                         costs.push_back(jumpcost);
                     }
                     break; 
