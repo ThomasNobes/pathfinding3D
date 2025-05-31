@@ -31,6 +31,7 @@
 #include "jps6c_iprun_expansion_policy.h"
 #include "jps26c_expansion_policy.h"
 #include "jps26c_iprun_expansion_policy.h"
+#include "jps26c_iip_expansion_policy.h"
 #include "jps26c_cc_expansion_policy.h"
 #include "ll_expansion_policy.h"
 #include "manhattan_heuristic.h"
@@ -480,6 +481,33 @@ run_jps26c_hotq(warthog::scenario_manager& scenmgr, std::string mapname, std::st
 		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 		vec.push_back(std::pair<std::string, double> ("hotq_w", hotq_weight));
 		vec.push_back(std::pair<std::string, double> ("heapmaint", open.get_heap_maint()));
+	};
+
+	run_experiments(&astar, alg_name, scenmgr,
+			verbose, checkopt, mapdims, solpath, std::cout, extra_metrics);
+	std::cerr << "done. total memory: "<< astar.mem() + scenmgr.mem() << "\n";
+}
+
+void
+run_jps26c_iip(warthog::scenario_manager& scenmgr, std::string mapname, std::string alg_name)
+{
+	// runs JPS-3D w/ intermediate jumpnode pruning
+	warthog::voxelmap map(mapname.c_str());
+	warthog::voxel_heuristic heuristic(map.width(), map.height(), map.depth());
+	warthog::unbounded_bounding_policy jumplimit;
+	warthog::jps26c_iip_expansion_policy<warthog::unbounded_bounding_policy> expander(&map, &jumplimit);
+	warthog::pqueue_min open;
+
+	warthog::flexible_astar<
+		warthog::voxel_heuristic,
+		warthog::jps26c_iip_expansion_policy<warthog::unbounded_bounding_policy>,
+		warthog::pqueue_min>
+			astar(&heuristic, &expander, &open);
+
+	auto extra_metrics = [&](std::vector<std::pair<std::string, double>> &vec)
+	{
+		vec.push_back(std::pair<std::string, double> ("scanned", expander.get_nodes_scanned()));
+		vec.push_back(std::pair<std::string, double> ("jumptime", expander.get_jumptime()));
 	};
 
 	run_experiments(&astar, alg_name, scenmgr,
@@ -1396,6 +1424,10 @@ main(int argc, char** argv)
 	{
 		if(!hotq) { run_jps26c_iprun(scenmgr, mapfile, alg); }
 		else { run_jps26c_iprun_hotq(scenmgr, mapfile, alg, hotq_vals); }
+	}
+	else if(alg == "jps26c_iip")
+	{
+		if(!hotq) { run_jps26c_iip(scenmgr, mapfile, alg); }
 	}
 	else if(alg == "jps26c_csl")
 	{
