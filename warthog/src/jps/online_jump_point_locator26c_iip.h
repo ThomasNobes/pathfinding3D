@@ -903,7 +903,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1017,7 +1017,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1131,7 +1131,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1245,7 +1245,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1367,7 +1367,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1489,7 +1489,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1609,7 +1609,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1727,7 +1727,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1849,7 +1849,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -1971,7 +1971,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -2089,7 +2089,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -2207,7 +2207,7 @@ class online_jump_point_locator26c_iip
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps)) { break; }
+				if(bounding_policy_->check_overscan_2D(num_steps)) { break; }
 			}
 			nodes_scanned_ += num_steps;
 			jumpnode_id = node_id;
@@ -2296,7 +2296,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2389,7 +2389,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2482,7 +2482,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2575,7 +2575,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2668,7 +2668,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2761,7 +2761,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2854,7 +2854,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2947,7 +2947,7 @@ class online_jump_point_locator26c_iip
                     break; 
                 }
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);

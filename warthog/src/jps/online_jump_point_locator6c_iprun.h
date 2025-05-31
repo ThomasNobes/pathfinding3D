@@ -131,7 +131,7 @@ class online_jump_point_locator6c_iprun
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::DIAG2D);
 				jump_south(next_id, goal_id, jumpcost, jpoints, costs, jlt);
                 
-                if(!bounding_policy_->check_overscan_3D(num_steps))
+                if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(next_id);
 					costs.push_back(jumpcost);
@@ -172,7 +172,7 @@ class online_jump_point_locator6c_iprun
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::SOUTH, jlt, warthog::dirtype::DIAG2D);
 				jump_south(next_id, goal_id, jumpcost, jpoints, costs, jlt);
                 
-                if(!bounding_policy_->check_overscan_3D(num_steps))
+                if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(next_id);
 					costs.push_back(jumpcost);
@@ -227,7 +227,7 @@ class online_jump_point_locator6c_iprun
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jumpcost, jpoints, costs, jlt);
 
-                if(!bounding_policy_->check_overscan_2D(num_steps))
+                if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jpoints.push_back(next_id);
 					costs.push_back(jumpcost);
@@ -282,7 +282,7 @@ class online_jump_point_locator6c_iprun
 				bounding_policy_->update_allowed_steps(warthog::jps3D::direction::WEST, jlt, warthog::dirtype::STRAIGHT);
 				jump_west(next_id, goal_id, jumpcost, jpoints, costs, jlt);
 
-                if(!bounding_policy_->check_overscan_2D(num_steps))
+                if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jpoints.push_back(next_id);
 					costs.push_back(jumpcost);

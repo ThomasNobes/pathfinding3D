@@ -903,7 +903,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1028,7 +1028,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1153,7 +1153,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1278,7 +1278,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1411,7 +1411,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1544,7 +1544,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1673,7 +1673,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1802,7 +1802,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -1935,7 +1935,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -2068,7 +2068,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -2197,7 +2197,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -2326,7 +2326,7 @@ class online_jump_point_locator26c_iprun
 				}
 
 				// halt scan if we exceed the jumplimit
-				if(!bounding_policy_->check_overscan_2D(num_steps))
+				if(bounding_policy_->check_overscan_2D(num_steps))
 				{
 					jl_flag = false;
 					break;
@@ -2399,7 +2399,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2471,7 +2471,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2543,7 +2543,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2615,7 +2615,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2687,7 +2687,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2759,7 +2759,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2831,7 +2831,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
@@ -2903,7 +2903,7 @@ class online_jump_point_locator26c_iprun
 					break;
 				}
 
-				if(!bounding_policy_->check_overscan_3D(num_steps))
+				if(bounding_policy_->check_overscan_3D(num_steps))
 				{
 					jpoints.push_back(node_id);
 					costs.push_back(jumpcost);
