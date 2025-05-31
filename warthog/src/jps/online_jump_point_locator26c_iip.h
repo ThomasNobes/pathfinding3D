@@ -2376,7 +2376,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id - mapw * maph - mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2469,7 +2469,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id - mapw * maph + mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2562,7 +2562,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id - mapw * maph + mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2655,7 +2655,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id + mapw * maph - mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2748,7 +2748,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id + mapw * maph - mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2838,10 +2838,9 @@ class online_jump_point_locator26c_iip
                 // If any of the jumps found a forced neighbour, we can end
                 if(found_jp1 || found_jp2 || found_jp3 || found_jp4 || found_jp5 || found_jp6)
                 {
-                    
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id + mapw * maph + mapw + 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
@@ -2934,7 +2933,7 @@ class online_jump_point_locator26c_iip
                     
                     num_steps++;
                     jumpcost += warthog::DBL_ROOT_THREE;
-                    node_id = node_id - mapw * maph - mapw + 1;
+                    node_id = node_id + mapw * maph + mapw - 1;
                     
                     // need to check that the next 3D step is valid
                     boost::multiprecision::uint128_t neis = 0;
