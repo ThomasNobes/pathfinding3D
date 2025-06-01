@@ -835,6 +835,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -959,6 +960,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1083,6 +1085,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1207,6 +1210,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1334,6 +1338,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1466,6 +1471,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1597,6 +1603,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1725,6 +1732,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1854,6 +1862,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -1986,6 +1995,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -2117,6 +2127,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
@@ -2245,6 +2256,7 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp3_id);
                 costs.push_back(cost_to_nodeid + jumpcost);
                 jp_found = true;
+                return; 
             }
 
             if(jp1_id != warthog::INF64)
