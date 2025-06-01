@@ -230,6 +230,7 @@ class flexible_astar: public warthog::search
 						<< sol->met_.nodes_expanded_
 						<< ". expanding ";
 					expander_->print_node(current, std::cerr);
+                    current->print(std::cerr);
 					std::cerr << std::endl;
 				}
 				#endif
