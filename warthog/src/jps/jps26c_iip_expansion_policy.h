@@ -91,7 +91,9 @@ class jps26c_iip_expansion_policy : public expansion_policy
 				{
 					jumptimer.start();
 					jpl_->jump(d, current_id, goal_id, jp_ids_, jp_costs_, jlt, nodes_scanned);
-					jumptime_ += jumptimer.elapsed_time_nano();
+					double elapsed_time = jumptimer.elapsed_time_sec();
+					jumptime_ += elapsed_time;
+                    if(parent_id == warthog::SN_ID_MAX) { start_jumptime_ += elapsed_time; }
 					nodes_scanned_ += nodes_scanned;
 				}
 			}
@@ -103,6 +105,7 @@ class jps26c_iip_expansion_policy : public expansion_policy
 
 				warthog::search_node* mynode = generate(jp_id);
 				add_neighbour(mynode, jp_cost);
+                if(parent_id == warthog::SN_ID_MAX) { start_generated_++; }
 			}
 		}
 
@@ -146,11 +149,19 @@ class jps26c_iip_expansion_policy : public expansion_policy
 		double
 		get_jumptime() { return jumptime_; }
 
+		double
+		get_start_jumptime() { return start_jumptime_; }
+
+		double
+		get_start_generated() { return start_generated_; }
+
 		void
 		reset_search_metrics()
 		{
 			nodes_scanned_ = 0;
 			jumptime_ = 0;
+            start_jumptime_ = 0;
+            start_generated_ = 0;
 		}
 
 		virtual inline size_t
@@ -166,6 +177,8 @@ class jps26c_iip_expansion_policy : public expansion_policy
 		std::vector<sn_id_t> jp_ids_;
 		std::vector<warthog::cost_t> jp_costs_;
 		double jumptime_;
+		double start_jumptime_;
+		uint64_t start_generated_;
 		uint64_t nodes_scanned_;
 		B* bounding_policy_;
 
