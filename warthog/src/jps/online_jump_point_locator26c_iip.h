@@ -807,7 +807,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -934,7 +933,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1061,7 +1059,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1188,7 +1185,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1315,7 +1311,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1450,7 +1445,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1585,7 +1579,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1716,7 +1709,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1847,7 +1839,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -1982,7 +1973,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -2117,7 +2107,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
@@ -2248,7 +2237,6 @@ class online_jump_point_locator26c_iip
 		{
 			sn_id_t jumpnode_id, jp1_id, jp2_id, jp3_id;
 			warthog::cost_t jumpcost, jp1_cost, jp2_cost;
-			jumpnode_id = jp1_id = jp2_id = 0;
 			jumpcost = jp1_cost = jp2_cost = 0;
 			jp3_id = warthog::INF64;
 
