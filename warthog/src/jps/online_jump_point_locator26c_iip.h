@@ -836,18 +836,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 1542) == 1542)
-                {
-                    jpoints.push_back(node_id - mapw + 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -862,6 +850,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw + 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -962,18 +961,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 771) == 771)
-                {
-                    jpoints.push_back(node_id - mapw - 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
  
             if(jp1_id != warthog::INF64)
             {
@@ -988,6 +975,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw - 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1088,18 +1086,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 394752) == 394752)
-                {
-                    jpoints.push_back(node_id + mapw + 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
    
             if(jp1_id != warthog::INF64)
             {
@@ -1114,6 +1100,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw + 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1214,18 +1211,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 197376) == 197376)
-                {
-                    jpoints.push_back(node_id + mapw - 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
   
             if(jp1_id != warthog::INF64)
             {
@@ -1240,6 +1225,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw - 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1343,18 +1339,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 8623489538) == 8623489538)
-                {
-                    jpoints.push_back(node_id - mapw * maph - mapw);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -1370,6 +1354,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+    
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw * maph - mapw;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1477,18 +1472,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 2207613321728) == 2207613321728)
-                {
-                    jpoints.push_back(node_id - mapw * maph + mapw);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -1504,6 +1487,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+    
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw * maph + mapw;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1610,18 +1604,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 25769805312) == 25769805312)
-                {
-                    jpoints.push_back(node_id - mapw * maph + 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -1636,6 +1618,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw * maph + 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1740,18 +1733,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 12884902656) == 12884902656)
-                {
-                    jpoints.push_back(node_id - mapw * maph - 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -1766,6 +1747,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id - mapw * maph - 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -1871,18 +1863,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 144678138029277698) == 144678138029277698)
-                {
-                    jpoints.push_back(node_id + mapw * maph - mapw);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -1898,6 +1878,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+    
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw * maph - mapw;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -2005,18 +1996,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & warthog::lnum_US_wc) == warthog::lnum_US_wc)
-                {
-                    jpoints.push_back(node_id + mapw * maph + mapw);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
 
             if(jp1_id != warthog::INF64)
             {
@@ -2032,6 +2011,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+    
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw * maph + mapw;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -2138,18 +2128,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 432345564227569152) == 432345564227569152)
-                {
-                    jpoints.push_back(node_id + mapw * maph + 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
   
             if(jp1_id != warthog::INF64)
             {
@@ -2164,6 +2142,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw * maph + 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
@@ -2268,18 +2257,6 @@ class online_jump_point_locator26c_iip
                 jp_found = true;
                 return; 
             }
-            else if(jumpnode_id != warthog::INF64)
-            {
-                // return the next 2D step as a jump point if it is valid
-                node_id = jumpnode_id;
-                neis = 0;
-                map_->get_neighbours(node_id, (uint8_t*)&neis);
-                if((neis & 216172782113784576) == 216172782113784576)
-                {
-                    jpoints.push_back(node_id + mapw * maph - 1);
-                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
-                }
-            }
   
             if(jp1_id != warthog::INF64)
             {
@@ -2294,6 +2271,17 @@ class online_jump_point_locator26c_iip
                 jpoints.push_back(jp2_id);
                 costs.push_back(cost_to_nodeid + jumpcost + jp2_cost);
                 jp_found = true;
+            }
+
+            // return the next 2D step as a jump point if it is valid
+            if(jp1_cost && jp2_cost)
+            {
+                jumpnode_id = jumpnode_id + mapw * maph - 1;
+                if(map_->get_label(jumpnode_id))
+                {
+                    jpoints.push_back(jumpnode_id);
+                    costs.push_back(cost_to_nodeid + jumpcost + warthog::DBL_ROOT_TWO);
+                }
             }
 		}
 
