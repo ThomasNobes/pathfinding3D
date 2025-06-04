@@ -816,7 +816,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -941,7 +941,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1066,7 +1066,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1139,7 +1139,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 144396663052566528) == 144115188075855872) {jp_id3 = node_id; break;}
 				if((neis & 144678138029277184) == 144115188075855872) {jp_id3 = node_id; break;}
@@ -1191,7 +1191,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1264,7 +1264,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 145241087982698496) == 144115188075855872) {jp_id3 = node_id; break;}
 				if((neis & 144678138029277184) == 144115188075855872) {jp_id3 = node_id; break;}
@@ -1318,7 +1318,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1451,7 +1451,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1530,7 +1530,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 1125899906843648) == 1024) {jp_id3 = node_id; break;}
 				if((neis & 288230376151712768) == 1024) {jp_id3 = node_id; break;}
@@ -1583,7 +1583,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1712,7 +1712,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1842,7 +1842,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -1921,7 +1921,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 4398046512128) == 1024) {jp_id3 = node_id; break;}
 				if((neis & 17179870208) == 1024) {jp_id3 = node_id; break;}
@@ -2054,7 +2054,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 67109888) == 1024) {jp_id3 = node_id; break;}
 				if((neis & 17179870208) == 1024) {jp_id3 = node_id; break;}
@@ -2107,7 +2107,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2183,7 +2183,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 16777218) == 2) {jp_id3 = node_id; break;}
 				if((neis & 33554434) == 2) {jp_id3 = node_id; break;}
@@ -2236,7 +2236,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2312,7 +2312,7 @@ class online_jump_point_locator26c_iip
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
-				boost::multiprecision::uint128_t neis = 0;
+				uint64_t neis = 0;
 				map_->get_neighbours(node_id, (uint8_t*)&neis);
 				if((neis & 67108866) == 2) {jp_id3 = node_id; break;}
 				if((neis & 33554434) == 2) {jp_id3 = node_id; break;}
@@ -2368,7 +2368,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2456,7 +2456,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2544,7 +2544,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2632,7 +2632,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2720,7 +2720,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
@@ -2808,7 +2808,7 @@ class online_jump_point_locator26c_iip
 
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. node_id at centre. Assume little endian format.
-			boost::multiprecision::uint128_t neis = 0;
+			uint64_t neis = 0;
 			map_->get_neighbours(node_id, (uint8_t*)&neis);
 
 			// early return if the first diagonal step is invalid
