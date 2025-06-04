@@ -943,7 +943,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -955,7 +955,7 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
@@ -964,8 +964,8 @@ class online_jump_point_locator26c
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph - mapw;
-				rnext_id = rnext_id - rmapw*rmaph + 1;
+				next_id = next_id - map_plnsize - mapw;
+				rnext_id = rnext_id - rmap_plnsize + 1;
 				znext_id = znext_id - zmapw - 1;
 
 				// before searching further, we must identify if the current node
@@ -1012,7 +1012,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1024,7 +1024,7 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
@@ -1033,8 +1033,8 @@ class online_jump_point_locator26c
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph + mapw;
-				rnext_id = rnext_id - rmapw*rmaph - 1;
+				next_id = next_id - map_plnsize + mapw;
+				rnext_id = rnext_id - rmap_plnsize - 1;
 				znext_id = znext_id + zmapw - 1;
 
 				// before searching further, we must identify if the current node
@@ -1080,8 +1080,7 @@ class online_jump_point_locator26c
 			// first 3 bits of first 3 bytes represent a 3x3 cell of tiles
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
-			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1092,15 +1091,14 @@ class online_jump_point_locator26c
 			// jump a single step at a time (no corner cutting)
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph + 1;
-				znext_id = znext_id + zmapw*zmaph - 1;
+				next_id = next_id - map_plnsize + 1;
+				znext_id = znext_id + zmap_plnsize - 1;
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -1146,7 +1144,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1158,14 +1156,14 @@ class online_jump_point_locator26c
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph - 1;
-				znext_id = znext_id - zmapw*zmaph - 1;
+				next_id = next_id - map_plnsize - 1;
+				znext_id = znext_id - zmap_plnsize - 1;
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -1211,7 +1209,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1223,7 +1221,7 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
@@ -1232,8 +1230,8 @@ class online_jump_point_locator26c
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph - mapw;
-				rnext_id = rnext_id + rmapw*rmaph + 1;
+				next_id = next_id + map_plnsize - mapw;
+				rnext_id = rnext_id + rmap_plnsize + 1;
 				znext_id = znext_id - zmapw + 1;
 
 				// before searching further, we must identify if the current node
@@ -1280,7 +1278,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1292,7 +1290,7 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
@@ -1301,8 +1299,8 @@ class online_jump_point_locator26c
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph + mapw;
-				rnext_id = rnext_id + rmapw*rmaph - 1;
+				next_id = next_id + map_plnsize + mapw;
+				rnext_id = rnext_id + rmap_plnsize - 1;
 				znext_id = znext_id + zmapw + 1;
 
 				// before searching further, we must identify if the current node
@@ -1349,7 +1347,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1361,14 +1359,14 @@ class online_jump_point_locator26c
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph + 1;
-				znext_id = znext_id + zmapw*zmaph + 1;
+				next_id = next_id + map_plnsize + 1;
+				znext_id = znext_id + zmap_plnsize + 1;
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -1414,7 +1412,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1426,14 +1424,14 @@ class online_jump_point_locator26c
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_2D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph - 1;
-				znext_id = znext_id - zmapw*zmaph + 1;
+				next_id = next_id + map_plnsize - 1;
+				znext_id = znext_id - zmap_plnsize + 1;
 
 				// before searching further, we must identify if the current node
 				// has any forced neighbours -- if so, we do not need to recurse
@@ -1479,7 +1477,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1491,19 +1489,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph - mapw + 1;
-				rnext_id = rnext_id - rmapw*rmaph + rmapw + 1;
-				znext_id = znext_id + zmapw*zmaph - zmapw - 1;
+				next_id = next_id - map_plnsize - mapw + 1;
+				rnext_id = rnext_id - rmap_plnsize + rmapw + 1;
+				znext_id = znext_id + zmap_plnsize - zmapw - 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1550,7 +1548,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1562,19 +1560,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
 			uint64_t zmapw = zmap_->width();
-			uint64_t zmaph = zmap_->height();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph - mapw - 1;
-				rnext_id = rnext_id - rmapw*rmaph - rmapw + 1;
-				znext_id = znext_id - zmapw*zmaph - zmapw - 1;
+				next_id = next_id - map_plnsize - mapw - 1;
+				rnext_id = rnext_id - rmap_plnsize - rmapw + 1;
+				znext_id = znext_id - zmap_plnsize - zmapw - 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1621,7 +1619,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1633,19 +1631,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph + mapw + 1;
-				rnext_id = rnext_id - rmapw*rmaph + rmapw - 1;
-				znext_id = znext_id + zmapw*zmaph + zmapw - 1;
+				next_id = next_id - map_plnsize + mapw + 1;
+				rnext_id = rnext_id - rmap_plnsize + rmapw - 1;
+				znext_id = znext_id + zmap_plnsize + zmapw - 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1692,7 +1690,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1704,19 +1702,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id - mapw*maph + mapw - 1;
-				rnext_id = rnext_id - rmapw*rmaph - rmapw - 1;
-				znext_id = znext_id - zmapw*zmaph + zmapw - 1;
+				next_id = next_id - map_plnsize + mapw - 1;
+				rnext_id = rnext_id - rmap_plnsize - rmapw - 1;
+				znext_id = znext_id - zmap_plnsize + zmapw - 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1763,7 +1761,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1775,19 +1773,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph - mapw + 1;
-				rnext_id = rnext_id + rmapw*rmaph + rmapw + 1;
-				znext_id = znext_id + zmapw*zmaph - zmapw + 1;
+				next_id = next_id + map_plnsize - mapw + 1;
+				rnext_id = rnext_id + rmap_plnsize + rmapw + 1;
+				znext_id = znext_id + zmap_plnsize - zmapw + 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1834,7 +1832,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1846,19 +1844,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph - mapw - 1;
-				rnext_id = rnext_id + rmapw*rmaph - rmapw + 1;
-				znext_id = znext_id - zmapw*zmaph - zmapw + 1;
+				next_id = next_id + map_plnsize - mapw - 1;
+				rnext_id = rnext_id + rmap_plnsize - rmapw + 1;
+				znext_id = znext_id - zmap_plnsize - zmapw + 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1905,7 +1903,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1917,19 +1915,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph + mapw + 1;
-				rnext_id = rnext_id + rmapw*rmaph + rmapw - 1;
-				znext_id = znext_id + zmapw*zmaph + zmapw + 1;
+				next_id = next_id + map_plnsize + mapw + 1;
+				rnext_id = rnext_id + rmap_plnsize + rmapw - 1;
+				znext_id = znext_id + zmap_plnsize + zmapw + 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)
@@ -1976,7 +1974,7 @@ class online_jump_point_locator26c
 			// from the grid. next_id at centre. Assume little endian format.
 			sn_id_t next_id = node_id;
 			uint64_t mapw = map_->width();
-			uint64_t maph = map_->height();
+			uint64_t map_plnsize = map_->plane_size();
 
 			// early return if the first diagonal step is invalid
 			// (validity of subsequent steps is checked by straight jump functions)
@@ -1988,19 +1986,19 @@ class online_jump_point_locator26c
 			uint64_t rnext_id = map_id_to_rmap_id(next_id);
 			uint64_t rgoal_id = map_id_to_rmap_id(goal_id);
 			uint64_t rmapw = rmap_->width();
-			uint64_t rmaph = rmap_->height();
+			uint64_t rmap_plnsize = rmap_->plane_size();
 			uint64_t znext_id = map_id_to_zmap_id(next_id);
 			uint64_t zgoal_id = map_id_to_zmap_id(goal_id);
-			uint64_t zmapw= zmap_->width();
-			uint64_t zmaph= zmap_->height();
+			uint64_t zmapw = zmap_->width();
+			uint64_t zmap_plnsize = zmap_->plane_size();
 
 			// halt scan if we exceed the jumplimit
 			while(!bounding_policy_->check_overscan_3D(num_steps))
 			{
 				num_steps++;
-				next_id = next_id + mapw*maph + mapw - 1;
-				rnext_id = rnext_id + rmapw*rmaph - rmapw - 1;
-				znext_id = znext_id - zmapw*zmaph + zmapw + 1;
+				next_id = next_id + map_plnsize + mapw - 1;
+				rnext_id = rnext_id + rmap_plnsize - rmapw - 1;
+				znext_id = znext_id - zmap_plnsize + zmapw + 1;
 
 				// recurse straight before stepping again diagonally;
 				// (ensures we do not miss any optimal turning points)

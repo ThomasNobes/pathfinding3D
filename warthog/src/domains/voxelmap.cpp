@@ -71,6 +71,7 @@ warthog::voxelmap::init_db()
 
     this->db_plane_size_ = this->dbwidth_ * this->dbheight_;
     this->db_plane_size64_ = this->dbwidth64_ * this->dbheight_;
+    this->padded_plane_size_ = this->padded_width_ * this->padded_height_;
 
 	this->db_size_ = this->dbwidth_ * this->dbheight_ * this->dbdepth_;
 

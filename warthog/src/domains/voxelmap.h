@@ -380,6 +380,12 @@ class voxelmap
 			return this->padded_depth_;
 		}
 
+        inline uint32_t
+        plane_size()
+        {
+            return this->padded_plane_size_;
+        }
+
 		inline uint32_t
 		header_width()
 		{
@@ -445,6 +451,7 @@ class voxelmap
 		uint32_t padded_width_;
 		uint32_t padded_height_;
 		uint32_t padded_depth_;
+		uint32_t padded_plane_size_;
 		uint32_t padding_per_row_;
 		uint32_t padding_column_above_;
 		uint32_t padded_rows_before_first_row_;
